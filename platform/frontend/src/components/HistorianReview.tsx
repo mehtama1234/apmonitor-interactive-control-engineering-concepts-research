@@ -52,6 +52,42 @@ const utc = (t: number) => new Date(t).toISOString();
 const display = (n: number | null) =>
   n === null ? "Unavailable" : n.toFixed(3);
 
+function shiftHandoff(c: Review): string {
+  const { baseline: e, action, shadow } = c;
+  const w = e.window;
+  const lines = [
+    "Shift handoff · " + w.loop, "Case " + c.id,
+    e.name + " · samples " + (e.firstSample ?? 1) + "–" + (e.lastSample ?? w.count),
+    w.sampleOrder ? "Elapsed time unavailable." : utc(w.start) + " through " + utc(w.end),
+    "Baseline SHA-256 " + e.sha256, "",
+    "Operating constraints and signal coverage",
+    ...(["request", "selected", "stem", "mode", "quality"] as const)
+      .map(f => labels[f] + " · " + (e.mapping[f] || "unmapped")),
+    w.autoCount + " usable AUTO samples of " + w.count + ".",
+    "", "Competing explanations",
+    ...c.advice.hypotheses.map(h => h.name + " · " + h.evidence + " " + h.test),
+    "", "Suggested first check", c.advice.action,
+    "Independent first check · " + (shadow?.independent
+      ? shadow.independent.reviewer + " · " + shadow.independent.firstCheck : "unrecorded"),
+  ];
+  if (action) {
+    lines.push("", "Engineering disposition", action.owner + " · " + utc(action.time),
+      action.finding, action.taken, "Target · " + action.target + "% reduction in mean absolute tracking error.");
+    if (shadow?.independent && action.time < Date.parse(shadow.independent.recordedAt))
+      lines.push("Historical replay · action preceded the recorded independent review.");
+  } else lines.push("", "Open · awaiting the engineering disposition.");
+  if (action && !c.checks.length) lines.push("Open · awaiting a comparable follow-up.");
+  for (const check of c.checks) {
+    lines.push("", check.evidence.name + " · " + check.outcome.status, check.outcome.reason,
+      "Follow-up SHA-256 " + check.evidence.sha256,
+      "Source samples " + (check.evidence.firstSample ?? 1) + "–" +
+        (check.evidence.lastSample ?? check.evidence.window.count));
+    if (check.outcome.change !== null) lines.push("Observed reduction · " + check.outcome.change.toFixed(1) + "%");
+    if (check.observation) lines.push("Shift observation · " + check.observation);
+  }
+  return lines.join("\n") + "\n";
+}
+
 function WindowOverview({ csv, map, first, last, choose }: {
   csv: Csv; map: Mapping; first: number; last: number; choose: (at: number) => void;
 }) {
@@ -486,15 +522,15 @@ export function HistorianReview() {
       );
     }
   }
-  function download(c: Review) {
+  function download(c: Review, handoff = false) {
     const url = URL.createObjectURL(
-      new Blob([JSON.stringify({ version: 1, ...c }, null, 2)], {
-        type: "application/json",
+      new Blob([handoff ? shiftHandoff(c) : JSON.stringify({ version: 1, ...c }, null, 2)], {
+        type: handoff ? "text/plain;charset=utf-8" : "application/json",
       }),
     );
     const a = document.createElement("a");
     a.href = url;
-    a.download = "loop-review-" + c.id + ".json";
+    a.download = "loop-review-" + c.id + (handoff ? "-handoff.txt" : ".json");
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
@@ -634,6 +670,7 @@ export function HistorianReview() {
               <button onClick={() => download(item)}>
                 Download case record
               </button>
+              <button onClick={() => download(item, true)}>Download shift handoff</button>
               </>}
             </div>
           ) : (

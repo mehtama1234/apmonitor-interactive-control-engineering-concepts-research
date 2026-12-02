@@ -314,3 +314,11 @@ dd {
 .hypothesis { padding: 10px 0; border-bottom: 1px solid #28414a; }
 .hypothesis p { margin: 5px 0; }
 .historian .digest { overflow-wrap:anywhere; }
+.fleet-map { display:grid; grid-template-columns:repeat(auto-fill,minmax(38px,1fr)); gap:4px; margin:12px 0; }
+.fleet-map .fleet-cell { padding:4px 2px; color:white; font-size:12px; background:#31594d; }
+.fleet-cell.manual_mode { background:#435368; }
+.fleet-cell.saturated { background:#873f39; }
+.fleet-cell.valve_stiction { background:#7a492f; }
+.fleet-cell.oscillating_tuning { background:#604d79; }
+.fleet-cell.disturbance_coupled { background:#285d76; }
+.fleet-cell[aria-pressed=true] { outline:2px solid currentColor; outline-offset:-2px; }

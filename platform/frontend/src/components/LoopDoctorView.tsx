@@ -1,57 +1,14 @@
-import { useEffect, useState } from "react";
-import { request, Run } from "../lib/api";
+import { useState } from "react";
+import { Run } from "../lib/api";
+import { FleetTriage } from "./FleetTriage";
 export function LoopDoctorView({ run }: { run: Run }) {
   const [g, setG] = useState([1, 2, 2, 1]),
-    [triage, setTriage] = useState<string[]>([]),
     [feed, setFeed] = useState(15);
   const det = g[0] * g[3] - g[1] * g[2],
     diag = (g[0] * g[3]) / det;
-  useEffect(() => {
-    let active = true;
-    const y = Array.from({ length: 32 }, (_, i) => Math.sin(i));
-    const u = y.map((v) => 50 + v);
-    Promise.all(
-      [
-        { u, y: y.map(() => 1) },
-        { u, y, manual: true },
-        { u: u.map(() => 100), y },
-        { u, y: y.map((_, i) => Math.floor(i / 10)) },
-        { u, y },
-        { u, y, disturbance: y },
-      ].map((d) => request<{ classification: string }>("diagnose/lpm", d)),
-    )
-      .then((v) => {
-        if (active) setTriage(v.map((x) => x.classification));
-      })
-      .catch(() => {
-        if (active) setTriage([]);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
   return (
     <>
-      <section className="panel">
-        <small>
-          LOOP TRIAGE · {triage.length ? "DIAGNOSIS API" : "REFERENCE CASES"}
-        </small>
-        <div className="chips">
-          {(triage.length
-            ? triage
-            : [
-                "healthy",
-                "manual_mode",
-                "saturated",
-                "valve_stiction",
-                "oscillating_tuning",
-                "disturbance_coupled",
-              ]
-          ).map((v, i) => (
-            <span key={i}>{v.replaceAll("_", " ")}</span>
-          ))}
-        </div>
-      </section>
+      <FleetTriage />
       <section className="panel grid2">
         <div>
           <h2>Gain pairing</h2>

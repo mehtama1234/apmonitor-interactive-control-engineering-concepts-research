@@ -5,6 +5,16 @@ from app.main import app
 from app.adapters.lab_sandbox_adapter import EXPERIMENTS, ROOT
 
 client = TestClient(app)
+
+
+def test_simulated_fleet_matches_offline_export():
+    records = client.get("/api/v1/diagnose/fleet-demo").json()
+    snapshot = ROOT / "platform/frontend/public/demo/fleet.json"
+    assert records == json.loads(snapshot.read_text())
+    assert len({record["id"] for record in records}) == 120
+    assert len({record["classification"] for record in records}) == 6
+
+
 verified = json.loads(
     (ROOT / "data/exports/lab-verification-results.json").read_text(encoding="utf-8")
 )["labs"]

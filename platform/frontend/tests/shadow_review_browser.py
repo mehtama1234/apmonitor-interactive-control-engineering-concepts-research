@@ -25,6 +25,11 @@ try:
             page.get_by_role("navigation").get_by_role("button",name="Loop Doctor").click()
             expect(page.get_by_role("heading",name="Loop review")).to_be_visible()
         open_view()
+        expect(page.locator(".fleet-cell")).to_have_count(120)
+        page.get_by_label("Filter by diagnosis").select_option("saturated")
+        expect(page.locator(".fleet-cell")).to_have_count(20)
+        page.get_by_role("button",name="SIM-009 saturated").click()
+        expect(page.get_by_text("SIM-009 · saturated",exact=True)).to_be_visible()
         page.get_by_label("Shadow evaluation",exact=False).check()
         raw=(base/"baseline.csv").read_text().replace(",pv,sp,",",PT204.VALUE,PC204.TARGET,")
         page.get_by_label("Upload baseline CSV").set_input_files(dict(name="historian.csv",mimeType="text/csv",buffer=raw.encode()))
@@ -36,6 +41,7 @@ try:
         page.get_by_role("button",name="Open case").click()
         expect(page.get_by_role("heading",name="Competing explanations")).to_have_count(0)
         expect(page.get_by_role("button",name="Download case record")).to_have_count(0)
+        expect(page.get_by_role("button",name="Download shift handoff")).to_have_count(0)
         page.reload(wait_until="domcontentloaded");open_view()
         expect(page.get_by_role("heading",name="Suggested next action")).to_have_count(0)
         page.get_by_label("Reviewer", exact=True).fill("Shift engineer")
@@ -65,6 +71,13 @@ try:
         assert d["action"]["owner"]=="Shift engineer" and len(d["checks"])==2
         assert d["checks"][0]["outcome"]["status"]=="Inconclusive" and 74.9<d["checks"][1]["outcome"]["change"]<75.1
         assert d["baseline"]["mapping"]["pv"]=="PT204.VALUE" and len(d["baseline"]["sha256"])==64
+        with page.expect_download() as handoff:
+            page.get_by_role("button",name="Download shift handoff").click()
+        note=Path(handoff.value.path()).read_text(encoding="utf-8")
+        for expected in [d["id"], d["baseline"]["sha256"], d["action"]["taken"],
+                         d["advice"]["action"], "Review upstream pressure first.",
+                         "Operating constraints", "Historical replay", "Inconclusive", "75.0%"]:
+            assert expected in note, expected
         assert not any("PIC-204" in x or "PT204.VALUE" in x for x in external_posts)
         assert not errors,errors
         browser.close()

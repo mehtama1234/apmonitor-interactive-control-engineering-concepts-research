@@ -1,3 +1,4 @@
+import math
 from fastapi import APIRouter, HTTPException
 from ..kernel.layer_a_diagnose import compute_rga, diagnose_lpm, screen_excitation
 from ..schemas import (
@@ -37,3 +38,31 @@ def lpm(request: LPMDiagnosisRequest):
 @router.post("/excitation")
 def excitation(request: ExcitationRequest):
     return checked(screen_excitation, request.u_series, request.y_series)
+
+
+@router.get("/fleet-demo")
+def fleet_demo():
+    """Deterministic demonstration windows. Classify every window through Layer A."""
+    records = []
+    for index in range(120):
+        phase = index * 0.37
+        wave = [math.sin(i + phase) for i in range(32)]
+        output = [50 + 4 * value for value in wave]
+        pv = [50 + value for value in wave]
+        pattern = index % 6
+        if pattern == 0:
+            pv = [50.0] * len(wave)
+        elif pattern == 2:
+            output = [100.0] * len(wave)
+        elif pattern == 3:
+            pv = [50 + i // 8 for i in range(len(wave))]
+        inputs = {"u": output, "y": pv, "manual": pattern == 1}
+        if pattern == 5:
+            inputs["disturbance"] = wave
+        records.append({
+            "id": f"SIM-{index + 1:03}",
+            "classification": diagnose_lpm(inputs),
+            "output": output,
+            "pv": pv,
+        })
+    return records
