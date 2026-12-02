@@ -58,6 +58,10 @@ Open **Loop Doctor → Loop review**. Upload a baseline CSV, map signals, review
 
 ## Running the Full-Stack Platform
 
+The studio serves the four simulation workspaces and the read-only historian review. Start with **Loop Doctor → Upload baseline CSV** for a real export. Select **Shadow evaluation** to record an independent first check before revealing advice. **Download shift handoff** carries the selected event, signal coverage, owner, action and follow-up to the next shift. The neighboring fleet heatmap uses simulated loops and supports diagnosis filtering in live and offline mode.
+
+The [platform acceptance criteria and pilot decision](vision/ROADMAP.md) link to the public replay and case-level scores. From `platform/frontend`, `python tests/replay_public_cases.py` checks 65 public recordings at two window sizes. After building, `python tests/studio_browser.py` exercises offline navigation and live simulation faults; set `CONTROL_OS_BACKEND_PYTHON` to the backend interpreter when Python Playwright runs in a separate environment.
+
 From the repository root, run `docker compose -f platform/docker-compose.yml up --build`.
 Open the studio at http://localhost:3000 and the interactive API at http://localhost:8000/docs.
 

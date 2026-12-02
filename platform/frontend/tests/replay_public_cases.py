@@ -29,6 +29,8 @@ def fetch(url, digest):
 def main():
     with (HERE / "benchmarks/event-window-scorecard.csv").open(encoding="utf-8") as f:
         scorecard = list(csv.DictReader(f))
+    with (HERE / "benchmarks/metals-scorecard.csv").open(encoding="utf-8") as f:
+        scorecard.extend(csv.DictReader(f))
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         sacac = root / "SACAC"
@@ -47,6 +49,7 @@ def main():
             ("BAS", "buildings", "H", range(1, 9)),
             ("fresh", "chemicals", "F", range(4, 7)),
             ("paper", "pulpPapers", "F", range(11, 14)),
+            ("metals", "metals", "F", range(1, 6)),
         ]:
             folder = root / group
             folder.mkdir()
@@ -57,7 +60,7 @@ def main():
                     writer.writerow(["Time", "SP", "PV", "OP"])
                     writer.writerows(zip(*(case[k].reshape(-1) for k in
                                          ("t", "SP", "PV", "OP")), strict=True))
-        for group in ("SACAC", "BAS", "fresh", "paper"):
+        for group in ("SACAC", "BAS", "fresh", "paper", "metals"):
             output = subprocess.check_output([
                 "node", "--experimental-strip-types", str(HERE / "replay-event-windows.mjs"),
                 str(HERE.parent / "src/lib/historian.ts"), str(root / group),
