@@ -19,7 +19,6 @@ export const required: Field[] = [
   "timestamp",
   "pv",
   "sp",
-  "request",
 ];
 export const labels: Record<Field, string> = {
   timestamp: "Time or sample index",
@@ -36,13 +35,21 @@ export const labels: Record<Field, string> = {
   quality: "Sample quality",
 };
 export type Csv = { headers: string[]; rows: string[][] };
+export const maxExportBytes = 32_000_000;
+export const maxWindowSamples = 30_000;
+export function selectWindow(csv: Csv, first: number, last: number): Csv {
+  if (!Number.isInteger(first) || !Number.isInteger(last) || first < 1 ||
+      last > csv.rows.length || last <= first || last - first + 1 > maxWindowSamples)
+    throw Error("Choose two to 30,000 consecutive samples within the export.");
+  return { headers: csv.headers, rows: csv.rows.slice(first - 1, last) };
+}
 export function parseCsv(input: string): Csv {
+  if (input.length > maxExportBytes) throw Error("Use an export under 32 MB.");
   const text = input.replace(/^\uFEFF/, "");
   const firstLine = text.split(/[\r\n]/, 1)[0].replace(/"(?:[^"]|"")*"/g, "");
   const delimiter = [";", "\t", ","].sort(
     (a, b) => firstLine.split(b).length - firstLine.split(a).length,
   )[0];
-  if (text.length > 4_000_000) throw Error("Use an export under 4 MB.");
   const records: string[][] = [];
   let row: string[] = [],
     cell = "",
@@ -90,8 +97,6 @@ export function parseCsv(input: string): Csv {
     throw Error(
       "Supply a delimited header with unique column names and data rows.",
     );
-  if (rows.length > 30000)
-    throw Error("Select a window containing at most 30,000 samples.");
   if (rows.some((r) => r.length !== headers.length))
     throw Error("Each row must have the same number of columns as the header.");
   return { headers, rows };
@@ -130,6 +135,8 @@ function corr(x: number[], y: number[]) {
 }
 export type WindowSummary = ReturnType<typeof summarize>;
 export function summarize(csv: Csv, map: Mapping) {
+  if (csv.rows.length > maxWindowSamples)
+    throw Error("Select an event window containing at most 30,000 samples.");
   const assigned = Object.values(map).filter(Boolean);
   if (
     required.some((f) => !map[f]) ||
@@ -155,7 +162,8 @@ export function summarize(csv: Csv, map: Mapping) {
     };
     const numeric = (f: Field, percent = false) => {
       const raw = get(f).replace(/^(\s*[+-]?\d+),(\d+(?:e[+-]?\d+)?)$/i, "$1.$2");
-      if (!raw) return null;
+      if (!raw || (["request", "stem", "selected"].includes(f) &&
+        /^(?:n\/a|nan|null|missing)$/i.test(raw))) return null;
       if (
         !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw) ||
         !Number.isFinite(+raw) ||
@@ -247,14 +255,56 @@ export function summarize(csv: Csv, map: Mapping) {
   const observed = samples.filter(r => r.good && r.pv !== null && r.sp !== null && r.request !== null);
   const values = observed.map(r => r.pv!);
   const levels = new Set(values).size;
-  const spChanges = observed.slice(1).filter((r, i) => r.sp !== observed[i].sp).length;
+  const goodRows = samples.filter(r => r.good);
+  const commands = goodRows.flatMap(r => r.request === null ? [] : [r.request]);
+  const feedbackCount = goodRows.filter(r => r.stem !== null).length;
+  const selectedLevels = new Set(goodRows.flatMap(r => r.selected === null ? [] : [r.selected]));
+  const missingTravel = goodRows.length >= 24 && feedbackCount < goodRows.length / 2 &&
+    selectedLevels.size >= 3;
+  const actuatorCheck = goodRows.length > 0 && (
+    commands.length < goodRows.length / 2 ||
+    (commands.length >= 24 && new Set(commands).size === 1 && new Set(values).size > 1)
+  );
   const adequate = observed.length >= 24 && observed.length >= 0.8 * samples.length;
   const coarseMeasurement = adequate && levels >= 2 && levels <= 12 &&
     values.slice(1).filter((v,i) => v !== values[i]).length >= 8;
-  const setpointEvent = adequate && spChanges >= 1 && spChanges <= 3;
+  const center = adequate ? median(values) : 0;
+  const deviations = values.map(v => Math.abs(v - center));
+  const peak = adequate ? Math.max(...deviations) : 0;
+  const peakIndex = deviations.indexOf(peak);
+  const context = Math.max(4, Math.floor(observed.length * 0.05));
+  const nearPeak = observed.slice(Math.max(0, peakIndex - context), peakIndex + context + 1);
+  const contiguous = observed.length === samples.length &&
+    (sampleOrder || dt.every(seconds => seconds <= 2.5 * cadence));
+  const preceding = values.slice(Math.max(0, peakIndex - context), peakIndex);
+  const following = values.slice(peakIndex + 1, peakIndex + context + 1);
+  // A new operating plateau can be far from the global median for a long
+  // time. Require a local departure and recovery on a steady setpoint.
+  const localDeparture = preceding.length === context && following.length === context &&
+    Math.abs(values[peakIndex] - median(preceding)) > peak / 2 &&
+    Math.abs(values[peakIndex] - median(following)) > peak / 2;
+  const independentExcursion = adequate && contiguous && localDeparture && peak > 0 &&
+    peak > 8 * median(deviations) && new Set(nearPeak.map(r => r.sp)).size === 1;
+  // Compare sustained pre/post levels in each channel's own units. A changing
+  // SP alone says nothing about which event produced the PV excursion.
+  const spValues = observed.map(r => r.sp!);
+  const transitions = spValues.flatMap((v,i) => i && v !== spValues[i-1] ? [i] : []);
+  const firstChange = transitions[0], lastChange = transitions.at(-1) ?? 0;
+  let setpointEvent = false;
+  if (adequate && contiguous && !independentExcursion && transitions.length <= 16 &&
+      firstChange >= context && lastChange + context < values.length) {
+    const pre = values.slice(firstChange - context, firstChange);
+    const post = values.slice(-context);
+    const initial = median(pre), final = median(post);
+    const noise = Math.max(median(pre.map(v => Math.abs(v - initial))),
+      median(post.map(v => Math.abs(v - final))));
+    const demand = spValues.at(-1)! - spValues[0];
+    setpointEvent = demand * (final - initial) > 0 && Math.abs(final - initial) > 4 * noise;
+  }
   return {
     sampleOrder, identified: !!map.loop, modeMapped: !!map.mode,
-    coarseMeasurement, setpointEvent, adequate,
+    coarseMeasurement, setpointEvent, independentExcursion, actuatorCheck, adequate,
+    feedbackCount, missingTravel,
     loop: [...ids][0],
     start,
     end,
@@ -302,6 +352,7 @@ export function explain(w: WindowSummary) {
           " of " +
           w.moves +
           " selected-command moves of at least 1 point had under 0.2 points of simultaneous stem travel."
+        : w.feedbackCount === 0 ? "Measured actuator travel unavailable in this window."
         : "No qualifying paired command and stem moves.",
       test: "Compare delayed stem travel on both directions of movement with the positioner diagnostic. Normal travel after actuator lag weakens this explanation.",
     },
@@ -328,11 +379,19 @@ export function explain(w: WindowSummary) {
   const contextual = w.manualCount > 0 && uncertain
     ? "Ask the shift lead about operator intent and separate manual operation from automatic control."
     : !w.adequate
-    ? "Check tag mapping, sample quality and gaps before evaluating the loop."
+    ? w.actuatorCheck
+      ? "Verify the output tag and retrieve actual actuator feedback (fan speed, stage or valve position) for this window."
+      : "Check tag mapping, sample quality and gaps before evaluating the loop."
+    : w.actuatorCheck
+      ? "Check whether the constant output is held or a placeholder; compare with actual fan speed, stage or valve position."
     : w.coarseMeasurement
         ? "Check sensor resolution and historian compression against the raw measurement."
         : w.setpointEvent
           ? "Check the setpoint command and expected settling with operations before escalating."
+          : w.independentExcursion
+            ? "Compare upstream and load events at the PV excursion while the setpoint was steady; check measurement quality at the same time."
+          : w.missingTravel
+            ? "Retrieve measured actuator travel or drive speed alongside the changing selected command."
           : !w.modeMapped || uncertain
             ? "Confirm mode history and the operator-reported excursion for this interval."
             : "Monitor and confirm a repeatable excursion against the operating tolerance.";

@@ -1,12 +1,15 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   assess,
   autoMap,
   explain,
   fields,
   labels,
+  maxExportBytes,
+  maxWindowSamples,
   parseCsv,
+  selectWindow,
   required,
   summarize,
 } from "../lib/historian";
@@ -19,6 +22,8 @@ type Evidence = {
   unit: string;
   loadUnit: string;
   window: WindowSummary;
+  firstSample?: number;
+  lastSample?: number;
 };
 type Action = {
   owner: string;
@@ -43,6 +48,46 @@ const utc = (t: number) => new Date(t).toISOString();
 const display = (n: number | null) =>
   n === null ? "Unavailable" : n.toFixed(3);
 
+function WindowOverview({ csv, map, first, last, choose }: {
+  csv: Csv; map: Mapping; first: number; last: number; choose: (at: number) => void;
+}) {
+  const traces = useMemo(() => [map.pv, map.sp].map(header => {
+    const col = csv.headers.indexOf(header ?? "");
+    if (col < 0) return "";
+    const buckets = Array.from({length: 240}, () => ({min: Infinity, max: -Infinity}));
+    let low = Infinity, high = -Infinity;
+    csv.rows.forEach((row, i) => {
+      const raw = row[col], n = Number(raw.replace(",", "."));
+      if (!raw || !Number.isFinite(n)) return;
+      const b = buckets[Math.floor(i * buckets.length / csv.rows.length)];
+      b.min = Math.min(b.min, n); b.max = Math.max(b.max, n);
+      low = Math.min(low, n); high = Math.max(high, n);
+    });
+    const y = (n: number) => high === low ? 30 : 58 - 56 * (n-low)/(high-low);
+    let previous = false;
+    return buckets.map((b, i) => {
+      if (!Number.isFinite(b.min)) {previous = false; return "";}
+      const segment = (previous ? "L" : "M") + i + " " + y(b.min) + "L" + i + " " + y(b.max);
+      previous = true; return segment;
+    }).join(" ");
+  }), [csv, map.pv, map.sp]);
+  return <figure>
+    <svg viewBox="0 0 240 60" width="100%" height="90" preserveAspectRatio="none"
+      aria-label="Process value and setpoint across the recording" role="img"
+      onClick={event => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        choose(1 + Math.round((event.clientX - rect.left) / rect.width * (csv.rows.length - 1)));
+      }}>
+      <rect x={240*(first-1)/csv.rows.length} width={240*Math.max(0,last-first+1)/csv.rows.length}
+        height="60" fill="currentColor" opacity=".12"/>
+      {traces.map((d,i) => <path key={i} d={d} fill="none" stroke={i ? "#c77422" : "#168a98"}
+        strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>)}
+    </svg>
+    <figcaption>PV (teal) and setpoint (orange), each scaled to its own range.
+      Click to center the selected window or enter sample numbers below.</figcaption>
+  </figure>;
+}
+
 function ImportWindow({
   follow,
   initial,
@@ -58,6 +103,7 @@ function ImportWindow({
       csv: Csv;
     } | null>(null),
     [map, setMap] = useState<Mapping>({});
+  const [first, setFirst] = useState(1), [last, setLast] = useState(1);
   const [unit, setUnit] = useState(initial?.unit || ""),
     [loadUnit, setLoadUnit] = useState(initial?.loadUnit || ""),
     [observation, setObservation] = useState(""),
@@ -83,6 +129,8 @@ function ImportWindow({
       ).join(""),
     });
     setMap(mapping);
+    setFirst(1);
+    setLast(Math.min(csv.rows.length, maxWindowSamples));
   }
   async function select(file?: File, example = false) {
     if (!file && !example) return;
@@ -90,8 +138,8 @@ function ImportWindow({
     setFile(null);
     setError("");
     try {
-      if (file && file.size > 4_000_000)
-        throw Error("Use an export under 4 MB.");
+      if (file && file.size > maxExportBytes)
+        throw Error("Use an export under 32 MB.");
       const name = follow ? "follow-up.csv" : "baseline.csv";
       if (example) {
         const r = await fetch("./examples/loop-doctor/" + name);
@@ -110,7 +158,7 @@ function ImportWindow({
     <div className="historian-import">
       <h3>{follow ? "Follow-up export" : "Baseline export"}</h3>
       <p>
-        Upload one loop with time, PV, setpoint and controller output. Commas,
+        Upload one loop with time, PV and setpoint. Map output and feedback when available. Commas,
         semicolons and tabs are supported. Relative or local clocks allow
         sample-order review. Outcome comparison needs timezone-qualified time,
         loop identity and matching engineering units.
@@ -135,6 +183,26 @@ function ImportWindow({
           <p>
             {file.name} · {file.csv.rows.length} samples
           </p>
+          <fieldset>
+            <legend>Event window</legend>
+            <WindowOverview csv={file.csv} map={map} first={first} last={last} choose={at => {
+              const width = Math.min(file.csv.rows.length, maxWindowSamples, Math.max(2, last-first+1));
+              const start = Math.max(1, Math.min(file.csv.rows.length-width+1, at-Math.floor(width/2)));
+              setFirst(start); setLast(start+width-1);
+            }}/>
+            <label>First sample (inclusive)
+              <input type="number" min={1} max={file.csv.rows.length} value={first || ""}
+                onChange={e => setFirst(Number(e.target.value))} />
+            </label>
+            <label>Last sample (inclusive)
+              <input type="number" min={1} max={file.csv.rows.length} value={last || ""}
+                onChange={e => setLast(Number(e.target.value))} />
+            </label>
+            <p>Select up to 30,000 samples. Source time at each boundary:{" "}
+              {file.csv.rows[first - 1]?.[file.csv.headers.indexOf(map.timestamp || "")] || "—"} through{" "}
+              {file.csv.rows[last - 1]?.[file.csv.headers.indexOf(map.timestamp || "")] || "—"}.
+            </p>
+          </fieldset>
           <div className="signal-map">
             {fields.map((f) => (
               <label key={f}>
@@ -186,13 +254,14 @@ function ImportWindow({
               try {
                 if (map.load && !loadUnit.trim())
                   throw Error("Enter the production-rate unit.");
-                const window = summarize(file.csv, map);
+                const window = summarize(selectWindow(file.csv, first, last), map);
                 if (!unit.trim()) window.mae = null;
                 onImport(
                   {
                     name: file.name,
                     sha256: file.sha256,
                     mapping: map,
+                    firstSample: first, lastSample: last,
                     unit: unit.trim(),
                     loadUnit: map.load ? loadUnit.trim() : "",
                     window,
@@ -233,6 +302,7 @@ function WindowFacts({ e }: { e: Evidence }) {
         Time-weighted mean absolute tracking error · {display(e.unit ? w.mae : null)} {e.unit}
       </p>
       <p className="digest">SHA-256 · {e.sha256}</p>
+      {e.firstSample && <p>Source samples {e.firstSample}–{e.lastSample}</p>}
     </details>
   );
 }
@@ -485,6 +555,8 @@ export function HistorianReview() {
                         item.checks.some(
                           (c) =>
                             c.evidence.sha256 === e.sha256 &&
+                            (c.evidence.firstSample ?? 1) === e.firstSample &&
+                            (c.evidence.lastSample ?? c.evidence.window.count) === e.lastSample &&
                             JSON.stringify(c.evidence.mapping) ===
                               JSON.stringify(e.mapping) &&
                             c.evidence.unit === e.unit &&

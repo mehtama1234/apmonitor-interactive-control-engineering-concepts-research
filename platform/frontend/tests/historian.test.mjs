@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   parseCsv,
+  selectWindow,
   autoMap,
   summarize,
   explain,
@@ -24,7 +25,7 @@ const before = analyze(baseline),
   action = Date.parse("2026-01-01T12:00Z");
 test("relative clocks and unscaled OP support review without a field outcome", () => {
   const rows = Array.from({ length: 48 }, (_, i) =>
-    [i, i < 20 ? "10,5" : "12,5", 3 + i / 20, -2].join(";"));
+    [i, i < 20 ? "10,5" : "12,5", (i < 22 ? 3 : 5) + (i % 8) / 100, -2 + i / 48].join(";"));
   const w = analyze(["Time;SP;PV;OP", ...rows].join("\r"));
   assert.equal(w.count, 48);
   assert.equal(w.sampleOrder, true);
@@ -34,10 +35,29 @@ test("relative clocks and unscaled OP support review without a field outcome", (
   assert.equal(assess(w, w, action, 10).status, "Inconclusive");
 });
 test("observed coarse measurements prompt a resolution check", () => {
-  const rows = Array.from({ length: 60 }, (_, i) => [i, 50, i % 3, 42].join("\t"));
+  const rows = Array.from({ length: 60 }, (_, i) => [i, 50, i % 3, 42 + i / 10].join("\t"));
   const w = analyze(["Time\tSP\tPV\tOP", ...rows].join("\n"));
   assert.match(explain(w).action, /sensor resolution/);
   assert.match(explain(w).disposition, /Abstain/);
+});
+test("window bounds select the original rows and reject invalid intervals", () => {
+  const csv = parseCsv("Time,PV,SP\n0,1,2\n1,2,2\n2,3,2");
+  assert.deepEqual(selectWindow(csv, 2, 3).rows, csv.rows.slice(1));
+  for (const pair of [[0, 2], [2, 2], [2, 4], [1.5, 3]]) {
+    assert.throws(() => selectWindow(csv, ...pair));
+  }
+  assert.match(explain(summarize(csv, autoMap(csv.headers))).action, /actuator feedback/);
+});
+test("flat output prompts a provenance check and an isolated PV excursion prompts a disturbance check", () => {
+  const rows = Array.from({length: 100}, (_, i) =>
+    [i, i < 50 ? 30 : 31, i === 85 ? 100 : 30 + i%15/100, i].join(","));
+  const csv = parseCsv(["Time,SP,PV,OP", ...rows].join("\n"));
+  const check = () => explain(summarize(csv, autoMap(csv.headers))).action;
+  assert.match(check(), /upstream and load/);
+  csv.rows.forEach(row => {row[3] = "0";});
+  assert.match(check(), /held or a placeholder/);
+  csv.rows.forEach(row => {row[3] = "N\/A";});
+  assert.match(check(), /actuator feedback/);
 });
 test("CSV quoting, BOM, line endings and escaped quotes", () =>
   assert.deepEqual(parseCsv('\uFEFF"p,q",t\r\n"x""y",2\r\n'), {

@@ -1,0 +1,9 @@
+Fresh cohort fixed before feature changes: all ISDB chemical loops credited to Peter He and Joe Qin (CHEM 4 through 6); neither this group nor these IDs was in the previous BAS holdout or identified as SACAC contributors. Archive comments are withheld until predictions from 7ac05af and this revision are stored. Evaluate every loop, full recording and first min(12000,n) rows, in archive order, without supplying mode or labels. Include failures and do not count two windows as independent trials. For development rerun all SACAC and BAS full and prefix cases. Distinguish a relevant next check from a verified diagnosis. No work order or action effect is assumed.
+
+Before the second implementation freeze, reserve all ISDB pulp and paper loops credited to Choudhury and Shah (PAP11–13). Prior SACAC paper files were credited to Horch. Check for signal overlap and report exclusions. Use identical full and 12,000-sample prefix evaluation. Preserve the first CHEM4–6 blind freeze. The patch responds to the known SACAC B006 and synthetic tracking regression only. Do not inspect PAP comments until final predictions are on disk.
+
+After the first freeze B006 and a synthetic setpoint regression confused a sustained plateau with an isolated excursion. The final rule requires local departure and recovery. CHEM4-6 are first-freeze blind evidence; PAP11-13 are final-freeze blind evidence. Full and prefix observations from one loop are paired. BAS-prefix uses physically cropped files; BAS/first12000 selects from original files. Archive fault labels do not validate maintenance or outcomes.
+isdb.zip SHA-256 3d79af7bc51d4597173771697d85412f658acac95df4c6139ca39eeb6a4a662b
+event-freeze.json SHA-256 6b02aa5bee702e48a04e218a34da60d662d6fac156e6de54f7c7899ead3e0a23
+event-final-freeze.json SHA-256 4d464c5d4f625cb97890eeb8029a86c8843b226a1449a11999a733277a09bb36
+event-final-sensitivity.json SHA-256 9e2c51c782a9890960b3ea2f2c07f79844529c91c08fa32d0f526cc4f94c2560
