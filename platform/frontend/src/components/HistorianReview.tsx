@@ -34,6 +34,10 @@ type Action = {
 };
 type Review = {
   id: string;
+  shadow?: {
+    frozenAt: string;
+    independent?: { reviewer: string; firstCheck: string; recordedAt: string };
+  };
   baseline: Evidence;
   advice: ReturnType<typeof explain>;
   action?: Action;
@@ -400,7 +404,25 @@ function RecordAction({
     </form>
   );
 }
+function IndependentCheck({ record }: {
+  record: (reviewer: string, firstCheck: string) => void;
+}) {
+  const [reviewer, setReviewer] = useState("");
+  const [firstCheck, setFirstCheck] = useState("");
+  return <form onSubmit={event => {
+    event.preventDefault();
+    if (reviewer.trim() && firstCheck.trim()) record(reviewer.trim(), firstCheck.trim());
+  }}>
+    <h3>Independent engineering review</h3>
+    <p>Loop Doctor has saved its recommendation. Record the check you would make from the selected trend, including a decision to monitor or ask for more evidence.</p>
+    <label>Reviewer<input required value={reviewer} onChange={e => setReviewer(e.target.value)} /></label>
+    <label>Your independent first check<textarea required value={firstCheck} onChange={e => setFirstCheck(e.target.value)} /></label>
+    <button disabled={!reviewer.trim() || !firstCheck.trim()}>Record and reveal recommendation</button>
+  </form>;
+}
+
 export function HistorianReview() {
+  const [shadowMode, setShadowMode] = useState(false);
   const [cases, setCases] = useState<Review[]>([]),
     [id, setId] = useState(""),
     [warning, setWarning] = useState(""),
@@ -503,6 +525,16 @@ export function HistorianReview() {
           {item ? (
             <div key={item.id}>
               <WindowFacts e={item.baseline} />
+              {item.shadow && !item.shadow.independent ? (
+                <IndependentCheck record={(reviewer, firstCheck) => save({
+                  ...item, shadow: { frozenAt: item.shadow!.frozenAt,
+                    independent: { reviewer, firstCheck, recordedAt: new Date().toISOString() } },
+                })}/>
+              ) : <>
+              {item.shadow?.independent && <>
+                <h3>Independent first check</h3>
+                <p>{item.shadow.independent.reviewer} · {item.shadow.independent.firstCheck}</p>
+              </>}
               <h3>Competing explanations</h3>
               {item.advice.hypotheses.map((h) => (
                 <div className="hypothesis" key={h.name}>
@@ -517,6 +549,11 @@ export function HistorianReview() {
               {item.action ? (
                 <>
                   <h3>Recorded action</h3>
+                  {item.shadow?.independent && <p>
+                    {item.action.time < Date.parse(item.shadow.independent.recordedAt)
+                      ? "Historical replay · the action preceded the recorded independent review."
+                      : "The action timestamp follows the recorded independent review."}
+                  </p>}
                   <p>
                     {item.action.owner} · {utc(item.action.time)}
                   </p>
@@ -597,19 +634,25 @@ export function HistorianReview() {
               <button onClick={() => download(item)}>
                 Download case record
               </button>
+              </>}
             </div>
           ) : (
+            <>
+            <label><input type="checkbox" checked={shadowMode} onChange={e => setShadowMode(e.target.checked)} />
+              Shadow evaluation · record an independent first check before revealing advice</label>
             <ImportWindow
               follow={false}
               onImport={(baseline) =>
                 save({
                   id: crypto.randomUUID(),
+                  ...(shadowMode ? {shadow: {frozenAt: new Date().toISOString()}} : {}),
                   baseline,
                   advice: explain(baseline.window),
                   checks: [],
                 })
               }
             />
+            </>
           )}
         </>
       )}

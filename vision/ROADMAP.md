@@ -1,5 +1,32 @@
 # Roadmap from historian export to verified action
 
+## Current pilot decision
+
+Proceed to a read-only shadow evaluation. Keep operator-facing decision support in evaluation until independent site cases establish its value. The matched replay at `918c8d3` supports three specific first checks: B005 for upstream events, B006 for setpoint settling, and BAS5 for missing actuator feedback. Four of 46 SACAC files still lack a usable single-loop import. CHEM4–6 received the same generic mode question on both releases. PAP11–13 lack a recorded disposition that could verify the changed checks. BAS2 warrants review for unnecessary investigation. [Case-level replay](../platform/frontend/tests/benchmarks/event-window-scorecard.csv) · [Blind-test protocol and frozen hashes](../platform/frontend/tests/benchmarks/event-window-protocol.txt)
+
+For each authorized shadow case, select **Shadow evaluation** before opening the case. Give the reviewer the original historian trend and event bounds. The browser freezes the tool's advice with the baseline and hides both the explanation and recommendation. The reviewer records their identity and first check before reveal. Record the actual disposition, owner, finding and predeclared target, then attach the follow-up and concurrent changes. Download the case after review. Browser-local records support prospective comparison and rely on reviewer procedure for independence.
+
+At the site review, count every enrolled case, including imports that failed, checks awaiting follow-up, abstentions and decisions to monitor. Have an engineer adjudicate whether each first check helped, wasted effort or remains unscorable against the actual disposition. Record elapsed engineering time using the site's time log. Report comparable outcome windows separately from inconclusive windows. A field-benefit decision requires these linked records and a comparison to current practice.
+
+Cases whose action predates the independent review are historical replays. Use them to evaluate the relevance of the first check. Reserve prospective field-benefit estimates for authorized cases with an independently recorded decision, a later action and comparable follow-up.
+
+To reproduce the workflow check, build the production export from `platform/frontend` with `npm run build`, then run `python tests/shadow_review_browser.py` with Python Playwright and Chromium installed. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use a local Chromium-based browser. The test opens the bundled example, reloads the sealed case, records the engineer's first check, reveals the recommendation, records an action and checks the exported case against both mismatched and comparable follow-ups. Its example outcome tests software behavior.
+
+### Public evidence for the first evaluation
+
+From `platform/frontend`, run `python tests/replay_public_cases.py` with Python 3.10+, SciPy and a Node runtime supporting `--experimental-strip-types`. It downloads and hashes the published source files, creates anonymous inputs in a temporary directory, runs the production importer and first-check rules, and compares every whole-record and prefix result with the committed scorecard. A repeat run checks reproducibility; the original freeze establishes blindness.
+
+The public evaluation can proceed with historian archives and published intervention records. Keep the published outcomes alongside the blind predictions, with separate case identifiers until the source establishes a match. A paper's figures or summary statistics support historical context. Replaying a diagnosis requires the corresponding pre-action channels.
+
+| Public case | Intervention and observed result | What Loop Doctor can score |
+| --- | --- | --- |
+| ADCONIP 2014, distillation feed flow, Loop 1 | The team retuned while valve maintenance was deferred. Reported settling time fell from 240 to 2.25 minutes. | Historical action and outcome. The inspected section supplies plots and KPIs. An independent first check and paired raw exports are missing. |
+| Same study, reflux flow, Loop 2 | After retuning, reported settling time fell from 39.25 to 3.5 minutes. | Same evidence boundary. Both loops belong to one study. |
+| IFAC 2014, refinery Loop 2 | Five of seven pre-maintenance recordings exhibited significant oscillation. Following valve maintenance the authors reported no significant oscillation. | Historical maintenance outcome. The illustrated actuator position is estimated. Scoring a measured-travel check requires physical travel feedback. |
+| ISDB BAS6 and BAS7 | BAS7 is documented as recorded after controller detuning, with stiction still present. Both raw exports elicited a mode-history check. | The outcome assessor returned **Inconclusive**. The records supply sample time without a verified asset link and timezone-resolved intervention sequence. No numeric benefit is assigned. |
+
+Evidence pins (selected sections read): [ADCONIP industrial case, section D and Tables III–IV](https://skoge.folk.ntnu.no/prost/proceedings/adconip-2014/pdf/SUBS81TO100/0098/0098_FI.pdf), SHA-256 `d88f414934541e1719b56129f9ff16bd08460aa6e5b35e3dff1dbdc7be1645bc`; [IFAC industrial application and Figures 9–10](https://skoge.folk.ntnu.no/prost/proceedings/ifac2014/media/files/2374.pdf), SHA-256 `c6f4419302387780c53a0302b41efa49d8390355d1c099f09527adde6694398c`; [ISDB building loop archive](https://sites.ualberta.ca/~bhuang/Stiction-Book.htm), ZIP SHA-256 `3d79af7bc51d4597173771697d85412f658acac95df4c6139ca39eeb6a4a662b`. These public cases support shadow evaluation. Prospective evidence of engineering time saved remains open.
+
 | Stage | Work and evidence | Decision |
 | --- | --- | --- |
 | First read-only release | Map a single-loop CSV, preserve file fingerprint and operating context, compare rival explanations, record the team's action and predeclared error target, append follow-up results or an inconclusive finding. | Reproduce the case locally and check that the record preserves the engineer's reasoning. |

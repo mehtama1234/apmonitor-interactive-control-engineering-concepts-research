@@ -2,6 +2,8 @@
 
 Give the engineer facing a recurring control problem the evidence to choose the next action. Give the next shift a record of whether the process improved after the team acted.
 
+Success means the engineer reaches a defensible disposition sooner and makes fewer unnecessary investigations. For each field case, preserve what the engineer would have checked independently, what Loop Doctor proposed, what the team actually learned and what changed afterward. An unresolved case remains part of the evidence. The first release earns its place when these records show where its advice saves work and where an experienced operator makes the better call.
+
 ## First user and decision
 
 Start in the weekly reliability review of a continuous-process unit. The controls engineer brings the trends, the operator knows the operating intent, and maintenance knows what happened at the valve. They need to decide whether to inspect an actuator, investigate an upstream disturbance, examine controller configuration, or collect another observation. A plausible explanation can still send the wrong person to work.
