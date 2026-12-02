@@ -5,124 +5,244 @@
     "dead-time-slow-sensors-state-estimation-clean-writeup.md": {
       "id": "1lXDGxu090j5FE26lm1ZlCaRoXGPBnkEi5shvmxYtJ6w",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:25:57+00:00"
+      "updated_at": "2026-12-02T05:59:33+00:00"
     },
     "dead-time-slow-sensors-state-estimation-notebooklm-source.md": {
       "id": "1IiXNAw3VwWUPIbfTClLNi-jWWUaPE3QNo52yYPLrJG8",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:00+00:00"
+      "updated_at": "2026-12-02T05:59:35+00:00"
     },
     "feedforward-cascade-disturbance-structure-clean-writeup.md": {
       "id": "1yWgk-dJK29qbXb18E1WWIWNHx1Pg8lbButHO-M4fgQk",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:02+00:00"
+      "updated_at": "2026-12-02T05:59:43+00:00"
     },
     "feedforward-cascade-disturbance-structure-notebooklm-source.md": {
       "id": "1SFExa5aplRhH2UZWyjITwEue1gFJ_VSLgcPn5KSkr5s",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:05+00:00"
+      "updated_at": "2026-12-02T05:59:45+00:00"
     },
     "mpc-economic-optimization-frontier-clean-writeup.md": {
       "id": "150sHXx7b0kNj9s9RhjCm1euVvFvFrYFK0UxGZEvrlOM",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:07+00:00"
+      "updated_at": "2026-12-02T05:59:59+00:00"
     },
     "mpc-economic-optimization-frontier-notebooklm-source.md": {
       "id": "1dzeq_OqRpCzQZHxspS1f50XvYEjLE62sqW5D9YnlUSY",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:10+00:00"
+      "updated_at": "2026-12-02T06:00:03+00:00"
     },
     "multivariable-coupling-plantwide-control-clean-writeup.md": {
       "id": "1Dz5erTUcXQgbGKgJHHvc1m1DZQceczaiPjxrmV8RHm8",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:13+00:00"
+      "updated_at": "2026-12-02T06:00:05+00:00"
     },
     "multivariable-coupling-plantwide-control-notebooklm-source.md": {
       "id": "142G1u13Q_1rARRrToQjKRNhGL4Zg1Ki1FEVlw5yFQy8",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:15+00:00"
+      "updated_at": "2026-12-02T06:00:07+00:00"
     },
     "nonlinear-stability-batch-run-to-run-clean-writeup.md": {
       "id": "1NOYXPV5doR1EnlSqpYW_34tJzB8gX45rmIoUEYc97L4",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:18+00:00"
+      "updated_at": "2026-12-02T06:00:09+00:00"
     },
     "nonlinear-stability-batch-run-to-run-notebooklm-source.md": {
       "id": "1yvR3dOM4_r1y1npSk3YJlgkAkaXXWAGDl8Oam_hjgLY",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:21+00:00"
+      "updated_at": "2026-12-02T06:00:11+00:00"
     },
     "override-constraint-safety-control-clean-writeup.md": {
       "id": "1by6j_TmuU5-fbrNIV-WgqdJNJg6KnaXm_h7h_M_Pxk0",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:23+00:00"
+      "updated_at": "2026-12-02T06:00:23+00:00"
     },
     "override-constraint-safety-control-notebooklm-source.md": {
       "id": "1uskcrAetdwxr4TQMJm5CjbRh7nhwkT6kdLBCPVnW6YQ",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:26+00:00"
+      "updated_at": "2026-12-02T06:00:25+00:00"
     },
     "practical-pid-anti-windup-clean-writeup.md": {
       "id": "14yq2Zz_8oGlOoS734U_LM8UMQ59A_tieaImiMqC6Yfs",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:29+00:00"
+      "updated_at": "2026-12-02T06:00:26+00:00"
     },
     "practical-pid-anti-windup-notebooklm-source.md": {
       "id": "1Ke3DwMFQcELfad4vZJH1xvHS8HDoH0cWE7QsOdRh_dY",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:32+00:00"
+      "updated_at": "2026-12-02T06:00:28+00:00"
     },
     "process-dynamics-system-identification-clean-writeup.md": {
       "id": "1GbKhDU_IoBkXS9k2Z13v4IaOHyIYtwOh3WhrG8DzNPc",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:34+00:00"
+      "updated_at": "2026-12-02T06:00:31+00:00"
     },
     "process-dynamics-system-identification-notebooklm-source.md": {
       "id": "1LO5_g4mpBh1-cYhx6kdHm1RHKa039Hwpb0DtGnZqRVc",
       "as_gdoc": true,
-      "updated_at": "2026-12-02T05:26:37+00:00"
+      "updated_at": "2026-12-02T06:00:33+00:00"
     },
     "dead-time-slow-sensors-state-estimation-podcast-prompt.txt": {
       "id": "1Jpy9J3LevsQZtfc8H1QpVekhzDp1FS8_",
       "as_gdoc": false,
-      "updated_at": "2026-12-02T05:26:38+00:00"
+      "updated_at": "2026-12-02T06:00:38+00:00"
     },
     "feedforward-cascade-disturbance-structure-podcast-prompt.txt": {
       "id": "16x-3PpVSFjP0N_rrdC8Cr7e5E6YnifmX",
       "as_gdoc": false,
-      "updated_at": "2026-12-02T05:26:39+00:00"
+      "updated_at": "2026-12-02T06:00:41+00:00"
     },
     "mpc-economic-optimization-frontier-podcast-prompt.txt": {
       "id": "1eJWfDKM5Qev5QUwZ3t-fV9l6J48DCl4W",
       "as_gdoc": false,
-      "updated_at": "2026-12-02T05:26:39+00:00"
+      "updated_at": "2026-12-02T06:00:44+00:00"
     },
     "multivariable-coupling-plantwide-control-podcast-prompt.txt": {
       "id": "1gS7SfuC-hPwbstykOWO_U8c5Cl7yGE2S",
       "as_gdoc": false,
-      "updated_at": "2026-12-02T05:26:40+00:00"
+      "updated_at": "2026-12-02T06:00:45+00:00"
     },
     "nonlinear-stability-batch-run-to-run-podcast-prompt.txt": {
       "id": "1zL5d6thyjZ_0xFbTjmk2mCHp6ZzmUayk",
       "as_gdoc": false,
-      "updated_at": "2026-12-02T05:26:41+00:00"
+      "updated_at": "2026-12-02T06:00:46+00:00"
     },
     "override-constraint-safety-control-podcast-prompt.txt": {
       "id": "1TKZ-eJyIiJinNKN_27bjXSipryzx58P0",
       "as_gdoc": false,
-      "updated_at": "2026-12-02T05:26:42+00:00"
+      "updated_at": "2026-12-02T06:00:49+00:00"
     },
     "practical-pid-anti-windup-podcast-prompt.txt": {
       "id": "1pjQbhdSNxaitlRNftpnR6Ar4riaiZjbT",
       "as_gdoc": false,
-      "updated_at": "2026-12-02T05:26:42+00:00"
+      "updated_at": "2026-12-02T06:00:50+00:00"
     },
     "process-dynamics-system-identification-podcast-prompt.txt": {
       "id": "1lVTFR2tPsG2WNEEA9-HTP2xj8cwud1C9",
       "as_gdoc": false,
-      "updated_at": "2026-12-02T05:26:43+00:00"
+      "updated_at": "2026-12-02T06:00:51+00:00"
+    },
+    "biological-human-sparse-safety-control-clean-writeup.md": {
+      "id": "1gZbSVvemRH99ZGXxNiHNOObggbiqzTVosGUyoTSuxxo",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T05:59:28+00:00"
+    },
+    "biological-human-sparse-safety-control-notebooklm-source.md": {
+      "id": "1hKQGC2nr6rA0Tley_dMdi-Yb4iTHTcuNi9-Jb5J9fcU",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T05:59:30+00:00"
+    },
+    "exothermic-runaway-nonlinear-stabilization-clean-writeup.md": {
+      "id": "1sXRLfHBdkLeKbw8rhb8vme_FaH4ADylOVnVtmxZJj8Y",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T05:59:38+00:00"
+    },
+    "exothermic-runaway-nonlinear-stabilization-notebooklm-source.md": {
+      "id": "15G48_-gf3-cekU9-3uAc2lax7BoMjVRKTq_hKa8w4zE",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T05:59:42+00:00"
+    },
+    "grid-energy-storage-dispatch-control-clean-writeup.md": {
+      "id": "1_feIDXexGkexKBdIge8MTpXEJA9fs4Z4D5ZsS3rdPSQ",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T05:59:48+00:00"
+    },
+    "grid-energy-storage-dispatch-control-notebooklm-source.md": {
+      "id": "14-g0J98l645vQRIhnUV0fAeLTnXx6ILuCWPGRN3R7rw",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T05:59:50+00:00"
+    },
+    "mining-metals-sparse-assay-control-clean-writeup.md": {
+      "id": "1Nd0qA9FDAWLY3TgNwIFtFY_8Gp59745TYeAFO0fbclw",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T05:59:52+00:00"
+    },
+    "mining-metals-sparse-assay-control-notebooklm-source.md": {
+      "id": "1vRFk0Eezan12CmwaGlZNxJ9u6Alcq-pN9QqfgB9nU7Y",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T05:59:54+00:00"
+    },
+    "motion-robotics-contact-allocation-clean-writeup.md": {
+      "id": "1hGS6UCWAN0SIBUt5N9e1KVMxVdqWilh4ECBqP9Uogfg",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T05:59:56+00:00"
+    },
+    "motion-robotics-contact-allocation-notebooklm-source.md": {
+      "id": "1Z_91I1RFH6kUVABL4WC557tlKpqh7waoEMsHFVn25ik",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T05:59:58+00:00"
+    },
+    "nuclear-fusion-protection-plasma-control-clean-writeup.md": {
+      "id": "1G31aYgNmc_jRslfqeYwHGJbJa6mqoI4c62p3x0tJ4Kc",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T06:00:13+00:00"
+    },
+    "nuclear-fusion-protection-plasma-control-notebooklm-source.md": {
+      "id": "1TzKzN_iDxBiZs_ioGfl8ry3Y9SAPbXsMrcRBbs-oBKY",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T06:00:16+00:00"
+    },
+    "oil-gas-refining-petrochemical-control-clean-writeup.md": {
+      "id": "1IJg6-yUAqfPGWv9i0olBW2i8F-SdN62SS0Pn-XrYnv8",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T06:00:18+00:00"
+    },
+    "oil-gas-refining-petrochemical-control-notebooklm-source.md": {
+      "id": "1V6iDEa6zSvKfKEtnZwt0KRMLGWGBP8BMH3a2p0S7Vh0",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T06:00:21+00:00"
+    },
+    "semiconductor-virtual-metrology-r2r-clean-writeup.md": {
+      "id": "1RDy_HwszO74HWgm-U5n2DkXUBkbZE41rF26nbUaCjeI",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T06:00:35+00:00"
+    },
+    "semiconductor-virtual-metrology-r2r-notebooklm-source.md": {
+      "id": "1I-0BzuaYL9SA2gzHyZGSoFUTxOCXdX_LSpDTzQkARjA",
+      "as_gdoc": true,
+      "updated_at": "2026-12-02T06:00:37+00:00"
+    },
+    "biological-human-sparse-safety-control-podcast-prompt.txt": {
+      "id": "1er3wxhBDZTy91RZUc8bx1jZDlAewxfu9",
+      "as_gdoc": false,
+      "updated_at": "2026-12-02T06:00:37+00:00"
+    },
+    "exothermic-runaway-nonlinear-stabilization-podcast-prompt.txt": {
+      "id": "1l38dHJwNFgnCQGE59mOgtrN0hp34zkeg",
+      "as_gdoc": false,
+      "updated_at": "2026-12-02T06:00:39+00:00"
+    },
+    "grid-energy-storage-dispatch-control-podcast-prompt.txt": {
+      "id": "1zChchC2N_fSVoSBdGeCpbZpHf4pjupDm",
+      "as_gdoc": false,
+      "updated_at": "2026-12-02T06:00:42+00:00"
+    },
+    "mining-metals-sparse-assay-control-podcast-prompt.txt": {
+      "id": "1loMo9QHZxaZe4Kp4Gno-bAe-XX7upoNW",
+      "as_gdoc": false,
+      "updated_at": "2026-12-02T06:00:42+00:00"
+    },
+    "motion-robotics-contact-allocation-podcast-prompt.txt": {
+      "id": "1SNrjrL45rEQjy2Uyzew4TB9H07ItJmHj",
+      "as_gdoc": false,
+      "updated_at": "2026-12-02T06:00:43+00:00"
+    },
+    "nuclear-fusion-protection-plasma-control-podcast-prompt.txt": {
+      "id": "1-Rzn-LGzs1dB6vxNj8OBteASq7FXUJfb",
+      "as_gdoc": false,
+      "updated_at": "2026-12-02T06:00:47+00:00"
+    },
+    "oil-gas-refining-petrochemical-control-podcast-prompt.txt": {
+      "id": "1m9ZH4mVo1UthU7V2G1WhVy2B0et5-ZVI",
+      "as_gdoc": false,
+      "updated_at": "2026-12-02T06:00:48+00:00"
+    },
+    "semiconductor-virtual-metrology-r2r-podcast-prompt.txt": {
+      "id": "124srtkWHxKzQiHNomyF0ZtOF1X3Zh9pI",
+      "as_gdoc": false,
+      "updated_at": "2026-12-02T06:00:52+00:00"
     }
   },
   "subfolder_url": "https://drive.google.com/drive/folders/1eR4s7ffwXGOBvWKzU7ykJxFprQNP90of",
-  "updated_at": "2026-12-02T05:26:43+00:00"
+  "updated_at": "2026-12-02T06:00:52+00:00"
 }
