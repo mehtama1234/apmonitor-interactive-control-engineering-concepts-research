@@ -52,3 +52,11 @@ flowchart TB
 2. **[`02-constraint-edge-autopilot.md`](north-star-products/02-constraint-edge-autopilot.md) — Constraint-Edge Safety Shield:** Lets plants run profitably against hard cliffs (TMT headroom, MPD pressure, CBF-QP runtime shield, asymmetric split-range, IOB barriers).
 3. **[`03-economic-dispatch-twin.md`](north-star-products/03-economic-dispatch-twin.md) — Hybrid Economic Twin (EMPC + DeePC + MHE):** Replaces proxy setpoints with rate-constrained economic optimization across grids, CHP, cold-chain, chemicals, and autonomous motion.
 4. **[`04-fab-batch-drift-guardian.md`](north-star-products/04-fab-batch-drift-guardian.md) — Sparse-Metrology Drift Guardian:** Eliminates ramp lag, noise over-adjustment, and hidden reagent accumulation in semiconductor fabs, bioreactors, and batch plants.
+
+---
+
+## Full-Stack Engineering Specs & Codex Handoff
+
+- **Backend & Runtime Architecture:** [`architecture/SYSTEM-DESIGN-CONTROL-OS.md`](architecture/SYSTEM-DESIGN-CONTROL-OS.md) — 3-Layer Control OS kernel, multi-clock execution, deterministic 4-state fallback automaton, and telemetry/audit schemas.
+- **Frontend Control-Room UI Spec:** [`architecture/FRONTEND-CONTROL-ROOM-SPEC.md`](architecture/FRONTEND-CONTROL-ROOM-SPEC.md) — Unified 4-workspace Studio shell, signature interactive visualizers, WebSocket ring-buffer store, and Why-Ladder audit drawer.
+- **Codex Build Handoff:** [`architecture/CODEX-HANDOFF-SPEC.md`](architecture/CODEX-HANDOFF-SPEC.md) — Target monorepo layout (`platform/backend` + `platform/frontend`), FastAPI/WebSocket JSON contracts, 4 phased milestones, and non-negotiable guardrails.
