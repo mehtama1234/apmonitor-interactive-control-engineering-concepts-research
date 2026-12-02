@@ -1,36 +1,112 @@
 {
-  "generated_at": "2026-12-02T05:14:19+00:00",
+  "generated_at": "2026-12-02T05:25:44+00:00",
   "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
   "source_type": "course",
   "drive_subfolder": "apmonitor-interactive-control-engineering-concepts-research",
-  "files_scanned": 1,
-  "new_files": 1,
+  "files_scanned": 41,
+  "new_files": 40,
   "changed_files": 0,
-  "unchanged_files": 0,
-  "existing_mml_packets": 0,
-  "cluster_count": 1,
+  "unchanged_files": 1,
+  "existing_mml_packets": 8,
+  "cluster_count": 3,
   "wave_size": 4,
   "waves": [
     {
       "wave": 1,
       "clusters": [
-        "raw-material"
+        "raw-material",
+        "research-deep-surveys",
+        "analysis"
       ]
     }
   ],
   "clusters": [
     {
       "cluster": "raw-material",
-      "file_count": 1,
-      "new_or_changed": 1,
-      "total_kb": 2.9,
+      "file_count": 32,
+      "new_or_changed": 31,
+      "total_kb": 310.6,
       "has_mml_packet": false,
       "needs_action": true,
       "sample_files": [
-        "raw-material/auto-ingested/https-apmonitor-com-apps-books.txt"
+        "raw-material/auto-ingested/https-apmonitor-com-apps-books.txt",
+        "raw-material/auto-ingested/series-topics-index.md",
+        "raw-material/auto-ingested/v01-dynamics-modeling.md",
+        "raw-material/auto-ingested/v02-practical-pid.md",
+        "raw-material/auto-ingested/v03-feedforward-cascade.md"
       ],
       "all_files": [
-        "raw-material/auto-ingested/https-apmonitor-com-apps-books.txt"
+        "raw-material/auto-ingested/https-apmonitor-com-apps-books.txt",
+        "raw-material/auto-ingested/series-topics-index.md",
+        "raw-material/auto-ingested/v01-dynamics-modeling.md",
+        "raw-material/auto-ingested/v02-practical-pid.md",
+        "raw-material/auto-ingested/v03-feedforward-cascade.md",
+        "raw-material/auto-ingested/v04-override-constraint.md",
+        "raw-material/auto-ingested/v05-delays-estimation.md",
+        "raw-material/auto-ingested/v06-multivariable-plantwide.md",
+        "raw-material/auto-ingested/v07-nonlinear-stabilization.md",
+        "raw-material/auto-ingested/v08-batch-hybrid.md",
+        "raw-material/auto-ingested/v09-mpc-optimization.md",
+        "raw-material/auto-ingested/v10-oil-gas.md",
+        "raw-material/auto-ingested/v11-refining.md",
+        "raw-material/auto-ingested/v12-petrochemicals-polymers.md",
+        "raw-material/auto-ingested/v13-chemical-plants.md",
+        "raw-material/auto-ingested/v14-semiconductor.md",
+        "raw-material/auto-ingested/v15-mining-minerals.md",
+        "raw-material/auto-ingested/v16-iron-steel-metals.md",
+        "raw-material/auto-ingested/v17-energy.md",
+        "raw-material/auto-ingested/v18-nuclear-fusion.md",
+        "raw-material/auto-ingested/v19-biological-human.md",
+        "raw-material/auto-ingested/v20-motion-robotics.md",
+        "raw-material/frontier-sources/ames-2019-control-barrier-functions.md",
+        "raw-material/frontier-sources/astrom-2000-control-performance-limitations.md",
+        "raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md",
+        "raw-material/frontier-sources/coulson-lygeros-dorfler-2019-deepc.md",
+        "raw-material/frontier-sources/degrave-2022-tokamak-plasma-rl.md",
+        "raw-material/frontier-sources/desborough-miller-starr-bauer-industrial-loop-health.md",
+        "raw-material/frontier-sources/ellis-durand-christofides-2014-2016-economic-mpc.md",
+        "raw-material/frontier-sources/qin-badgwell-2003-industrial-mpc-survey.md",
+        "raw-material/frontier-sources/skogestad-2003-simc-pid-tuning.md",
+        "raw-material/frontier-sources/skogestad-2004-plantwide-control-structure.md"
+      ]
+    },
+    {
+      "cluster": "research-deep-surveys",
+      "file_count": 8,
+      "new_or_changed": 8,
+      "total_kb": 38.3,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "research/deep-surveys/dead-time-slow-sensors-state-estimation.md",
+        "research/deep-surveys/feedforward-cascade-disturbance-structure.md",
+        "research/deep-surveys/mpc-economic-optimization-frontier.md",
+        "research/deep-surveys/multivariable-coupling-plantwide-control.md",
+        "research/deep-surveys/nonlinear-stability-batch-run-to-run.md"
+      ],
+      "all_files": [
+        "research/deep-surveys/dead-time-slow-sensors-state-estimation.md",
+        "research/deep-surveys/feedforward-cascade-disturbance-structure.md",
+        "research/deep-surveys/mpc-economic-optimization-frontier.md",
+        "research/deep-surveys/multivariable-coupling-plantwide-control.md",
+        "research/deep-surveys/nonlinear-stability-batch-run-to-run.md",
+        "research/deep-surveys/override-constraint-safety-control.md",
+        "research/deep-surveys/practical-pid-anti-windup.md",
+        "research/deep-surveys/process-dynamics-system-identification.md"
+      ]
+    },
+    {
+      "cluster": "analysis",
+      "file_count": 1,
+      "new_or_changed": 1,
+      "total_kb": 17.0,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "analysis/survey/themes-and-3-lens-survey.md"
+      ],
+      "all_files": [
+        "analysis/survey/themes-and-3-lens-survey.md"
       ]
     }
   ]
