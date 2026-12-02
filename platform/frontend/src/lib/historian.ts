@@ -17,18 +17,16 @@ export type Field = (typeof fields)[number];
 export type Mapping = Partial<Record<Field, string>>;
 export const required: Field[] = [
   "timestamp",
-  "loop",
   "pv",
   "sp",
   "request",
-  "mode",
 ];
 export const labels: Record<Field, string> = {
-  timestamp: "Timestamp with UTC offset",
+  timestamp: "Time or sample index",
   loop: "Loop ID",
   pv: "Process value",
   sp: "Setpoint",
-  request: "Requested output (%)",
+  request: "Controller output (source units)",
   selected: "Selected command (%)",
   stem: "Measured stem travel (%)",
   upstream: "Upstream pressure",
@@ -40,6 +38,10 @@ export const labels: Record<Field, string> = {
 export type Csv = { headers: string[]; rows: string[][] };
 export function parseCsv(input: string): Csv {
   const text = input.replace(/^\uFEFF/, "");
+  const firstLine = text.split(/[\r\n]/, 1)[0].replace(/"(?:[^"]|"")*"/g, "");
+  const delimiter = [";", "\t", ","].sort(
+    (a, b) => firstLine.split(b).length - firstLine.split(a).length,
+  )[0];
   if (text.length > 4_000_000) throw Error("Use an export under 4 MB.");
   const records: string[][] = [];
   let row: string[] = [],
@@ -64,7 +66,7 @@ export function parseCsv(input: string): Csv {
         quoted = false;
         closed = true;
       }
-    } else if (ch === ",") {
+    } else if (ch === delimiter) {
       row.push(cell.trim());
       cell = "";
       closed = false;
@@ -86,7 +88,7 @@ export function parseCsv(input: string): Csv {
     new Set(headers).size !== headers.length
   )
     throw Error(
-      "Supply a comma-separated header with unique column names and data rows.",
+      "Supply a delimited header with unique column names and data rows.",
     );
   if (rows.length > 30000)
     throw Error("Select a window containing at most 30,000 samples.");
@@ -97,7 +99,11 @@ export function parseCsv(input: string): Csv {
 export function autoMap(headers: string[]): Mapping {
   const mapping: Mapping = {};
   for (const f of fields) {
-    const h = headers.find((v) => v.toLowerCase() === f);
+    const aliases: Partial<Record<Field, string[]>> = {
+      timestamp: ["time", "sample", "sample_index"], request: ["op"],
+    };
+    const h = headers.find((v) => v.toLowerCase() === f) ??
+      headers.find((v) => aliases[f]?.includes(v.toLowerCase()));
     if (h) mapping[f] = h;
   }
   return mapping;
@@ -136,6 +142,11 @@ export function summarize(csv: Csv, map: Mapping) {
   ) as Record<Field, number>;
   const ids = new Set<string>(),
     grades = new Set<string>();
+  const utcPattern = /^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/i;
+  const sampleOrder = map.timestamp?.toLowerCase() !== "timestamp" &&
+    csv.rows.every(row => !utcPattern.test(row[ix.timestamp]));
+  // Generic OP can be centred, normalized or expressed in engineering units.
+  const percentRequest = map.request?.toLowerCase() === "request";
   let previous = -Infinity;
   const samples = csv.rows.map((row, i) => {
     const get = (f: Field) => row[ix[f]] || "";
@@ -143,7 +154,7 @@ export function summarize(csv: Csv, map: Mapping) {
       throw Error("Data row " + (i + 1) + ": " + why);
     };
     const numeric = (f: Field, percent = false) => {
-      const raw = get(f);
+      const raw = get(f).replace(/^(\s*[+-]?\d+),(\d+(?:e[+-]?\d+)?)$/i, "$1.$2");
       if (!raw) return null;
       if (
         !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw) ||
@@ -154,15 +165,15 @@ export function summarize(csv: Csv, map: Mapping) {
       return +raw;
     };
     const ts = get("timestamp"),
-      time = Date.parse(ts);
+      time = sampleOrder ? i : Date.parse(ts);
     if (
-      !/^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/i.test(ts) ||
+      !ts || (!sampleOrder && !utcPattern.test(ts)) ||
       !Number.isFinite(time) ||
       time <= previous
     )
       fail("use strictly increasing ISO timestamps with timezone.");
     previous = time;
-    const loop = get("loop");
+    const loop = map.loop ? get("loop") : "Unidentified loop";
     if (!loop) fail("missing loop ID");
     ids.add(loop);
     const mode = get("mode").toUpperCase();
@@ -171,7 +182,7 @@ export function summarize(csv: Csv, map: Mapping) {
       ["GOOD", "OK", "1"].includes(get("quality").toUpperCase());
     const pv = numeric("pv"),
       sp = numeric("sp"),
-      request = numeric("request", true);
+      request = numeric("request", percentRequest);
     const usable =
       good && mode === "AUTO" && pv !== null && sp !== null && request !== null;
     if (usable && map.grade) grades.add(get("grade"));
@@ -221,7 +232,7 @@ export function summarize(csv: Csv, map: Mapping) {
       moves++;
       if (Math.abs(b.stem - a.stem) < 0.2) blocked++;
     }
-    if (b.selected !== null) isolated.push(Math.abs(b.selected - b.request!));
+    if (percentRequest && b.selected !== null) isolated.push(Math.abs(b.selected - b.request!));
     if (b.upstream !== null) {
       press.push(b.upstream);
       err.push(b.pv! - b.sp!);
@@ -233,7 +244,17 @@ export function summarize(csv: Csv, map: Mapping) {
     x.length
       ? { min: Math.min(...x), max: Math.max(...x), median: median(x) }
       : null;
+  const observed = samples.filter(r => r.good && r.pv !== null && r.sp !== null && r.request !== null);
+  const values = observed.map(r => r.pv!);
+  const levels = new Set(values).size;
+  const spChanges = observed.slice(1).filter((r, i) => r.sp !== observed[i].sp).length;
+  const adequate = observed.length >= 24 && observed.length >= 0.8 * samples.length;
+  const coarseMeasurement = adequate && levels >= 2 && levels <= 12 &&
+    values.slice(1).filter((v,i) => v !== values[i]).length >= 8;
+  const setpointEvent = adequate && spChanges >= 1 && spChanges <= 3;
   return {
+    sampleOrder, identified: !!map.loop, modeMapped: !!map.mode,
+    coarseMeasurement, setpointEvent, adequate,
     loop: [...ids][0],
     start,
     end,
@@ -246,7 +267,7 @@ export function summarize(csv: Csv, map: Mapping) {
     cadence,
     duration,
     coverage: seconds / duration,
-    mae: seconds ? area / seconds : null,
+    mae: seconds && !sampleOrder ? area / seconds : null,
     load: loads.length === auto.length ? band(loads) : null,
     sp: band(sps),
     grade: grades.size === 1 ? [...grades][0] || null : null,
@@ -304,18 +325,26 @@ export function explain(w: WindowSummary) {
       test: "Check operator intent, setpoint changes and tuning history before proposing a retune.",
     },
   ];
-  const action = uncertain
-    ? "Ask the shift lead about operating mode and retrieve a longer good-quality AUTO window."
-    : override
+  const contextual = w.manualCount > 0 && uncertain
+    ? "Ask the shift lead about operator intent and separate manual operation from automatic control."
+    : !w.adequate
+    ? "Check tag mapping, sample quality and gaps before evaluating the loop."
+    : w.coarseMeasurement
+        ? "Check sensor resolution and historian compression against the raw measurement."
+        : w.setpointEvent
+          ? "Check the setpoint command and expected settling with operations before escalating."
+          : !w.modeMapped || uncertain
+            ? "Confirm mode history and the operator-reported excursion for this interval."
+            : "Monitor and confirm a repeatable excursion against the operating tolerance.";
+  const action = !uncertain && override
       ? "Review the selector event log with operations before investigating the valve."
-      : sticking
+      : !uncertain && sticking
         ? "Request a positioner review with maintenance; check lag and friction against selected commands."
-        : coupled
+        : !uncertain && coupled
           ? "Compare upstream onset and lag with the same loop at matching throughput."
-          : w.overrideFraction === null
-            ? "Retrieve the selected output and measured stem travel for this interval."
-            : "Review this interval with the operator and identify a second occurrence before proposing a control change.";
-  return { hypotheses, action };
+          : contextual;
+  const disposition = action === contextual ? "Abstain from fault diagnosis" : "Investigate observed evidence";
+  return { hypotheses, action, disposition };
 }
 export type Outcome = "Improved" | "Target missed" | "Inconclusive";
 export function assess(
@@ -329,6 +358,8 @@ export function assess(
     reason,
     change: null,
   });
+  if (before.sampleOrder || after.sampleOrder || before.identified === false || after.identified === false)
+    return unknown("Both exports need an identified loop and timezone-resolved timestamps.");
   if (before.loop !== after.loop) return unknown("Loop IDs differ.");
   if (
     !Number.isFinite(actionTime) ||

@@ -110,9 +110,10 @@ function ImportWindow({
     <div className="historian-import">
       <h3>{follow ? "Follow-up export" : "Baseline export"}</h3>
       <p>
-        One loop per UTF-8 CSV. Use timezone-qualified timestamps, AUTO for
-        automatic operation and GOOD, OK or 1 for good quality. Map actuator
-        signals in percent of span.
+        Upload one loop with time, PV, setpoint and controller output. Commas,
+        semicolons and tabs are supported. Relative or local clocks allow
+        sample-order review. Outcome comparison needs timezone-qualified time,
+        loop identity and matching engineering units.
       </p>
       <label>
         {follow ? "Upload follow-up CSV" : "Upload baseline CSV"}{" "}
@@ -183,10 +184,10 @@ function ImportWindow({
           <button
             onClick={() => {
               try {
-                if (!unit.trim()) throw Error("Enter the engineering unit.");
                 if (map.load && !loadUnit.trim())
                   throw Error("Enter the production-rate unit.");
                 const window = summarize(file.csv, map);
+                if (!unit.trim()) window.mae = null;
                 onImport(
                   {
                     name: file.name,
@@ -219,17 +220,17 @@ function WindowFacts({ e }: { e: Evidence }) {
   return (
     <details>
       <summary>
-        {e.name} · {w.count} samples · {Math.round(w.coverage * 100)}% usable
-        AUTO time
+        {e.name} · {w.count} samples · {w.autoCount} usable AUTO samples
       </summary>
       <p>
-        {utc(w.start)} through {utc(w.end)}. Median interval {w.cadence} s.{" "}
+        {w.sampleOrder ? "Sample order only. Elapsed time unavailable." :
+          utc(w.start) + " through " + utc(w.end) + ". Median interval " + w.cadence + " s."}{" "}
         {w.badCount} samples flagged bad. Quality flag{" "}
         {w.qualityMapped ? "mapped" : "unavailable"}. Grade{" "}
         {w.grade || "unknown or mixed"}.
       </p>
       <p>
-        Time-weighted mean absolute tracking error · {display(w.mae)} {e.unit}
+        Time-weighted mean absolute tracking error · {display(e.unit ? w.mae : null)} {e.unit}
       </p>
       <p className="digest">SHA-256 · {e.sha256}</p>
     </details>
@@ -424,7 +425,7 @@ export function HistorianReview() {
               {cases.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.baseline.window.loop} · {c.baseline.name} ·{" "}
-                  {utc(c.baseline.window.start)}
+                  {c.baseline.window.sampleOrder ? "Sample order" : utc(c.baseline.window.start)}
                 </option>
               ))}
             </select>
@@ -441,6 +442,7 @@ export function HistorianReview() {
                 </div>
               ))}
               <h3>Suggested next action</h3>
+                {item.advice.disposition && <p>{item.advice.disposition}</p>}
               <p>{item.advice.action}</p>
               {item.action ? (
                 <>

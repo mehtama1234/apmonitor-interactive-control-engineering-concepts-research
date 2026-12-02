@@ -22,6 +22,23 @@ const analyze = (s) => {
 const before = analyze(baseline),
   after = analyze(follow),
   action = Date.parse("2026-01-01T12:00Z");
+test("relative clocks and unscaled OP support review without a field outcome", () => {
+  const rows = Array.from({ length: 48 }, (_, i) =>
+    [i, i < 20 ? "10,5" : "12,5", 3 + i / 20, -2].join(";"));
+  const w = analyze(["Time;SP;PV;OP", ...rows].join("\r"));
+  assert.equal(w.count, 48);
+  assert.equal(w.sampleOrder, true);
+  assert.equal(w.autoCount, 0);
+  assert.equal(w.mae, null);
+  assert.match(explain(w).action, /setpoint command/);
+  assert.equal(assess(w, w, action, 10).status, "Inconclusive");
+});
+test("observed coarse measurements prompt a resolution check", () => {
+  const rows = Array.from({ length: 60 }, (_, i) => [i, 50, i % 3, 42].join("\t"));
+  const w = analyze(["Time\tSP\tPV\tOP", ...rows].join("\n"));
+  assert.match(explain(w).action, /sensor resolution/);
+  assert.match(explain(w).disposition, /Abstain/);
+});
 test("CSV quoting, BOM, line endings and escaped quotes", () =>
   assert.deepEqual(parseCsv('\uFEFF"p,q",t\r\n"x""y",2\r\n'), {
     headers: ["p,q", "t"],
