@@ -1,0 +1,100 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:motion-robotics-contact-allocation",
+  "kind": "domain_synthesis",
+  "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
+  "title": "Why does a steering rule that works smoothly in a parking lot swing wildly at highway speed?",
+  "question_and_purpose": "Why does a lane-keeping steering gain that rides smoothly at slow speed weave violently on the highway?",
+  "prior_understanding": "assumed a fixed steering-angle gain per meter of lane error works at any driving speed",
+  "everyday_words": [
+    "speed",
+    "turn",
+    "weave",
+    "wind",
+    "share"
+  ],
+  "layer_1_plain_answer": "A small wheel turn swings a car's heading much faster at highway speed than in a parking lot, making a fixed gain weave violently. Dividing lane error by forward speed keeps steering calm across speeds, while payload and wind observers catch gusts early. When a vehicle has extra thrusters, an allocator lets healthy motors share the load if one hits its limit.",
+  "why_ladder": {
+    "what_changed": "Autonomous vehicles normalize lateral steering gain by forward speed (Stanley law), pair payload feedforward with wind disturbance observers, and separate outer motion control from constrained inner control allocation.",
+    "why_it_helps": "Dividing cross-track gain by forward speed cancels kinematic yaw-rate growth with speed, while control allocation redistributes force/torque across redundant actuators when one saturates or fails.",
+    "why_that_matters": "Respects waiting_or_movement limits of vehicle inertia, steering kinematics, and individual rotor/thruster saturation.",
+    "fundamental_limit": "waiting_or_movement",
+    "simple_picture": "Turning bicycle handlebars ten degrees while walking gently nudges you sideways, while turning ten degrees downhill at 30 mph throws you off the bike.",
+    "disproof_test": "If a fixed-gain lateral steering controller stays equally damped across a 5x increase in road speed (5 m/s to 25 m/s) as a speed-normalized Stanley controller, this explanation fails."
+  },
+  "familiar_situation": {
+    "example": "Making tiny millimeter adjustments on a highway steering wheel compared to big half-turns while parallel parking.",
+    "what_analogy_does_not_preserve": "At very high speeds or slick roads, tire slip angles and lateral acceleration limits also enter\u2014kinematic Stanley alone eventually needs dynamic tire models and stability control."
+  },
+  "concepts": [
+    {
+      "word": "speed",
+      "meaning": "Forward vehicle velocity that multiplies how fast any steering angle rotates heading."
+    },
+    {
+      "word": "turn",
+      "meaning": "The commanded wheel angle or rotor thrust vector."
+    },
+    {
+      "word": "weave",
+      "meaning": "Growing side-to-side lane oscillation when steering gain is too high for current speed."
+    },
+    {
+      "word": "wind",
+      "meaning": "External force disturbance that a disturbance observer estimates and cancels early."
+    },
+    {
+      "word": "share",
+      "meaning": "Redistributing desired force and torque across redundant thrusters or rotors."
+    }
+  ],
+  "relationships": [
+    "Yaw rate grows linearly with forward speed for a fixed steering angle, multiplying lateral loop gain proportionally to speed.",
+    "Dividing cross-track error by speed inside Stanley's arctan law holds lateral damping nearly constant across speed changes."
+  ],
+  "mechanism": [
+    "Cancel speed-dependent kinematic gain using the Stanley law (heading error plus arctan of scaled cross-track error over speed).",
+    "Add payload mass feedforward and a wind disturbance observer so gusts are rejected before large position errors grow.",
+    "Map desired virtual force/torque through a constrained control allocator so redundant actuators share load and survive single-motor saturation."
+  ],
+  "boundary": "Kinematic path-following breaks down when lateral acceleration exceeds tire friction limits (drifting/skidding), requiring dynamic vehicle models and CBF/ESC safety envelopes.",
+  "precise_terms": [
+    {
+      "term": "Stanley Path-Following Law",
+      "plain_anchor": "dividing lane offset by forward speed inside an arctan steering rule so highway driving stays calm"
+    },
+    {
+      "term": "Disturbance Observer (Wind Estimator)",
+      "plain_anchor": "comparing expected motion against measured motion to infer and cancel hidden wind gusts"
+    },
+    {
+      "term": "Over-Actuated Control Allocation",
+      "plain_anchor": "splitting desired force and torque across extra motors while obeying each motor's limit"
+    },
+    {
+      "term": "Kinematic Bicycle Model",
+      "plain_anchor": "a geometric rolling-wheel approximation linking steering angle and speed to turn rate"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/motion-robotics-contact-allocation.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Kinematic Stanley simulations do not model tire slip saturation on ice or aeroelastic rotor-blade dynamics in severe turbulence.",
+    "source_sha256": "2950f7ef6d63b19fa08a64e4fa10b3570b8d2fdb648f32836f305a90921f5598"
+  },
+  "challenge": "Objection: Why not just cap the maximum steering angle on the highway? Check: Hard clamping only limits peak angle after oscillation starts; speed-normalizing the gain prevents the weaving instability before it ever hits a stop.",
+  "transfer": {
+    "scenario": "An autonomous delivery boat tracks a canal centerline using a rudder controller tuned at 2 knots. When the boat accelerates to 12 knots in open water, it begins snaking violently from bank to bank.",
+    "question": "Predict why accelerating 6x caused violent snaking and name the speed-scaling fix."
+  },
+  "rubric": {
+    "strong": "Explains that rudder turning rate scales with forward water speed, multiplying lateral loop gain by 6x into instability, and specifies normalizing cross-track steering gain inversely with speed (Stanley-style law).",
+    "partial": "Notes the rudder is too sensitive at higher speed without explaining kinematic yaw-rate scaling.",
+    "misconception": "Assumes waves or rudder backlash appeared suddenly at 12 knots."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

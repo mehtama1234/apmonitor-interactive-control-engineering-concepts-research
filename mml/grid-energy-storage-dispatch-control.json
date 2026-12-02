@@ -1,0 +1,100 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:grid-energy-storage-dispatch-control",
+  "kind": "domain_synthesis",
+  "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
+  "title": "Why can chasing daily electricity prices leave a grid battery unable to catch a one-second frequency drop?",
+  "question_and_purpose": "Why can maximizing daily battery arbitrage revenue leave the power grid exposed during a sudden generator trip?",
+  "prior_understanding": "assumed selling every last kilowatt-hour at peak price is always the best battery plan",
+  "everyday_words": [
+    "price",
+    "room",
+    "fast",
+    "slow",
+    "trip"
+  ],
+  "layer_1_plain_answer": "If a slow planner drains a battery empty to chase a peak price, it leaves zero room to catch a sudden generator trip. Co-optimizing daily sales with a protected reserve band lets fast frequency control fire in milliseconds without going dry. If the grid has plenty of backup turbines, that reserve band can stay smaller.",
+  "why_ladder": {
+    "what_changed": "Grid dispatch co-optimizes hourly energy arbitrage together with hard state-of-charge (SOC) reserve bands, cycle-wear pricing, and fast primary frequency droop.",
+    "why_it_helps": "Holding a dedicated SOC buffer prevents slow price-chasing from exhausting the fast power headroom needed during sub-second frequency events or fuel-cell reformer lags.",
+    "why_that_matters": "Closes the incentive_or_proxy_gap between short-term energy-market revenue and sub-second grid reliability plus battery lifetime.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Never spending the last quarter of your phone battery playing a game when you still need it to call a ride home.",
+    "disproof_test": "If an unconstrained arbitrage-only battery drained to 0% SOC at peak price still arrests a sudden grid frequency drop as cleanly as a reserve-buffered battery, this explanation fails."
+  },
+  "familiar_situation": {
+    "example": "Keeping an emergency cash cushion in your checking account instead of locking every single dollar into an illiquid investment.",
+    "what_analogy_does_not_preserve": "A power grid balances supply and demand every single second with zero tolerance for delay; missing a one-second frequency arrest can trip protective relays and black out a region."
+  },
+  "concepts": [
+    {
+      "word": "price",
+      "meaning": "Hourly electricity tariff that rewards charging low and discharging high."
+    },
+    {
+      "word": "room",
+      "meaning": "Protected battery charge headroom reserved for sudden grid swings."
+    },
+    {
+      "word": "fast",
+      "meaning": "Sub-second frequency droop or current-rate protection."
+    },
+    {
+      "word": "slow",
+      "meaning": "Hourly economic dispatch planning energy across the day."
+    },
+    {
+      "word": "trip",
+      "meaning": "A sudden loss of a generator or line that drops grid frequency."
+    }
+  ],
+  "relationships": [
+    "Draining battery state-of-charge to 0% for peak arbitrage removes upward frequency-regulation capacity.",
+    "Enforcing SOC reserve bands and degradation penalties trades a small slice of daily arbitrage revenue for reliable sub-second grid support and longer cell life."
+  ],
+  "mechanism": [
+    "Run fast local frequency droop (and fuel-starvation current limits on fuel cells) on millisecond timescales.",
+    "Solve a slow hourly Economic MPC dispatch over price and renewable forecasts.",
+    "Enforce explicit upper and lower SOC reserve bands plus cycle-wear penalties inside the dispatch optimizer."
+  ],
+  "boundary": "If a grid contingency lasts longer than the reserved battery energy duration, slow spinning or thermal backup generation must still ramp in to relieve the battery.",
+  "precise_terms": [
+    {
+      "term": "Primary Frequency Droop",
+      "plain_anchor": "a fast local rule that injects power proportionally the moment grid frequency dips"
+    },
+    {
+      "term": "State-of-Charge (SOC) Reserve Band",
+      "plain_anchor": "protected top and bottom battery room kept off-limits to daily price chasing"
+    },
+    {
+      "term": "Fuel Starvation Limit (SOFC)",
+      "plain_anchor": "capping how fast fuel-cell current can jump so it never outruns slow hydrogen supply"
+    },
+    {
+      "term": "Co-Optimized Economic Dispatch",
+      "plain_anchor": "planning hourly energy sales and reliability reserves inside one shared objective"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/grid-energy-storage-dispatch-control.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Single-battery reserve simulations do not model full AC transmission line congestion or multi-operator market clearing rules.",
+    "source_sha256": "121e66efa6d80da37ad9a664a4c227a350081723a3ac0478ebbbd9b6f1963c66"
+  },
+  "challenge": "Objection: Why not earn full arbitrage profit and let another plant handle frequency? Check: In high-renewable grids with low spinning inertia, batteries are the fastest frequency resource; exhausting their SOC triggers costly reserve penalties or blackouts.",
+  "transfer": {
+    "scenario": "A cloud computing cluster fills 100% of its GPU memory with low-priority batch training jobs to maximize utilization, leaving zero free capacity when live customer traffic spikes 30%.",
+    "question": "Predict why maximizing batch utilization broke live traffic latency and name the dual-timescale reserve rule that fixes it."
+  },
+  "rubric": {
+    "strong": "Identifies the proxy gap between batch utilization and live latency spikes, and specifies reserving a protected capacity band (or fast preemptible headroom) inside the batch scheduler.",
+    "partial": "Notes the cluster is too full for traffic spikes without framing the fast/slow co-optimization trade-off.",
+    "misconception": "Assumes 100% utilization is always economically optimal."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

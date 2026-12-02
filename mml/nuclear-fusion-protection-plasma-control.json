@@ -1,0 +1,100 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:nuclear-fusion-protection-plasma-control",
+  "kind": "domain_synthesis",
+  "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
+  "title": "Why does one symmetric controller hunt wildly when a spray cools a vessel nine times faster than heaters warm it?",
+  "question_and_purpose": "Why does a single symmetric pressure controller oscillate violently when cold spray cools a vessel nine times faster than heaters warm it?",
+  "prior_understanding": "assumed one PID tuning works identically on both sides of a split-range valve",
+  "everyday_words": [
+    "warm",
+    "cool",
+    "strong",
+    "swing",
+    "limit"
+  ],
+  "layer_1_plain_answer": "When a cold spray acts nine times stronger than electric heaters, one shared tuning is either too weak to warm or too strong when cooling. Scaling controller gain down on the strong spray side with a calm middle band stops the pressure swing. On fusion coils, independent safety limits still sit underneath every fast controller.",
+  "why_ladder": {
+    "what_changed": "Engineers use gain-scheduled asymmetric split-range control (with a calm handoff deadband) on pressurizers and wrap fast plasma controllers inside deterministic hardware protection envelopes.",
+    "why_it_helps": "Matching controller gain inversely to each actuator's physical strength keeps loop gain constant across the handoff, preventing spray-side overshoots and heater-spray fighting.",
+    "why_that_matters": "Keeps nuclear primary pressure and tokamak plasma trajectories strictly inside hard physical boundary_constraint limits without limit-cycle wear.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Driving a car whose gas pedal barely creeps forward while the brake locks the wheels at a feather touch: you must press gently on the brake and firmly on the gas to ride smoothly.",
+    "disproof_test": "If a single fixed-gain PID tuned for slow heaters stays non-oscillatory when handed to a 9x stronger cold spray valve, this explanation fails."
+  },
+  "familiar_situation": {
+    "example": "Adjusting a kitchen faucet where the hot tap trickles slowly while the cold tap blasts full force at the slightest turn.",
+    "what_analogy_does_not_preserve": "In a nuclear pressurizer or fusion tokamak, crossing pressure or coil-wall limits triggers safety-grade SCRAM or plasma disruptions\u2014not just an uncomfortable rinse."
+  },
+  "concepts": [
+    {
+      "word": "warm",
+      "meaning": "Slowly raising pressure with electric heaters boiling water into steam."
+    },
+    {
+      "word": "cool",
+      "meaning": "Rapidly dropping pressure by spraying cold water to condense steam."
+    },
+    {
+      "word": "strong",
+      "meaning": "An actuator with much higher physical gain per percent command."
+    },
+    {
+      "word": "swing",
+      "meaning": "Back-and-forth cycling between heater and spray caused by mismatched gain."
+    },
+    {
+      "word": "limit",
+      "meaning": "A hard physical safety boundary guarded by independent protection systems."
+    }
+  ],
+  "relationships": [
+    "A 9x actuator gain jump across a split-range handoff multiplies closed-loop gain by 9x, eroding phase margin into oscillation.",
+    "Dividing controller gain by actuator strength on the strong branch restores uniform closed-loop damping across both sides."
+  ],
+  "mechanism": [
+    "Measure the physical process gain of both the heating and cooling actuators separately.",
+    "Scale controller gain inversely with actuator gain across the split-range boundary and add a small deadband so heaters and spray never fight.",
+    "Maintain independent hardwired safety protection envelopes underneath all regulatory and learned controllers."
+  ],
+  "boundary": "Gain-scheduled split-range control cannot overcome stuck spray valves or failed pressure sensors; defense-in-depth independent safety trips remain mandatory.",
+  "precise_terms": [
+    {
+      "term": "Asymmetric Split-Range Control",
+      "plain_anchor": "adjusting controller strength across two unequal actuators sharing one pressure loop"
+    },
+    {
+      "term": "Negative Moderator Temperature Coefficient",
+      "plain_anchor": "built-in reactor physics where hotter water slows fission automatically"
+    },
+    {
+      "term": "Defense-in-Depth Protection Envelope",
+      "plain_anchor": "independent hard safety limits sitting beneath normal or learned controllers"
+    },
+    {
+      "term": "Tokamak Vertical Instability",
+      "plain_anchor": "millisecond magnetic tip tendency that coils must catch before plasma hits the wall"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/nuclear-fusion-protection-plasma-control.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Simplified pressurizer split-range models do not substitute for full nuclear thermal-hydraulic licensing codes or plasma MHD equilibrium solvers.",
+    "source_sha256": "36180374c9042195a2b4fc5936f9cffd233e669ce8a1857c6778d9bfbdff4146"
+  },
+  "challenge": "Objection: Why not just tune the single PID gently for the 9x faster spray so it never oscillates? Check: Tuning 9x softer makes heater-side pressure recovery dangerously sluggish during large load-increase transients.",
+  "transfer": {
+    "scenario": "A greenhouse holds humidity using a tiny misting nozzle (raises humidity slowly) and a huge industrial exhaust fan (drops humidity 10x faster). Under one shared PID, humidity swings violently every time the fan clicks on.",
+    "question": "Predict why the shared PID cycles when the fan starts and name the split-range adjustment that calms it."
+  },
+  "rubric": {
+    "strong": "Explains that the 10x stronger exhaust fan multiplies loop gain by 10x and drives overshoot/hunting, and specifies scaling controller gain down by ~10x on the exhaust branch plus a narrow center deadband.",
+    "partial": "Notes the fan is too strong for the current tuning without specifying branch-specific gain scaling and deadband.",
+    "misconception": "Assumes replacing the exhaust fan with a slower fan is the only fix."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

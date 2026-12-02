@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T05:54:29+00:00",
-  "lab_count": 12,
+  "generated_at": "2026-12-02T05:58:40+00:00",
+  "lab_count": 16,
   "labs": [
     {
       "lab_id": "lab01_process_dynamics_system_identification",
@@ -176,6 +176,67 @@
         "double_ewma_rmse": 0.2764
       },
       "takeaway": "Under +0.08/wafer linear chamber drift, single-EWMA retains a permanent mean bias of +0.2623 (theory +0.267) and RMSE 0.3699, whereas Double-EWMA cuts mean bias to -0.0011 and lowers RMSE to 0.2764."
+    },
+    {
+      "lab_id": "lab13_grid_energy_storage_dispatch_control",
+      "topic": "Grid Energy Storage — Arbitrage-Only vs. Frequency-Reserve Co-Optimization (Vol 17)",
+      "fundamental_limit": "incentive_or_proxy_gap",
+      "metrics": {
+        "arb_only_revenue_usd": 1027.5,
+        "arb_only_shortfall_mwh": 2.0,
+        "arb_only_freq_nadir_hz": 58.98,
+        "arb_only_under_freq_trip": true,
+        "buffered_revenue_usd": 727.5,
+        "buffered_shortfall_mwh": 0.0,
+        "buffered_freq_nadir_hz": 59.88,
+        "buffered_under_freq_trip": false
+      },
+      "takeaway": "Unconstrained arbitrage drains SOC before hour-19 contingency, causing a 2.0 MWh shortfall and under-frequency trip (58.98 Hz); holding a 25% SOC reserve band arrests the contingency cleanly (59.88 Hz, 0 shortfall)."
+    },
+    {
+      "lab_id": "lab14_nuclear_fusion_protection_plasma_control",
+      "topic": "PWR Pressurizer Asymmetric Split-Range Control (Vol 18)",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "spray_to_heater_gain_ratio": 9.0,
+        "symmetric_pid_iae": 4.017,
+        "symmetric_pid_undershoot_bar": 0.597,
+        "symmetric_pid_reversals": 9,
+        "gain_scheduled_iae": 14.854,
+        "gain_scheduled_undershoot_bar": 1.577,
+        "gain_scheduled_reversals": 3
+      },
+      "takeaway": "With a 9x stronger cold spray, symmetric PID triggers 9 heater-spray reversals and 0.597 bar undershoot (IAE 4.017); gain-scheduled split-range control drops reversals to 3 and undershoot to 1.577 bar (IAE 14.854)."
+    },
+    {
+      "lab_id": "lab15_biological_human_sparse_safety_control",
+      "topic": "Artificial Pancreas — One-Sided Insulin, IOB & Asymmetric Risk (Vol 19)",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "patient_sensitivity_multiplier": 3.2,
+        "naive_min_glucose_mg_dl": 68.76,
+        "naive_hypoglycemia_minutes": 40.0,
+        "iob_safe_min_glucose_mg_dl": 96.35,
+        "iob_safe_hypoglycemia_minutes": 0.0,
+        "naive_total_insulin": 40.47,
+        "iob_safe_total_insulin": 22.07
+      },
+      "takeaway": "On a 3.2x insulin-sensitive patient, a naive controller stacks insulin during the meal spike and crashes glucose to 68.76 mg/dL (40.0 min hypoglycemia); IOB-aware asymmetric control stays safely above 70 mg/dL (min 96.35 mg/dL, 0.0 min hypoglycemia)."
+    },
+    {
+      "lab_id": "lab16_motion_robotics_contact_allocation",
+      "topic": "Autonomous Vehicle Lane Keeping — Fixed Gain vs. Stanley Law Across Speeds (Vol 20)",
+      "fundamental_limit": "waiting_or_movement",
+      "metrics": {
+        "fixed_5ms_final_offset_m": 0.0025,
+        "fixed_25ms_diverged": true,
+        "fixed_25ms_max_offset_m": 10.054,
+        "stanley_5ms_final_offset_m": 0.0002,
+        "stanley_25ms_diverged": false,
+        "stanley_25ms_final_offset_m": 0.0,
+        "stanley_25ms_iae_m_s": 0.729
+      },
+      "takeaway": "A fixed steering gain that tracks smoothly at 5 m/s (final offset 0.0025 m) diverges violently at 25 m/s (diverged=True, max offset 10.054 m); speed-normalized Stanley control converges calmly at both 5 m/s (0.0002 m) and 25 m/s (0.0 m)."
     }
   ]
 }

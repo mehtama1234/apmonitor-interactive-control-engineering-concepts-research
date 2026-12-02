@@ -1,0 +1,208 @@
+{
+  "series_url": "https://apmonitor.com/apps/books/",
+  "volumes_extracted": 20,
+  "total_pages": 7422,
+  "total_chars": 24402509,
+  "items": [
+    {
+      "volume": "v01-dynamics-modeling",
+      "pdf_url": "https://apmonitor.com/apps/books/v01-dynamics-modeling/v01-dynamics-modeling.pdf",
+      "pdf_bytes": 9179013,
+      "pdf_sha256": "ec4bc2b502a5139f502d5d2d4a2a837ea7197188f01abb690fe37eac6ad16c94",
+      "pages": 377,
+      "extracted_file": "raw-material/extracted-volumes/v01-dynamics-modeling.txt",
+      "extracted_chars": 1238970,
+      "extracted_sha256": "af28e14e3933ebdfc003707e61e2a60db9bb46b19641b772f3845b2085486c1e"
+    },
+    {
+      "volume": "v02-practical-pid",
+      "pdf_url": "https://apmonitor.com/apps/books/v02-practical-pid/v02-practical-pid.pdf",
+      "pdf_bytes": 9015296,
+      "pdf_sha256": "c2324792bffccd18a9c7d89c0801332d256826006e4300d007f05da13945518e",
+      "pages": 367,
+      "extracted_file": "raw-material/extracted-volumes/v02-practical-pid.txt",
+      "extracted_chars": 1217412,
+      "extracted_sha256": "df70342c57193015381f84d10772c0662e3be2af5a343a97785461b73eabffc3"
+    },
+    {
+      "volume": "v03-feedforward-cascade",
+      "pdf_url": "https://apmonitor.com/apps/books/v03-feedforward-cascade/v03-feedforward-cascade.pdf",
+      "pdf_bytes": 7379107,
+      "pdf_sha256": "1b3816a17c73a67e81a02f0ed9c87a35aadd6d5088cc8979e4382890960f39b8",
+      "pages": 349,
+      "extracted_file": "raw-material/extracted-volumes/v03-feedforward-cascade.txt",
+      "extracted_chars": 1134506,
+      "extracted_sha256": "cf971f41065a2bc038260b86455c4ab6c8776bec995820ad704a7e99e253124f"
+    },
+    {
+      "volume": "v04-override-constraint",
+      "pdf_url": "https://apmonitor.com/apps/books/v04-override-constraint/v04-override-constraint.pdf",
+      "pdf_bytes": 9779712,
+      "pdf_sha256": "b162f0d7b834ec35546be7912ae4180288b62198485db455e4e24516017417fc",
+      "pages": 412,
+      "extracted_file": "raw-material/extracted-volumes/v04-override-constraint.txt",
+      "extracted_chars": 1356399,
+      "extracted_sha256": "e7f81f6efe5557067ed95659fd286e7c1609e9b9749426be3c6941211a050a23"
+    },
+    {
+      "volume": "v05-delays-estimation",
+      "pdf_url": "https://apmonitor.com/apps/books/v05-delays-estimation/v05-delays-estimation.pdf",
+      "pdf_bytes": 7062754,
+      "pdf_sha256": "00aba0a6c886a4f8971a0325dfbf342fe3b60f935edddbf4232aef26cbd24132",
+      "pages": 383,
+      "extracted_file": "raw-material/extracted-volumes/v05-delays-estimation.txt",
+      "extracted_chars": 1271323,
+      "extracted_sha256": "3aa347b4ae08f1ad4495d5afd8a336aca238bf8860af9b2788b7d4cb25ef8bce"
+    },
+    {
+      "volume": "v06-multivariable-plantwide",
+      "pdf_url": "https://apmonitor.com/apps/books/v06-multivariable-plantwide/v06-multivariable-plantwide.pdf",
+      "pdf_bytes": 6649973,
+      "pdf_sha256": "78263701d3840aaf0e6eb136f9e2f9fd5ec5bf99cf6d1420284214c6b6f903a9",
+      "pages": 314,
+      "extracted_file": "raw-material/extracted-volumes/v06-multivariable-plantwide.txt",
+      "extracted_chars": 1025677,
+      "extracted_sha256": "a0d7c6ac2d949a5ee50cc8910b8db893d3a122c4257ea471a0427046b264e6bb"
+    },
+    {
+      "volume": "v07-nonlinear-stabilization",
+      "pdf_url": "https://apmonitor.com/apps/books/v07-nonlinear-stabilization/v07-nonlinear-stabilization.pdf",
+      "pdf_bytes": 8512780,
+      "pdf_sha256": "d6adf6e5f423b890c1f6d4c3ee481cf007b51d45924a7708c4e67f8b8c7f3e27",
+      "pages": 405,
+      "extracted_file": "raw-material/extracted-volumes/v07-nonlinear-stabilization.txt",
+      "extracted_chars": 1326013,
+      "extracted_sha256": "6aa4f76d4279ae65b5c787219639eb0fd7f9ff014d557f9b7d83f586db5224de"
+    },
+    {
+      "volume": "v08-batch-hybrid",
+      "pdf_url": "https://apmonitor.com/apps/books/v08-batch-hybrid/v08-batch-hybrid.pdf",
+      "pdf_bytes": 10103003,
+      "pdf_sha256": "4f2286afc45c1b5bce79e133c1f0a18fa3205e82192ad5ae03925ea25e5f54ad",
+      "pages": 417,
+      "extracted_file": "raw-material/extracted-volumes/v08-batch-hybrid.txt",
+      "extracted_chars": 1363608,
+      "extracted_sha256": "b8ca5656feb52110aec9cb0b4344f61278b93f329d477759bc140c59a18aed1a"
+    },
+    {
+      "volume": "v09-mpc-optimization",
+      "pdf_url": "https://apmonitor.com/apps/books/v09-mpc-optimization/v09-mpc-optimization.pdf",
+      "pdf_bytes": 7669380,
+      "pdf_sha256": "9d0f5ae14998f3b6211d1544acc2f4ff7b49f08027eeba063c5783683f01aacf",
+      "pages": 349,
+      "extracted_file": "raw-material/extracted-volumes/v09-mpc-optimization.txt",
+      "extracted_chars": 1159659,
+      "extracted_sha256": "f9f04a42b3f69269532525bf2919f1d95a724102eff69c3fb14de3a11b1d858f"
+    },
+    {
+      "volume": "v10-oil-gas",
+      "pdf_url": "https://apmonitor.com/apps/books/v10-oil-gas/v10-oil-gas.pdf",
+      "pdf_bytes": 9908901,
+      "pdf_sha256": "b1573f97ccd0a567c9fef12a064e315f79fe2cc9ac4a8825cfb1188e586b4938",
+      "pages": 418,
+      "extracted_file": "raw-material/extracted-volumes/v10-oil-gas.txt",
+      "extracted_chars": 1362396,
+      "extracted_sha256": "febf3b1f04e965dee05fac2df90466b6cb9433a7ba7216a0093c58734d0da575"
+    },
+    {
+      "volume": "v11-refining",
+      "pdf_url": "https://apmonitor.com/apps/books/v11-refining/v11-refining.pdf",
+      "pdf_bytes": 9450884,
+      "pdf_sha256": "3680c29d12f0ef99f50750d0f2123321afd2d609ffc3f8e26c2d3d9204b37206",
+      "pages": 418,
+      "extracted_file": "raw-material/extracted-volumes/v11-refining.txt",
+      "extracted_chars": 1380497,
+      "extracted_sha256": "de4feabc3e32af4054c7b82d878234424877749144edd53edcdea3b02fb6faae"
+    },
+    {
+      "volume": "v12-petrochemicals-polymers",
+      "pdf_url": "https://apmonitor.com/apps/books/v12-petrochemicals-polymers/v12-petrochemicals-polymers.pdf",
+      "pdf_bytes": 8412333,
+      "pdf_sha256": "b1f8dd6a42b5ab738d515c17489c9cdad770ac8200f1f749a48d6a9c62003ed5",
+      "pages": 342,
+      "extracted_file": "raw-material/extracted-volumes/v12-petrochemicals-polymers.txt",
+      "extracted_chars": 1124772,
+      "extracted_sha256": "afc67387089e371e516bc6a554498a34b860b47e21d5b3688ada6c12d19f0612"
+    },
+    {
+      "volume": "v13-chemical-plants",
+      "pdf_url": "https://apmonitor.com/apps/books/v13-chemical-plants/v13-chemical-plants.pdf",
+      "pdf_bytes": 7963953,
+      "pdf_sha256": "2818f7b556da6de1cb3ad124713eb30ef78a702c79199e1b5963b8aba0420a2d",
+      "pages": 319,
+      "extracted_file": "raw-material/extracted-volumes/v13-chemical-plants.txt",
+      "extracted_chars": 1049849,
+      "extracted_sha256": "56c96b7bace1d8a117cd04a42509339c081e9ea4133897203742b0408b765e6b"
+    },
+    {
+      "volume": "v14-semiconductor",
+      "pdf_url": "https://apmonitor.com/apps/books/v14-semiconductor/v14-semiconductor.pdf",
+      "pdf_bytes": 7779259,
+      "pdf_sha256": "80e74523de8fc1e1b0dba65d96841a77de95258859927d66b4af837755d3ffa7",
+      "pages": 327,
+      "extracted_file": "raw-material/extracted-volumes/v14-semiconductor.txt",
+      "extracted_chars": 1087198,
+      "extracted_sha256": "7762db2a9aff18ac78f731c4f666aa1a27661cd3c62f160d5cb129216b0dee6a"
+    },
+    {
+      "volume": "v15-mining-minerals",
+      "pdf_url": "https://apmonitor.com/apps/books/v15-mining-minerals/v15-mining-minerals.pdf",
+      "pdf_bytes": 7960632,
+      "pdf_sha256": "789c3410f970304d59b0d117f500f4c83300fc8d07a39c6a17b7e3e6a7c750c0",
+      "pages": 297,
+      "extracted_file": "raw-material/extracted-volumes/v15-mining-minerals.txt",
+      "extracted_chars": 966765,
+      "extracted_sha256": "09443203b5996680568d50bb322a8b1d9a92dbcc0ada9ed21c6c6980adbbb23f"
+    },
+    {
+      "volume": "v16-iron-steel-metals",
+      "pdf_url": "https://apmonitor.com/apps/books/v16-iron-steel-metals/v16-iron-steel-metals.pdf",
+      "pdf_bytes": 8642005,
+      "pdf_sha256": "619c97409ddfdb5e0b372de284c6d47714734ec4bec3f03cd8dbe375eee3020a",
+      "pages": 298,
+      "extracted_file": "raw-material/extracted-volumes/v16-iron-steel-metals.txt",
+      "extracted_chars": 948696,
+      "extracted_sha256": "4a1d12b785e5206138ca2c002228b4ab4d6c2e709c9b694718168d6186b2348e"
+    },
+    {
+      "volume": "v17-energy",
+      "pdf_url": "https://apmonitor.com/apps/books/v17-energy/v17-energy.pdf",
+      "pdf_bytes": 9540100,
+      "pdf_sha256": "614be8d0e0a478e9ec6daccf58a44e7288a2152452f9c6cfd3201801613ba433",
+      "pages": 392,
+      "extracted_file": "raw-material/extracted-volumes/v17-energy.txt",
+      "extracted_chars": 1281960,
+      "extracted_sha256": "557c5a63b8cdb2868c2b8bff0d527d2bae895baa3ddc978187d7b2a698bd3859"
+    },
+    {
+      "volume": "v18-nuclear-fusion",
+      "pdf_url": "https://apmonitor.com/apps/books/v18-nuclear-fusion/v18-nuclear-fusion.pdf",
+      "pdf_bytes": 9245236,
+      "pdf_sha256": "57234d9575db5766c706bf71827ac674b521d7917c6ee191f2b15250a626b521",
+      "pages": 404,
+      "extracted_file": "raw-material/extracted-volumes/v18-nuclear-fusion.txt",
+      "extracted_chars": 1358963,
+      "extracted_sha256": "c5e073e4a84d3b6f413d1fd8b8754b20c5cb1c9187938bb5aac9234fa3ee2aba"
+    },
+    {
+      "volume": "v19-biological-human",
+      "pdf_url": "https://apmonitor.com/apps/books/v19-biological-human/v19-biological-human.pdf",
+      "pdf_bytes": 9748446,
+      "pdf_sha256": "c830dc2a703b764d2577429bfa6ece98302e1ce030f46aa2692ea4012a2729bf",
+      "pages": 413,
+      "extracted_file": "raw-material/extracted-volumes/v19-biological-human.txt",
+      "extracted_chars": 1369720,
+      "extracted_sha256": "83f8acbaabd864b6822f7f28bb0a106178bd2ffb3e67706a9149765fd1166f81"
+    },
+    {
+      "volume": "v20-motion-robotics",
+      "pdf_url": "https://apmonitor.com/apps/books/v20-motion-robotics/v20-motion-robotics.pdf",
+      "pdf_bytes": 9290368,
+      "pdf_sha256": "e4ca1c701f3fe6ffab3f2f55515ee29c3d4adebb646cbe11b906920682e49b3d",
+      "pages": 421,
+      "extracted_file": "raw-material/extracted-volumes/v20-motion-robotics.txt",
+      "extracted_chars": 1378126,
+      "extracted_sha256": "a1a89b4a583d2dcfe4dbd873d3011c68efb2361da8aa75d20d0e8a527e88810d"
+    }
+  ]
+}
