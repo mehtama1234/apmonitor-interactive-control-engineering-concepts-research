@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-12-02T05:22:04+00:00",
+  "lab_count": 4,
+  "labs": [
+    {
+      "lab_id": "lab01_process_dynamics_system_identification",
+      "topic": "Process Dynamics, Modeling & System Identification (Vol 1)",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "true_kp_at_h1": 2.0,
+        "true_kp_at_h4": 4.0,
+        "true_tau_at_h1": 4.0,
+        "true_tau_at_h4": 8.0,
+        "naive_closed_loop_passive_gain": -0.4002,
+        "step_identified_kp_at_h1": 2.1,
+        "step_identified_kp_at_h4": 4.0969,
+        "gain_shift_ratio_4x_height": 1.9509
+      },
+      "takeaway": "Passive closed-loop logs yield a negative/confounded gain estimate (-0.40 vs true +2.00), while planned multi-level steps recover both the true local gain and its 1.95x shift across heights."
+    },
+    {
+      "lab_id": "lab02_practical_pid_anti_windup",
+      "topic": "Practical PID Control & Anti-Windup (Vol 2)",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "naive_pid_overshoot": 22.24,
+        "anti_windup_pid_overshoot": 4.746,
+        "overshoot_reduction_fraction": 0.7866,
+        "naive_post_load_iae": 253.907,
+        "anti_windup_post_load_iae": 72.811,
+        "naive_peak_integrator": 194.974,
+        "anti_windup_peak_integrator": 84.327
+      },
+      "takeaway": "Back-calculation anti-windup cuts post-saturation overshoot from 22.24 to 4.75 (78.7% reduction) by capping integrator memory at the 100% actuator stop."
+    },
+    {
+      "lab_id": "lab03_feedforward_cascade_disturbance_structure",
+      "topic": "Feedforward, Cascade & Ratio Disturbance Structures (Vol 3)",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "feedback_only_peak_error": 0.349,
+        "ff_cascade_peak_error": 0.0248,
+        "feedback_only_iae": 10.7614,
+        "ff_cascade_iae": 0.5335,
+        "iae_reduction_fraction": 0.9504
+      },
+      "takeaway": "Matching structure to disturbance entry (fast inner flow cascade + measured demand feedforward) cuts level IAE by 95.0% (10.761 -> 0.533) compared to single-loop feedback."
+    },
+    {
+      "lab_id": "lab04_override_constraint_safety_control",
+      "topic": "Override, Split-Range & Safety Constraint Control (Vol 4)",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "safety_limit": 80.0,
+        "no_reset_max_pressure": 95.19,
+        "with_reset_max_pressure": 75.989,
+        "no_reset_violation_seconds": 17.3,
+        "with_reset_violation_seconds": 0.0,
+        "no_reset_handoff_delay_s": 12.5,
+        "with_reset_handoff_delay_s": 0.3
+      },
+      "takeaway": "Without external reset feedback, idle override windup delays takeover by 12.5s and breaches the 80.0 safety limit (peak 95.19); with external reset tracking, handoff takes 0.3s with 0.0s violation (peak 75.989)."
+    }
+  ]
+}

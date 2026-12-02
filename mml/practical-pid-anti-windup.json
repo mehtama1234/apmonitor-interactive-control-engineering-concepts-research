@@ -1,0 +1,100 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:practical-pid-anti-windup",
+  "kind": "domain_synthesis",
+  "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
+  "title": "Why does a stuck valve make a standard controller overshoot long after the jam clears?",
+  "question_and_purpose": "Why does a controller that hits a full-open valve keep overshooting long after the upset ends?",
+  "prior_understanding": "assumed hitting 100 percent valve opening simply pauses the controller cleanly",
+  "everyday_words": [
+    "valve",
+    "stop",
+    "memory",
+    "push",
+    "overshoot"
+  ],
+  "layer_1_plain_answer": "When a valve hits its hard stop, a naive controller keeps adding past error into its memory. Once the target is reached, that bloated memory keeps a full push on the valve and causes a big overshoot. If the valve never hits its stop, this hidden build-up does not appear.",
+  "why_ladder": {
+    "what_changed": "Controllers use velocity-form updates or back-calculation clamping so the integral term tracks the actual saturated valve position instead of integrating unconstrained error.",
+    "why_it_helps": "Halting integral growth at the actuator limit prevents stored error from holding the valve pinned after the process crosses setpoint.",
+    "why_that_matters": "Removes recovery lag and overshoot imposed by hard physical boundary_constraint stops on real valves, heaters, and throttles.",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Pressing a car's gas pedal harder into the floorboard on a steep hill does not make the engine stronger, yet keeping your foot glued down after the crest launches you past the speed limit.",
+    "disproof_test": "If an unclamped position-form PID driven into 100% saturation for 30 seconds recovers with the same settling time and overshoot as a back-calculation anti-windup PID, this explanation fails."
+  },
+  "familiar_situation": {
+    "example": "Holding down the up-arrow on a thermostat that is already maxed out at 100% heat, then forgetting to release it when the room finally warms up.",
+    "what_analogy_does_not_preserve": "A thermostat button has no hidden running sum; a PID integrator accumulates error continuously over time, so the longer the saturation lasts, the worse the delayed overshoot becomes."
+  },
+  "concepts": [
+    {
+      "word": "valve",
+      "meaning": "The physical actuator that adjusts flow, throttle, or heat."
+    },
+    {
+      "word": "stop",
+      "meaning": "The hard 0% or 100% physical limit the actuator cannot pass."
+    },
+    {
+      "word": "memory",
+      "meaning": "The running sum of past error stored inside the integral term."
+    },
+    {
+      "word": "push",
+      "meaning": "The command signal sent to drive the plant toward target."
+    },
+    {
+      "word": "overshoot",
+      "meaning": "Flying past the target after the disturbance has already cleared."
+    }
+  ],
+  "relationships": [
+    "Actuator saturation decouples controller command from actual plant input while error remains nonzero.",
+    "Feeding the gap between commanded and clamped output back into the integrator bounds internal memory at the physical stop."
+  ],
+  "mechanism": [
+    "Compare the raw controller command against the physical actuator ceiling and floor.",
+    "Compute the saturation gap whenever the command exceeds the stop.",
+    "Freeze or back-calculate the integral memory (or compute incremental velocity-form moves from the clamped output) and filter derivative on the measurement."
+  ],
+  "boundary": "Anti-windup cannot supply extra physical power when an actuator is undersized, and it cannot fix mechanical valve stiction that causes limit-cycle hunting.",
+  "precise_terms": [
+    {
+      "term": "Integral Windup",
+      "plain_anchor": "runaway growth of past-error memory while the valve sits pinned at a stop"
+    },
+    {
+      "term": "Back-Calculation Anti-Windup",
+      "plain_anchor": "bleeding excess memory away using the gap between desired and actual valve position"
+    },
+    {
+      "term": "Velocity-Form PID",
+      "plain_anchor": "calculating only the step change from the real clamped valve position"
+    },
+    {
+      "term": "SIMC Tuning",
+      "plain_anchor": "choosing one closed-loop speed knob that balances calm recovery against delay"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/practical-pid-anti-windup.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "SIMC rules and anti-windup blocks do not eliminate oscillations caused by mechanical valve stiction or nonlinear gain jumps unless combined with valve maintenance and gain scheduling.",
+    "source_sha256": "5b0002d6903ba8e2175d7f5ba1e97fc42c0ad1032f2a6fc10f9ffc23562fe15a"
+  },
+  "challenge": "Objection: Why not just lower the integral gain so it never winds up? Check: A tiny integral gain leaves slow steady-state drift during normal unsaturated operation, whereas anti-windup stays sharp inside limits and clamps only at stops.",
+  "transfer": {
+    "scenario": "A battery charger controller tries to hold a solar microgrid bus at 48 V during a cloud burst. The battery hits its maximum discharge current limit for ten minutes, and when the sun returns, bus voltage spikes to 54 V.",
+    "question": "Predict what caused the post-cloud voltage spike and name the missing control guard."
+  },
+  "rubric": {
+    "strong": "Identifies integral windup accumulated while discharge current sat clamped at its ceiling, and specifies back-calculation or velocity-form anti-windup tied to actual current limit.",
+    "partial": "Recognizes the controller reacted too slowly when the sun returned without naming integral accumulation during saturation.",
+    "misconception": "Blames sensor noise or recommends removing integral action completely."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:feedforward-cascade-disturbance-structure",
+  "kind": "domain_synthesis",
+  "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
+  "title": "Why wait for an upset to ruin the output when you can catch it upstream?",
+  "question_and_purpose": "Why does a single feedback loop let big upsets hit the output before it reacts?",
+  "prior_understanding": "assumed tighter PID tuning alone can stop every upstream upset",
+  "everyday_words": [
+    "upset",
+    "early",
+    "outer",
+    "inner",
+    "wait"
+  ],
+  "layer_1_plain_answer": "A single feedback loop has to wait until an upset moves the final output before it acts. Measuring the upset early or adding a fast inner loop catches the swing before it reaches the outer target. If the upset cannot be measured or the inner loop is slow, this advantage disappears.",
+  "why_ladder": {
+    "what_changed": "Engineers match control structure to disturbance entry: adding feedforward for measurable upstream loads and nesting a fast inner cascade loop for actuator-side upsets.",
+    "why_it_helps": "Corrective valve moves start as soon as the disturbance enters rather than waiting for the upset to travel through the main process lag.",
+    "why_that_matters": "Directly cuts the feedback_or_delay penalty that forces reactive loops to absorb errors before sensing them.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "Bracing your steering wheel the moment you see a gust of crosswind bend the roadside trees instead of waiting until your car drifts into the next lane.",
+    "disproof_test": "If a feedforward-plus-cascade tank controller suffers the same peak level error under measured outflow and supply-pressure steps as a well-tuned single feedback loop, this explanation fails."
+  },
+  "familiar_situation": {
+    "example": "Turning down a shower mixer valve the moment you hear someone flush a nearby toilet, instead of waiting for scalding water to hit your shoulder.",
+    "what_analogy_does_not_preserve": "In a plant, exact dynamic feedforward fails if the upset reaches the output faster than the actuator can act (non-causal dead time), and a slow inner cascade loop can fight the outer loop."
+  },
+  "concepts": [
+    {
+      "word": "upset",
+      "meaning": "An outside change in demand, supply pressure, or feed temperature."
+    },
+    {
+      "word": "early",
+      "meaning": "Acting at the point where the disturbance enters instead of at the outlet."
+    },
+    {
+      "word": "outer",
+      "meaning": "The slow main target loop, such as tank level or reactor temperature."
+    },
+    {
+      "word": "inner",
+      "meaning": "A fast local loop, such as valve flow or jacket temperature, nested inside the outer loop."
+    },
+    {
+      "word": "wait",
+      "meaning": "The delay while an upset passes through the plant before a feedback sensor notices."
+    }
+  ],
+  "relationships": [
+    "Feedforward cancels measurable upstream disturbances in proportion to the ratio of disturbance gain to process gain.",
+    "Cascade control isolates supply-side disturbances inside a fast inner loop whose time constant is much smaller than the outer loop."
+  ],
+  "mechanism": [
+    "Map where each major disturbance enters relative to the actuator and the main process lag.",
+    "If the disturbance is measurable and slower than or matched to the actuator path, add a dynamically matched feedforward term trimmed by feedback.",
+    "If the disturbance hits the manipulated stream, close a fast inner cascade loop (3x to 5x faster) and wire external reset feedback to the outer loop."
+  ],
+  "boundary": "Feedforward cannot invert dead time when the disturbance arrives faster than the actuator, and mismatched feedforward gain or timing can worsen transients.",
+  "precise_terms": [
+    {
+      "term": "Feedforward Compensation",
+      "plain_anchor": "acting early from a direct measurement of the incoming upset"
+    },
+    {
+      "term": "Cascade Control",
+      "plain_anchor": "nesting a fast inner loop to absorb actuator-side upsets before they reach the outer target"
+    },
+    {
+      "term": "Ratio Control",
+      "plain_anchor": "locking a manipulated stream in fixed proportion to a wild flow"
+    },
+    {
+      "term": "Timescale Separation",
+      "plain_anchor": "keeping the inner loop several times faster than the outer loop so they do not fight"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/feedforward-cascade-disturbance-structure.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Volume 3 and \u00c5str\u00f6m (2000) do not claim feedforward replaces feedback; unmeasured disturbances and model errors always require feedback trim.",
+    "source_sha256": "58c2592eef7601aee97008a330b1f6b816f9e92a26d0e89a9584fb02aef072fb"
+  },
+  "challenge": "Objection: Why not just crank up the single PID gain until it reacts immediately? Check: Raising feedback gain hits phase-margin and Bode waterbed limits, causing oscillation long before matching early disturbance rejection.",
+  "transfer": {
+    "scenario": "A data center chiller loop struggles to hold server inlet water at 20 C whenever chilled-water header pressure swings or a sudden AI training job doubles rack heat load.",
+    "question": "Predict which structure handles header pressure swings versus measured rack power spikes, and name the timing guard."
+  },
+  "rubric": {
+    "strong": "Pairs a fast inner flow cascade loop for header pressure swings with measured-power feedforward for rack heat spikes, and requires the inner flow loop to be much faster than the thermal loop plus feedback trim.",
+    "partial": "Suggests feedforward or cascade without matching each structure to where its specific disturbance enters.",
+    "misconception": "Assumes one aggressively tuned temperature PID can cancel both disturbances just as cleanly."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
