@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platform Visionary &amp; Findings Explorer — APMonitor Control Engineering</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121931;
+      --panel-2: #182242;
+      --border: #27345e;
+      --text: #e8ecf8;
+      --muted: #9aa7cc;
+      --accent: #60a5fa;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 0 16px; }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; }
+    .sub { color: var(--muted); margin: 0 0 14px; font-size: 0.96rem; }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: rgba(96,165,250,0.12); border: 1px solid var(--border);
+      color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 600;
+    }
+    main { padding: 24px 0 48px; }
+    h2 { font-size: 1.25rem; margin: 28px 0 12px; color: #f8fafc; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .layer-badge {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
+      padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; text-transform: uppercase;
+    }
+    .la { background: rgba(96,165,250,0.16); color: var(--accent); }
+    .lb { background: rgba(167,139,250,0.16); color: var(--purple); }
+    .lc { background: rgba(52,211,153,0.16); color: var(--green); }
+    .tag {
+      display: inline-block; font-size: 0.74rem; padding: 2px 8px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--muted); margin: 2px 4px 2px 0;
+    }
+    .tag.limit { color: var(--amber); border-color: rgba(251,191,36,0.35); }
+    .tag.lens { color: var(--accent); border-color: rgba(96,165,250,0.35); }
+    .tag.prod { color: var(--green); border-color: rgba(52,211,153,0.35); }
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px;
+      padding: 12px 14px; background: var(--panel-2); border-radius: 10px; border: 1px solid var(--border);
+    }
+    select, input {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 10px; font-size: 0.88rem;
+    }
+    .metric { font-size: 0.86rem; color: #cbd5e1; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .tab-btn.active { background: var(--accent); color: #0b1020; border-color: var(--accent); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Platform Visionary &amp; Findings Explorer</h1>
+      <p class="sub">
+        APMonitor <em>Interactive Control Engineering</em> (20 Volumes · 7,422 Pages · 16 Themes · 16 Verified Zero-GPU Labs · 10 Frontier Papers) → Unified 3-Layer Control OS &amp; 4 North Star Products
+      </p>
+      <div class="nav-pills">
+        <a class="pill" href="learn.html">Active Learning Workbench (16 Themes)</a>
+        <a class="pill" href="../vision/PLATFORM-NORTH-STAR.md">Platform North Star Doc</a>
+        <a class="pill" href="../analysis/findings/INDEX.md">Papers &amp; Findings Registry</a>
+        <a class="pill" href="../analysis/findings/by-taxonomy/theme-subtheme-matrix.md">Theme × Subtheme Matrix</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h2>1. Unified 3-Layer Control OS (Platform Architecture)</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span class="layer-badge la">Layer A · Observe &amp; Diagnose</span>
+        <div><strong><code>sample_support</code> + <code>information</code></strong></div>
+        <p class="muted">Physics-anchored MHE &amp; DAE digital twins (GEKKO), confidence-gated Virtual Metrology, LPM stiction/oscillation fingerprinting, RGA &amp; pole-delay feasibility screens.</p>
+      </div>
+      <div class="card">
+        <span class="layer-badge lb">Layer B · Plan &amp; Optimize</span>
+        <div><strong><code>incentive_or_proxy_gap</code> + <code>waiting_or_movement</code></strong></div>
+        <p class="muted">Rate-constrained Economic MPC, regularized DeePC, Double-EWMA Run-to-Run, slow-fast mid-ranging, Stanley speed normalization, and over-actuated control allocation.</p>
+      </div>
+      <div class="card">
+        <span class="layer-badge lc">Layer C · Shield &amp; Execute</span>
+        <div><strong><code>boundary_constraint</code> + <code>feedback_or_delay</code></strong></div>
+        <p class="muted">Runtime CBF-QP safety shields, min/max override selectors with external reset feedback, velocity-form anti-windup, 9x split-range gain scaling, and IOB asymmetric barriers.</p>
+      </div>
+    </div>
+
+    <h2>2. Four North Star Products</h2>
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag prod">Product 01</span>
+        <h3 style="margin:6px 0">Loop Doctor &amp; Auto-Structurer</h3>
+        <p class="muted">Fixes the 98% PID base layer: screens passive logs for closed-loop confounding, catches negative-RGA fighting &amp; recycle snowballs, deploys SIMC + anti-windup + FF/cascade + mid-ranging.</p>
+        <div class="metric"><strong>Verified Impact:</strong> -78.7% overshoot (lab02) · -95.0% IAE (lab03) · 11x lower upset IAE (lab11)</div>
+      </div>
+      <div class="card">
+        <span class="tag prod">Product 02</span>
+        <h3 style="margin:6px 0">Constraint-Edge Safety Shield</h3>
+        <p class="muted">Lets refineries, reactors, fusion coils, medical pumps, and vehicles run right on hard limits using TMT headroom balancing, CBF-QP filters, external reset overrides, and IOB barriers.</p>
+        <div class="metric"><strong>Verified Impact:</strong> 0.0s safety violation (lab04) · +35.0% cracker feed (lab10) · 0 min hypo (lab15)</div>
+      </div>
+      <div class="card">
+        <span class="tag prod">Product 03</span>
+        <h3 style="margin:6px 0">Hybrid Economic Twin (EMPC + DeePC + MHE)</h3>
+        <p class="muted">Replaces fixed proxy setpoints with rate-constrained Economic MPC, adaptive-delay MHE, SOC frequency-reserve co-optimization, and speed-normalized vehicle/drone allocation.</p>
+        <div class="metric"><strong>Verified Impact:</strong> -10.1% power bill (lab08) · 0 grid trips at 59.88 Hz (lab13) · 0.000m @ 25 m/s (lab16)</div>
+      </div>
+      <div class="card">
+        <span class="tag prod">Product 04</span>
+        <h3 style="margin:6px 0">Sparse-Metrology Drift Guardian</h3>
+        <p class="muted">Eliminates linear ramp lag, noise over-adjustment, and hidden reagent buildup between late wafer/bio lab checks via Double-EWMA, context threading, and confidence-gated VM.</p>
+        <div class="metric"><strong>Verified Impact:</strong> Zero ramp bias -0.001 vs +0.262 (lab12) · 3.9x calmer recipe moves (lab07)</div>
+      </div>
+    </div>
+
+    <h2>3. Interactive Explorer: Themes, Labs &amp; Frontier Papers</h2>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('themes', this)">16 Themes &amp; Labs</button>
+      <button class="tab-btn" onclick="showTab('papers', this)">10 Frontier Papers</button>
+    </div>
+
+    <div class="filters">
+      <select id="limitFilter" onchange="render()">
+        <option value="all">All 6 Fundamental Limits</option>
+        <option value="sample_support">sample_support</option>
+        <option value="information">information</option>
+        <option value="feedback_or_delay">feedback_or_delay</option>
+        <option value="boundary_constraint">boundary_constraint</option>
+        <option value="waiting_or_movement">waiting_or_movement</option>
+        <option value="incentive_or_proxy_gap">incentive_or_proxy_gap</option>
+      </select>
+      <select id="prodFilter" onchange="render()">
+        <option value="all">All 4 North Star Products</option>
+        <option value="01 Loop Doctor">01 Loop Doctor</option>
+        <option value="02 Constraint-Edge Shield">02 Constraint-Edge Shield</option>
+        <option value="03 Hybrid Economic Twin">03 Hybrid Economic Twin</option>
+        <option value="04 Drift Guardian">04 Drift Guardian</option>
+      </select>
+      <input id="searchBox" type="text" placeholder="Search theme, paper, volume, or method..." oninput="render()" style="flex:1; min-width:220px;" />
+    </div>
+
+    <div id="themesGrid" class="grid-2"></div>
+    <div id="papersGrid" class="grid-2 hidden"></div>
+  </main>
+
+  <script>
+    const THEMES = [
+      { id: 1, slug: "process-dynamics-system-identification", vols: "Vol 1, 10–13, 17", limit: "sample_support", prod: "01 Loop Doctor", recipe: "PRBS excitation + GEKKO DAE balances + half-rule", lab: "Passive gain -0.40 vs +2.00 true; planned steps recover +2.10 & 1.95x shift." },
+      { id: 2, slug: "practical-pid-anti-windup", vols: "Vol 2, 11–13, 19", limit: "boundary_constraint", prod: "01 Loop Doctor", recipe: "Velocity-form / back-calculation anti-windup + SIMC", lab: "Cuts post-saturation overshoot by 78.7% (22.24 -> 4.75)." },
+      { id: 3, slug: "feedforward-cascade-disturbance-structure", vols: "Vol 3, 10–13, 16", limit: "feedback_or_delay", prod: "01 Loop Doctor", recipe: "Disturbance-entry mapping + FF + fast inner cascade", lab: "Cuts tank level IAE by 95.0% (10.761 -> 0.534)." },
+      { id: 4, slug: "override-constraint-safety-control", vols: "Vol 4, 11, 18, 20", limit: "boundary_constraint", prod: "02 Constraint-Edge Shield", recipe: "Min/max override + external reset + CBF-QP shield", lab: "Handoff 12.5s -> 0.3s; safety violation 17.3s -> 0.0s." },
+      { id: 5, slug: "dead-time-slow-sensors-state-estimation", vols: "Vol 5, 14–16, 19", limit: "feedback_or_delay", prod: "03 Hybrid Economic Twin", recipe: "Adaptive-delay Smith Predictor + MHE soft sensors", lab: "Exact Smith cuts IAE 21.85 -> 11.71; +35% delay error spikes to 32.15." },
+      { id: 6, slug: "multivariable-coupling-plantwide-control", vols: "Vol 6, 10–13, 17", limit: "waiting_or_movement", prod: "01 Loop Doctor", recipe: "RGA pairing + Skogestad TPM/inventory + MPC", lab: "Negative RGA (-0.33) diverges (20.99 err); positive (+1.33) -> 0.001." },
+      { id: 7, slug: "nonlinear-stability-batch-run-to-run", vols: "Vol 7–8, 12, 14", limit: "information", prod: "04 Drift Guardian", recipe: "Accumulation-bounded dosing + EWMA R2R", lab: "Tuned EWMA (lam=0.3) cuts RMSE to 0.545 with 3.9x calmer moves." },
+      { id: 8, slug: "mpc-economic-optimization-frontier", vols: "Vol 9, 11, 17–20", limit: "incentive_or_proxy_gap", prod: "03 Hybrid Economic Twin", recipe: "Rate-constrained EMPC + GEKKO NMPC + DeePC", lab: "Pre-cooling cuts daily electricity bill by 10.1% ($7.75 -> $6.97)." },
+      { id: 9, slug: "exothermic-runaway-nonlinear-stabilization", vols: "Vol 7, 12–13", limit: "feedback_or_delay", prod: "02 Constraint-Edge Shield", recipe: "Pole-delay feasibility screen + inner jacket cascade", lab: "Kc=0.35 (<0.5) runs away; Kc=1.5 stabilizes; 1.4s delay hits wall." },
+      { id: 10, slug: "oil-gas-refining-petrochemical-control", vols: "Vol 10–13", limit: "boundary_constraint", prod: "02 Constraint-Edge Shield", recipe: "Active-constraint TMT-headroom balancing + backoff", lab: "TMT spread 52.8 -> 14.5 C; safe feed throughput +35.0%." },
+      { id: 11, slug: "mining-metals-sparse-assay-control", vols: "Vol 15–16", limit: "sample_support", prod: "01 Loop Doctor", recipe: "Slow-fast mid-ranging + speed-adapted belt delays", lab: "Slow coke mid-ranging cuts coal saturation 36.5h -> 5.75h & IAE 11x." },
+      { id: 12, slug: "semiconductor-virtual-metrology-r2r", vols: "Vol 14", limit: "information", prod: "04 Drift Guardian", recipe: "Double-EWMA (PCC) + confidence-gated VM", lab: "Double-EWMA removes +0.262 linear drift bias (-0.001) & cuts RMSE." },
+      { id: 13, slug: "grid-energy-storage-dispatch-control", vols: "Vol 17", limit: "incentive_or_proxy_gap", prod: "03 Hybrid Economic Twin", recipe: "SOC-reserve co-optimized EMPC + primary droop", lab: "25% SOC reserve prevents under-freq trip (59.88 Hz, 0 shortfall)." },
+      { id: 14, slug: "nuclear-fusion-protection-plasma-control", vols: "Vol 18", limit: "boundary_constraint", prod: "02 Constraint-Edge Shield", recipe: "Gain-scheduled 9x split-range + hard interlocks", lab: "Cuts heater-spray reversals 3x (9 -> 3) on 9x asymmetric pressurizer." },
+      { id: 15, slug: "biological-human-sparse-safety-control", vols: "Vol 19", limit: "sample_support", prod: "02 Constraint-Edge Shield", recipe: "IOB-aware asymmetric cost + patient adaptation", lab: "Zero hypoglycemia (min 96.4 mg/dL) vs 40 min hypo in naive loop." },
+      { id: 16, slug: "motion-robotics-contact-allocation", vols: "Vol 20", limit: "waiting_or_movement", prod: "03 Hybrid Economic Twin", recipe: "Stanley speed-normalized law + control allocation", lab: "Fixed gain diverges at 25 m/s; Stanley converges to 0.0000 m." }
+    ];
+
+    const PAPERS = [
+      { cite: "Åström (2000)", title: "Limitations on Control System Performance", lens: "Academia", limit: "feedback_or_delay", prod: "01 Loop Doctor", note: "Bode waterbed effect, delay bounds, and unstable-pole minimum bandwidth floor (p*theta wall)." },
+      { cite: "Skogestad (2003)", title: "Simple Analytic Rules for Model Reduction & PID Tuning (SIMC)", lens: "Academia", limit: "sample_support", prod: "01 Loop Doctor", note: "Half-rule FOPDT reduction and single-knob tau_c analytic PI/PID tuning." },
+      { cite: "Skogestad (2004)", title: "Control Structure Design for Complete Chemical Plants", lens: "Academia", limit: "waiting_or_movement", prod: "01 Loop Doctor", note: "Top-down active constraints & TPM + bottom-up inventory/recycle pairing." },
+      { cite: "Qin & Badgwell (2003)", title: "A Survey of Industrial Model Predictive Control Technology", lens: "Industry", limit: "incentive_or_proxy_gap", prod: "03 Hybrid Economic Twin", note: "Receding-horizon QP dominance in refining/chemicals and model-mismatch decay." },
+      { cite: "Ellis, Durand & Christofides (2014/2016)", title: "Economic MPC & Input Rate-of-Change Constraints", lens: "Academia", limit: "incentive_or_proxy_gap", prod: "03 Hybrid Economic Twin", note: "Direct economic stage cost beats steady tracking when paired with rate-of-change wear bounds." },
+      { cite: "Beal, Hill, Martin & Hedengren (2018)", title: "GEKKO Optimization Suite", lens: "Industrial Lab", limit: "sample_support", prod: "03 Hybrid Economic Twin", note: "Python DAE modeling, NMPC, MHE, RTO, and model reduction kernel." },
+      { cite: "Coulson, Lygeros & Dörfler (2019)", title: "Data-Enabled Predictive Control (DeePC)", lens: "Academia", limit: "sample_support", prod: "03 Hybrid Economic Twin", note: "Non-parametric Hankel-matrix predictive control requiring persistence of excitation & regularization." },
+      { cite: "Ames et al. (2019)", title: "Control Barrier Functions: Theory and Applications", lens: "Academia", limit: "boundary_constraint", prod: "02 Constraint-Edge Shield", note: "Forward set invariance via minimal-intervention CBF-QP runtime safety shields." },
+      { cite: "Degrave et al. (2022)", title: "Magnetic Control of Tokamak Plasmas Through Deep RL", lens: "Industrial Lab", limit: "boundary_constraint", prod: "02 Constraint-Edge Shield", note: "Sim-to-real Deep RL on TCV tokamak coils deployed inside hard physical safety envelopes." },
+      { cite: "Desborough & Miller (2002); Starr/Bauer (2016); Moyne/Del Castillo", title: "Industrial LPM (>600k Loops) & Semiconductor R2R", lens: "Industry", limit: "information", prod: "04 Drift Guardian", note: "98% PID share, valve stiction/manual drift triage, and Double-EWMA + Virtual Metrology." }
+    ];
+
+    let activeTab = "themes";
+    function showTab(tab, btn) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("themesGrid").classList.toggle("hidden", tab !== "themes");
+      document.getElementById("papersGrid").classList.toggle("hidden", tab !== "papers");
+      render();
+    }
+
+    function render() {
+      const lim = document.getElementById("limitFilter").value;
+      const prod = document.getElementById("prodFilter").value;
+      const q = document.getElementById("searchBox").value.toLowerCase();
+
+      const tGrid = document.getElementById("themesGrid");
+      tGrid.innerHTML = THEMES.filter(t =>
+        (lim === "all" || t.limit === lim) &&
+        (prod === "all" || t.prod === prod) &&
+        (!q || (t.slug + t.vols + t.recipe + t.lab + t.prod).toLowerCase().includes(q))
+      ).map(t => `
+        <div class="card">
+          <span class="tag limit">${t.limit}</span>
+          <span class="tag prod">${t.prod}</span>
+          <span class="tag">${t.vols}</span>
+          <h3 style="margin:8px 0 4px; font-size:1.02rem">#${t.id} · ${t.slug}</h3>
+          <div class="muted"><strong>SOTA Recipe:</strong> ${t.recipe}</div>
+          <div class="metric"><strong>Zero-GPU Lab:</strong> ${t.lab}</div>
+        </div>
+      `).join("");
+
+      const pGrid = document.getElementById("papersGrid");
+      pGrid.innerHTML = PAPERS.filter(p =>
+        (lim === "all" || p.limit === lim) &&
+        (prod === "all" || p.prod === prod) &&
+        (!q || (p.cite + p.title + p.lens + p.note + p.prod).toLowerCase().includes(q))
+      ).map(p => `
+        <div class="card">
+          <span class="tag lens">${p.lens}</span>
+          <span class="tag limit">${p.limit}</span>
+          <span class="tag prod">${p.prod}</span>
+          <h3 style="margin:8px 0 4px; font-size:1.02rem">${p.cite} — ${p.title}</h3>
+          <div class="muted">${p.note}</div>
+        </div>
+      `).join("");
+    }
+    render();
+  </script>
+</body>
+</html>

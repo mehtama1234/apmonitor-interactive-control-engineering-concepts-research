@@ -12,11 +12,13 @@ Full-depth **Signal-Desk OS** synthesis of John D. Hedengren's 20-volume series 
 - [`raw-material/auto-ingested/`](raw-material/auto-ingested/index.json) — 22 SHA-256 pinned syllabus & series index files (`series-topics-index.md` + `v01`–`v20`).
 - [`raw-material/frontier-sources/`](raw-material/frontier-sources/index.json) — 10 SHA-256 pinned primary papers & industry surveys (Åström 2000, Skogestad 2003 & 2004, Qin & Badgwell 2003, Ellis/Durand/Christofides 2014–2016, Beal/Hedengren 2018 GEKKO, Coulson et al. 2019 DeePC, Ames et al. 2019 CBFs, Degrave et al. 2022 Tokamak RL, Desborough/Miller & ABB/Bauer LPM + Moyne/Del Castillo R2R).
 - [`analysis/survey/themes-and-3-lens-survey.md`](analysis/survey/themes-and-3-lens-survey.md) — Unified 3-lens survey & gap diagnosis.
+- [`analysis/findings/`](analysis/findings/INDEX.md) — Structured per-paper finding cards (`by-paper/`), Theme × Subtheme × Literature matrix, and 6-Fundamental-Limits map (`by-taxonomy/`).
+- [`vision/`](vision/PLATFORM-NORTH-STAR.md) — **Platform Visionary:** Unified 3-Layer Control OS architecture, Product Opportunity Matrix, and 4 North Star Product Blueprints (`vision/north-star-products/`).
 - [`research/deep-surveys/`](research/deep-surveys/) — 16 evidence-pinned deep surveys (Waves 1–4 covering all 20 volumes).
 - [`mml/`](mml/) — 16 validated 5-Rung Why-Ladder + 3-Layer MML packets (`.json` + `.md`).
 - [`labs/`](labs/) — 16 deterministic pure-Python Zero-GPU verification labs (`python3 labs/run_all_labs.py` → [`data/exports/lab-verification-results.json`](data/exports/lab-verification-results.json)).
 - [`data/exports/notebooklm/`](data/exports/notebooklm/INDEX.md) — **48 NotebookLM podcast kit files** (16 source docs, 16 clean 3-min writeups, 16 host prompts) synced as native Google Docs to [Google Drive (`Signal-Desk-NotebookLM/apmonitor-interactive-control-engineering-concepts-research`)](https://drive.google.com/drive/folders/1eR4s7ffwXGOBvWKzU7ykJxFprQNP90of).
-- [`site/learn.html`](site/learn.html) — Standalone Active Learning Workbench (all 16 themes + 16 embedded lab results).
+- [`site/learn.html`](site/learn.html) & [`site/vision.html`](site/vision.html) — Standalone Active Learning Workbench and Interactive Platform Visionary & Findings Explorer.
 - [`.github/workflows/signal-desk.yml`](.github/workflows/signal-desk.yml) — Thin reusable Signal-Desk CI + weekly Monday ingestion workflow.
 
 ---
