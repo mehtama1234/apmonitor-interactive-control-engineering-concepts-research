@@ -5,7 +5,7 @@ dev:
 
 test:
 	cd backend && $(PYTHON) -m pytest -v
-	cd frontend && npx tsc --noEmit
+	cd frontend && npm run test:historian && npx tsc --noEmit
 	cd .. && $(PYTHON) labs/run_all_labs.py
 
 build:

@@ -1,0 +1,544 @@
+"use client";
+import { useEffect, useState } from "react";
+import {
+  assess,
+  autoMap,
+  explain,
+  fields,
+  labels,
+  parseCsv,
+  required,
+  summarize,
+} from "../lib/historian";
+import type { Csv, Mapping, WindowSummary } from "../lib/historian";
+
+type Evidence = {
+  name: string;
+  sha256: string;
+  mapping: Mapping;
+  unit: string;
+  loadUnit: string;
+  window: WindowSummary;
+};
+type Action = {
+  owner: string;
+  finding: string;
+  taken: string;
+  time: number;
+  target: number;
+};
+type Review = {
+  id: string;
+  baseline: Evidence;
+  advice: ReturnType<typeof explain>;
+  action?: Action;
+  checks: {
+    evidence: Evidence;
+    outcome: ReturnType<typeof assess>;
+    observation: string;
+  }[];
+};
+const key = "loop-doctor.cases.v1";
+const utc = (t: number) => new Date(t).toISOString();
+const display = (n: number | null) =>
+  n === null ? "Unavailable" : n.toFixed(3);
+
+function ImportWindow({
+  follow,
+  initial,
+  onImport,
+}: {
+  follow: boolean;
+  initial?: Evidence;
+  onImport: (e: Evidence, observation: string) => void;
+}) {
+  const [file, setFile] = useState<{
+      name: string;
+      sha256: string;
+      csv: Csv;
+    } | null>(null),
+    [map, setMap] = useState<Mapping>({});
+  const [unit, setUnit] = useState(initial?.unit || ""),
+    [loadUnit, setLoadUnit] = useState(initial?.loadUnit || ""),
+    [observation, setObservation] = useState(""),
+    [error, setError] = useState(""),
+    [busy, setBusy] = useState(false);
+  async function load(bytes: ArrayBuffer, name: string) {
+    setError("");
+    setFile(null);
+    const csv = parseCsv(
+      new TextDecoder("utf-8", { fatal: true }).decode(bytes),
+    );
+    const hash = await crypto.subtle.digest("SHA-256", bytes);
+    const mapping = autoMap(csv.headers);
+    for (const f of fields) {
+      const saved = initial?.mapping[f];
+      if (saved && csv.headers.includes(saved)) mapping[f] = saved;
+    }
+    setFile({
+      name,
+      csv,
+      sha256: Array.from(new Uint8Array(hash), (b) =>
+        b.toString(16).padStart(2, "0"),
+      ).join(""),
+    });
+    setMap(mapping);
+  }
+  async function select(file?: File, example = false) {
+    if (!file && !example) return;
+    setBusy(true);
+    setFile(null);
+    setError("");
+    try {
+      if (file && file.size > 4_000_000)
+        throw Error("Use an export under 4 MB.");
+      const name = follow ? "follow-up.csv" : "baseline.csv";
+      if (example) {
+        const r = await fetch("./examples/loop-doctor/" + name);
+        if (!r.ok) throw Error("Example unavailable.");
+        await load(await r.arrayBuffer(), "Example " + name);
+        setUnit("kPa");
+        setLoadUnit("t/h");
+      } else if (file) await load(await file.arrayBuffer(), file.name);
+    } catch (e) {
+      setError(String(e instanceof Error ? e.message : e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="historian-import">
+      <h3>{follow ? "Follow-up export" : "Baseline export"}</h3>
+      <p>
+        One loop per UTF-8 CSV. Use timezone-qualified timestamps, AUTO for
+        automatic operation and GOOD, OK or 1 for good quality. Map actuator
+        signals in percent of span.
+      </p>
+      <label>
+        {follow ? "Upload follow-up CSV" : "Upload baseline CSV"}{" "}
+        <input
+          type="file"
+          accept=".csv,text/csv"
+          disabled={busy}
+          onChange={(e) => {
+            void select(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
+      </label>
+      <button disabled={busy} onClick={() => void select(undefined, true)}>
+        Load example {follow ? "follow-up" : "baseline"}
+      </button>
+      {file && (
+        <>
+          <p>
+            {file.name} · {file.csv.rows.length} samples
+          </p>
+          <div className="signal-map">
+            {fields.map((f) => (
+              <label key={f}>
+                {labels[f]}
+                {required.includes(f) ? " *" : ""}
+                <select
+                  value={map[f] || ""}
+                  onChange={(e) => setMap({ ...map, [f]: e.target.value })}
+                >
+                  <option value="">Unmapped</option>
+                  {file.csv.headers.map((h) => (
+                    <option key={h}>{h}</option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </div>
+          <label>
+            Process value and setpoint unit{" "}
+            <input
+              placeholder="e.g. kPa"
+              value={unit}
+              onChange={(e) => setUnit(e.target.value)}
+            />
+          </label>
+          {map.load && (
+            <label>
+              Production-rate unit
+              <input
+                value={loadUnit}
+                onChange={(e) => setLoadUnit(e.target.value)}
+                placeholder="e.g. t/h"
+              />
+            </label>
+          )}
+          {follow && (
+            <label>
+              Follow-up observation or concurrent changes
+              <textarea
+                value={observation}
+                onChange={(e) => setObservation(e.target.value)}
+                placeholder="What did operations observe? Record any other work during this interval."
+              />
+            </label>
+          )}
+          <p>Use the same engineering units for process value and setpoint.</p>
+          <button
+            onClick={() => {
+              try {
+                if (!unit.trim()) throw Error("Enter the engineering unit.");
+                if (map.load && !loadUnit.trim())
+                  throw Error("Enter the production-rate unit.");
+                const window = summarize(file.csv, map);
+                onImport(
+                  {
+                    name: file.name,
+                    sha256: file.sha256,
+                    mapping: map,
+                    unit: unit.trim(),
+                    loadUnit: map.load ? loadUnit.trim() : "",
+                    window,
+                  },
+                  observation.trim(),
+                );
+                setObservation("");
+                setFile(null);
+                setError("");
+              } catch (e) {
+                setError((e as Error).message);
+              }
+            }}
+          >
+            {follow ? "Evaluate outcome" : "Open case"}
+          </button>
+        </>
+      )}
+      {error && <p role="alert">{error}</p>}
+    </div>
+  );
+}
+function WindowFacts({ e }: { e: Evidence }) {
+  const w = e.window;
+  return (
+    <details>
+      <summary>
+        {e.name} · {w.count} samples · {Math.round(w.coverage * 100)}% usable
+        AUTO time
+      </summary>
+      <p>
+        {utc(w.start)} through {utc(w.end)}. Median interval {w.cadence} s.{" "}
+        {w.badCount} samples flagged bad. Quality flag{" "}
+        {w.qualityMapped ? "mapped" : "unavailable"}. Grade{" "}
+        {w.grade || "unknown or mixed"}.
+      </p>
+      <p>
+        Time-weighted mean absolute tracking error · {display(w.mae)} {e.unit}
+      </p>
+      <p className="digest">SHA-256 · {e.sha256}</p>
+    </details>
+  );
+}
+function RecordAction({
+  item,
+  onSave,
+}: {
+  item: Review;
+  onSave: (a: Action) => void;
+}) {
+  const [owner, setOwner] = useState(""),
+    [finding, setFinding] = useState(""),
+    [taken, setAction] = useState(""),
+    [when, setTime] = useState(""),
+    [target, setTarget] = useState("20"),
+    [err, setError] = useState("");
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        const t = Date.parse(when);
+        if (
+          !/(Z|[+-]\d\d:\d\d)$/i.test(when) ||
+          !Number.isFinite(t) ||
+          t <= item.baseline.window.end
+        ) {
+          setError("Use a timestamp with timezone after the baseline ends.");
+          return;
+        }
+        if (!owner.trim() || !finding.trim() || !taken.trim()) {
+          setError("Describe the review, owner and actual disposition.");
+          return;
+        }
+        onSave({
+          owner: owner.trim(),
+          finding: finding.trim(),
+          taken: taken.trim(),
+          time: t,
+          target: Number(target),
+        });
+      }}
+    >
+      <h3>Record the engineering decision</h3>
+      <p>
+        Record what the team actually did, including a decision to monitor.
+        Agree on the error-reduction target before importing follow-up data.
+      </p>
+      <label>
+        Action owner
+        <input
+          required
+          value={owner}
+          onChange={(e) => setOwner(e.target.value)}
+        />
+      </label>
+      <label>
+        Finding or operator correction
+        <textarea
+          required
+          value={finding}
+          onChange={(e) => setFinding(e.target.value)}
+        />
+      </label>
+      <label>
+        Action actually taken
+        <textarea
+          required
+          value={taken}
+          onChange={(e) => setAction(e.target.value)}
+        />
+      </label>
+      <label>
+        Action timestamp (ISO with timezone)
+        <input
+          required
+          placeholder="2026-01-01T12:00:00Z"
+          value={when}
+          onChange={(e) => setTime(e.target.value)}
+        />
+      </label>
+      <label>
+        Target reduction in mean absolute tracking error (%)
+        <input
+          type="number"
+          required
+          min=".01"
+          max="100"
+          step="any"
+          value={target}
+          onChange={(e) => setTarget(e.target.value)}
+        />
+      </label>
+      <button>Record action</button>
+      {err && <p role="alert">{err}</p>}
+    </form>
+  );
+}
+export function HistorianReview() {
+  const [cases, setCases] = useState<Review[]>([]),
+    [id, setId] = useState(""),
+    [warning, setWarning] = useState(""),
+    [ready, setReady] = useState(false);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || "[]");
+      if (
+        !Array.isArray(saved) ||
+        saved.some(
+          (v) =>
+            !v?.id ||
+            !v?.baseline?.window ||
+            !v?.advice ||
+            !Array.isArray(v.checks),
+        )
+      )
+        throw Error();
+      setCases(saved);
+      setId(saved.at(-1)?.id || "");
+    } catch {
+      setWarning(
+        "Saved cases could not be read. Export a copy of any new case for your records.",
+      );
+    }
+    setReady(true);
+  }, []);
+  const item = cases.find((c) => c.id === id);
+  async function save(next: Review) {
+    const merge = (list: Review[]) => [
+      ...list.filter((c) => c.id !== next.id),
+      next,
+    ];
+    const persist = () => {
+      const latest: Review[] = JSON.parse(localStorage.getItem(key) || "[]");
+      const previous = cases.find((c) => c.id === next.id);
+      if (
+        JSON.stringify(latest.find((c) => c.id === next.id)) !==
+        JSON.stringify(previous)
+      ) {
+        setCases(latest);
+        setWarning(
+          "Another tab updated this case. Review its latest entries before recording another decision.",
+        );
+        return;
+      }
+      const all = merge(latest);
+      localStorage.setItem(key, JSON.stringify(all));
+      setCases(all);
+      setId(next.id);
+      setWarning("");
+    };
+    try {
+      if (navigator.locks) await navigator.locks.request(key, persist);
+      else persist();
+    } catch {
+      setCases(merge(cases));
+      setId(next.id);
+      setWarning(
+        "Browser storage is unavailable. Download this case before leaving.",
+      );
+    }
+  }
+  function download(c: Review) {
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify({ version: 1, ...c }, null, 2)], {
+        type: "application/json",
+      }),
+    );
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "loop-review-" + c.id + ".json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  return (
+    <section className="panel historian">
+      <small>READ-ONLY · HISTORIAN EXPORT</small>
+      <h2>Loop review</h2>
+      <p>
+        Source rows stay in this browser. The case stores evidence summaries,
+        file fingerprints, the team’s decision and follow-up observations on
+        this device.
+      </p>
+      {warning && <p role="alert">{warning}</p>}
+      {ready && (
+        <>
+          <label>
+            Case
+            <select value={id} onChange={(e) => setId(e.target.value)}>
+              <option value="">New case</option>
+              {cases.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.baseline.window.loop} · {c.baseline.name} ·{" "}
+                  {utc(c.baseline.window.start)}
+                </option>
+              ))}
+            </select>
+          </label>
+          {item ? (
+            <div key={item.id}>
+              <WindowFacts e={item.baseline} />
+              <h3>Competing explanations</h3>
+              {item.advice.hypotheses.map((h) => (
+                <div className="hypothesis" key={h.name}>
+                  <strong>{h.name}</strong>
+                  <p>{h.evidence}</p>
+                  <p>{h.test}</p>
+                </div>
+              ))}
+              <h3>Suggested next action</h3>
+              <p>{item.advice.action}</p>
+              {item.action ? (
+                <>
+                  <h3>Recorded action</h3>
+                  <p>
+                    {item.action.owner} · {utc(item.action.time)}
+                  </p>
+                  <p>{item.action.finding}</p>
+                  <p>{item.action.taken}</p>
+                  <p>Success target · {item.action.target}% reduction</p>
+                  <h3>
+                    Outcome ·{" "}
+                    {item.checks.at(-1)?.outcome.status || "Awaiting follow-up"}
+                  </h3>
+                  {item.checks.map((c, i) => (
+                    <div className="hypothesis" key={i}>
+                      <strong>{c.outcome.status}</strong>
+                      <p>{c.outcome.reason}</p>
+                      <p>
+                        {display(item.baseline.window.mae)} →{" "}
+                        {display(c.evidence.window.mae)}{" "}
+                        {item.baseline.unit === c.evidence.unit
+                          ? c.evidence.unit
+                          : "(different units)"}
+                        {c.outcome.change !== null
+                          ? " · " + c.outcome.change.toFixed(1) + "% reduction"
+                          : ""}
+                      </p>
+                      {c.observation && (
+                        <p>Shift observation · {c.observation}</p>
+                      )}
+                      <WindowFacts e={c.evidence} />
+                    </div>
+                  ))}
+                  <ImportWindow
+                    follow
+                    initial={item.baseline}
+                    onImport={(e, observation) => {
+                      if (
+                        item.checks.some(
+                          (c) =>
+                            c.evidence.sha256 === e.sha256 &&
+                            JSON.stringify(c.evidence.mapping) ===
+                              JSON.stringify(e.mapping) &&
+                            c.evidence.unit === e.unit &&
+                            c.evidence.loadUnit === e.loadUnit,
+                        )
+                      )
+                        throw Error("This follow-up is already recorded.");
+                      const outcome =
+                        item.baseline.unit !== e.unit ||
+                        item.baseline.loadUnit !== e.loadUnit
+                          ? {
+                              status: "Inconclusive" as const,
+                              reason: "Engineering units differ.",
+                              change: null,
+                            }
+                          : assess(
+                              item.baseline.window,
+                              e.window,
+                              item.action!.time,
+                              item.action!.target,
+                            );
+                      save({
+                        ...item,
+                        checks: [
+                          ...item.checks,
+                          { evidence: e, outcome, observation },
+                        ],
+                      });
+                    }}
+                  />
+                </>
+              ) : (
+                <RecordAction
+                  item={item}
+                  onSave={(action) => save({ ...item, action })}
+                />
+              )}
+              <button onClick={() => download(item)}>
+                Download case record
+              </button>
+            </div>
+          ) : (
+            <ImportWindow
+              follow={false}
+              onImport={(baseline) =>
+                save({
+                  id: crypto.randomUUID(),
+                  baseline,
+                  advice: explain(baseline.window),
+                  checks: [],
+                })
+              }
+            />
+          )}
+        </>
+      )}
+    </section>
+  );
+}

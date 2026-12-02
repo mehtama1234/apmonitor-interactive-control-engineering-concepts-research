@@ -4,6 +4,7 @@ import { Catalog, Run, Tick, origin, request, snapshot } from "../lib/api";
 import { groups, limits, ShellNav, titles } from "../components/ShellNav";
 import { Channels } from "../components/Channels";
 import { Chart } from "../components/Chart";
+import { HistorianReview } from "../components/HistorianReview";
 import { LoopDoctorView } from "../components/LoopDoctorView";
 import { SafetyShieldView } from "../components/SafetyShieldView";
 import { EconomicTwinView } from "../components/EconomicTwinView";
@@ -198,6 +199,7 @@ export default function Studio() {
             </section>
           </>
         )}
+        {view === 1 && <HistorianReview />}
         {view === 1 && run && <LoopDoctorView run={run} />}
         {view === 2 && run && <SafetyShieldView frames={frames} run={run} />}
         {view === 3 && <EconomicTwinView frame={frame} inject={inject} />}

@@ -304,3 +304,13 @@ dd {
     margin: 16px 0;
   }
 }
+
+.historian label { display: grid; gap: 4px; margin: 10px 0; }
+.historian select, .historian input, .historian textarea { background: #172831; color: #dfebec; border: 1px solid #34515c; border-radius: 4px; padding: 7px; max-width: 100%; }
+.historian textarea { min-height: 60px; }
+.historian h3 { margin-top: 24px; }
+.historian button { margin: 8px 8px 8px 0; }
+.signal-map { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0 12px; }
+.hypothesis { padding: 10px 0; border-bottom: 1px solid #28414a; }
+.hypothesis p { margin: 5px 0; }
+.historian .digest { overflow-wrap:anywhere; }

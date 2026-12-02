@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build"
+    "build": "next build",
+    "test:historian": "node --experimental-strip-types --test tests/historian.test.mjs"
   },
   "dependencies": {
     "next": "^15.5.0",
