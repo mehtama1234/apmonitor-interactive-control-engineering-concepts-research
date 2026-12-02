@@ -1,0 +1,85 @@
+{
+  "count": 10,
+  "items": [
+    {
+      "file": "raw-material/frontier-sources/astrom-2000-control-performance-limitations.md",
+      "lens": "Academia",
+      "url": "https://portal.research.lu.se/en/publications/limitations-on-control-system-performance-2/",
+      "citation": "\u00c5str\u00f6m, K. J. (2000). Limitations on Control System Performance. European Journal of Control, 6(1), 2\u201320.",
+      "sha256": "3a706b34fe3084028c3b0a37b210bacf0eb7eeacf2ab9afc37bdcc355806ecf8",
+      "chars": 1171
+    },
+    {
+      "file": "raw-material/frontier-sources/skogestad-2003-simc-pid-tuning.md",
+      "lens": "Academia",
+      "url": "https://skoge.folk.ntnu.no/publications/2003/tuningPID/mic-version/mic.pdf",
+      "citation": "Skogestad, S. (2003). Simple Analytic Rules for Model Reduction and PID Controller Tuning. Journal of Process Control, 13(4), 291\u2013309.",
+      "sha256": "ce41204d34a4f490b0d4e32b7ee49ac989f70c9650345b088638dc23961c4965",
+      "chars": 1186
+    },
+    {
+      "file": "raw-material/frontier-sources/skogestad-2004-plantwide-control-structure.md",
+      "lens": "Academia",
+      "url": "https://skoge.folk.ntnu.no/publications/2004/control_structure_design_cce/cce04_skogestad.pdf",
+      "citation": "Skogestad, S. (2004). Control Structure Design for Complete Chemical Plants. Computers & Chemical Engineering, 28(1\u20132), 219\u2013234.",
+      "sha256": "e39dd9e59fa30b1697a07dc1cf877a97760e6a47a9b7dc13ff449d570ebe3d24",
+      "chars": 1145
+    },
+    {
+      "file": "raw-material/frontier-sources/qin-badgwell-2003-industrial-mpc-survey.md",
+      "lens": "Industry",
+      "url": "https://cepac.cheme.cmu.edu/pasilectures/darciodolak/Review_article_2.pdf",
+      "citation": "Qin, S. J., & Badgwell, T. A. (2003). A Survey of Industrial Model Predictive Control Technology. Control Engineering Practice, 11(7), 733\u2013764.",
+      "sha256": "e5eb272290e6367c3d5158bf94e975029bd26b9d3e1a19091275eba32492583b",
+      "chars": 1233
+    },
+    {
+      "file": "raw-material/frontier-sources/ellis-durand-christofides-2014-2016-economic-mpc.md",
+      "lens": "Academia",
+      "url": "http://pdclab.seas.ucla.edu/Publications/HDurand/Durand_eMPC_rate.pdf",
+      "citation": "Ellis, M., Durand, H., & Christofides, P. D. (2014, 2016). A Tutorial Review of Economic Model Predictive Control Methods / Input Rate-of-Change Constraints in EMPC.",
+      "sha256": "e7a60579c1e9cbffa60c5346ec7ed76fb07c45a1a7c721ee61eb656ba5e41ec4",
+      "chars": 1273
+    },
+    {
+      "file": "raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md",
+      "lens": "Industrial Lab",
+      "url": "https://www.mdpi.com/2227-9717/6/8/106",
+      "citation": "Beal, L. D. R., Hill, D., Martin, R. A., & Hedengren, J. D. (2018). GEKKO Optimization Suite. Processes, 6(8), 106.",
+      "sha256": "2727ced0c27ed9941b143a2f3e75fedd23387e543afeba5cf163abeb816d0e08",
+      "chars": 1069
+    },
+    {
+      "file": "raw-material/frontier-sources/coulson-lygeros-dorfler-2019-deepc.md",
+      "lens": "Academia",
+      "url": "https://arxiv.org/abs/1811.05890",
+      "citation": "Coulson, J., Lygeros, J., & D\u00f6rfler, F. (2019). Data-Enabled Predictive Control: In the Shallows of the DeePC. European Control Conference (ECC), 307\u2013312.",
+      "sha256": "0cf66b61a30ed385c751edaf39247bbef9cf18ce5616b7da93ac0c4268642923",
+      "chars": 1106
+    },
+    {
+      "file": "raw-material/frontier-sources/ames-2019-control-barrier-functions.md",
+      "lens": "Academia",
+      "url": "https://arxiv.org/abs/1903.11199",
+      "citation": "Ames, A. D., Coogan, S., Egerstedt, M., Notomista, G., Sreenath, K., & Tabuada, P. (2019). Control Barrier Functions: Theory and Applications. European Control Conference (ECC).",
+      "sha256": "5a20ca273aca8d9dd17193d51a0ff7036a06412588701220601d55a58aefa143",
+      "chars": 1070
+    },
+    {
+      "file": "raw-material/frontier-sources/degrave-2022-tokamak-plasma-rl.md",
+      "lens": "Industrial Lab",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35173339/",
+      "citation": "Degrave, J., Felici, F., Buchli, J., et al. (2022). Magnetic Control of Tokamak Plasmas Through Deep Reinforcement Learning. Nature, 602(7897), 414\u2013419.",
+      "sha256": "044ae304d2fb8fd847c10a60e667b7f2128772bdf11a6d379ba6eb49f5377bf7",
+      "chars": 1279
+    },
+    {
+      "file": "raw-material/frontier-sources/desborough-miller-starr-bauer-industrial-loop-health.md",
+      "lens": "Industry",
+      "url": "https://www.researchgate.net/publication/304284931_Control_loop_performance_monitoring_-_ABB's_experience_over_two_decades",
+      "citation": "Desborough & Miller (2002, Honeywell); Starr, Petersen & Bauer (2016, ABB); Moyne, Del Castillo & Hurwitz (2000/2018, Semiconductor R2R).",
+      "sha256": "f3919ebc85ec4c81fe27fbd1bb31d94e1da0a054cf24b173bf4f0eed322df18a",
+      "chars": 1866
+    }
+  ]
+}
