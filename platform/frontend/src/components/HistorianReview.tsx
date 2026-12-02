@@ -274,7 +274,7 @@ function ImportWindow({
           {map.request && <label>
             <input type="checkbox" checked={requestInPercent}
               onChange={e => setRequestInPercent(e.target.checked)} />
-            Controller output is in percent of span (0–100)
+            Controller output is in percent of span (0â€“100)
           </label>}
           <label>
             Process value and setpoint unit{" "}
