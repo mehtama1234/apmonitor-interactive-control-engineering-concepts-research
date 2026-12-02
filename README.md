@@ -48,3 +48,20 @@ Full-depth **Signal-Desk OS** synthesis of John D. Hedengren's 20-volume series 
 | 14 | [`nuclear-fusion-protection-plasma-control`](mml/nuclear-fusion-protection-plasma-control.md) | Vol 18 | `boundary_constraint` | On a 9x asymmetric PWR pressurizer spray/heater pair, gain-scheduled split-range control cuts heater-spray reversals **3x** (`9` → `3`). |
 | 15 | [`biological-human-sparse-safety-control`](mml/biological-human-sparse-safety-control.md) | Vol 19 | `sample_support` | On a 3.2x insulin-sensitive patient, naive insulin stacking crashes glucose to `68.8 mg/dL` (`40 min` hypoglycemia); IOB-aware asymmetric control stays at `96.4 mg/dL` (`0 min` hypo). |
 | 16 | [`motion-robotics-contact-allocation`](mml/motion-robotics-contact-allocation.md) | Vol 20 | `waiting_or_movement` | Fixed-gain steering tracks at `5 m/s` (`0.0025 m`) but diverges violently at `25 m/s` (`>10 m`); speed-normalized Stanley law converges cleanly at both speeds (`0.0000 m`). |
+
+
+## Running the Full-Stack Platform
+
+From the repository root, run `docker compose -f platform/docker-compose.yml up --build`.
+Open the studio at http://localhost:3000 and the interactive API at http://localhost:8000/docs.
+
+For native development, use Python 3.12 and Node.js 22 or later. In `platform/backend`,
+create an isolated environment, install the dependencies with `uv sync`, then run
+`uv run uvicorn app.main:app --reload`. In a second terminal, run `npm ci`
+and `npm run dev` from `platform/frontend`. Set `NEXT_PUBLIC_API_URL` before building to change the API origin.
+
+The studio runs deterministic teaching simulations. With the API offline it reads recorded
+runs from `public/demo`. To refresh these, run `uv run python export_static.py` in the backend.
+From `platform`, `make dev` launches Compose, `make test` checks the backend, types and labs,
+and `make export-static` regenerates snapshots and builds the static studio under `frontend/out`.
+Set `PYTHON` to the backend environment's interpreter when invoking Make.
