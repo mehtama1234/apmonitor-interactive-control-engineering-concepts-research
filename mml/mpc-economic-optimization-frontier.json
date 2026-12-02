@@ -1,0 +1,100 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:mpc-economic-optimization-frontier",
+  "kind": "domain_synthesis",
+  "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
+  "title": "When does planning moves ahead for real profit beat chasing a fixed setpoint?",
+  "question_and_purpose": "Why can chasing a fixed steady setpoint waste money when a planner can look ahead at prices and limits?",
+  "prior_understanding": "assumed holding a constant target is always the cheapest way to run a plant",
+  "everyday_words": [
+    "plan",
+    "ahead",
+    "cost",
+    "band",
+    "wear"
+  ],
+  "layer_1_plain_answer": "Holding a fixed target ignores changing prices and forces you to buy energy at peak rates. A controller that can plan ahead shifts work inside a safe band to cut real cost while respecting every limit. If the planner ignores valve wear or trusts a stale model, it thrashes equipment and loses its gain.",
+  "why_ladder": {
+    "what_changed": "Receding-horizon Model Predictive Control (MPC) and Economic MPC (EMPC) optimize multi-step future moves directly against hard constraints and true economic cost, paired with move-rate suppression.",
+    "why_it_helps": "Looking ahead across a prediction horizon lets the controller pre-store thermal or material inventory during low-cost periods while staying strictly inside constraint bands.",
+    "why_that_matters": "Closes the incentive_or_proxy_gap between tracking an arbitrary constant setpoint and minimizing actual plant cost or energy use.",
+    "fundamental_limit": "incentive_or_proxy_gap",
+    "simple_picture": "Pre-cooling a house while electricity is cheap in the morning so the air conditioner can coast inside a comfortable temperature band during expensive afternoon peak hours.",
+    "disproof_test": "If a receding-horizon Economic MPC with accurate price forecasts and a thermal storage band spends the same or more electricity than a fixed-setpoint tracking controller under time-of-use tariffs, this explanation fails."
+  },
+  "familiar_situation": {
+    "example": "Charging an electric car overnight when power is cheap instead of plugging in at 6 PM peak rates, while still guaranteeing enough range by morning.",
+    "what_analogy_does_not_preserve": "In a continuous plant, aggressive dynamic economic chasing can slam valves back and forth and cause mechanical wear or instability unless move-rate limits and stability constraints are enforced."
+  },
+  "concepts": [
+    {
+      "word": "plan",
+      "meaning": "A multi-step sequence of future actuator moves solved at each tick."
+    },
+    {
+      "word": "ahead",
+      "meaning": "The prediction window over which prices, delays, and limits are evaluated."
+    },
+    {
+      "word": "cost",
+      "meaning": "The true economic objective such as energy bill, fuel burn, or margin."
+    },
+    {
+      "word": "band",
+      "meaning": "The allowed range between lower and upper comfort, quality, or safety limits."
+    },
+    {
+      "word": "wear",
+      "meaning": "Physical stress on valves and pumps caused by rapid back-and-forth moves."
+    }
+  ],
+  "relationships": [
+    "Economic MPC exploits allowed state bands to shift load toward low-cost intervals instead of holding a rigid setpoint.",
+    "Move-suppression penalties and input rate-of-change constraints bound valve wear at the expense of slightly higher short-term energy cost."
+  ],
+  "mechanism": [
+    "Predict plant trajectories over a future horizon using a calibrated linear, DAE (GEKKO), or data-driven (DeePC) model.",
+    "Optimize the sequence of future moves to minimize real economic cost plus move-suppression penalty subject to hard input and state bounds.",
+    "Apply only the first move, measure the new state at the next tick, and re-solve (receding horizon) to absorb disturbances and model mismatch."
+  ],
+  "boundary": "When the prediction model drifts from the real plant or forecasts are wrong, EMPC pushes into false limits and loses economic value faster than conservative tracking.",
+  "precise_terms": [
+    {
+      "term": "Receding-Horizon MPC",
+      "plain_anchor": "re-solving a multi-step plan at every tick and applying only the first move"
+    },
+    {
+      "term": "Economic MPC (EMPC)",
+      "plain_anchor": "optimizing true dollar or energy cost directly instead of a fixed target proxy"
+    },
+    {
+      "term": "Move Suppression / Rate Constraint",
+      "plain_anchor": "penalizing or capping how fast a valve can jump so equipment does not wear out"
+    },
+    {
+      "term": "Data-Enabled Predictive Control (DeePC)",
+      "plain_anchor": "building the multi-step planner directly from past input-output trajectories instead of a fitted formula"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/mpc-economic-optimization-frontier.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "EMPC and DeePC papers do not eliminate the need for ongoing model/data maintenance or hardware safety interlocks when plant dynamics shift.",
+    "source_sha256": "ec0fac6c5fa06d9276a9f1f8dec0990be0fbe5ec22c4133650d6aa61a53d1f40"
+  },
+  "challenge": "Objection: Why not just compute one optimal steady setpoint offline and let PID track it? Check: Under time-varying prices or batch/landing trajectories (like Vol 9's hot-air balloon), dynamic look-ahead strictly beats any static setpoint.",
+  "transfer": {
+    "scenario": "A cold-storage warehouse pays 3x more for electricity between 4 PM and 8 PM. Its thermostat holds the freezer rigidly at -18 C all day, even though food stays safe anywhere between -22 C and -16 C.",
+    "question": "Predict how a look-ahead economic planner cuts the power bill and name the two guards needed so compressors do not wear out or thaw food."
+  },
+  "rubric": {
+    "strong": "Explains pre-cooling toward -22 C before 4 PM and coasting up toward -16 C during peak rates, and names hard temperature-band constraints plus compressor move-rate/cycling suppression guards.",
+    "partial": "Suggests pre-cooling before peak hours without naming move-rate/cycling wear limits or receding-horizon re-solving.",
+    "misconception": "Assumes holding -18 C steady always uses the least total money."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

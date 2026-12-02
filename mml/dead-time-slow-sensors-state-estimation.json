@@ -1,0 +1,100 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:dead-time-slow-sensors-state-estimation",
+  "kind": "domain_synthesis",
+  "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
+  "title": "How do you steer a process when news of your last move arrives minutes or hours late?",
+  "question_and_purpose": "Why does turning up the heat faster make a delayed oven or grill swing wildly hot and cold?",
+  "prior_understanding": "assumed faster feedback fixes slow temperature readings",
+  "everyday_words": [
+    "late",
+    "pipe",
+    "pile",
+    "predict",
+    "drift"
+  ],
+  "layer_1_plain_answer": "When news arrives late down a long pipe, reactive feedback thinks nothing happened and keeps adding fuel to the pile. If you predict what is already in transit, you stop over-feeding before the wave arrives. When the pipe travel time shifts without updating your guess, the prediction starts to drift and can swing worse.",
+  "why_ladder": {
+    "what_changed": "Controllers run a delay-free internal process model (Smith Predictor) or a state estimator (Kalman Filter / MHE) that tracks in-transit inputs and fuses fast sensors with slow assays.",
+    "why_it_helps": "Separating the pure travel delay from immediate feedback prevents the controller from re-correcting an error that past moves are already on their way to fix.",
+    "why_that_matters": "Reduces overshoot and sluggishness caused by the feedback_or_delay bottleneck in transport lags and slow laboratory assays.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "Adjusting a hotel shower whose hot water takes fifteen seconds to travel through the wall: waiting calmly or counting your past turn prevents scalding yourself.",
+    "disproof_test": "If a Smith Predictor tuned on an exact dead-time model shows no settling-time reduction over a conservative SIMC PI loop on a delay-dominated plant (delay >= 2x time constant), this explanation fails."
+  },
+  "familiar_situation": {
+    "example": "Steering a heavy barge or adjusting a shower with a long hot-water pipe by remembering the turn you already made instead of cranking the handle again.",
+    "what_analogy_does_not_preserve": "In a real plant, flowrate changes alter the pipe's travel time; if the internal model keeps an old delay value, a Smith Predictor can destabilize faster than a calm reactive loop."
+  },
+  "concepts": [
+    {
+      "word": "late",
+      "meaning": "Pure travel time before a move or lab assay shows up at the sensor."
+    },
+    {
+      "word": "pipe",
+      "meaning": "The auger, conveyor, or fluid path carrying material between actuator and sensor."
+    },
+    {
+      "word": "pile",
+      "meaning": "Excess fuel or reagent already in transit because feedback reacted twice."
+    },
+    {
+      "word": "predict",
+      "meaning": "Using a fast model to account for moves already sent down the line."
+    },
+    {
+      "word": "drift",
+      "meaning": "The gap that grows when the internal model's delay or gain no longer matches the plant."
+    }
+  ],
+  "relationships": [
+    "Pure dead time adds phase lag without shrinking gain, capping safe reactive feedback speed at roughly the delay time.",
+    "Comparing delayed model output to real measurements lets a Smith Predictor or MHE correct steady drift without re-triggering dead-time oscillation."
+  ],
+  "mechanism": [
+    "Measure or estimate the transport delay and dominant process lag.",
+    "Run a fast delay-free internal model (or MHE state observer) to predict the immediate effect of moves already sent.",
+    "Subtract the delayed model prediction from the real sensor reading so only true unmodeled drift feeds back, and adapt the modeled delay when flowrate changes."
+  ],
+  "boundary": "No predictive controller can react to an unmeasured disturbance before the dead time elapses, and large delay-model mismatch destabilizes aggressive Smith Predictors.",
+  "precise_terms": [
+    {
+      "term": "Dead Time (Transport Delay)",
+      "plain_anchor": "the silent travel time before a move shows up at the sensor"
+    },
+    {
+      "term": "Smith Predictor",
+      "plain_anchor": "a fast twin model that lets feedback act on predicted moves already in the pipe"
+    },
+    {
+      "term": "Moving Horizon Estimation (MHE)",
+      "plain_anchor": "reconstructing hidden states from a sliding window of fast sensors and late lab assays"
+    },
+    {
+      "term": "Phase Margin Erosion",
+      "plain_anchor": "running out of timing room as travel lag turns corrections into pushes in the wrong direction"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/dead-time-slow-sensors-state-estimation.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Smith Predictors and MHE do not bypass Bode's fundamental delay bound on rejecting unmeasured disturbances; they only improve setpoint tracking and sensor fusion when the model is accurate.",
+    "source_sha256": "dd2ba57086685a8011fa7775bf856b0de2cb5959c6557460d24a22365fedffef"
+  },
+  "challenge": "Objection: Why not always use a Smith Predictor on every delayed loop? Check: Perturb the plant's dead time by 35% while keeping the model fixed; an aggressive Smith Predictor oscillates while a SIMC PI loop stays calm.",
+  "transfer": {
+    "scenario": "A mining flotation plant adjusts chemical dosing from ore-grade assays that arrive 45 minutes late. When operators speed up the ore conveyor belt, their predictive controller suddenly begins oscillating.",
+    "question": "Predict why speeding up the belt destabilized the predictive controller and name the missing model update."
+  },
+  "rubric": {
+    "strong": "Explains that faster belt speed shortened the true transport dead time while the predictor kept the old 45-minute delay, creating phase mismatch; specifies updating modeled dead time inversely with belt speed.",
+    "partial": "Notes the belt speed changed the timing without explaining how fixed-delay model mismatch destabilizes the predictor.",
+    "misconception": "Assumes a faster conveyor always makes every controller calmer."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

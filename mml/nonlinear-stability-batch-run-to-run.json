@@ -1,0 +1,100 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:nonlinear-stability-batch-run-to-run",
+  "kind": "domain_synthesis",
+  "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
+  "title": "How do you control an unstable plant or a batch whose quality is only measured after it finishes?",
+  "question_and_purpose": "How can a cold, calm batch reactor still explode, and how do you steer a wafer tool measured only after each run?",
+  "prior_understanding": "assumed holding temperature flat always means a reactor is safe and every process has a steady state",
+  "everyday_words": [
+    "hidden",
+    "buildup",
+    "after",
+    "blend",
+    "noise"
+  ],
+  "layer_1_plain_answer": "A batch reactor can hold a calm temperature while hidden fuel keeps piling up inside until it ignites all at once. Likewise, a wafer tool often reveals its result only after a run ends, so you must blend the latest check with past runs. If you react too hard to one reading, you chase random noise instead of real drift.",
+  "why_ladder": {
+    "what_changed": "Engineers bound reactant dosing/accumulation in semi-batch reactors, maintain minimum closed-loop bandwidth on open-loop unstable plants, and apply exponentially weighted moving average (EWMA) recipe updates between discrete runs.",
+    "why_it_helps": "Limiting unreacted inventory prevents hidden energy storage from overwhelming cooling, while EWMA discounting separates gradual tool drift from random wafer-to-wafer measurement noise.",
+    "why_that_matters": "Overcomes the information gap where internal chemical accumulation or in-chamber wafer thickness cannot be observed directly during the run.",
+    "fundamental_limit": "information",
+    "simple_picture": "Adjusting a dart thrower's aim only after seeing each dart land: correcting 100% of every single miss makes you zig-zag wildly around the bullseye, while a gentle blended shift tracks true wind drift.",
+    "disproof_test": "If an EWMA controller with weight 1.0 (full single-run correction) produces lower output variance than an intermediate weight (0.2 to 0.4) under slow drift plus white measurement noise, this explanation fails."
+  },
+  "familiar_situation": {
+    "example": "Adjusting oven baking time for the next batch of cookies based on how dark the last tray came out, without overreacting to one slightly burnt cookie.",
+    "what_analogy_does_not_preserve": "In a semi-batch exothermic reactor, chemical energy piles up invisibly inside the pot and releases exponentially once ignition crosses a threshold\u2014cookies do not undergo thermal runaway."
+  },
+  "concepts": [
+    {
+      "word": "hidden",
+      "meaning": "An internal state like unreacted reagent or chamber wear that sensors cannot see live."
+    },
+    {
+      "word": "buildup",
+      "meaning": "Stored chemical energy or gradual tool drift accumulating over time."
+    },
+    {
+      "word": "after",
+      "meaning": "Post-run metrology that arrives only once a wafer or batch is already finished."
+    },
+    {
+      "word": "blend",
+      "meaning": "Weighting the newest post-run reading against the running estimate of tool offset."
+    },
+    {
+      "word": "noise",
+      "meaning": "Random run-to-run scatter that causes over-correction if chased too hard."
+    }
+  ],
+  "relationships": [
+    "Exponential Arrhenius heat generation outpaces linear jacket cooling past the ignition point, creating an open-loop unstable steady state.",
+    "Increasing the EWMA weight speeds up drift tracking while strictly increasing sensitivity to white metrology noise."
+  ],
+  "mechanism": [
+    "Track energy and reagent accumulation (not temperature alone) to cap dosing rate in exothermic semi-batch runs.",
+    "Keep feedback bandwidth above the unstable pole rate for open-loop unstable reactors and pendulums.",
+    "Between discrete runs, update the recipe intercept via EWMA with a noise-bounded discount factor and recipe clamp."
+  ],
+  "boundary": "Single-EWMA lags behind rapid linear ramp drift (requiring double-EWMA), and high-mix fab threads lose accuracy if unrelated products share one EWMA state.",
+  "precise_terms": [
+    {
+      "term": "Open-Loop Unstable Pole",
+      "plain_anchor": "a runaway tendency that forces feedback to act faster than a minimum speed floor"
+    },
+    {
+      "term": "Semi-Batch Reagent Accumulation",
+      "plain_anchor": "hidden buildup of unburned fuel while temperature still looks calm"
+    },
+    {
+      "term": "Run-to-Run (R2R) EWMA Control",
+      "plain_anchor": "blending each post-run measurement with past runs to adjust the next recipe"
+    },
+    {
+      "term": "Virtual Metrology",
+      "plain_anchor": "estimating hidden wafer quality from live chamber traces between physical checks"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/nonlinear-stability-batch-run-to-run.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "EWMA R2R equations do not guarantee stability if process gain sign flips or if metrology delay spans multiple wafers without delay-aware state updates.",
+    "source_sha256": "e513b0f7d7de58376992b20ca1b2d29de6b619fc1e5591fbbd654c898450f776"
+  },
+  "challenge": "Objection: Why not wait until a wafer or batch drifts far out of spec before changing the recipe? Check: Waiting lets systematic chamber drift scrap multiple wafers, whereas tuned EWMA holds both bias and variance low.",
+  "transfer": {
+    "scenario": "A 3D-printer farm measures part width only after each 2-hour print finishes. The engineer sets the auto-calibrator to cancel 100% of every part's width error on the next print, and part variation doubles.",
+    "question": "Predict why 100% correction doubled variation and name the blended update rule that fixes it."
+  },
+  "rubric": {
+    "strong": "Explains that 100% correction (lambda=1) feeds random single-print measurement noise directly into the next recipe (over-adjustment), and specifies EWMA Run-to-Run control with an intermediate weight (e.g., 0.2\u20130.4) to filter noise while tracking nozzle wear.",
+    "partial": "Recognizes the calibrator is overreacting to random variation without naming EWMA blending.",
+    "misconception": "Assumes the caliper is broken and disables all between-run adjustment."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}
