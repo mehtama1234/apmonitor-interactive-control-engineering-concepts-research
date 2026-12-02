@@ -50,6 +50,12 @@ Full-depth **Signal-Desk OS** synthesis of John D. Hedengren's 20-volume series 
 | 16 | [`motion-robotics-contact-allocation`](mml/motion-robotics-contact-allocation.md) | Vol 20 | `waiting_or_movement` | Fixed-gain steering tracks at `5 m/s` (`0.0025 m`) but diverges violently at `25 m/s` (`>10 m`); speed-normalized Stanley law converges cleanly at both speeds (`0.0000 m`). |
 
 
+## Loop Doctor historian review
+
+Open **Loop Doctor → Loop review**. Upload a baseline CSV, map signals, review competing explanations, and record the team's actual decision. Import a comparable follow-up to measure the outcome. Labeled example exports are included in the import form. Case processing runs locally in the browser and works with the static studio. Use localhost or HTTPS for file fingerprinting. Browser storage retains summaries and review notes on the same device and origin.
+
+[North star](vision/PLATFORM-NORTH-STAR.md) · [Pilot roadmap](vision/ROADMAP.md) · [CSV contract and example walkthrough](vision/north-star-products/01-loop-doctor-copilot.md)
+
 ## Running the Full-Stack Platform
 
 From the repository root, run `docker compose -f platform/docker-compose.yml up --build`.

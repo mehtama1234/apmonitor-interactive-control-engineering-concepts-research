@@ -1,22 +1,15 @@
-# North Star Product 01: Loop Doctor & Auto-Structurer
+# Loop Doctor · read-only reliability review
 
-- **One-Line North Star:** *An automated control-loop diagnostic and structural copilot that fixes the 98% PID base layer—catching stiction, windup, negative-RGA fighting, and bad disturbance structure before anyone buys expensive MPC.*
-- **Fundamental Limits Addressed:** `sample_support`, `boundary_constraint`, `feedback_or_delay`, `waiting_or_movement`
-- **Grounded Themes:** Themes 1, 2, 3, 6, 11 (Volumes 1–3, 6, 10–16)
-- **Key SOTA Papers:** Desborough & Miller (2002), Starr, Petersen & Bauer (2016, ABB >600k loops), Skogestad (2003 SIMC & 2004 Plantwide), Åström (2000)
+Open **Loop Doctor → Loop review**. Import an export or load the labeled example. Map the columns, enter engineering units, and open the case. Inspect the evidence and rival explanations. Record the owner, operator correction or maintenance finding, action actually taken, timestamp and target reduction. Return with a later export to evaluate the outcome. The case selector reopens saved cases on this browser origin. Download the JSON record for handoff.
 
----
+The bundled example is synthetic. Its baseline starts at 08:00 UTC on 1 January 2026 and the follow-up starts the next day. For a walkthrough, record a simulated positioner inspection at 12:00 UTC on 1 January and a 20% reduction target. Use actual action details for plant cases.
 
-## 1. The Industry Pain Point
-Roughly **98% of regulatory loops in chemical plants are PID** (Desborough & Miller 2002), yet ABB's two-decade audit of >600,000 loops (Starr et al. 2016) shows a large share sit in manual, saturate actuators, oscillate from valve stiction, or fight neighboring loops. Plant engineers lack time to inspect hundreds of loops manually—and generic ML tools trained on passive historian data misidentify negative causal gains (`lab01`: `-0.40` vs `+2.00`).
+## Export contract
 
-## 2. Core SOTA Capabilities
-1. **Excitation & Stiction Triage (`Layer A`):** Separates closed-loop confounding from true dynamics, flags mechanical valve stiction vs. tuning oscillation, and checks whether passive data has enough `sample_support` before fitting.
-2. **Structural Recommender (`Layer B`):**
-   - **RGA Pairing Guard:** Detects negative-RGA pairings (`lab06`: `-0.33` diverges vs `+1.33` converges) and uncontrolled recycle snowballs (`+40.4%` surge).
-   - **Disturbance-Entry Mapper:** Recommends fast inner cascade for supply-side upsets and lead-lag feedforward for measured upstream loads (`lab03`: `-95.0%` level IAE).
-   - **Mid-Ranging Coordinator:** Pairs fast limited actuators with slow delayed actuators (`lab11`: `11x` lower second-upset IAE).
-3. **One-Knob SIMC + Anti-Windup Deployer (`Layer B + C`):** Generates Skogestad SIMC parameters (`tau_c >= theta`) with velocity-form / back-calculation anti-windup (`lab02`: `-78.7%` post-saturation overshoot).
+Use a comma-separated UTF-8 file, one loop ID, strictly increasing ISO timestamps with timezone, PV and setpoint in the same engineering units, request in percent of span and controller mode. Map selected output and measured travel separately. Upstream pressure, production rate, grade and quality are independent optional columns. Only good AUTO intervals enter the error metric. A missing quality column permits preliminary diagnosis and prevents a conclusive follow-up. Empty numeric fields are missing observations. Non-numeric values, duplicate timestamps and mixed-loop files require correction before import. CSVs support quoted fields, escaped quotes, BOM and CRLF.
 
-## 3. Disproof / Success Metric
-A plant site onboarding 100+ regulatory loops sees measurable drops in manual-mode hours, oscillation clusters, and post-saturation overshoot without touching hardware—and receives explicit "do not tune, fix valve/sensor" flags when physical `boundary_constraint` or stiction is the root cause.
+A review uses the time-weighted mean absolute setpoint error on adjacent usable samples, excluding gaps over 2.5 median intervals. Both windows need at least 12 usable AUTO samples, 80% usable time coverage, compatible cadence and duration (0.8–1.25×), the same single grade, production rate within 10% and setpoint within 2% of the baseline median. Compare the same engineering units and production-rate scale. These thresholds are pilot hypotheses. A near-zero baseline, missing regime evidence or overlapping windows produces an inconclusive result.
+
+Positioner lag, scan timing and common disturbances can mimic friction. Same-time correlation cannot establish upstream causation. Site inspection can contradict the suggested next action. The recorded outcome measures the agreed tracking-error target; causal attribution and benefits such as reduced maintenance time need separate evidence.
+
+The case record contains summaries, source SHA-256, mappings, observed evidence, the actual decision and follow-ups. Raw samples remain in browser memory during import. Browser storage is device- and origin-specific; clearing it removes saved cases. Download the record for a durable handoff. Plant actuation, tuning deployment and work-order dispatch are outside this workflow. [Pilot roadmap](../ROADMAP.md)
