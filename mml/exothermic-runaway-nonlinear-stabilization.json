@@ -1,0 +1,100 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:exothermic-runaway-nonlinear-stabilization",
+  "kind": "domain_synthesis",
+  "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
+  "title": "Why does slowing a controller down make an exothermic reactor run away instead of calming it?",
+  "question_and_purpose": "Why can being cautious and turning down the controller gain trigger a runaway in a heat-making reactor?",
+  "prior_understanding": "assumed slower, gentler feedback is always safer on any plant",
+  "everyday_words": [
+    "tip",
+    "fast",
+    "slow",
+    "delay",
+    "catch"
+  ],
+  "layer_1_plain_answer": "An unstable reactor or upright broomstick wants to tip away on its own, so you must act fast enough to catch it. If you make feedback too slow, the heat grows faster than cooling can pull it back. When sensor delay is also long, no tuning can catch the tip before it runs away.",
+  "why_ladder": {
+    "what_changed": "Engineers keep closed-loop bandwidth above the open-loop unstable pole rate and physically shrink jacket/sensor delay via fast inner cascades instead of detuning gains.",
+    "why_it_helps": "Acting faster than the exponential heat-release growth rate pulls temperature back inside the cooling envelope before runaway accelerates past cooling capacity.",
+    "why_that_matters": "Respects the tight feedback_or_delay window where unstable plants require both a minimum speed floor and a delay-imposed speed ceiling.",
+    "fundamental_limit": "feedback_or_delay",
+    "simple_picture": "Balancing a tall broomstick upright on your palm: moving your hand too slowly lets it fall, and watching it through a delayed video screen makes catching it impossible.",
+    "disproof_test": "If an open-loop unstable exothermic reactor remains stabilized as feedback gain drops toward zero or as measurement delay exceeds twice the runaway time constant, this explanation fails."
+  },
+  "familiar_situation": {
+    "example": "Balancing a vertical stick on your fingertip by making quick small moves before it leans too far to recover.",
+    "what_analogy_does_not_preserve": "A falling stick just hits the floor; in an exothermic chemical reactor, exponential Arrhenius heat release accelerates violently once temperature crosses the cooling-valve saturation limit."
+  },
+  "concepts": [
+    {
+      "word": "tip",
+      "meaning": "An unstable balance point where any tiny nudge grows on its own."
+    },
+    {
+      "word": "fast",
+      "meaning": "A minimum reaction speed required to outpace runaway growth."
+    },
+    {
+      "word": "slow",
+      "meaning": "Detuned feedback that falls behind an unstable plant and causes collapse."
+    },
+    {
+      "word": "delay",
+      "meaning": "Measurement or cooling lag that caps how fast feedback can safely act."
+    },
+    {
+      "word": "catch",
+      "meaning": "Pulling state back inside the recoverable cooling region before limits saturate."
+    }
+  ],
+  "relationships": [
+    "Exponential heat generation outpacing linear cooling creates an open-loop unstable pole that demands a minimum closed-loop bandwidth.",
+    "Increasing transport delay tightens the upper bandwidth ceiling until the delay-times-pole product leaves zero stabilizable window."
+  ],
+  "mechanism": [
+    "Check whether the operating point sits on an open-loop unstable branch where heat generation slope exceeds cooling slope.",
+    "Minimize physical sensor and jacket lag (using a fast inner jacket cascade) so the delay-pole product stays small.",
+    "Keep feedback gain above the stabilization floor and enforce cooling headroom so disturbances stay inside the region of attraction."
+  ],
+  "boundary": "Once cooling water hits 100% open or delay exceeds the critical pole-delay product, no linear software tuning can arrest thermal runaway\u2014independent safety dumps or quench trips are mandatory.",
+  "precise_terms": [
+    {
+      "term": "Open-Loop Unstable Pole",
+      "plain_anchor": "a self-amplifying tip rate that forces feedback to act faster than a minimum speed floor"
+    },
+    {
+      "term": "Arrhenius S-Curve",
+      "plain_anchor": "heat release that climbs exponentially with temperature against straight-line cooling"
+    },
+    {
+      "term": "Pole-Delay Product Limit",
+      "plain_anchor": "the hard wall where travel lag leaves no room to react fast enough to catch a runaway"
+    },
+    {
+      "term": "Region of Attraction",
+      "plain_anchor": "the safe zone of starting temperatures from which cooling still has enough power to recover"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/exothermic-runaway-nonlinear-stabilization.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Linear minimum-bandwidth bounds do not capture finite cooling-valve saturation; large disturbances still require nonlinear region-of-attraction checks and hardware quench interlocks.",
+    "source_sha256": "7ff4e185687d84ab3c810eb68648ed97aec027d5880a5a14880f576e6ae54cd4"
+  },
+  "challenge": "Objection: On my storage tank, cutting controller gain in half always calmed oscillations\u2014why not here? Check: A tank is open-loop stable, whereas an unstable CSTR diverges as soon as gain drops below the unstable pole's stabilization floor.",
+  "transfer": {
+    "scenario": "A self-balancing two-wheeled delivery robot starts jittering on rough pavement. A technician adds a 0.4-second smoothing filter to the tilt sensor and cuts the pitch gain in half to quiet the motors.",
+    "question": "Predict what happens to the robot immediately after the change and name the two physical limits violated."
+  },
+  "rubric": {
+    "strong": "Predicts the robot falls over immediately because cutting gain drops below the minimum stabilization bandwidth while the 0.4-second filter adds lag past the unstable pole-delay wall.",
+    "partial": "Predicts the robot falls because it reacts too slowly without linking delay and minimum bandwidth.",
+    "misconception": "Assumes smoothing the sensor and lowering gain will make the robot ride more calmly."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

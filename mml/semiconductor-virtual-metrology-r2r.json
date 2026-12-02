@@ -1,0 +1,100 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:semiconductor-virtual-metrology-r2r",
+  "kind": "domain_synthesis",
+  "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
+  "title": "Why does a standard wafer adjuster still drift behind tool wear, and how does a second slope term fix it?",
+  "question_and_purpose": "Why does a standard wafer-to-wafer adjuster always trail behind steady chamber wear, and how does tracking slope fix it?",
+  "prior_understanding": "assumed single-EWMA eliminates all drift error automatically",
+  "everyday_words": [
+    "wear",
+    "lag",
+    "slope",
+    "late",
+    "check"
+  ],
+  "layer_1_plain_answer": "When chamber wear drifts steadily every wafer, a simple average adjuster always looks backward and keeps a permanent lag. Adding a second term that tracks the slope of wear removes that steady lag without chasing random noise. If lab results arrive many wafers late, you must account for in-flight wafers or use a live check.",
+  "why_ladder": {
+    "what_changed": "Semiconductor fabs upgrade single-EWMA Run-to-Run (R2R) control to Double-EWMA (Predictor-Corrector Control) with context-thread isolation and confidence-gated virtual metrology.",
+    "why_it_helps": "Estimating both the current offset and the per-wafer drift slope eliminates steady-state ramp lag, while gating virtual metrology bridges multi-wafer measurement delays.",
+    "why_that_matters": "Overcomes the information blind spot where in-chamber wafer thickness is unobservable during processing and physical metrology arrives hours later.",
+    "fundamental_limit": "information",
+    "simple_picture": "Aiming at a clay target gliding steadily across the sky: aiming where the target just was always misses behind it, whereas tracking both its spot and its steady speed hits center.",
+    "disproof_test": "If a single-EWMA controller under steady linear chamber drift achieves zero steady-state bias equal to Double-EWMA without increasing noise variance, this explanation fails."
+  },
+  "familiar_situation": {
+    "example": "Correcting a watch that loses two minutes every single day by setting it slightly ahead for tomorrow's drift instead of only resetting it to yesterday's error.",
+    "what_analogy_does_not_preserve": "In a wafer fab, metrology arrives with multi-wafer queue delay and random measurement noise across mixed product threads, so over-aggressive slope tracking can ring and ruin wafers."
+  },
+  "concepts": [
+    {
+      "word": "wear",
+      "meaning": "Steady chamber seasoning or polishing pad degradation across consecutive wafers."
+    },
+    {
+      "word": "lag",
+      "meaning": "The permanent steady-state offset left behind when single-EWMA chases linear drift."
+    },
+    {
+      "word": "slope",
+      "meaning": "The estimated rate of chamber drift per wafer tracked by the second EWMA state."
+    },
+    {
+      "word": "late",
+      "meaning": "Multi-wafer queue delay between processing a wafer and receiving its lab measurement."
+    },
+    {
+      "word": "check",
+      "meaning": "A physical metrology reading or a confidence-gated virtual metrology estimate."
+    }
+  ],
+  "relationships": [
+    "Under linear drift delta per wafer, single-EWMA retains a permanent steady bias equal to delta divided by lambda.",
+    "Double-EWMA adds a smoothed drift-slope state that cancels linear ramp lag while keeping noise variance bounded."
+  ],
+  "mechanism": [
+    "Partition R2R state estimates by chamber, recipe, and product context thread.",
+    "Update both the intercept estimate and the drift-slope estimate (Double-EWMA) after each metrology check, respecting recipe clamps.",
+    "Bridge multi-wafer metrology delays using delay-aware updates or confidence-gated virtual metrology, resetting states cleanly after wet cleans."
+  ],
+  "boundary": "After a sudden chamber wet-clean (a sharp step shift rather than smooth drift), Double-EWMA's slope term can briefly overshoot unless reset or bounded, and virtual metrology must be gated off until recalibrated.",
+  "precise_terms": [
+    {
+      "term": "Double-EWMA (Predictor-Corrector Control)",
+      "plain_anchor": "tracking both current offset and per-wafer wear slope so linear drift leaves zero steady lag"
+    },
+    {
+      "term": "Virtual Metrology (VM)",
+      "plain_anchor": "predicting wafer thickness from live chamber traces while waiting for late lab checks"
+    },
+    {
+      "term": "Context Threading",
+      "plain_anchor": "keeping separate drift memories for each chamber-and-product pair so tools do not corrupt each other"
+    },
+    {
+      "term": "Metrology Delay Compensation",
+      "plain_anchor": "accounting for wafers already in flight so the adjuster does not double-correct the same error"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/semiconductor-virtual-metrology-r2r.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Double-EWMA stability bounds assume bounded plant-model gain error and stationary noise; unflagged tool maintenance events still require manual or automated reset triggers.",
+    "source_sha256": "47fa08b4f391db3625c16fc05433b09a6d5080d2b1c211129f2d68ac871da781"
+  },
+  "challenge": "Objection: Why not just raise lambda in single-EWMA to 0.9 to shrink the drift lag? Check: Raising lambda to 0.9 amplifies white metrology noise sharply, increasing wafer-to-wafer variance even while a residual lag remains.",
+  "transfer": {
+    "scenario": "A CNC milling tool wears steadily by 2 microns per part, and a coordinate-measuring machine inspects parts 3 pieces behind. A single-EWMA adjuster leaves every part systematically undersized by 8 microns.",
+    "question": "Predict why single-EWMA stayed 8 microns behind and name the two upgrades needed to remove the bias without oscillation."
+  },
+  "rubric": {
+    "strong": "Explains that linear tool wear creates a permanent delta/lambda lag in single-EWMA, and specifies Double-EWMA to track the wear slope plus 3-part delay compensation so in-flight parts are not double-corrected.",
+    "partial": "Suggests predicting tool wear ahead without naming Double-EWMA or the 3-part measurement delay.",
+    "misconception": "Recommends setting lambda=1.0 to erase the 8-micron lag completely."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

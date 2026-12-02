@@ -1,0 +1,100 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:mining-metals-sparse-assay-control",
+  "kind": "domain_synthesis",
+  "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
+  "title": "How do you steer a blast furnace or grinding mill when one fuel takes five hours and ore shifts every hour?",
+  "question_and_purpose": "How do you keep a blast furnace steady when coal acts in an hour, coke takes five hours, and ore changes every shift?",
+  "prior_understanding": "assumed one fast fuel actuator can hold a furnace steady forever on its own",
+  "everyday_words": [
+    "quick",
+    "slow",
+    "middle",
+    "room",
+    "shift"
+  ],
+  "layer_1_plain_answer": "A quick fuel line catches sudden ore swings right away, but it soon hits its stop and runs out of room. A slow helper loop adjusts the five-hour fuel so the quick line stays near the middle of its range. When ore grade starts to shift, rare lab checks must update a balance model so the plan stays grounded.",
+  "why_ladder": {
+    "what_changed": "Plants pair a fast, limited actuator with a slow, wide-range actuator in a mid-ranging control structure, and fuse sparse assays with physics balances and belt-speed-adapted delays.",
+    "why_it_helps": "The slow actuator steadily returns the fast actuator to mid-range, preserving bidirectional headroom for the next sudden ore shift without waiting five hours for slow burden travel.",
+    "why_that_matters": "Overcomes the sample_support shortage from rare cast dips and shifting ore grades while preventing fast-actuator saturation.",
+    "fundamental_limit": "sample_support",
+    "simple_picture": "Steering a shopping cart with quick wrist twists to dodge bumps while turning your whole body slowly so your wrists never twist to their physical lock.",
+    "disproof_test": "If a blast furnace using only fast coal injection without slow coke mid-ranging avoids saturating its coal limit under a sustained ore-grade shift, this explanation fails."
+  },
+  "familiar_situation": {
+    "example": "Using a small electric space heater for instant room comfort while slowly nudging the central furnace thermostat so the space heater does not stay pinned at 100% all night.",
+    "what_analogy_does_not_preserve": "In a blast furnace or mining conveyor, the slow burden travels for five hours (or variable belt speeds shift transport delay), and hearth temperature is only sampled once per cast."
+  },
+  "concepts": [
+    {
+      "word": "quick",
+      "meaning": "The fast, narrow-range actuator (like pulverized coal injection) that catches sudden upsets."
+    },
+    {
+      "word": "slow",
+      "meaning": "The wide-range, long-delay actuator (like top-charged coke burden) that carries steady load."
+    },
+    {
+      "word": "middle",
+      "meaning": "The centered target position where the quick actuator has equal room up and down."
+    },
+    {
+      "word": "room",
+      "meaning": "Available actuator travel left before hitting a 0% or 100% physical stop."
+    },
+    {
+      "word": "shift",
+      "meaning": "An unmeasured change in incoming ore hardness, moisture, or iron grade."
+    }
+  ],
+  "relationships": [
+    "Without a slow mid-ranging loop, sustained ore-grade shifts drive the fast actuator into saturation, leaving the furnace blind to further upsets.",
+    "Adapting transport delay inversely with conveyor speed keeps multi-feeder blending aligned when throughput changes."
+  ],
+  "mechanism": [
+    "Assign the fast, limited actuator to regulate the primary process target (hearth temperature or crystal diameter).",
+    "Close a slow valve-position loop that adjusts the wide-range delayed actuator to drive the fast actuator back to mid-range.",
+    "Update mass/energy balance soft sensors whenever sparse cast dips or lab assays arrive, and scale conveyor dead times by belt speed."
+  ],
+  "boundary": "Mid-ranging cannot compensate if the slow actuator is tuned too aggressively relative to its 5-hour dead time, which causes slow burden oscillations.",
+  "precise_terms": [
+    {
+      "term": "Mid-Ranging (Habituating) Control",
+      "plain_anchor": "using a slow wide actuator to keep a fast narrow actuator centered with plenty of room"
+    },
+    {
+      "term": "Speed-Dependent Transport Delay",
+      "plain_anchor": "pipe or conveyor travel time that shrinks as belt speed rises"
+    },
+    {
+      "term": "Multi-Rate Assay Fusion",
+      "plain_anchor": "anchoring continuous indirect sensors to rare lab or cast measurements"
+    },
+    {
+      "term": "SAG Mill Impact-Zone Inference",
+      "plain_anchor": "estimating hidden ore charge inside a tumbling mill from power, pressure, and sound"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/mining-metals-sparse-assay-control.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Mid-ranging structure alone does not diagnose sensor fouling or sudden mine-face mineralogy changes without periodic physical assay recalibration.",
+    "source_sha256": "268153557bf9efbb3380b6abcb4a6950ac1c2868e77d569b0dc1036d2e5a8e96"
+  },
+  "challenge": "Objection: Why not just control the furnace directly with the big coke actuator since it never runs out of capacity? Check: Coke takes five hours to reach the hearth, so sudden swings chill or overheat the cast long before coke arrives.",
+  "transfer": {
+    "scenario": "A hybrid microgrid uses a fast, small lithium battery (5-minute capacity) and a slow diesel generator (10-minute warm-up) to hold grid frequency steady when factory load jumps permanently by 20%.",
+    "question": "Predict what happens if only the battery regulates frequency, and describe the mid-ranging loop that keeps the grid safe."
+  },
+  "rubric": {
+    "strong": "Predicts the small battery drains completely and trips the grid under the sustained 20% jump; specifies a slow mid-ranging loop ramping the diesel generator to restore battery power/state-of-charge back to mid-range.",
+    "partial": "Notes the battery will run out and the generator must turn on without describing the mid-ranging feedback target.",
+    "misconception": "Assumes the fast battery can absorb a permanent load step if its proportional gain is high enough."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

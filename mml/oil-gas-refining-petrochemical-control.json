@@ -1,0 +1,100 @@
+{
+  "contract": "first_principles_mml_packet.v1",
+  "id": "domain_synthesis:oil-gas-refining-petrochemical-control",
+  "kind": "domain_synthesis",
+  "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
+  "title": "Why do refineries and crackers lose money when they equalize outlet temperatures instead of watching the hottest limit?",
+  "question_and_purpose": "Why does equalizing outlet temperatures across furnace tubes force an early shutdown when one tube has more coke?",
+  "prior_understanding": "assumed making all parallel passes match the same outlet temperature balances wear evenly",
+  "everyday_words": [
+    "hot",
+    "wall",
+    "room",
+    "swing",
+    "edge"
+  ],
+  "layer_1_plain_answer": "A furnace shuts down as soon as one hot tube wall hits its metal limit, even if its outlet gas matches the other tubes. Balancing the room left below each wall limit lets the unit run closer to the edge without tripping. If you also shrink temperature swing, you can safely raise output without adding steel.",
+  "why_ladder": {
+    "what_changed": "Plants switch from equal-outlet-temperature balancing to active-constraint control that equalizes Tube Metal Temperature (TMT) headroom and reduces variance backoff around hard limits.",
+    "why_it_helps": "Controlling the actual limiting wall temperature directly prevents one fouled tube from hitting its metallurgical ceiling while cleaner tubes still have unused capacity.",
+    "why_that_matters": "Extracts maximum safe throughput from hard physical boundary_constraint limits (metal temperature, wellbore kick/fracture window, desalter interface).",
+    "fundamental_limit": "boundary_constraint",
+    "simple_picture": "Driving four trucks in a convoy under a low bridge: matching every truck's engine temperature does nothing if one tall load scrapes the roof first.",
+    "disproof_test": "If an equal-outlet-temperature pass balancer achieves the same maximum throughput before the hottest fouled tube hits its TMT ceiling as a TMT-headroom balancer, this explanation fails."
+  },
+  "familiar_situation": {
+    "example": "Balancing a household circuit breaker by watching the heaviest-loaded outlet near its amp limit instead of averaging amps across all rooms.",
+    "what_analogy_does_not_preserve": "In a cracking furnace, coke buildup insulates the tube interior so wall temperature rises even while outlet gas stays unchanged\u2014and shifting feed between passes changes pressure drop and residence time dynamically."
+  },
+  "concepts": [
+    {
+      "word": "hot",
+      "meaning": "The single most fouled tube approaching its maximum safe metal temperature."
+    },
+    {
+      "word": "wall",
+      "meaning": "The physical metal tube boundary that fails first, distinct from bulk gas temperature."
+    },
+    {
+      "word": "room",
+      "meaning": "The safety margin or backoff kept between average operation and the hard ceiling."
+    },
+    {
+      "word": "swing",
+      "meaning": "Controller variance that forces operators to leave extra unused margin."
+    },
+    {
+      "word": "edge",
+      "meaning": "The active physical constraint where plant economic margin peaks."
+    }
+  ],
+  "relationships": [
+    "Coke fouling increases wall-to-gas thermal resistance, raising tube metal temperature at constant coil outlet temperature.",
+    "Cutting closed-loop variance shrinks required constraint backoff, raising average safe throughput directly."
+  ],
+  "mechanism": [
+    "Identify the true active physical constraint (hottest tube wall, wellbore pressure window, or desalter rag interface).",
+    "Balance flow or firing so every parallel pass shares equal headroom to its actual wall limit rather than equal outlet gas temperature.",
+    "Tighten regulatory variance (or deploy multivariable MPC) to shrink backoff safely toward the hard ceiling."
+  ],
+  "boundary": "Pushing backoff too close to the ceiling without reliable sensors (such as a rag-fouled desalter probe or miscalibrated pyrometer) risks unannounced trips or tube rupture.",
+  "precise_terms": [
+    {
+      "term": "Active-Constraint Control",
+      "plain_anchor": "steering the plant directly against the physical limit that actually caps profit"
+    },
+    {
+      "term": "Constraint Backoff",
+      "plain_anchor": "the safety room kept below a ceiling to absorb random controller swing"
+    },
+    {
+      "term": "Tube Metal Temperature (TMT) Balancing",
+      "plain_anchor": "shifting feed so the hottest fouled tube shares margin equally with cleaner tubes"
+    },
+    {
+      "term": "Managed Pressure Drilling (MPD) Window",
+      "plain_anchor": "the narrow safe pressure corridor between formation kick and rock fracture"
+    }
+  ],
+  "evidence": {
+    "source": "research/deep-surveys/oil-gas-refining-petrochemical-control.md",
+    "inspection_scope": "selected_sections_read",
+    "what_proof_does_not_establish": "Steady-state active-constraint models do not eliminate the need for accurate pyrometer/probe calibration or decoking schedules once every tube reaches its metallurgical ceiling.",
+    "source_sha256": "34e0227830d63ced3aaa5d061d3bddcbc6a7e172fce7589620e90304a7e7d367"
+  },
+  "challenge": "Objection: Why not just measure outlet gas since those thermocouples are cheaper and cleaner? Check: Under asymmetric fouling, equalizing outlet gas forces the dirtiest tube straight into its TMT trip while clean tubes sit 30 C below limit.",
+  "transfer": {
+    "scenario": "A data center liquid-cooling manifold feeds four GPU racks. One rack has dust-clogged fins, yet the controller equalizes outlet water temperature across all four racks, causing the dusty rack to thermal-throttle first.",
+    "question": "Predict why equalizing outlet water caused early throttling and name the variable the balancer should equalize instead."
+  },
+  "rubric": {
+    "strong": "Explains that clogged fins raise chip-to-water thermal resistance so chip silicon hits its limit at the same outlet water temperature, and specifies balancing silicon-temperature headroom (shifting extra coolant flow to the hotter rack).",
+    "partial": "Notes the dusty rack runs hotter without explaining why equal outlet water hides the thermal resistance gap.",
+    "misconception": "Recommends lowering overall chiller setpoint for all four racks instead of rebalancing flow to the limiting rack."
+  },
+  "revision_data": {
+    "version": 1,
+    "review_status": "draft_awaiting_meaning_review",
+    "claims_allowed": false
+  }
+}

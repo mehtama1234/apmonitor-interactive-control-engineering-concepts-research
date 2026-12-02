@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T05:27:22+00:00",
-  "lab_count": 8,
+  "generated_at": "2026-12-02T05:54:29+00:00",
+  "lab_count": 12,
   "labs": [
     {
       "lab_id": "lab01_process_dynamics_system_identification",
@@ -117,6 +117,65 @@
         "pre_peak_avg_power_empc": 2.733
       },
       "takeaway": "Economic MPC pre-cools before peak tariff hours (avg 2.73 kW vs 1.74 kW during peak) while staying strictly inside [-22, -16] C ([-20.50, -16.10] C), cutting daily electricity cost by 10.1% ($7.75 -> $6.97)."
+    },
+    {
+      "lab_id": "lab09_exothermic_runaway_nonlinear_stabilization",
+      "topic": "Exothermic Runaway & Unstable-Pole Minimum Bandwidth (Vol 7)",
+      "fundamental_limit": "feedback_or_delay",
+      "metrics": {
+        "unstable_pole_p": 0.5,
+        "too_slow_kc035_runaway": true,
+        "too_slow_kc035_peak_dev": 50.1632,
+        "stabilized_kc15_delay01_runaway": false,
+        "stabilized_kc15_delay01_final_dev": 0.0,
+        "long_delay_kc15_delay14_runaway": true,
+        "long_delay_kc15_delay14_peak_dev": 50.8006
+      },
+      "takeaway": "Detuning gain below the unstable pole (Kc=0.35 < 0.5) triggers thermal runaway (peak 50.1632 C); fast feedback (Kc=1.5, delay=0.1s) stabilizes cleanly (final dev 0.0 C), while adding 1.4s delay breaks stabilization back into runaway."
+    },
+    {
+      "lab_id": "lab10_oil_gas_refining_petrochemical_control",
+      "topic": "Refining & Petrochemical Active-Constraint Furnace Balancing (Vol 10-13)",
+      "fundamental_limit": "boundary_constraint",
+      "metrics": {
+        "tmt_ceiling_c": 1050.0,
+        "equal_cot_max_feed": 158.17,
+        "equal_cot_tmt_spread_c": 52.82,
+        "tmt_balanced_max_feed": 213.6,
+        "tmt_balanced_tmt_spread_c": 14.48,
+        "fouled_pass_feed_share": 0.2765,
+        "throughput_gain_pct": 35.04
+      },
+      "takeaway": "Equalizing outlet temperatures leaves a 52.8 C tube-metal spread and caps furnace feed at 158.17; balancing TMT headroom shifts 27.6% feed to the fouled pass, collapses spread to 14.5 C, and raises safe throughput by +35.0%."
+    },
+    {
+      "lab_id": "lab11_mining_metals_sparse_assay_control",
+      "topic": "Mining & Blast Furnace Mid-Ranging Under Multi-Hour Delay (Vol 15-16)",
+      "fundamental_limit": "sample_support",
+      "metrics": {
+        "coal_only_saturated_hours": 36.5,
+        "coal_only_final_error_c": 8.0,
+        "coal_only_second_upset_iae": 137.0,
+        "mid_ranged_saturated_hours": 5.75,
+        "mid_ranged_final_error_c": 0.336,
+        "mid_ranged_final_coal_pos": -0.328,
+        "mid_ranged_final_coke_pos": 18.232,
+        "mid_ranged_second_upset_iae": 12.07
+      },
+      "takeaway": "Without mid-ranging, fast coal injection pins at its +10 stop for 36.5h and leaves 8.0 C hearth error; slow coke mid-ranging restores coal near center (-0.328), cutting second-upset IAE from 137.0 to 12.07."
+    },
+    {
+      "lab_id": "lab12_semiconductor_virtual_metrology_r2r",
+      "topic": "Semiconductor R2R — Single-EWMA Lag vs. Double-EWMA Slope Tracking (Vol 14)",
+      "fundamental_limit": "information",
+      "metrics": {
+        "theoretical_single_ewma_lag": 0.2667,
+        "single_ewma_mean_bias": 0.2623,
+        "single_ewma_rmse": 0.3699,
+        "double_ewma_mean_bias": -0.0011,
+        "double_ewma_rmse": 0.2764
+      },
+      "takeaway": "Under +0.08/wafer linear chamber drift, single-EWMA retains a permanent mean bias of +0.2623 (theory +0.267) and RMSE 0.3699, whereas Double-EWMA cuts mean bias to -0.0011 and lowers RMSE to 0.2764."
     }
   ]
 }
