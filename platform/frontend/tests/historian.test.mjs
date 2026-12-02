@@ -93,7 +93,7 @@ test("command held by selector takes priority over valve suspicion", () => {
     ix = c.headers.indexOf("selected");
   c.rows.forEach((r) => (r[ix] = "30"));
   assert.match(
-    explain(summarize(c, autoMap(c.headers))).action,
+    explain(summarize(c, autoMap(c.headers), { requestInPercent: true })).action,
     /selector event/,
   );
 });
@@ -134,4 +134,35 @@ test("no integration across gaps or bad samples", () => {
   const w = summarize(c, autoMap(c.headers));
   assert.ok(w.coverage < 0.5);
   assert.equal(w.cadence, 5);
+});
+
+test("request units require confirmation even for values inside the percent range", () => {
+  const c = parseCsv(baseline), map = autoMap(c.headers);
+  assert.equal(summarize(c, map).overrideFraction, null);
+  c.rows[0][c.headers.indexOf("request")] = "150";
+  assert.equal(summarize(c, map).count, c.rows.length);
+  assert.throws(() => summarize(c, map, { requestInPercent: true }), /Controller output/);
+});
+
+test("masking an upset cannot earn an improved tracking verdict", () => {
+  for (const [channel, flag] of [["mode", "MAN"], ["quality", "BAD"]]) {
+    const c = parseCsv(follow), map = autoMap(c.headers);
+    const upset = c.rows.slice(0, 12);
+    for (const row of upset) row[c.headers.indexOf("pv")] = "200";
+    assert.equal(assess(before, summarize(c, map), action, 10).status, "Target missed");
+    for (const row of upset) row[c.headers.indexOf(channel)] = flag;
+    const w = summarize(c, map);
+    assert.ok(w.coverage > 0.8);
+    const result = assess(before, w, action, 10);
+    assert.equal(result.status, "Inconclusive");
+    assert.match(result.reason, /Follow-up.*usable AUTO time/);
+  }
+});
+
+test("moving output at steady demand prompts a command-source check without assuming AUTO", () => {
+  const rows = Array.from({length: 60}, (_, i) => [i, 50, 50 + Math.sin(i), 40 + Math.cos(i)].join(","));
+  const w = analyze(["Time,SP,PV,OP", ...rows].join("\n"));
+  assert.equal(w.autoCount, 0);
+  assert.match(explain(w).firstCheckDetail, /who commanded/);
+  assert.match(explain(w).disposition, /Abstain/);
 });

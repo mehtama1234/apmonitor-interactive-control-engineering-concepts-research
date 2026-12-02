@@ -134,7 +134,7 @@ function corr(x: number[], y: number[]) {
   return xx && yy ? xy / Math.sqrt(xx * yy) : null;
 }
 export type WindowSummary = ReturnType<typeof summarize>;
-export function summarize(csv: Csv, map: Mapping) {
+export function summarize(csv: Csv, map: Mapping, { requestInPercent = false } = {}) {
   if (csv.rows.length > maxWindowSamples)
     throw Error("Select an event window containing at most 30,000 samples.");
   const assigned = Object.values(map).filter(Boolean);
@@ -153,7 +153,6 @@ export function summarize(csv: Csv, map: Mapping) {
   const sampleOrder = map.timestamp?.toLowerCase() !== "timestamp" &&
     csv.rows.every(row => !utcPattern.test(row[ix.timestamp]));
   // Generic OP can be centred, normalized or expressed in engineering units.
-  const percentRequest = map.request?.toLowerCase() === "request";
   let previous = -Infinity;
   const samples = csv.rows.map((row, i) => {
     const get = (f: Field) => row[ix[f]] || "";
@@ -190,7 +189,7 @@ export function summarize(csv: Csv, map: Mapping) {
       ["GOOD", "OK", "1"].includes(get("quality").toUpperCase());
     const pv = numeric("pv"),
       sp = numeric("sp"),
-      request = numeric("request", percentRequest);
+      request = numeric("request", requestInPercent);
     const usable =
       good && mode === "AUTO" && pv !== null && sp !== null && request !== null;
     if (usable && map.grade) grades.add(get("grade"));
@@ -240,7 +239,7 @@ export function summarize(csv: Csv, map: Mapping) {
       moves++;
       if (Math.abs(b.stem - a.stem) < 0.2) blocked++;
     }
-    if (percentRequest && b.selected !== null) isolated.push(Math.abs(b.selected - b.request!));
+    if (requestInPercent && b.selected !== null) isolated.push(Math.abs(b.selected - b.request!));
     if (b.upstream !== null) {
       press.push(b.upstream);
       err.push(b.pv! - b.sp!);
@@ -305,6 +304,7 @@ export function summarize(csv: Csv, map: Mapping) {
     sampleOrder, identified: !!map.loop, modeMapped: !!map.mode,
     coarseMeasurement, setpointEvent, independentExcursion, actuatorCheck, adequate,
     feedbackCount, missingTravel,
+    movingOutputAtSteadyDemand: contiguous && adequate && transitions.length === 0 && new Set(commands).size >= 3,
     loop: [...ids][0],
     start,
     end,
@@ -403,7 +403,11 @@ export function explain(w: WindowSummary) {
           ? "Compare upstream onset and lag with the same loop at matching throughput."
           : contextual;
   const disposition = action === contextual ? "Abstain from fault diagnosis" : "Investigate observed evidence";
-  return { hypotheses, action, disposition };
+  const firstCheckDetail = !w.modeMapped && w.movingOutputAtSteadyDemand &&
+    action.startsWith("Confirm mode history")
+    ? "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+    : undefined;
+  return { hypotheses, action, disposition, firstCheckDetail };
 }
 export type Outcome = "Improved" | "Target missed" | "Inconclusive";
 export function assess(
@@ -430,14 +434,13 @@ export function assess(
     );
   if (!Number.isFinite(target) || target <= 0 || target > 100)
     return unknown("Choose a reduction target in (0, 100].");
-  if (
-    [before, after].some(
-      (w) => w.coverage < 0.8 || w.autoCount < 12 || !w.qualityMapped,
-    )
-  )
-    return unknown(
-      "Both windows need a mapped quality flag, 12 usable AUTO samples, and 80% time coverage.",
-    );
+  for (const [label, w] of [["Baseline", before], ["Follow-up", after]] as const) {
+    if (!w.qualityMapped || w.autoCount < 12)
+      return unknown(label + " needs a mapped quality flag and at least 12 usable AUTO samples.");
+    if (w.autoCount !== w.count || w.coverage < 1 - 1e-9)
+      return unknown(label + " has " + (100 * w.coverage).toFixed(2) +
+        "% usable AUTO time. Excluded samples or time gaps can hide tracking error.");
+  }
   if (!before.grade || before.grade !== after.grade)
     return unknown("A common, single grade is required.");
   if (

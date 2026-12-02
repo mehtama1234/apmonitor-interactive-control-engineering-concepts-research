@@ -19,6 +19,7 @@ type Evidence = {
   name: string;
   sha256: string;
   mapping: Mapping;
+  requestInPercent?: boolean;
   unit: string;
   loadUnit: string;
   window: WindowSummary;
@@ -66,7 +67,7 @@ function shiftHandoff(c: Review): string {
     w.autoCount + " usable AUTO samples of " + w.count + ".",
     "", "Competing explanations",
     ...c.advice.hypotheses.map(h => h.name + " · " + h.evidence + " " + h.test),
-    "", "Suggested first check", c.advice.action,
+    "", "Suggested first check", c.advice.action, ...(c.advice.firstCheckDetail ? [c.advice.firstCheckDetail] : []),
     "Independent first check · " + (shadow?.independent
       ? shadow.independent.reviewer + " · " + shadow.independent.firstCheck : "unrecorded"),
   ];
@@ -91,18 +92,22 @@ function shiftHandoff(c: Review): string {
 function WindowOverview({ csv, map, first, last, choose }: {
   csv: Csv; map: Mapping; first: number; last: number; choose: (at: number) => void;
 }) {
-  const traces = useMemo(() => [map.pv, map.sp].map(header => {
+  const series = useMemo(() => [map.pv, map.sp].map(header => {
     const col = csv.headers.indexOf(header ?? "");
-    if (col < 0) return "";
+
     const buckets = Array.from({length: 240}, () => ({min: Infinity, max: -Infinity}));
     let low = Infinity, high = -Infinity;
     csv.rows.forEach((row, i) => {
-      const raw = row[col], n = Number(raw.replace(",", "."));
+      const raw = row[col] ?? "", n = Number(raw.replace(",", "."));
       if (!raw || !Number.isFinite(n)) return;
       const b = buckets[Math.floor(i * buckets.length / csv.rows.length)];
       b.min = Math.min(b.min, n); b.max = Math.max(b.max, n);
       low = Math.min(low, n); high = Math.max(high, n);
     });
+    return { buckets, low, high };
+  }), [csv, map.pv, map.sp]);
+  const low = Math.min(...series.map(s => s.low)), high = Math.max(...series.map(s => s.high));
+  const traces = series.map(({ buckets }) => {
     const y = (n: number) => high === low ? 30 : 58 - 56 * (n-low)/(high-low);
     let previous = false;
     return buckets.map((b, i) => {
@@ -110,7 +115,7 @@ function WindowOverview({ csv, map, first, last, choose }: {
       const segment = (previous ? "L" : "M") + i + " " + y(b.min) + "L" + i + " " + y(b.max);
       previous = true; return segment;
     }).join(" ");
-  }), [csv, map.pv, map.sp]);
+  });
   return <figure>
     <svg viewBox="0 0 240 60" width="100%" height="90" preserveAspectRatio="none"
       aria-label="Process value and setpoint across the recording" role="img"
@@ -123,7 +128,7 @@ function WindowOverview({ csv, map, first, last, choose }: {
       {traces.map((d,i) => <path key={i} d={d} fill="none" stroke={i ? "#c77422" : "#168a98"}
         strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>)}
     </svg>
-    <figcaption>PV (teal) and setpoint (orange), each scaled to its own range.
+    <figcaption>PV (teal) and setpoint (orange), shared range {Number.isFinite(low) ? low + " to " + high : "unavailable"}.
       Click to center the selected window or enter sample numbers below.</figcaption>
   </figure>;
 }
@@ -143,6 +148,7 @@ function ImportWindow({
       csv: Csv;
     } | null>(null),
     [map, setMap] = useState<Mapping>({});
+  const [requestInPercent, setRequestInPercent] = useState(false);
   const [first, setFirst] = useState(1), [last, setLast] = useState(1);
   const [unit, setUnit] = useState(initial?.unit || ""),
     [loadUnit, setLoadUnit] = useState(initial?.loadUnit || ""),
@@ -169,6 +175,7 @@ function ImportWindow({
       ).join(""),
     });
     setMap(mapping);
+    setRequestInPercent(false);
     setFirst(1);
     setLast(Math.min(csv.rows.length, maxWindowSamples));
   }
@@ -185,6 +192,7 @@ function ImportWindow({
         const r = await fetch("./examples/loop-doctor/" + name);
         if (!r.ok) throw Error("Example unavailable.");
         await load(await r.arrayBuffer(), "Example " + name);
+        setRequestInPercent(true);
         setUnit("kPa");
         setLoadUnit("t/h");
       } else if (file) await load(await file.arrayBuffer(), file.name);
@@ -250,7 +258,10 @@ function ImportWindow({
                 {required.includes(f) ? " *" : ""}
                 <select
                   value={map[f] || ""}
-                  onChange={(e) => setMap({ ...map, [f]: e.target.value })}
+                  onChange={(e) => {
+                    setMap({ ...map, [f]: e.target.value });
+                    if (f === "request") setRequestInPercent(false);
+                  }}
                 >
                   <option value="">Unmapped</option>
                   {file.csv.headers.map((h) => (
@@ -260,6 +271,11 @@ function ImportWindow({
               </label>
             ))}
           </div>
+          {map.request && <label>
+            <input type="checkbox" checked={requestInPercent}
+              onChange={e => setRequestInPercent(e.target.checked)} />
+            Controller output is in percent of span (0�100)
+          </label>}
           <label>
             Process value and setpoint unit{" "}
             <input
@@ -294,13 +310,14 @@ function ImportWindow({
               try {
                 if (map.load && !loadUnit.trim())
                   throw Error("Enter the production-rate unit.");
-                const window = summarize(selectWindow(file.csv, first, last), map);
+                const window = summarize(selectWindow(file.csv, first, last), map, { requestInPercent });
                 if (!unit.trim()) window.mae = null;
                 onImport(
                   {
                     name: file.name,
                     sha256: file.sha256,
                     mapping: map,
+                    requestInPercent,
                     firstSample: first, lastSample: last,
                     unit: unit.trim(),
                     loadUnit: map.load ? loadUnit.trim() : "",
@@ -581,7 +598,7 @@ export function HistorianReview() {
               ))}
               <h3>Suggested next action</h3>
                 {item.advice.disposition && <p>{item.advice.disposition}</p>}
-              <p>{item.advice.action}</p>
+              <p>{item.advice.firstCheckDetail || item.advice.action}</p>
               {item.action ? (
                 <>
                   <h3>Recorded action</h3>
