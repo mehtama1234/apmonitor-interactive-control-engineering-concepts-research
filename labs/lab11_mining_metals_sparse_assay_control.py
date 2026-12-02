@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import deque
 
 
-def _run_furnace(use_mid_ranging: bool) -> dict:
+def _run_furnace(use_mid_ranging: bool, ore_chill=14, trace=None) -> dict:
     # Hearth temp deviation y (C):
     #   tau * dy/dt = -y + 1.0 * u_coal(t - 1h) + 1.0 * u_coke(t - 5h) - d_ore(t)
     # u_coal is fast (delay 1h) but narrow range [-10, +10]
@@ -24,7 +24,7 @@ def _run_furnace(use_mid_ranging: bool) -> dict:
         t = k * dt
         d_ore = 0.0
         if t >= 2.0:
-            d_ore += 14.0
+            d_ore += ore_chill
         if t >= 22.0:
             d_ore += 4.0
 
@@ -48,6 +48,8 @@ def _run_furnace(use_mid_ranging: bool) -> dict:
         buf_coke.append(u_coke)
 
         y += dt * (-y + c_del + k_del - d_ore) / tau
+        if trace is not None:
+            trace.append(y)
 
         if abs(u_coal) >= 9.99:
             sat_hours += dt
@@ -64,8 +66,13 @@ def _run_furnace(use_mid_ranging: bool) -> dict:
 
 
 def simulate() -> dict:
-    coal_only = _run_furnace(use_mid_ranging=False)
-    mid_ranged = _run_furnace(use_mid_ranging=True)
+    return run_experiment()
+
+
+def run_experiment(ore_chill=14, traces=None) -> dict:
+    traces = traces or {}
+    coal_only = _run_furnace(use_mid_ranging=False, ore_chill=ore_chill, trace=traces.get("naive"))
+    mid_ranged = _run_furnace(use_mid_ranging=True, ore_chill=ore_chill, trace=traces.get("control_os"))
 
     return {
         "lab_id": "lab11_mining_metals_sparse_assay_control",

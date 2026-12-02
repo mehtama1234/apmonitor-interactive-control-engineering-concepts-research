@@ -4,7 +4,7 @@ import math
 import random
 
 
-def _run_ewma(lam: float, n_runs: int = 120) -> dict:
+def _run_ewma(lam: float, n_runs: int = 120, trace=None) -> dict:
     # Discrete wafer chamber: y_k = b * u_k + a_k + eps_k
     # Chamber drifts gradually (0.04 per run) + step shift at run 60 (+1.5) + measurement noise sigma=0.5
     rng = random.Random(42)
@@ -30,15 +30,22 @@ def _run_ewma(lam: float, n_runs: int = 120) -> dict:
         sq_err += (y - target) ** 2
         u_moves += abs(u - u_prev)
         u_prev = u
+        if trace is not None:
+            trace.append(y)
 
     rmse = math.sqrt(sq_err / n_runs)
     return {"rmse": round(rmse, 4), "avg_recipe_move": round(u_moves / n_runs, 4)}
 
 
 def simulate() -> dict:
+    return run_experiment()
+
+
+def run_experiment(lambda_1=0.3, traces=None) -> dict:
+    traces = traces or {}
     open_loop = _run_ewma(lam=0.0)
-    tuned_ewma = _run_ewma(lam=0.3)
-    over_adjust = _run_ewma(lam=1.0)
+    tuned_ewma = _run_ewma(lam=lambda_1, trace=traces.get("control_os"))
+    over_adjust = _run_ewma(lam=1.0, trace=traces.get("naive"))
 
     return {
         "lab_id": "lab07_nonlinear_stability_batch_run_to_run",

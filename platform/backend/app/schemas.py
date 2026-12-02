@@ -1,0 +1,77 @@
+from typing import Any, Literal
+from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
+
+
+class Request(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+
+
+class TickFrame(BaseModel):
+    t: float
+    state: dict[str, float | str]
+    u_nom: float
+    u_safe: float
+    clamped: bool
+    cbf_intervened: bool
+    os_mode: Literal[
+        "OPTIMIZE", "DEGRADED_REGULATORY", "SAFE_HOLD", "HARDWARE_INTERLOCK"
+    ]
+    active_limit: str | None
+
+
+class SandboxRunRequest(Request):
+    params: dict[str, FiniteFloat] = Field(default_factory=dict)
+
+
+class SandboxRunResponse(BaseModel):
+    lab_id: str
+    topic: str
+    fundamental_limit: str
+    metrics: dict[str, bool | int | float]
+    t: list[float]
+    naive_series: list[float | None]
+    control_os_series: list[float | None]
+    limit_line: list[float | None]
+    series: dict[str, list[float | None]]
+    channels: dict[str, list[float]]
+    plain_explanation: str
+    experiment: dict[str, Any]
+    os_mode: str = "OPTIMIZE"
+
+
+class RGADiagnosisRequest(Request):
+    G: list[list[FiniteFloat]]
+    conversion: FiniteFloat | None = None
+    next_conversion: FiniteFloat | None = None
+    feed_step_pct: FiniteFloat = 0.0
+
+
+class RGADiagnosisResponse(BaseModel):
+    rga: list[list[float]]
+    pairing: list[int]
+    negative_pairs: list[list[int]]
+    recycle_snowball_risk: str
+
+
+class ExcitationRequest(Request):
+    u_series: list[FiniteFloat]
+    y_series: list[FiniteFloat]
+
+
+class LPMDiagnosisRequest(Request):
+    u: list[FiniteFloat]
+    y: list[FiniteFloat]
+    manual: bool = False
+    u_min: FiniteFloat = 0
+    u_max: FiniteFloat = 100
+    disturbance: list[FiniteFloat] | None = None
+
+
+class LPMDiagnosisResponse(BaseModel):
+    classification: str
+
+
+class CatalogOverviewResponse(BaseModel):
+    cards: list[dict[str, Any]]
+    papers: list[dict[str, str]]
+    labs: list[dict[str, Any]]

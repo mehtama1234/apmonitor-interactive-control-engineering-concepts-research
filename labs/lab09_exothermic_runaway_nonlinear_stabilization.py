@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import deque
 
 
-def _run_unstable(kc: float, delay_s: float) -> dict:
+def _run_unstable(kc: float, delay_s: float, trace=None) -> dict:
     # Linearized + nonlinear exothermic deviation around unstable middle steady state:
     #   dT/dt = p * T + 0.015 * T^2 - b * u(t - theta)
     # p = +0.5/s (unstable pole), b = 1.0, actuator saturation |u| <= 15.0
@@ -23,6 +23,8 @@ def _run_unstable(kc: float, delay_s: float) -> dict:
         buf.append(u_cmd)
         dtemp = p * temp + 0.015 * temp * abs(temp) - b * u_del
         temp += dt * dtemp
+        if trace is not None:
+            trace.append(temp)
         max_abs_t = max(max_abs_t, abs(temp))
         if abs(temp) > 50.0:
             runaway = True
@@ -36,8 +38,13 @@ def _run_unstable(kc: float, delay_s: float) -> dict:
 
 
 def simulate() -> dict:
-    too_slow = _run_unstable(kc=0.35, delay_s=0.1)     # below stabilization floor (Kc < p/b = 0.5)
-    stabilized = _run_unstable(kc=1.5, delay_s=0.1)    # above floor, small delay (p*theta = 0.05)
+    return run_experiment()
+
+
+def run_experiment(delay_s=0.1, traces=None) -> dict:
+    traces = traces or {}
+    too_slow = _run_unstable(kc=0.35, delay_s=0.1, trace=traces.get("naive"))     # below stabilization floor (Kc < p/b = 0.5)
+    stabilized = _run_unstable(kc=1.5, delay_s=delay_s, trace=traces.get("control_os"))    # above floor, small delay (p*theta = 0.05)
     delayed_wall = _run_unstable(kc=1.5, delay_s=1.4)  # p*theta = 0.70 with Kc=1.5 -> oscillates/runaway
 
     return {

@@ -4,6 +4,11 @@ import math
 
 
 def simulate() -> dict:
+    return run_experiment()
+
+
+def run_experiment(step_size=0.1, traces=None) -> dict:
+    traces = traces or {}
     # Gravity-drained tank: A * dh/dt = q_in - c * sqrt(h)
     A = 2.0
     c = 1.0
@@ -32,18 +37,25 @@ def simulate() -> dict:
         xs_passive.append(q_in - q_ss)
         ys_passive.append(h_next - 1.0)
         h = h_next
+        if traces:
+            traces['naive'].append(h - 1.0)
 
+    if traces:
+        traces['passive_input'] = xs_passive
+        traces['step_input'] = [0.0, step_size]
     num_p = sum(x * y for x, y in zip(xs_passive, ys_passive))
     den_p = sum(x * x for x in xs_passive) + 1e-12
     naive_passive_gain = num_p / den_p
 
     # 2) Deliberate open-loop step at h0=1.0 and h0=4.0
-    def step_id(h0: float, dq: float = 0.1) -> float:
+    def step_id(h0: float, dq: float = step_size) -> float:
         h_curr = h0
         q0 = c * math.sqrt(h0)
         for _ in range(1200):
             dh = ((q0 + dq) - c * math.sqrt(max(h_curr, 1e-6))) / A
             h_curr = max(h_curr + dt * dh, 1e-4)
+            if traces and h0 == 1.0:
+                traces['control_os'].append(h_curr - h0)
         return (h_curr - h0) / dq
 
     id_gain_low = step_id(1.0)

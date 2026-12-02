@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 
-def _run_pressurizer(gain_scheduled: bool) -> dict:
+def _run_pressurizer(gain_scheduled: bool, spray_gain=9, trace=None) -> dict:
     # Pressurizer pressure deviation P (bar) around 155 bar:
     #   tau * dP/dt = -0.15 * P + 1.0 * u_heater - 9.0 * u_spray + d_insurge(t)
     # u_heater in [0, 1] raises P slowly (gain +1.0); u_spray in [0, 1] drops P 9x faster (gain -9.0)
@@ -32,11 +32,11 @@ def _run_pressurizer(gain_scheduled: bool) -> dict:
 
         # Split-range output mapping: u_raw > 0 -> heater (gain 1); u_raw < 0 -> spray (gain 9)
         if gain_scheduled and u_raw < 0.0:
-            u_cmd = max(-1.0, u_raw / 9.0)  # true inverse-gain split-range scaling
+            u_cmd = max(-1.0, u_raw / spray_gain)  # true inverse-gain split-range scaling
         else:
             u_cmd = max(-1.0, min(1.0, u_raw))
 
-        u_target_force = (1.0 * u_cmd) if u_cmd >= 0.0 else (9.0 * u_cmd)
+        u_target_force = (1.0 * u_cmd) if u_cmd >= 0.0 else (spray_gain * u_cmd)
         mode = 1 if u_cmd > 0.01 else (-1 if u_cmd < -0.01 else 0)
         if mode != 0 and prev_mode != 0 and mode != prev_mode:
             sign_flips += 1
@@ -46,6 +46,8 @@ def _run_pressurizer(gain_scheduled: bool) -> dict:
         # Actuator + thermal lag
         u_eff += dt * (u_target_force - u_eff) / 1.5
         p += dt * (-0.15 * p + u_eff + d) / 2.5
+        if trace is not None:
+            trace.append(p)
 
         iae += abs(p) * dt
         max_undershoot = max(max_undershoot, -p)
@@ -58,15 +60,20 @@ def _run_pressurizer(gain_scheduled: bool) -> dict:
 
 
 def simulate() -> dict:
-    sym = _run_pressurizer(gain_scheduled=False)
-    sched = _run_pressurizer(gain_scheduled=True)
+    return run_experiment()
+
+
+def run_experiment(spray_gain=9, traces=None) -> dict:
+    traces = traces or {}
+    sym = _run_pressurizer(gain_scheduled=False, spray_gain=spray_gain, trace=traces.get("naive"))
+    sched = _run_pressurizer(gain_scheduled=True, spray_gain=spray_gain, trace=traces.get("control_os"))
 
     return {
         "lab_id": "lab14_nuclear_fusion_protection_plasma_control",
         "topic": "PWR Pressurizer Asymmetric Split-Range Control (Vol 18)",
         "fundamental_limit": "boundary_constraint",
         "metrics": {
-            "spray_to_heater_gain_ratio": 9.0,
+            "spray_to_heater_gain_ratio": spray_gain,
             "symmetric_pid_iae": sym["iae_bar_s"],
             "symmetric_pid_undershoot_bar": sym["max_undershoot_bar"],
             "symmetric_pid_reversals": sym["heater_spray_reversals"],

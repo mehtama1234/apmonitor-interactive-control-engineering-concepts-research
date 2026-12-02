@@ -3,7 +3,7 @@ from __future__ import annotations
 import math
 
 
-def _run_lane_keep(mode: str, speed_ms: float) -> dict:
+def _run_lane_keep(mode: str, speed_ms: float, trace=None) -> dict:
     # Kinematic bicycle tracking straight lane y = 0 with steering actuator lag (tau_s = 0.20s):
     #   dy/dt = v * sin(psi)
     #   dpsi/dt = (v / L) * tan(delta)
@@ -33,6 +33,8 @@ def _run_lane_keep(mode: str, speed_ms: float) -> dict:
         psi += dt * (speed_ms / L) * math.tan(delta)
 
         max_abs_y = max(max_abs_y, abs(y))
+        if trace is not None:
+            trace.append(y)
         iae += abs(y) * dt
         if abs(y) > 10.0:
             diverged = True
@@ -47,10 +49,15 @@ def _run_lane_keep(mode: str, speed_ms: float) -> dict:
 
 
 def simulate() -> dict:
+    return run_experiment()
+
+
+def run_experiment(speed_ms=25, traces=None) -> dict:
+    traces = traces or {}
     fixed_low = _run_lane_keep("fixed_gain", speed_ms=5.0)
-    fixed_high = _run_lane_keep("fixed_gain", speed_ms=25.0)
+    fixed_high = _run_lane_keep("fixed_gain", speed_ms=speed_ms, trace=traces.get("naive"))
     stanley_low = _run_lane_keep("stanley", speed_ms=5.0)
-    stanley_high = _run_lane_keep("stanley", speed_ms=25.0)
+    stanley_high = _run_lane_keep("stanley", speed_ms=speed_ms, trace=traces.get("control_os"))
 
     return {
         "lab_id": "lab16_motion_robotics_contact_allocation",

@@ -4,7 +4,7 @@ import math
 import random
 
 
-def _run_r2r(double_ewma: bool, lam1: float = 0.3, lam2: float = 0.15, n_wafers: int = 150) -> dict:
+def _run_r2r(double_ewma: bool, lam1: float = 0.3, lam2: float = 0.15, n_wafers: int = 150, trace=None, channels=None) -> dict:
     # Wafer chamber with persistent linear pad/wall wear (+0.08 nm/wafer) + noise (sigma=0.25 nm)
     rng = random.Random(101)
     b = 1.0
@@ -28,7 +28,13 @@ def _run_r2r(double_ewma: bool, lam1: float = 0.3, lam2: float = 0.15, n_wafers:
             d_next = lam2 * (obs_offset - a_hat) + (1.0 - lam2) * d_hat
         else:
             d_next = 0.0
+        if channels is not None:
+            channels.setdefault("chamber_state", []).append(a_true)
+            channels.setdefault("metrology", []).append(obs_offset)
+            channels.setdefault("predicted_offset", []).append(pred_offset)
         a_hat, d_hat = a_next, d_next
+        if trace is not None:
+            trace.append(y - target)
 
         if k >= 30:  # steady-state evaluation after warm-up
             errs.append(y - target)
@@ -39,9 +45,14 @@ def _run_r2r(double_ewma: bool, lam1: float = 0.3, lam2: float = 0.15, n_wafers:
 
 
 def simulate() -> dict:
-    single = _run_r2r(double_ewma=False, lam1=0.3)
-    double = _run_r2r(double_ewma=True, lam1=0.3, lam2=0.15)
-    theoretical_single_lag = 0.08 / 0.3  # delta / lambda = 0.2667
+    return run_experiment()
+
+
+def run_experiment(lambda_1=0.3, traces=None) -> dict:
+    traces = traces or {}
+    single = _run_r2r(double_ewma=False, lam1=lambda_1, trace=traces.get("naive"))
+    double = _run_r2r(double_ewma=True, lam1=lambda_1, lam2=0.15, trace=traces.get("control_os"), channels=traces if traces else None)
+    theoretical_single_lag = 0.08 / lambda_1  # delta / lambda = 0.2667
 
     return {
         "lab_id": "lab12_semiconductor_virtual_metrology_r2r",

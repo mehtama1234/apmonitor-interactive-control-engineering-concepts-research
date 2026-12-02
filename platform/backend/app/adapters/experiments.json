@@ -1,0 +1,162 @@
+{
+  "lab01": {
+    "parameter": "step_size",
+    "default": 0.1,
+    "min": 0.01,
+    "max": 0.4,
+    "dt": 0.05,
+    "reference": null,
+    "signal": "Level change",
+    "axis": "Seconds"
+  },
+  "lab02": {
+    "parameter": "load",
+    "default": 65,
+    "min": 45,
+    "max": 85,
+    "dt": 0.1,
+    "reference": 60,
+    "signal": "Process output",
+    "axis": "Seconds"
+  },
+  "lab03": {
+    "parameter": "demand",
+    "default": 0.7,
+    "min": 0.1,
+    "max": 1.5,
+    "dt": 0.05,
+    "reference": 5,
+    "signal": "Tank level",
+    "axis": "Seconds"
+  },
+  "lab04": {
+    "parameter": "restriction_magnitude",
+    "default": 0.55,
+    "min": 0.1,
+    "max": 0.9,
+    "dt": 0.1,
+    "reference": 80,
+    "signal": "Pressure",
+    "axis": "Seconds"
+  },
+  "lab05": {
+    "parameter": "delay_s",
+    "default": 10,
+    "min": 5,
+    "max": 16,
+    "dt": 0.2,
+    "reference": 1,
+    "signal": "Process output",
+    "axis": "Seconds"
+  },
+  "lab06": {
+    "parameter": "feed_step_pct",
+    "default": 15,
+    "min": 1,
+    "max": 35,
+    "dt": 0.05,
+    "reference": 0,
+    "signal": "Total loop error",
+    "axis": "Seconds"
+  },
+  "lab07": {
+    "parameter": "lambda_1",
+    "default": 0.3,
+    "min": 0.1,
+    "max": 0.9,
+    "dt": 1,
+    "reference": 10,
+    "signal": "Wafer output",
+    "axis": "Run"
+  },
+  "lab08": {
+    "parameter": "peak_tariff",
+    "default": 0.35,
+    "min": 0.15,
+    "max": 0.55,
+    "dt": 1,
+    "reference": null,
+    "signal": "Cooling power (kW)",
+    "axis": "Hour"
+  },
+  "lab09": {
+    "parameter": "delay_s",
+    "default": 0.1,
+    "min": 0.02,
+    "max": 1.4,
+    "dt": 0.02,
+    "reference": 0,
+    "signal": "Temperature deviation (\u00b0C)",
+    "axis": "Seconds"
+  },
+  "lab10": {
+    "parameter": "tmt_ceiling",
+    "default": 1050,
+    "min": 1020,
+    "max": 1070,
+    "dt": 1,
+    "reference": 1050,
+    "signal": "Tube metal temperature (\u00b0C)",
+    "axis": "Furnace pass"
+  },
+  "lab11": {
+    "parameter": "ore_chill",
+    "default": 14,
+    "min": 7,
+    "max": 20,
+    "dt": 0.25,
+    "reference": 0,
+    "signal": "Hearth deviation (\u00b0C)",
+    "axis": "Hours"
+  },
+  "lab12": {
+    "parameter": "lambda_1",
+    "default": 0.3,
+    "min": 0.1,
+    "max": 0.9,
+    "dt": 1,
+    "reference": 0,
+    "signal": "Wafer error (nm)",
+    "axis": "Wafer"
+  },
+  "lab13": {
+    "parameter": "reserve_soc_min",
+    "default": 0.25,
+    "min": 0,
+    "max": 0.5,
+    "dt": 1,
+    "reference": 0.25,
+    "signal": "State of charge (fraction)",
+    "axis": "Hour"
+  },
+  "lab14": {
+    "parameter": "spray_gain",
+    "default": 9,
+    "min": 4,
+    "max": 12,
+    "dt": 0.05,
+    "reference": 0,
+    "signal": "Pressure deviation (bar)",
+    "axis": "Seconds"
+  },
+  "lab15": {
+    "parameter": "patient_sensitivity",
+    "default": 3.2,
+    "min": 1,
+    "max": 4,
+    "dt": 1,
+    "reference": 70,
+    "signal": "Model glucose (mg/dL)",
+    "axis": "Minutes"
+  },
+  "lab16": {
+    "parameter": "speed_ms",
+    "default": 25,
+    "min": 5,
+    "max": 30,
+    "dt": 0.01,
+    "reference": 0,
+    "signal": "Lane offset (m)",
+    "axis": "Seconds"
+  }
+}

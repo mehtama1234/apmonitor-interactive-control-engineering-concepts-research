@@ -3,6 +3,11 @@ from __future__ import annotations
 
 
 def simulate() -> dict:
+    return run_experiment()
+
+
+def run_experiment(peak_tariff=0.35, traces=None) -> dict:
+    traces = traces or {}
     # Cold-storage thermal plant over 24 hours (1-hour steps):
     #   T_{k+1} = T_k + a * (T_amb - T_k) - b * u_k
     # Safe temperature band: [-22.0, -16.0] C; cooling power 0 <= u_k <= 2.5 kW
@@ -10,7 +15,7 @@ def simulate() -> dict:
     a = 0.12
     b = 2.0
     t_amb = 20.0
-    prices = [0.35 if 16 <= h < 20 else 0.10 for h in range(24)]
+    prices = [peak_tariff if 16 <= h < 20 else 0.10 for h in range(24)]
 
     # 1) Fixed-setpoint tracking controller holding T = -18.0 C
     t_track = -18.0
@@ -25,6 +30,8 @@ def simulate() -> dict:
         cost_track += prices[h] * u
         wear_track += abs(u - u_prev_t) if h > 0 else 0.0
         u_prev_t = u
+        if traces:
+            traces['naive'].append(u)
 
     # 2) Receding-horizon Economic MPC via deterministic projected gradient descent over 24-hour horizon
     # Minimizes sum(price_h * u_h) + r_wear * sum((u_h - u_{h-1})^2) + barrier penalty outside [-22, -16]
@@ -72,6 +79,9 @@ def simulate() -> dict:
         u_plan = [max(0.0, min(u_max, u_plan[h] - lr * grad[h])) for h in range(24)]
 
     _, _, t_min_empc, t_max_empc = rollout_and_grad(u_plan)
+    if traces:
+        traces['control_os'].extend(u_plan)
+        traces['tariff'] = prices
     cost_empc = sum(prices[h] * u_plan[h] for h in range(24))
     wear_empc = sum(abs(u_plan[h] - u_plan[h - 1]) for h in range(1, 24))
     savings_pct = (cost_track - cost_empc) / cost_track * 100.0

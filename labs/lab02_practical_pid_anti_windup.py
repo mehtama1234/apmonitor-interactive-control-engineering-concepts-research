@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 
-def _run_pid(anti_windup: bool) -> dict:
+def _run_pid(anti_windup: bool, load=65, trace=None) -> dict:
     # First-order vehicle/thermal plant: tau * dy/dt = -y + Kp*u - d(t)
     # Actuator hard stops: 0 <= u <= 100
     dt = 0.1
@@ -22,7 +22,7 @@ def _run_pid(anti_windup: bool) -> dict:
     for k in range(450):
         t = k * dt
         # Heavy hill load from t=2..14s forces u to saturate at 100
-        d = 65.0 if 2.0 <= t <= 14.0 else 0.0
+        d = load if 2.0 <= t <= 14.0 else 0.0
         err = sp - y
         u_raw = kc * err + integ
         u_act = max(0.0, min(100.0, u_raw))
@@ -36,6 +36,8 @@ def _run_pid(anti_windup: bool) -> dict:
 
         dy = (-y + kp_plant * u_act - d) / tau
         y += dt * dy
+        if trace is not None:
+            trace.append(y)
 
         if t > 14.0:
             max_overshoot = max(max_overshoot, y - sp)
@@ -49,8 +51,13 @@ def _run_pid(anti_windup: bool) -> dict:
 
 
 def simulate() -> dict:
-    naive = _run_pid(anti_windup=False)
-    clamped = _run_pid(anti_windup=True)
+    return run_experiment()
+
+
+def run_experiment(load=65, traces=None) -> dict:
+    traces = traces or {}
+    naive = _run_pid(anti_windup=False, load=load, trace=traces.get("naive"))
+    clamped = _run_pid(anti_windup=True, load=load, trace=traces.get("control_os"))
     reduction = (
         (naive["max_overshoot_after_load"] - clamped["max_overshoot_after_load"])
         / max(naive["max_overshoot_after_load"], 1e-9)
