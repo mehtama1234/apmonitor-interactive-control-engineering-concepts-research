@@ -1,0 +1,460 @@
+[
+  {
+    "id": "chemicals-026",
+    "sha256": "86fe1c0a33c084369a20fc8c4220a239c1123998b997c3171e3ee26c4e746830",
+    "rows": 1094,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-027",
+    "sha256": "71c1021414df21cac4a3cdc07587f0693b8bc50360481150f084ca18ed46deb3",
+    "rows": 1333,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-028",
+    "sha256": "7410a073386ce9d4be9a047372d96b953b688b330f419132ef8909f18cf0f413",
+    "rows": 721,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-029",
+    "sha256": "008a4ff9f5d60432a128e991e85c5544e747c6dba5568335b09c8115b20c5dd0",
+    "rows": 7201,
+    "baseline": "Confirm mode history and the operator-reported excursion for this interval.",
+    "candidate": "Confirm mode history and the operator-reported excursion for this interval."
+  },
+  {
+    "id": "chemicals-030",
+    "sha256": "0c3025c1a694981e4e3a13f50db8757d7736ac2ac848eeb530c9775bcd370c9e",
+    "rows": 17281,
+    "baseline": "Confirm mode history and the operator-reported excursion for this interval.",
+    "candidate": "Confirm mode history and the operator-reported excursion for this interval."
+  },
+  {
+    "id": "chemicals-031",
+    "sha256": "0254c55ccbe58ae5a3f500d3be2687f90453c572520c28fa6bbd03cf38da5f5e",
+    "rows": 17281,
+    "baseline": "Confirm mode history and the operator-reported excursion for this interval.",
+    "candidate": "Confirm mode history and the operator-reported excursion for this interval."
+  },
+  {
+    "id": "chemicals-032",
+    "sha256": "4e71c12ebc57c15211b08bc76a11cf2c9b89c37370493477b1e7886d0ab5fbfe",
+    "rows": 1998,
+    "baseline": "Confirm mode history and the operator-reported excursion for this interval.",
+    "candidate": "Confirm mode history and the operator-reported excursion for this interval."
+  },
+  {
+    "id": "chemicals-033",
+    "sha256": "41449f20d747371ac5b47d26b2df719731f986783e61428b29ddc1edbb44734a",
+    "rows": 721,
+    "baseline": "Confirm mode history and the operator-reported excursion for this interval.",
+    "candidate": "Confirm mode history and the operator-reported excursion for this interval."
+  },
+  {
+    "id": "chemicals-034",
+    "sha256": "87c64f91fd819202f2266af16049539894fea912c356bd51175b325dd0dade73",
+    "rows": 719,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-035",
+    "sha256": "d9adc65048abbfc27ea62f6859af5ed2809b2949b05897f0e63cb48962b0daa2",
+    "rows": 2000,
+    "baseline": "Confirm mode history and the operator-reported excursion for this interval.",
+    "candidate": "Confirm mode history and the operator-reported excursion for this interval."
+  },
+  {
+    "id": "chemicals-036",
+    "sha256": "5cfedac2f9d270f6925f077e5a59f0fc6936a91946099af8cd12212119132cb8",
+    "rows": 804,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-037",
+    "sha256": "4d787a4a09c1f09286b5577647b12ba8c04b0105b8d41324c542f8cf5aded469",
+    "rows": 1711,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-038",
+    "sha256": "f16cd5a712151bc64f8b165e96a8eb34263bceadb271a151ee2635ca1211e04e",
+    "rows": 933,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+  },
+  {
+    "id": "chemicals-039",
+    "sha256": "d7b49fa712c514741a6db7bc434990bd29da6a0591caf55ebaaf27d03724a12e",
+    "rows": 719,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-040",
+    "sha256": "a04444e2f419aaed314c16918f23818497effafa3de21f9712a9af9512faf0e8",
+    "rows": 1441,
+    "baseline": "Confirm mode history and the operator-reported excursion for this interval.",
+    "candidate": "Confirm mode history and the operator-reported excursion for this interval."
+  },
+  {
+    "id": "chemicals-041",
+    "sha256": "de6ad2d6cc8e9907bdf0329eb314a401893ab183e3d98a4132e5df61a8f1f81a",
+    "rows": 1441,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+  },
+  {
+    "id": "chemicals-042",
+    "sha256": "d383ed757d794e3aebe91cfeac8b6d42e9b20b7d36a5ade42c1972e5120d977c",
+    "rows": 1441,
+    "baseline": "Confirm mode history and the operator-reported excursion for this interval.",
+    "candidate": "Confirm mode history and the operator-reported excursion for this interval."
+  },
+  {
+    "id": "chemicals-043",
+    "sha256": "20bc22a4075322e29a5253a195598ccf1269a7e7219e16b01db825fc887ee845",
+    "rows": 1441,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-044",
+    "sha256": "a4e134ee46a04acd43929537fd24bae912c1c34f886c3013a632afa4991f77ac",
+    "rows": 1441,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-045",
+    "sha256": "3be799adbe835c11a59cf4ec62ca06467c3666f97d7e0ae85cc7c5375d18bbba",
+    "rows": 1441,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-046",
+    "sha256": "0af823035ccba9d8f83816dfa24d06c5c57c46f92aeb0486f4ed191ebab07732",
+    "rows": 1441,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-047",
+    "sha256": "641b1512f59550f1ccfa7f949bfde7881d5984b10d18a655f21bab19b2618528",
+    "rows": 1441,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-048",
+    "sha256": "294ab3efafb0f0c86ac002ed9e9af6df98c7516d4411210682fe6b66f82006b6",
+    "rows": 1441,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-049",
+    "sha256": "bea7bf25d232591f90b53cd4d1c99bd32faccc97298c734424ff0bf686ceb236",
+    "rows": 1441,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+  },
+  {
+    "id": "chemicals-050",
+    "sha256": "804efa8595a847f3a8016a20af395990b98eacd69221180d7546f2ad56b393b2",
+    "rows": 1441,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-051",
+    "sha256": "f621a1748a91fb83742bbaf4e25b26953776f8c061ed5db2a2dfaff1f6b7ea61",
+    "rows": 1441,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-052",
+    "sha256": "89b5a1d8667f0bc15396ff011f75c76c6efbd3ee39641df7c2709e3ac2a423cf",
+    "rows": 1441,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-053",
+    "sha256": "459f14680924582fa817caa4408f4bd4a9daeac4e20fae492d9fcbc66bf7df79",
+    "rows": 1441,
+    "baseline": "Compare upstream and load events at the PV excursion while the setpoint was steady; check measurement quality at the same time.",
+    "candidate": "Compare upstream and load events at the PV excursion while the setpoint was steady; check measurement quality at the same time."
+  },
+  {
+    "id": "chemicals-054",
+    "sha256": "cb149a6e398b6fbcab37da67ff672e3c6592d15ae32fa04df4d9594727862b6f",
+    "rows": 1441,
+    "baseline": "Compare upstream and load events at the PV excursion while the setpoint was steady; check measurement quality at the same time.",
+    "candidate": "Compare upstream and load events at the PV excursion while the setpoint was steady; check measurement quality at the same time."
+  },
+  {
+    "id": "chemicals-055",
+    "sha256": "3ea8c42642652134ea2bea8b1bade854b76dd7d9319ac9a2111110c9c832b25f",
+    "rows": 1441,
+    "baseline": "Compare upstream and load events at the PV excursion while the setpoint was steady; check measurement quality at the same time.",
+    "candidate": "Compare upstream and load events at the PV excursion while the setpoint was steady; check measurement quality at the same time."
+  },
+  {
+    "id": "chemicals-056",
+    "sha256": "83cd9cbcf072815b707fb8006cf27c5a90fffb3cd35d4044cb2159c214875cb9",
+    "rows": 1441,
+    "baseline": "Confirm mode history and the operator-reported excursion for this interval.",
+    "candidate": "Confirm mode history and the operator-reported excursion for this interval."
+  },
+  {
+    "id": "chemicals-057",
+    "sha256": "f1877c31c9c9869a538fc42b3494206950d562bec604323c0550004c2d2f7ef4",
+    "rows": 1441,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-058",
+    "sha256": "8613ed45759e82c56af89da6966368cdd07bac4e2300ca95840ade10e9d3fd47",
+    "rows": 1441,
+    "baseline": "Confirm mode history and the operator-reported excursion for this interval.",
+    "candidate": "Confirm mode history and the operator-reported excursion for this interval."
+  },
+  {
+    "id": "chemicals-059",
+    "sha256": "9ffd04f343fd24f21fa25fd0bb3df4cfd02a87e4278f6fc94b2b3b9726650ad7",
+    "rows": 1441,
+    "baseline": "Confirm mode history and the operator-reported excursion for this interval.",
+    "candidate": "Confirm mode history and the operator-reported excursion for this interval."
+  },
+  {
+    "id": "chemicals-060",
+    "sha256": "aa4040f64f421eb4cb631bfc62fe26b496c214d100c5b3e68aefb9f185d31a07",
+    "rows": 1441,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-061",
+    "sha256": "cfeef98d63f6f24c918125950f5ff65246f531d3148497ac11a1e7833ccd64c1",
+    "rows": 1441,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-062",
+    "sha256": "752e3fd0aa7972d1fa31418419e459e37cf572d012c04ef9eee09aa17c243464",
+    "rows": 1441,
+    "baseline": "Confirm mode history and the operator-reported excursion for this interval.",
+    "candidate": "Confirm mode history and the operator-reported excursion for this interval."
+  },
+  {
+    "id": "chemicals-063",
+    "sha256": "53676da84678e609704cad030c9096ac8a05bc4cba0e653b76653653049b78d9",
+    "rows": 1441,
+    "baseline": "Confirm mode history and the operator-reported excursion for this interval.",
+    "candidate": "Confirm mode history and the operator-reported excursion for this interval."
+  },
+  {
+    "id": "chemicals-064",
+    "sha256": "6b68095d707d229e0cd978bfc6abbf5d22e0180197c140c880bbc661217d7f3b",
+    "rows": 1441,
+    "baseline": "Compare upstream and load events at the PV excursion while the setpoint was steady; check measurement quality at the same time.",
+    "candidate": "Compare upstream and load events at the PV excursion while the setpoint was steady; check measurement quality at the same time."
+  },
+  {
+    "id": "chemicals-065",
+    "sha256": "6bd1787f00b78749d9be53b28773ab3def50560516d0bba36f35f792ac0c1321",
+    "rows": 1441,
+    "baseline": "Check whether the constant output is held or a placeholder; compare with actual fan speed, stage or valve position.",
+    "candidate": "Check whether the constant output is held or a placeholder; compare with actual fan speed, stage or valve position."
+  },
+  {
+    "id": "chemicals-066",
+    "sha256": "b8f70d8c2d5880b2a2382fc53e62c28c9e8e42cafad2a3c6d965a5afc2c858fc",
+    "rows": 1441,
+    "baseline": "Check whether the constant output is held or a placeholder; compare with actual fan speed, stage or valve position.",
+    "candidate": "Check whether the constant output is held or a placeholder; compare with actual fan speed, stage or valve position."
+  },
+  {
+    "id": "chemicals-067",
+    "sha256": "e7993b2843c63984af7f7cd49957b4b5fd2a618b8be3361195d12733ab15947f",
+    "rows": 1441,
+    "baseline": "Check whether the constant output is held or a placeholder; compare with actual fan speed, stage or valve position.",
+    "candidate": "Check whether the constant output is held or a placeholder; compare with actual fan speed, stage or valve position."
+  },
+  {
+    "id": "chemicals-068",
+    "sha256": "e416406f3c7ba55cb0f967e3b1d16ea4c9675f2570e16c4fb054537023000453",
+    "rows": 1441,
+    "baseline": "Check whether the constant output is held or a placeholder; compare with actual fan speed, stage or valve position.",
+    "candidate": "Check whether the constant output is held or a placeholder; compare with actual fan speed, stage or valve position."
+  },
+  {
+    "id": "chemicals-069",
+    "sha256": "1be309c39cd3907d6c65476a7ff9682aa9a3e729e92141056bfd59fba5eb5b93",
+    "rows": 1441,
+    "baseline": "Check whether the constant output is held or a placeholder; compare with actual fan speed, stage or valve position.",
+    "candidate": "Check whether the constant output is held or a placeholder; compare with actual fan speed, stage or valve position."
+  },
+  {
+    "id": "chemicals-070",
+    "sha256": "81fcc1c91450802f3454e9761cb983368e4fc452a152611a8d0f048d30e97c69",
+    "rows": 3000,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+  },
+  {
+    "id": "chemicals-071",
+    "sha256": "0dc97364e77a92478a7a10003c76217feaffde64f7372b0763278e45b8f86a4b",
+    "rows": 3000,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-072",
+    "sha256": "e26b7bd688ca82d784ce2cc41498e64c06aa656cd0ba86990b63aed8cbbc52ee",
+    "rows": 3000,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-073",
+    "sha256": "0fe8ded85a9c233f8cf3c0dabe68b088edc42a5a33dd3944bc2d846dce788067",
+    "rows": 3000,
+    "baseline": "Compare upstream and load events at the PV excursion while the setpoint was steady; check measurement quality at the same time.",
+    "candidate": "Compare upstream and load events at the PV excursion while the setpoint was steady; check measurement quality at the same time."
+  },
+  {
+    "id": "chemicals-074",
+    "sha256": "765c7a37ab18cbbce600201d49dc75a6f1e93740512d4c0d80a563d7462d39eb",
+    "rows": 3000,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-075",
+    "sha256": "cfd973c8cb1e64e7e1629f66ba4962d82f40d15da7c0093bb7ce135db5886427",
+    "rows": 3000,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "chemicals-076",
+    "sha256": "c61f5aa96059b5c0b379b960a07c7ac3e8e6d7cacc709472dbddc1a214c80154",
+    "rows": 3000,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "external-cycling",
+    "sha256": "860e50676d8146b420990cafb2112e3b65fd94a80a0fffac1951f3c4d15de736",
+    "rows": 480,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+  },
+  {
+    "id": "flat-pv",
+    "sha256": "82d0660f013d3b3279c4eca0942964490cef430bb149a786402047b1d35c9d8a",
+    "rows": 480,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "gapped-clock",
+    "sha256": "d9ee75698ea4ed7aa54d16eeefb25d0fed533697f03cfb85aadc09fb451ed845",
+    "rows": 480,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "pulpPapers-001",
+    "sha256": "056a49719e3f24c5f1ee99f68d0248f9def0f6f8967178401472705d990af3c8",
+    "rows": 849,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "pulpPapers-002",
+    "sha256": "346ca74284f3fab7c1d7271ca7acaafa188bdad290232a6dba13c262537780cb",
+    "rows": 1196,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+  },
+  {
+    "id": "pulpPapers-003",
+    "sha256": "e18cd3bba730cbc70c056f5871e072bf04c54e850af502680d61c44cba75f75f",
+    "rows": 1147,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+  },
+  {
+    "id": "pulpPapers-004",
+    "sha256": "d23e1cbd36ed596434f6b1351d176f66f8c4ebcb29f592aab021b9a168900996",
+    "rows": 1196,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+  },
+  {
+    "id": "pulpPapers-005",
+    "sha256": "839bf18f905e46ab2b2966e40f415c8902a45ff2422abd077663616165881778",
+    "rows": 18000,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+  },
+  {
+    "id": "pulpPapers-006",
+    "sha256": "3a8dc1c01c4cdb1546f04b1f15f7e6df997701f72870f462e484bcdde528cb32",
+    "rows": 846,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "pulpPapers-007",
+    "error": "Source channel lengths cannot be aligned",
+    "lengths": {
+      "t": 846,
+      "SP": 14101,
+      "PV": 14101,
+      "OP": 14101
+    }
+  },
+  {
+    "id": "pulpPapers-008",
+    "sha256": "92735dcfb66e76417f0389676ab2d3fe44ffba70a3aa40b9178a47a8b002701c",
+    "rows": 1800,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "pulpPapers-009",
+    "sha256": "fb9a68a9f222974c13aa29255f24228023032c5cd3ddfa6bab80e6877c465167",
+    "rows": 1800,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+  },
+  {
+    "id": "pulpPapers-010",
+    "sha256": "b38726a3432339fc2767b0951d16b5f86d80bc4d3f9617d78686f3d77aa84bd1",
+    "rows": 1800,
+    "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+  },
+  {
+    "id": "tracking-step",
+    "sha256": "76c0b34ee05f8bd453258ab051087945cab1cdb86a302e88cb94ec0aaacefcd4",
+    "rows": 480,
+    "baseline": "Check the setpoint command and expected settling with operations before escalating.",
+    "candidate": "Check the setpoint command and expected settling with operations before escalating."
+  }
+]
