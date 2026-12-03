@@ -98,48 +98,102 @@ function shiftHandoff(c: Review): string {
   return lines.join("\n") + "\n";
 }
 
-function WindowOverview({ csv, map, first, last, choose }: {
-  csv: Csv; map: Mapping; first: number; last: number; choose: (at: number) => void;
-}) {
-  const series = useMemo(() => [map.pv, map.sp].map(header => {
-    const col = csv.headers.indexOf(header ?? "");
+type TrendWindow = { csv: Csv; first: number; last: number; choose?: (at: number) => void };
 
-    const buckets = Array.from({length: 240}, () => ({min: Infinity, max: -Infinity}));
+function SignalPlot({csv, first, last, choose, left, right, title, units}: TrendWindow & {
+  left?: string; right?: string; title: string; units: string;
+}) {
+  const series = useMemo(() => [left, ...(right ? [right] : [])].map(header => {
+    const col = csv.headers.indexOf(header ?? "");
+    const buckets = Array.from({length: Math.min(240, csv.rows.length)}, () => ({
+      min: Infinity, max: -Infinity, missing: false,
+    }));
     let low = Infinity, high = -Infinity;
     csv.rows.forEach((row, i) => {
-      const raw = row[col] ?? "", n = Number(raw.replace(",", "."));
-      if (!raw || !Number.isFinite(n)) return;
-      const b = buckets[Math.floor(i * buckets.length / csv.rows.length)];
-      b.min = Math.min(b.min, n); b.max = Math.max(b.max, n);
+      const raw = row[col]?.trim(), n = Number(raw?.replace(",", "."));
+      const bucket = buckets[Math.floor(i * buckets.length / csv.rows.length)];
+      if (!raw || !Number.isFinite(n)) { bucket.missing = true; return; }
+      bucket.min = Math.min(bucket.min, n); bucket.max = Math.max(bucket.max, n);
       low = Math.min(low, n); high = Math.max(high, n);
     });
     return { buckets, low, high };
-  }), [csv, map.pv, map.sp]);
+  }), [csv, left, right]);
   const low = Math.min(...series.map(s => s.low)), high = Math.max(...series.map(s => s.high));
   const traces = series.map(({ buckets }) => {
     const y = (n: number) => high === low ? 30 : 58 - 56 * (n-low)/(high-low);
     let previous = false;
     return buckets.map((b, i) => {
-      if (!Number.isFinite(b.min)) {previous = false; return "";}
-      const segment = (previous ? "L" : "M") + i + " " + y(b.min) + "L" + i + " " + y(b.max);
+      if (b.missing || !Number.isFinite(b.min)) {previous = false; return "";}
+      const x = 239 * i / Math.max(1, buckets.length - 1);
+      const segment = (previous ? "L" : "M") + x + " " + y(b.min) + "L" + x + " " + y(b.max);
       previous = true; return segment;
     }).join(" ");
   });
   return <figure>
     <svg viewBox="0 0 240 60" width="100%" height="90" preserveAspectRatio="none"
-      aria-label="Process value and setpoint across the recording" role="img"
-      onClick={event => {
+      aria-label={title + " across the recording"} role="img"
+      onClick={choose ? event => {
         const rect = event.currentTarget.getBoundingClientRect();
         choose(1 + Math.round((event.clientX - rect.left) / rect.width * (csv.rows.length - 1)));
-      }}>
-      <rect x={240*(first-1)/csv.rows.length} width={240*Math.max(0,last-first+1)/csv.rows.length}
-        height="60" fill="currentColor" opacity=".12"/>
+      } : undefined}>
+      {choose && <rect x={240*(first-1)/csv.rows.length} width={240*Math.max(0,last-first+1)/csv.rows.length}
+        height="60" fill="currentColor" opacity=".12"/>}
       {traces.map((d,i) => <path key={i} d={d} fill="none" stroke={i ? "#c77422" : "#168a98"}
-        strokeWidth="1.5" vectorEffect="non-scaling-stroke"/>)}
+        strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke"/>)}
     </svg>
-    <figcaption>PV (teal) and setpoint (orange), shared range {Number.isFinite(low) ? low + " to " + high : "unavailable"}.
-      Click to center the selected window or enter sample numbers below.</figcaption>
+    <figcaption>{left || "Unmapped"} (teal){right ? " and " + right + " (orange)" : ""}, range {Number.isFinite(low) ? low + " to " + high : "unavailable"}{units}.
+      {" "}Horizontal axis shows sample order. Missing readings leave breaks.
+      {choose && " Click to center the selected window or enter sample numbers below."}</figcaption>
   </figure>;
+}
+
+function WindowOverview({ map, ...window }: TrendWindow & { map: Mapping }) {
+  const [view, setView] = useState("process");
+  const hasTravel = Boolean(map.selected && map.stem);
+  const travel = view === "travel" && hasTravel;
+  const command = view === "command" && Boolean(map.request);
+  return <section>
+    <label>Trend channels <select value={travel ? "travel" : command ? "command" : "process"}
+      onChange={e => setView(e.target.value)}>
+      <option value="process">Process value and setpoint</option>
+      <option value="command" disabled={!map.request}>Process trend and controller output</option>
+      <option value="travel" disabled={!hasTravel}>Selected output and measured travel (%)</option>
+    </select></label>
+    {!hasTravel && <p>Comparing actuator travel requires both selected output and measured position in percent of span.</p>}
+    {travel
+      ? <SignalPlot {...window} left={map.selected} right={map.stem} title="Selected output and measured travel" units="% of span"/>
+      : <SignalPlot {...window} left={map.pv} right={map.sp} title="Process value and setpoint" units=""/>}
+    {command && <SignalPlot {...window} left={map.request} title="Controller output" units=" (controller output source units)"/>}
+  </section>;
+}
+
+function ReopenBaseline({ evidence }: { evidence: Evidence }) {
+  const [csv, setCsv] = useState<Csv>();
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const first = evidence.firstSample ?? 1;
+  const last = evidence.lastSample ?? first + evidence.window.count - 1;
+  async function reopen(file: File) {
+    setCsv(undefined); setError(""); setBusy(true);
+    try {
+      if (file.size > maxExportBytes) throw Error("Use an export under 32 MB.");
+      const bytes = await file.arrayBuffer();
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      const sha = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+      if (sha !== evidence.sha256) throw Error("This file differs from the recorded baseline. Choose the original export.");
+      const parsed = parseCsv(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+      setCsv(selectWindow(parsed, first, last));
+    } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+    finally { setBusy(false); }
+  }
+  return <section>
+    <label>Reopen baseline trend <input type="file" accept=".csv,text/csv" disabled={busy}
+      onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void reopen(f); }} /></label>
+    {error && <p role="alert">{error}</p>}
+    {csv && <><p>Verified original export · samples {first}–{last}.</p>
+      <WindowOverview csv={csv} map={evidence.mapping} first={1} last={csv.rows.length} />
+      <button onClick={() => setCsv(undefined)}>Close baseline trend</button></>}
+  </section>;
 }
 
 function ImportWindow({
@@ -614,6 +668,7 @@ export function HistorianReview({ pilot = false }: { pilot?: boolean } = {}) {
           {item ? (
             <div key={item.id}>
               <WindowFacts e={item.baseline} />
+              <ReopenBaseline evidence={item.baseline} />
               {item.shadow && !item.shadow.independent ? (
                 <IndependentCheck record={(reviewer, firstCheck) => save({
                   ...item, shadow: { frozenAt: item.shadow!.frozenAt,
