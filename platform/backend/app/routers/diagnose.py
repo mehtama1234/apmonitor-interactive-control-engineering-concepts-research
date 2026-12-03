@@ -9,11 +9,13 @@ from ..kernel.layer_a_diagnose import (
 from ..kernel.drift_audit import audit_regime_drift
 from ..kernel.economic_dispatch import plan_economic_dispatch
 from ..kernel.remediation import counterfactual_feedforward_replay
+from ..kernel.safety_audit import audit_safety_shield
 from ..schemas import (
     CounterfactualReplayRequest,
     CrossLoopDiagnosisRequest,
     DriftAuditRequest,
     EconomicDispatchRequest,
+    SafetyShieldAuditRequest,
     RGADiagnosisRequest,
     RGADiagnosisResponse,
     ExcitationRequest,
@@ -96,6 +98,20 @@ def economic_dispatch(request: EconomicDispatchRequest):
         request.ramp,
         request.contingency_hour,
         request.contingency_draw,
+    )
+
+
+@router.post("/safety-shield")
+def safety_shield(request: SafetyShieldAuditRequest):
+    return checked(
+        audit_safety_shield,
+        request.pv,
+        request.sp,
+        request.safety_hi,
+        request.tau,
+        request.alpha,
+        request.u_min,
+        request.u_max,
     )
 
 

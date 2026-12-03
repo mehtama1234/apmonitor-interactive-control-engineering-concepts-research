@@ -114,3 +114,13 @@ class EconomicDispatchRequest(Request):
     ramp: FiniteFloat = 0.05
     contingency_hour: int | None = None
     contingency_draw: FiniteFloat = 0.20
+
+
+class SafetyShieldAuditRequest(Request):
+    pv: list[FiniteFloat]
+    sp: list[FiniteFloat]
+    safety_hi: FiniteFloat
+    tau: FiniteFloat = 4.0
+    alpha: FiniteFloat = 0.5
+    u_min: FiniteFloat = 0.0
+    u_max: FiniteFloat = 100.0
