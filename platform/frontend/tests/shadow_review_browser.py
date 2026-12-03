@@ -108,6 +108,7 @@ try:
         import json
         d=json.loads(Path(dl.value.path()).read_text())
         assert d["shadow"]["independent"]["firstCheck"]=="Review upstream pressure first." and d["shadow"]["frozenAt"]<=d["shadow"]["independent"]["recordedAt"]
+        assert d["shadow"]["independent"]["activeSeconds"] > 0
         assert d["findings"][0]["observation"]=="travel-followed" and d["findings"][0]["reviewer"]=="Second reviewer"
         assert d["findings"][1]["observation"]=="feedback-disagreed" and "reconcile" in d["findings"][1]["interpretation"]
         assert d["action"]["owner"]=="Shift engineer" and len(d["checks"])==2
