@@ -95,3 +95,12 @@ class CounterfactualReplayRequest(Request):
     safety_hi: FiniteFloat | None = None
     u_min: FiniteFloat = 0.0
     u_max: FiniteFloat = 100.0
+
+
+class DriftAuditRequest(Request):
+    baseline_pv: list[FiniteFloat]
+    baseline_sp: list[FiniteFloat]
+    current_pv: list[FiniteFloat]
+    current_sp: list[FiniteFloat]
+    baseline_op: list[FiniteFloat] | None = None
+    current_op: list[FiniteFloat] | None = None

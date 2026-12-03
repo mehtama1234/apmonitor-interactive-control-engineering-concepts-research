@@ -6,10 +6,12 @@ from ..kernel.layer_a_diagnose import (
     diagnose_lpm,
     screen_excitation,
 )
+from ..kernel.drift_audit import audit_regime_drift
 from ..kernel.remediation import counterfactual_feedforward_replay
 from ..schemas import (
     CounterfactualReplayRequest,
     CrossLoopDiagnosisRequest,
+    DriftAuditRequest,
     RGADiagnosisRequest,
     RGADiagnosisResponse,
     ExcitationRequest,
@@ -65,6 +67,19 @@ def counterfactual(request: CounterfactualReplayRequest):
         request.safety_hi,
         request.u_min,
         request.u_max,
+    )
+
+
+@router.post("/drift")
+def drift(request: DriftAuditRequest):
+    return checked(
+        audit_regime_drift,
+        request.baseline_pv,
+        request.baseline_sp,
+        request.current_pv,
+        request.current_sp,
+        request.baseline_op,
+        request.current_op,
     )
 
 
