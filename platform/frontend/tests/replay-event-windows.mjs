@@ -23,7 +23,12 @@ for (const name of fs.readdirSync(folder).filter(n => /^[BHF]\d{3}\.csv$/.test(n
         api.selectWindow ? api.selectWindow(csv, 1, last) :
         { headers: csv.headers, rows: csv.rows.slice(0, last) };
       const summary = api.summarize(window, api.autoMap(csv.headers));
-      Object.assign(result, { rows: window.rows.length, action: api.explain(summary).action });
+      const advice = api.explain(summary);
+      Object.assign(result, { rows: window.rows.length, action: advice.action });
+      if (process.argv.includes("--first-check")) {
+        result.firstCheck = advice.firstCheckDetail || advice.action;
+        result.disposition = advice.disposition;
+      }
     } catch (err) { result.error = err.message; }
     results.push(result);
   }
