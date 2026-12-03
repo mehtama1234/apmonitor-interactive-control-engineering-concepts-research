@@ -7,11 +7,13 @@ from ..kernel.layer_a_diagnose import (
     screen_excitation,
 )
 from ..kernel.drift_audit import audit_regime_drift
+from ..kernel.economic_dispatch import plan_economic_dispatch
 from ..kernel.remediation import counterfactual_feedforward_replay
 from ..schemas import (
     CounterfactualReplayRequest,
     CrossLoopDiagnosisRequest,
     DriftAuditRequest,
+    EconomicDispatchRequest,
     RGADiagnosisRequest,
     RGADiagnosisResponse,
     ExcitationRequest,
@@ -80,6 +82,20 @@ def drift(request: DriftAuditRequest):
         request.current_sp,
         request.baseline_op,
         request.current_op,
+    )
+
+
+@router.post("/economic-dispatch")
+def economic_dispatch(request: EconomicDispatchRequest):
+    return checked(
+        plan_economic_dispatch,
+        request.prices,
+        request.soc,
+        request.reserve,
+        request.max_move,
+        request.ramp,
+        request.contingency_hour,
+        request.contingency_draw,
     )
 
 

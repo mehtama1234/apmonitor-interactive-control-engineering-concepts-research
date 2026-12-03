@@ -104,3 +104,13 @@ class DriftAuditRequest(Request):
     current_sp: list[FiniteFloat]
     baseline_op: list[FiniteFloat] | None = None
     current_op: list[FiniteFloat] | None = None
+
+
+class EconomicDispatchRequest(Request):
+    prices: list[FiniteFloat]
+    soc: FiniteFloat = 0.5
+    reserve: FiniteFloat = 0.25
+    max_move: FiniteFloat = 0.1
+    ramp: FiniteFloat = 0.05
+    contingency_hour: int | None = None
+    contingency_draw: FiniteFloat = 0.20
