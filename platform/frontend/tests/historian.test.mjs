@@ -179,5 +179,6 @@ test("sourced observations change the investigation and disagreements keep it op
   assert.match(run("upstream-led", "travel-stalled"), /Several observations/);
   assert.match(run("owner-confirmed"), /independent actuator travel/);
   assert.match(run("feedback-disagreed", "travel-followed"), /reconcile the discrepancy/);
+  assert.match(run("owner-confirmed", "unavailable"), /Keep the cause open/);
   assert.match(run("other"), /Keep the cause open/);
 });

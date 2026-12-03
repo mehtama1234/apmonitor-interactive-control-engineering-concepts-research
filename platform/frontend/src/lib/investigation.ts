@@ -36,6 +36,8 @@ export function revise(findings: readonly Finding[]): string {
     return "Measured travel tracked the selected command. Deprioritize sticking at the feedback point and compare upstream onset, flow response and sensor timing.";
   if (kinds.has("other"))
     return "Keep the cause open. Review the recorded observation with the shift engineer before choosing a further check.";
+  if (findings.at(-1)?.observation === "unavailable")
+    return "Keep the cause open. Record which observation is missing and revisit the case when that evidence becomes available.";
   if (kinds.has("owner-confirmed"))
     return "Compare the selected command and independent actuator travel at the excursion. If travel tracks the command, check upstream timing and flow response.";
   return "Keep the cause open. Obtain synchronized selected output and independent travel, or record why the evidence is unavailable.";

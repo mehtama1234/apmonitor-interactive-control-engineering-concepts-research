@@ -67,6 +67,11 @@ try:
         expect(page.get_by_text("Deprioritize sticking",exact=False)).to_be_visible()
         page.reload(wait_until="domcontentloaded");open_view()
         expect(page.get_by_text("Deprioritize sticking",exact=False)).to_be_visible()
+        page.get_by_label("Observed relationship").select_option("feedback-disagreed")
+        page.get_by_label("Evidence source and event time").fill("Test observation from an independent gauge for the same window.")
+        page.get_by_label("Observation recorded by").fill("Second reviewer")
+        page.get_by_role("button",name="Record observation").click()
+        expect(page.get_by_text("The feedback points disagree",exact=False)).to_be_visible()
         page.get_by_label("Action owner").fill("Shift engineer")
         page.get_by_label("Finding or operator correction").fill("Verified lag in the example valve.")
         page.get_by_label("Action actually taken").fill("Reviewed the positioner with maintenance.")
@@ -90,6 +95,7 @@ try:
         d=json.loads(Path(dl.value.path()).read_text())
         assert d["shadow"]["independent"]["firstCheck"]=="Review upstream pressure first." and d["shadow"]["frozenAt"]<=d["shadow"]["independent"]["recordedAt"]
         assert d["findings"][0]["observation"]=="travel-followed" and d["findings"][0]["reviewer"]=="Second reviewer"
+        assert d["findings"][1]["observation"]=="feedback-disagreed" and "reconcile" in d["findings"][1]["interpretation"]
         assert d["action"]["owner"]=="Shift engineer" and len(d["checks"])==2
         assert d["checks"][0]["outcome"]["status"]=="Inconclusive" and 74.9<d["checks"][1]["outcome"]["change"]<75.1
         assert d["baseline"]["mapping"]["pv"]=="PT204.VALUE" and len(d["baseline"]["sha256"])==64
@@ -98,7 +104,7 @@ try:
         note=Path(handoff.value.path()).read_text(encoding="utf-8")
         for expected in [d["id"], d["baseline"]["sha256"], d["action"]["taken"],
                          d["advice"]["action"], "Review upstream pressure first.",
-                         "Deprioritize sticking", "Operating constraints", "Historical replay", "Inconclusive", "75.0%"]:
+                         "Deprioritize sticking", "The feedback points disagree", "Operating constraints", "Historical replay", "Inconclusive", "75.0%"]:
             assert expected in note, expected
         assert not any("PIC-204" in x or "PT204.VALUE" in x for x in external_posts)
         assert not errors,errors
