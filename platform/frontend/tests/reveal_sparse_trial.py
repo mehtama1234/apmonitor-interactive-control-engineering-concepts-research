@@ -15,7 +15,7 @@ def read_pv(raw):
     text = raw.decode("utf-8-sig")
     header = text.splitlines()[0]
     delimiter = max((";", ",", "\t"), key=header.count)
-    reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
+    reader = csv.DictReader(io.StringIO(text, newline=""), delimiter=delimiter)
     field = next((h for h in reader.fieldnames if h.strip().lower() == "pv"), None)
     if field is None:
         return None
