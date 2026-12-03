@@ -15,6 +15,10 @@ import {
 } from "../lib/historian";
 import type { Csv, Mapping, WindowSummary } from "../lib/historian";
 
+import { observations, revise } from "../lib/investigation";
+import type { Finding, Observation } from "../lib/investigation";
+
+type RecordedFinding = Finding & { interpretation: string };
 type Evidence = {
   name: string;
   sha256: string;
@@ -41,6 +45,7 @@ type Review = {
   };
   baseline: Evidence;
   advice: ReturnType<typeof explain>;
+  findings?: RecordedFinding[];
   action?: Action;
   checks: {
     evidence: Evidence;
@@ -71,6 +76,10 @@ function shiftHandoff(c: Review): string {
     "Independent first check · " + (shadow?.independent
       ? shadow.independent.reviewer + " · " + shadow.independent.firstCheck : "unrecorded"),
   ];
+  for (const finding of c.findings ?? []) {
+    lines.push("", "Investigation observation", observations[finding.observation],
+      finding.reviewer + " · " + finding.recordedAt, finding.source, finding.interpretation);
+  }
   if (action) {
     lines.push("", "Engineering disposition", action.owner + " · " + utc(action.time),
       action.finding, action.taken, "Target · " + action.target + "% reduction in mean absolute tracking error.");
@@ -365,6 +374,30 @@ function WindowFacts({ e }: { e: Evidence }) {
     </details>
   );
 }
+function ObservationForm({ record }: { record: (finding: Finding) => void }) {
+  return <form onSubmit={event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const observation = String(data.get("observation")) as Observation;
+    const reviewer = String(data.get("reviewer") ?? "").trim();
+    const source = String(data.get("source") ?? "").trim();
+    if (!Object.prototype.hasOwnProperty.call(observations, observation) || !reviewer || !source) return;
+    record({ observation, reviewer, source, recordedAt: new Date().toISOString() });
+    form.reset();
+  }}>
+    <h3>What did the check show?</h3>
+    <p>Use evidence from the selected incident window. For travel, compare the selected command with independent position feedback and account for normal travel time.</p>
+    <label>Observed relationship<select name="observation" required defaultValue="">
+      <option value="" disabled>Select an observation</option>
+      {Object.entries(observations).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+    </select></label>
+    <label>Evidence source and event time<textarea required name="source" placeholder="Tag or log, time range, and what you saw. If unavailable, record what was missing." /></label>
+    <label>Observation recorded by<input required name="reviewer" /></label>
+    <button>Record observation</button>
+  </form>;
+}
+
 function RecordAction({
   item,
   onSave,
@@ -602,6 +635,16 @@ export function HistorianReview({ pilot = false }: { pilot?: boolean } = {}) {
               <h3>Suggested next action</h3>
                 {item.advice.disposition && <p>{item.advice.disposition}</p>}
               <p>{item.advice.firstCheckDetail || item.advice.action}</p>
+              {item.findings?.map((f, i) => <section key={i}>
+                <h3>Investigation observation {i + 1}</h3>
+                <p>{observations[f.observation]}</p><p>{f.source}</p>
+                <p>{f.reviewer} · {f.recordedAt}</p><strong>{f.interpretation}</strong>
+              </section>)}
+              {!item.action && <ObservationForm record={f => {
+                const previous = item.findings ?? [];
+                const interpretation = revise([...previous, f]);
+                void save({ ...item, findings: [...previous, { ...f, interpretation }] });
+              }}/>}
               {item.action ? (
                 <>
                   <h3>Recorded action</h3>

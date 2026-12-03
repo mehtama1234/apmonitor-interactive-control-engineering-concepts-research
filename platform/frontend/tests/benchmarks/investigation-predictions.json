@@ -1,0 +1,272 @@
+[
+  {
+    "id": "F016",
+    "sha256": "65ecfacef844b17cb0c6f03358860b7447bb04ce216f82fe7bf46d2d84af0260",
+    "baseline": {
+      "id": "F016",
+      "sha256": "65ecfacef844b17cb0c6f03358860b7447bb04ce216f82fe7bf46d2d84af0260",
+      "scope": "whole",
+      "rows": 1500,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "revised": {
+      "id": "F016",
+      "sha256": "65ecfacef844b17cb0c6f03358860b7447bb04ce216f82fe7bf46d2d84af0260",
+      "scope": "whole",
+      "rows": 1500,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "checklist": [
+      "Confirm operating mode.",
+      "Compare selected output with measured travel.",
+      "Check upstream onset."
+    ]
+  },
+  {
+    "id": "F017",
+    "sha256": "537afefbf75f6eba0e66a05798aece52ca450e8660db27741b3ac663bb989d7c",
+    "baseline": {
+      "id": "F017",
+      "sha256": "537afefbf75f6eba0e66a05798aece52ca450e8660db27741b3ac663bb989d7c",
+      "scope": "whole",
+      "rows": 1500,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "revised": {
+      "id": "F017",
+      "sha256": "537afefbf75f6eba0e66a05798aece52ca450e8660db27741b3ac663bb989d7c",
+      "scope": "whole",
+      "rows": 1500,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "checklist": [
+      "Confirm operating mode.",
+      "Compare selected output with measured travel.",
+      "Check upstream onset."
+    ]
+  },
+  {
+    "id": "F018",
+    "sha256": "ea4f5af1165f7672db386559c6f2e59b8160fa3bc40f86e7182057bcdc443b88",
+    "baseline": {
+      "id": "F018",
+      "sha256": "ea4f5af1165f7672db386559c6f2e59b8160fa3bc40f86e7182057bcdc443b88",
+      "scope": "whole",
+      "rows": 1040,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "revised": {
+      "id": "F018",
+      "sha256": "ea4f5af1165f7672db386559c6f2e59b8160fa3bc40f86e7182057bcdc443b88",
+      "scope": "whole",
+      "rows": 1040,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "checklist": [
+      "Confirm operating mode.",
+      "Compare selected output with measured travel.",
+      "Check upstream onset."
+    ]
+  },
+  {
+    "id": "F019",
+    "sha256": "1f59c75e9eb015fcb08a7659c3054fd9d9db9e4935c42ce2582289381b126ce0",
+    "baseline": {
+      "id": "F019",
+      "sha256": "1f59c75e9eb015fcb08a7659c3054fd9d9db9e4935c42ce2582289381b126ce0",
+      "scope": "whole",
+      "rows": 721,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "revised": {
+      "id": "F019",
+      "sha256": "1f59c75e9eb015fcb08a7659c3054fd9d9db9e4935c42ce2582289381b126ce0",
+      "scope": "whole",
+      "rows": 721,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "checklist": [
+      "Confirm operating mode.",
+      "Compare selected output with measured travel.",
+      "Check upstream onset."
+    ]
+  },
+  {
+    "id": "F020",
+    "sha256": "0a3a1af7390cd9d379e0dc8305ce405d9da3e99728bda2981ec78106e29c87ff",
+    "baseline": {
+      "id": "F020",
+      "sha256": "0a3a1af7390cd9d379e0dc8305ce405d9da3e99728bda2981ec78106e29c87ff",
+      "scope": "whole",
+      "rows": 721,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "revised": {
+      "id": "F020",
+      "sha256": "0a3a1af7390cd9d379e0dc8305ce405d9da3e99728bda2981ec78106e29c87ff",
+      "scope": "whole",
+      "rows": 721,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "checklist": [
+      "Confirm operating mode.",
+      "Compare selected output with measured travel.",
+      "Check upstream onset."
+    ]
+  },
+  {
+    "id": "F021",
+    "sha256": "e4edd55c6c3bf8eeab57e40c24f9dd7e3532002f780b2f923bfeac628ef4c11b",
+    "baseline": {
+      "id": "F021",
+      "sha256": "e4edd55c6c3bf8eeab57e40c24f9dd7e3532002f780b2f923bfeac628ef4c11b",
+      "scope": "whole",
+      "rows": 721,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "revised": {
+      "id": "F021",
+      "sha256": "e4edd55c6c3bf8eeab57e40c24f9dd7e3532002f780b2f923bfeac628ef4c11b",
+      "scope": "whole",
+      "rows": 721,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "checklist": [
+      "Confirm operating mode.",
+      "Compare selected output with measured travel.",
+      "Check upstream onset."
+    ]
+  },
+  {
+    "id": "F022",
+    "sha256": "a541cb0d3a030ca30019599a7b04c08f409bf2876501f437502317d83111a161",
+    "baseline": {
+      "id": "F022",
+      "sha256": "a541cb0d3a030ca30019599a7b04c08f409bf2876501f437502317d83111a161",
+      "scope": "whole",
+      "rows": 721,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "revised": {
+      "id": "F022",
+      "sha256": "a541cb0d3a030ca30019599a7b04c08f409bf2876501f437502317d83111a161",
+      "scope": "whole",
+      "rows": 721,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "checklist": [
+      "Confirm operating mode.",
+      "Compare selected output with measured travel.",
+      "Check upstream onset."
+    ]
+  },
+  {
+    "id": "F023",
+    "sha256": "757c6d31ecc0405aa47fdba7f083e4f0eb90c0a0772af5e37864db78854ad24c",
+    "baseline": {
+      "id": "F023",
+      "sha256": "757c6d31ecc0405aa47fdba7f083e4f0eb90c0a0772af5e37864db78854ad24c",
+      "scope": "whole",
+      "rows": 1500,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "revised": {
+      "id": "F023",
+      "sha256": "757c6d31ecc0405aa47fdba7f083e4f0eb90c0a0772af5e37864db78854ad24c",
+      "scope": "whole",
+      "rows": 1500,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "checklist": [
+      "Confirm operating mode.",
+      "Compare selected output with measured travel.",
+      "Check upstream onset."
+    ]
+  },
+  {
+    "id": "F024",
+    "sha256": "0cda1429378288536dc0f6c3b39749dd6aefd1030276a5e3f314ccc870704920",
+    "baseline": {
+      "id": "F024",
+      "sha256": "0cda1429378288536dc0f6c3b39749dd6aefd1030276a5e3f314ccc870704920",
+      "scope": "whole",
+      "rows": 1500,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "revised": {
+      "id": "F024",
+      "sha256": "0cda1429378288536dc0f6c3b39749dd6aefd1030276a5e3f314ccc870704920",
+      "scope": "whole",
+      "rows": 1500,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "Confirm mode history and the operator-reported excursion for this interval.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "checklist": [
+      "Confirm operating mode.",
+      "Compare selected output with measured travel.",
+      "Check upstream onset."
+    ]
+  },
+  {
+    "id": "F025",
+    "sha256": "bb015501df9651f14f2ce9b22c31695501cd8d9ae84475f583ff0995ca24c2a9",
+    "baseline": {
+      "id": "F025",
+      "sha256": "bb015501df9651f14f2ce9b22c31695501cd8d9ae84475f583ff0995ca24c2a9",
+      "scope": "whole",
+      "rows": 721,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "revised": {
+      "id": "F025",
+      "sha256": "bb015501df9651f14f2ce9b22c31695501cd8d9ae84475f583ff0995ca24c2a9",
+      "scope": "whole",
+      "rows": 721,
+      "action": "Confirm mode history and the operator-reported excursion for this interval.",
+      "firstCheck": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+      "disposition": "Abstain from fault diagnosis"
+    },
+    "checklist": [
+      "Confirm operating mode.",
+      "Compare selected output with measured travel.",
+      "Check upstream onset."
+    ]
+  }
+]

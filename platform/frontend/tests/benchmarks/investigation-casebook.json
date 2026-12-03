@@ -1,0 +1,90 @@
+{
+  "sources": {
+    "dycops": {
+      "source": "https://skoge.folk.ntnu.no/prost/proceedings/dycops04/pdffiles/papers/85.pdf",
+      "source_sha256": "94e6f25560b5745dccbf9002fa1fa11d3d684a2e549f1a5879541f1ace437986",
+      "inspection_scope": "selected_sections_read",
+      "location": "Sections 5–6, figures 3 and 4"
+    },
+    "adconip": {
+      "source": "https://skoge.folk.ntnu.no/prost/proceedings/adconip-2014/pdf/SUBS81TO100/0098/0098_FI.pdf",
+      "source_sha256": "d88f414934541e1719b56129f9ff16bd08460aa6e5b35e3dff1dbdc7be1645bc",
+      "inspection_scope": "selected_sections_read",
+      "location": "Industrial case, section D, tables III–IV"
+    },
+    "olefins": {
+      "source": "https://documentation.emersonprocess.com/intradoc-cgi/groups/public/documents/newletters/fisherincontrolissue7.pdf",
+      "source_sha256": "98d6a7dcc8a784f037802688a402f346d94a0e9d767755a627de6e19d30d7df9",
+      "inspection_scope": "selected_sections_read",
+      "location": "Rayong Olefins case, diagrams I–II"
+    },
+    "disc": {
+      "source": "https://www.controlglobal.com/control/multivariable-control/article/55316173/innovative-approaches-to-process-control-pid-control-valves-and-dynamic-modeling",
+      "source_sha256": "004040ced2058f6ea917b79c7c6fe68d7ab79c13ab4bc3440f6dd3289d4b44d5",
+      "inspection_scope": "selected_sections_read",
+      "location": "First-person account of pressure-control valves in the plant lab; HTML snapshot"
+    }
+  },
+  "cases": [
+    {
+      "id": "cond-illustrative",
+      "source": "dycops",
+      "familyUse": "development",
+      "initial": "Oscillatory condenser level.",
+      "observation": "At reversals, positioner travel stuck as controller output changed. The paper does not identify a post-selector tag.",
+      "actionAndOutcome": "Plant confirmed stiction; intervention and follow-up unavailable.",
+      "frozenInput": "unavailable",
+      "releaseInput": "unavailable"
+    },
+    {
+      "id": "cond-3",
+      "source": "dycops",
+      "familyUse": "development",
+      "initial": "Condenser level-control investigation on a different turbine.",
+      "observation": "Positioner travel plotted nearly linearly against controller output. The feedback point and selected-command provenance matter.",
+      "actionAndOutcome": "No repair or timed outcome reported.",
+      "frozenInput": "unavailable",
+      "releaseInput": "unavailable"
+    },
+    {
+      "id": "dist-feed",
+      "source": "adconip",
+      "familyUse": "development",
+      "initial": "Poor feed flow tracking with suspected stiction.",
+      "observation": "Controller movement is available as a valve-travel proxy; independent stem travel is missing.",
+      "actionAndOutcome": "Tuning changed while valve work was deferred; reported settling time fell from 240 to 2.25 minutes.",
+      "frozenInput": "unavailable",
+      "releaseInput": "unavailable"
+    },
+    {
+      "id": "dist-reflux",
+      "source": "adconip",
+      "familyUse": "development",
+      "initial": "Poor reflux flow tracking at the same unit.",
+      "observation": "Tuning and flow responses are reported. Independent actuator travel is unavailable.",
+      "actionAndOutcome": "Retuning preceded a reported settling-time change from 39.25 to 3.5 minutes.",
+      "frozenInput": "unavailable",
+      "releaseInput": "unavailable"
+    },
+    {
+      "id": "rayong",
+      "source": "olefins",
+      "familyUse": "held-back; abstract exposed",
+      "initial": "Small requested changes produced poor control.",
+      "observation": "The vendor reports travel hunting around the target. Its plots do not establish a held-then-breakaway pattern.",
+      "actionAndOutcome": "Positioner replacement; the site engineer reported hunting ceased and variability fell below 1.1%. No paired raw exports.",
+      "frozenInput": "unavailable",
+      "releaseInput": "other"
+    },
+    {
+      "id": "pressure-disc",
+      "source": "disc",
+      "familyUse": "post-freeze narrative",
+      "initial": "Positioner diagnostics indicated the pressure-control valve responded to small signal changes.",
+      "observation": "On the same valve a disc-mounted gauge showed no response to changes below 8%; positioner readback suggested response at 0.5%.",
+      "actionAndOutcome": "The engineer identified shaft windup. No matched intervention outcome documented for this valve.",
+      "frozenInput": "unavailable",
+      "releaseInput": "feedback-disagreed"
+    }
+  ]
+}
