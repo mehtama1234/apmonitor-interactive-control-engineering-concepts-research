@@ -4,6 +4,8 @@ from threading import Thread
 from functools import partial
 from pathlib import Path
 import os
+import sys
+pilot = "--pilot" in sys.argv
 from playwright.sync_api import sync_playwright,expect
 root=Path(__file__).resolve().parents[1]
 class Handler(SimpleHTTPRequestHandler):
@@ -20,17 +22,26 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("request",lambda r:external_posts.append(r.post_data or "") if r.method=="POST" else None)
         page.route("http://localhost:8000/**",lambda r:r.abort())
-        page.goto("http://127.0.0.1:"+str(server.server_port),wait_until="domcontentloaded")
+        page.goto("http://127.0.0.1:"+str(server.server_port) + ("/pilot.html" if pilot else "/"),wait_until="domcontentloaded")
         def open_view():
+            if pilot:
+                expect(page.get_by_role("heading",name="Loop Doctor shadow pilot")).to_be_visible()
+                return
             page.get_by_role("navigation").get_by_role("button",name="Loop Doctor").click()
             expect(page.get_by_role("heading",name="Loop review")).to_be_visible()
         open_view()
-        expect(page.locator(".fleet-cell")).to_have_count(120)
-        page.get_by_label("Filter by diagnosis").select_option("saturated")
-        expect(page.locator(".fleet-cell")).to_have_count(20)
-        page.get_by_role("button",name="SIM-009 saturated").click()
-        expect(page.get_by_text("SIM-009 · saturated",exact=True)).to_be_visible()
-        page.get_by_label("Shadow evaluation",exact=False).check()
+        if pilot:
+            expect(page.locator(".fleet-cell")).to_have_count(0)
+            expect(page.get_by_role("button",name="Load example baseline")).to_have_count(0)
+            expect(page.get_by_label("Shadow evaluation",exact=False)).to_be_checked()
+            expect(page.get_by_label("Shadow evaluation",exact=False)).to_be_disabled()
+        else:
+            expect(page.locator(".fleet-cell")).to_have_count(120)
+            page.get_by_label("Filter by diagnosis").select_option("saturated")
+            expect(page.locator(".fleet-cell")).to_have_count(20)
+            page.get_by_role("button",name="SIM-009 saturated").click()
+            expect(page.get_by_text("SIM-009 · saturated",exact=True)).to_be_visible()
+            page.get_by_label("Shadow evaluation",exact=False).check()
         raw=(base/"baseline.csv").read_text().replace(",pv,sp,",",PT204.VALUE,PC204.TARGET,")
         page.get_by_label("Upload baseline CSV").set_input_files(dict(name="historian.csv",mimeType="text/csv",buffer=raw.encode()))
         page.locator(".signal-map label").filter(has_text="Process value").locator("select").select_option("PT204.VALUE")
@@ -60,7 +71,10 @@ try:
         page.get_by_label("Upload follow-up CSV").set_input_files(dict(name="other-grade.csv",mimeType="text/csv",buffer=wrong.encode()))
         page.get_by_role("button",name="Evaluate outcome").click()
         expect(page.get_by_role("heading",name="Outcome · Inconclusive")).to_be_visible()
-        page.get_by_role("button",name="Load example follow-up").click()
+        if pilot:
+            page.get_by_label("Upload follow-up CSV").set_input_files(str(base/"follow-up.csv"))
+        else:
+            page.get_by_role("button",name="Load example follow-up").click()
         page.get_by_label("Follow-up observation").fill("Synthetic comparable run")
         page.get_by_role("button",name="Evaluate outcome").click()
         expect(page.get_by_role("heading",name="Outcome · Improved")).to_be_visible()

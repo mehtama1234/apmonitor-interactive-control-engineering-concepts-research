@@ -48,7 +48,7 @@ type Review = {
     observation: string;
   }[];
 };
-const key = "loop-doctor.cases.v1";
+
 const utc = (t: number) => new Date(t).toISOString();
 const display = (n: number | null) =>
   n === null ? "Unavailable" : n.toFixed(3);
@@ -135,10 +135,12 @@ function WindowOverview({ csv, map, first, last, choose }: {
 
 function ImportWindow({
   follow,
+  pilot = false,
   initial,
   onImport,
 }: {
   follow: boolean;
+  pilot?: boolean;
   initial?: Evidence;
   onImport: (e: Evidence, observation: string) => void;
 }) {
@@ -223,9 +225,9 @@ function ImportWindow({
           }}
         />
       </label>
-      <button disabled={busy} onClick={() => void select(undefined, true)}>
+      {!pilot && <button disabled={busy} onClick={() => void select(undefined, true)}>
         Load example {follow ? "follow-up" : "baseline"}
-      </button>
+      </button>}
       {file && (
         <>
           <p>
@@ -474,8 +476,9 @@ function IndependentCheck({ record }: {
   </form>;
 }
 
-export function HistorianReview() {
-  const [shadowMode, setShadowMode] = useState(false);
+export function HistorianReview({ pilot = false }: { pilot?: boolean } = {}) {
+  const key = pilot ? "loop-doctor.shadow-pilot.v1" : "loop-doctor.cases.v1";
+  const [shadowMode, setShadowMode] = useState(pilot);
   const [cases, setCases] = useState<Review[]>([]),
     [id, setId] = useState(""),
     [warning, setWarning] = useState(""),
@@ -637,7 +640,7 @@ export function HistorianReview() {
                       <WindowFacts e={c.evidence} />
                     </div>
                   ))}
-                  <ImportWindow
+                  <ImportWindow pilot={pilot}
                     follow
                     initial={item.baseline}
                     onImport={(e, observation) => {
@@ -692,9 +695,9 @@ export function HistorianReview() {
             </div>
           ) : (
             <>
-            <label><input type="checkbox" checked={shadowMode} onChange={e => setShadowMode(e.target.checked)} />
+            <label><input type="checkbox" checked={shadowMode} disabled={pilot} onChange={e => setShadowMode(e.target.checked)} />
               Shadow evaluation · record an independent first check before revealing advice</label>
-            <ImportWindow
+            <ImportWindow pilot={pilot}
               follow={false}
               onImport={(baseline) =>
                 save({

@@ -48,3 +48,18 @@ Evidence pins (selected sections read): [ADCONIP industrial case, section D and 
 | Later · Expand from demand | Examine recurring cross-loop interactions, constrained operation and drift in reviewed cases. Prioritize a new workspace only with an owner, useful data and a measurable site outcome. | Operational authority, integration and safety review require separate site decisions. |
 
 Pilot recruitment, field efficacy, savings and expansion are open. A favorable before/after comparison supports follow-up discussion; contemporaneous changes can also explain it.
+
+## Offline Loop Doctor shadow pilot
+
+Serve the frontend production export from localhost. From the frontend directory, run `npm ci`, `npm run build`, then `python -m http.server 8080 --directory out`. Open `http://localhost:8080/pilot.html`. This entry point opens only the historian review, requires an independent check before reveal, and stores cases separately from the demonstration workspace.
+
+1. Import one loop's historian CSV and select the incident window before revealing advice. Record units and map only channels whose meaning is known.
+2. Have the reviewer record the first observation they would collect. Keep a decision to monitor or request more evidence in the record. Reveal the tool's question and record which evidence changed the decision.
+3. Record the actual action, owner, timestamp and tracking-error target. Import a comparable follow-up. Manual operation, missing usable samples or a gap can make the assessment inconclusive. Record concurrent upstream or operating changes.
+4. Download the case JSON and shift handoff before clearing browser storage. In the pilot tally, count every enrolled case, including disagreements, abstentions, abandoned cases and missing follow-ups. Use the independent check and observed outcome to evaluate the recommendation separately.
+
+### Frozen power and mining replay
+
+All five power entries and the single mining entry from the ISDB archive imported. On all six the displayed first question was who commanded the varying output while demand stayed steady. All six abstained from a fault diagnosis. The contributor comments identify five level-control records and one temperature-control record. They provide no independent first check, action timestamp or paired follow-up. Verified first-check accuracy and field benefit are therefore unscorable on this cohort. The six identical questions establish coverage of this input pattern. They leave open whether a reviewer finds the question discriminating across different causes.
+
+Predictions were frozen at commit `90897c0` before the comments were inspected. Reproduce them with `python platform/frontend/tests/replay_power_mining.py` (Python with SciPy and Node with TypeScript stripping). Source: University of Alberta ISDB ZIP, SHA-256 `3d79af7bc51d4597173771697d85412f658acac95df4c6139ca39eeb6a4a662b`; inspection_scope: selected_sections_read (power and mining signal arrays and contributor metadata). [Source archive](https://sites.ualberta.ca/~bhuang/ISDB.zip) · [Frozen predictions](../platform/frontend/tests/benchmarks/power-mining-predictions.json)
