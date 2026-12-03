@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Run } from "../lib/api";
 import { FleetTriage } from "./FleetTriage";
+import { UnitCrossLoop } from "./UnitCrossLoop";
 export function LoopDoctorView({ run }: { run: Run }) {
   const [g, setG] = useState([1, 2, 2, 1]),
     [feed, setFeed] = useState(15);
@@ -9,6 +10,7 @@ export function LoopDoctorView({ run }: { run: Run }) {
   return (
     <>
       <FleetTriage />
+      <UnitCrossLoop />
       <section className="panel grid2">
         <div>
           <h2>Gain pairing</h2>

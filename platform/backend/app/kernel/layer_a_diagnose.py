@@ -100,3 +100,91 @@ def screen_pole_delay(pole, delay_s):
         "pole_delay_product": pole * delay_s,
         "delay_wall": pole * delay_s >= 1,
     }
+
+
+def analyze_cross_loop_lead_lag(loops, max_lag=12):
+    """Identify directed upstream->downstream disturbance propagation vs zero-lag ambiguity or coupling."""
+    if not isinstance(loops, dict) or len(loops) < 2:
+        raise ValueError("Supply at least two aligned loops")
+    if max_lag < 1 or max_lag > 60:
+        raise ValueError("max_lag must be between 1 and 60")
+
+    ids = sorted(loops.keys())
+    parsed = {}
+    length = None
+    for lid in ids:
+        entry = loops[lid]
+        pv = np.asarray(entry["pv"], float)
+        sp = np.asarray(entry["sp"], float)
+        if pv.ndim != 1 or pv.shape != sp.shape or len(pv) < 24 or not np.isfinite([pv, sp]).all():
+            raise ValueError(f"Loop {lid} needs >= 24 aligned finite pv and sp samples")
+        if length is None:
+            length = len(pv)
+        elif len(pv) != length:
+            raise ValueError("All loops must have identical aligned length")
+        parsed[lid] = {"pv": pv, "err": pv - sp}
+
+    def corr_at(a, b, lag):
+        # Positive lag: a leads b (a[:-lag] vs b[lag:])
+        if lag > 0:
+            x, y = a[:-lag], b[lag:]
+        elif lag < 0:
+            x, y = a[-lag:], b[:lag]
+        else:
+            x, y = a, b
+        if len(x) < 16 or np.std(x) <= 1e-10 or np.std(y) <= 1e-10:
+            return 0.0
+        return float(np.corrcoef(x, y)[0, 1])
+
+    links = []
+    for src in ids:
+        for dst in ids:
+            if src == dst:
+                continue
+            a, b = parsed[src]["pv"], parsed[dst]["err"]
+            r0 = corr_at(a, b, 0)
+            best_pos_lag, best_pos_r = 1, 0.0
+            for lag in range(1, min(max_lag, length // 4) + 1):
+                r = corr_at(a, b, lag)
+                if abs(r) > abs(best_pos_r):
+                    best_pos_lag, best_pos_r = lag, r
+            best_neg_r = 0.0
+            for lag in range(-min(max_lag, length // 4), 0):
+                r = corr_at(a, b, lag)
+                if abs(r) > abs(best_neg_r):
+                    best_neg_r = r
+
+            peak_r = max(abs(r0), abs(best_pos_r), abs(best_neg_r))
+            if peak_r < 0.65:
+                continue
+
+            if abs(best_pos_r) >= 0.65 and abs(best_pos_r) > abs(r0) + 0.05 and abs(best_pos_r) > abs(best_neg_r) + 0.05:
+                relation = "upstream_source"
+                lead = best_pos_lag
+                signed_r = best_pos_r
+                rec = f"Upstream loop {src} leads {dst} error by {lead} samples; evaluate feedforward or cascade from {src}."
+            elif abs(r0) >= 0.65 and abs(best_pos_r) - abs(r0) <= 0.05 and abs(best_neg_r) - abs(r0) <= 0.05:
+                relation = "ambiguous_common_cycle"
+                lead = 0
+                signed_r = r0
+                rec = f"Simultaneous cycle (lag=0) between {src} and {dst}; cannot assign upstream direction from these two loops alone."
+            elif abs(best_pos_r) >= 0.65 and abs(best_neg_r) >= 0.65 and abs(abs(best_pos_r) - abs(best_neg_r)) <= 0.05:
+                relation = "coupling_conflict"
+                lead = 0
+                signed_r = r0
+                rec = f"Symmetric bidirectional coupling between {src} and {dst}; check RGA pairing and decoupling."
+            else:
+                continue
+
+            links.append({
+                "source": src,
+                "target": dst,
+                "relation": relation,
+                "lead_samples": lead,
+                "correlation": round(signed_r, 4),
+                "zero_lag_correlation": round(r0, 4),
+                "recommendation": rec,
+            })
+
+    return {"loop_count": len(ids), "samples": length, "links": links}
+

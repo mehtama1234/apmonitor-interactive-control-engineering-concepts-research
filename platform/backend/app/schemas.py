@@ -75,3 +75,13 @@ class CatalogOverviewResponse(BaseModel):
     cards: list[dict[str, Any]]
     papers: list[dict[str, str]]
     labs: list[dict[str, Any]]
+
+
+class CrossLoopSeries(Request):
+    pv: list[FiniteFloat]
+    sp: list[FiniteFloat]
+
+
+class CrossLoopDiagnosisRequest(Request):
+    loops: dict[str, CrossLoopSeries]
+    max_lag: int = Field(default=12, ge=1, le=60)

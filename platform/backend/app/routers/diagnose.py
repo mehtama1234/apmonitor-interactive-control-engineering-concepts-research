@@ -1,7 +1,13 @@
 import math
 from fastapi import APIRouter, HTTPException
-from ..kernel.layer_a_diagnose import compute_rga, diagnose_lpm, screen_excitation
+from ..kernel.layer_a_diagnose import (
+    analyze_cross_loop_lead_lag,
+    compute_rga,
+    diagnose_lpm,
+    screen_excitation,
+)
 from ..schemas import (
+    CrossLoopDiagnosisRequest,
     RGADiagnosisRequest,
     RGADiagnosisResponse,
     ExcitationRequest,
@@ -38,6 +44,12 @@ def lpm(request: LPMDiagnosisRequest):
 @router.post("/excitation")
 def excitation(request: ExcitationRequest):
     return checked(screen_excitation, request.u_series, request.y_series)
+
+
+@router.post("/cross-loop")
+def cross_loop(request: CrossLoopDiagnosisRequest):
+    payload = {k: v.model_dump() for k, v in request.loops.items()}
+    return checked(analyze_cross_loop_lead_lag, payload, request.max_lag)
 
 
 @router.get("/fleet-demo")
