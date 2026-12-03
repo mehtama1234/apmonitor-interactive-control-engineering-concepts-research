@@ -632,15 +632,43 @@ export function HistorianReview({ pilot = false }: { pilot?: boolean } = {}) {
       );
     }
   }
-  function download(c: Review, handoff = false) {
-    const url = URL.createObjectURL(
-      new Blob([handoff ? shiftHandoff(c) : JSON.stringify({ version: 1, ...c }, null, 2)], {
-        type: handoff ? "text/plain;charset=utf-8" : "application/json",
-      }),
-    );
+  function shadowStudyCsv(c: Review): string {
+    const ind = c.shadow?.independent;
+    if (!ind) return "";
+    const secs = Math.max(1, Math.round(ind.activeSeconds));
+    const endMs = Date.parse(ind.recordedAt);
+    const startIso = new Date(endMs - secs * 1000).toISOString();
+    const esc = (v: string) => '"' + v.replace(/"/g, '""') + '"';
+    const header = "case,reviewer,arm,started_at,submitted_at,active_seconds,judgment,evidence_ref,adjudicator";
+    const row = [
+      c.baseline.window.loop + ":" + c.id.slice(0, 8),
+      ind.reviewer,
+      "assisted",
+      startIso,
+      ind.recordedAt,
+      String(secs),
+      "",
+      c.baseline.name + " (sha256:" + c.baseline.sha256.slice(0, 12) + ")",
+      "",
+    ].map(esc).join(",");
+    return header + "\n" + row + "\n";
+  }
+  function download(c: Review, mode: "json" | "handoff" | "study" = "json") {
+    const content = mode === "handoff"
+      ? shiftHandoff(c)
+      : mode === "study"
+        ? shadowStudyCsv(c)
+        : JSON.stringify({ version: 1, ...c }, null, 2);
+    const mime = mode === "handoff"
+      ? "text/plain;charset=utf-8"
+      : mode === "study"
+        ? "text/csv;charset=utf-8"
+        : "application/json";
+    const ext = mode === "handoff" ? "-handoff.txt" : mode === "study" ? "-study.csv" : ".json";
+    const url = URL.createObjectURL(new Blob([content], { type: mime }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "loop-review-" + c.id + (handoff ? "-handoff.txt" : ".json");
+    a.download = "loop-review-" + c.id + ext;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
@@ -788,10 +816,13 @@ export function HistorianReview({ pilot = false }: { pilot?: boolean } = {}) {
                   onSave={(action) => save({ ...item, action })}
                 />
               )}
-              <button onClick={() => download(item)}>
+              <button onClick={() => download(item, "json")}>
                 Download case record
               </button>
-              <button onClick={() => download(item, true)}>Download shift handoff</button>
+              <button onClick={() => download(item, "handoff")}>Download shift handoff</button>
+              {item.shadow?.independent && (
+                <button onClick={() => download(item, "study")}>Download study row (CSV)</button>
+              )}
               </>}
             </div>
           ) : (

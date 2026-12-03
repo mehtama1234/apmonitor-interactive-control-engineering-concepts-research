@@ -334,18 +334,33 @@ export function summarize(csv: Csv, map: Mapping, { requestInPercent = false } =
     const pvSorted = sortedVals(values);
     const pvSpan = q(pvSorted, 0.9) - q(pvSorted, 0.1);
     const spSpan = Math.max(...spValues) - Math.min(...spValues);
-    const pCross = pvSpan > 0 && spSpan <= 0.1 * pvSpan ? regularCrossings(values) : null;
-    const oCross = pCross ? regularCrossings(commands) : null;
-    if (pCross && oCross && Math.max(pCross, oCross) <= 1.25 * Math.min(pCross, oCross)) {
+    if (pvSpan > 0 && spSpan <= 0.1 * pvSpan) {
       const c0 = corr(values, commands);
       const dpv = values.slice(1).map((v, idx) => v - values[idx]);
       const mDpv = mean(dpv);
       const v2 = dpv.reduce((s, d) => s + (d - mDpv) ** 2, 0) / dpv.length;
       const v4 = dpv.reduce((s, d) => s + (d - mDpv) ** 4, 0) / dpv.length;
       const kurtDpv = v2 > 1e-18 ? v4 / (v2 * v2) : 0;
-      if (c0 !== null && Math.abs(c0) < 0.75 && kurtDpv >= 2.2) {
+
+      const absDpv = dpv.map(Math.abs);
+      const absDop = commands.slice(1).map((v, idx) => Math.abs(v - commands[idx]));
+      const p90Pv = q(sortedVals(absDpv), 0.9);
+      const p90Op = q(sortedVals(absDop), 0.9);
+      let dwellCount = 0;
+      if (p90Pv > 1e-12 && p90Op > 1e-12) {
+        for (let idx = 0; idx < absDpv.length; idx++) {
+          if (absDpv[idx] < 0.15 * p90Pv && absDop[idx] > 0.30 * p90Op) dwellCount++;
+        }
+      }
+      const dwellStickSlip = dwellCount / absDpv.length >= 0.12;
+
+      const pCross = regularCrossings(values);
+      const oCross = pCross ? regularCrossings(commands) : null;
+      const periodicMatch = Boolean(pCross && oCross && Math.max(pCross, oCross) <= 1.25 * Math.min(pCross, oCross));
+
+      if (c0 !== null && Math.abs(c0) < 0.75 && kurtDpv >= 2.2 && (periodicMatch || dwellStickSlip)) {
         stickSlipCycle = true;
-      } else {
+      } else if (periodicMatch) {
         ambiguousPeriodicCycle = true;
       }
     }

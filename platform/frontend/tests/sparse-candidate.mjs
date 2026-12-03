@@ -1,7 +1,8 @@
-// Experimental first-check policy. Compare against the frozen production release.
-// Promoted rule adds first-principles quadrature phase-lag (|corr0| < 0.75) and
-// non-sinusoidal slip-jump kurtosis (kurt(dPV) >= 2.2) to separate stick-slip
-// limit cycles from smooth linear external cycles and proportional feedback.
+// Experimental first-check policy (v3). Compare against the frozen production release.
+// Combines two first-principles physical signatures of actuator friction/stiction:
+// 1. Periodic quadrature + slip-jump: matching PV/OP reversal period with |corr0| < 0.75 & kurt(dPV) >= 2.2
+// 2. Stick-slip dwell: >= 12% of samples where |dPV| is flat (<15% of p90) while |dOP| moves (>30% of p90)
+//    with |corr0| < 0.75 & kurt(dPV) >= 2.2, steady SP, and regular sampling.
 export const travelCheck = "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time.";
 const quantile = (sorted, fraction) => sorted[Math.floor(fraction * (sorted.length - 1))];
 const sorted = values => [...values].sort((a, b) => a - b);
@@ -52,6 +53,22 @@ function diffKurtosis(values) {
   return v4 / (v2 * v2);
 }
 
+function stickDwellFraction(pv, op) {
+  const dpv = [], dop = [];
+  for (let i = 1; i < pv.length; i++) {
+    dpv.push(Math.abs(pv[i] - pv[i - 1]));
+    dop.push(Math.abs(op[i] - op[i - 1]));
+  }
+  const p90Pv = quantile(sorted(dpv), 0.9);
+  const p90Op = quantile(sorted(dop), 0.9);
+  if (p90Pv <= 1e-12 || p90Op <= 1e-12) return 0;
+  let count = 0;
+  for (let i = 0; i < dpv.length; i++) {
+    if (dpv[i] < 0.15 * p90Pv && dop[i] > 0.30 * p90Op) count++;
+  }
+  return count / dpv.length;
+}
+
 export function candidate(csv, map, prior) {
   if (!prior.startsWith("Confirm mode history") && !prior.startsWith("The setpoint stayed steady")) return prior;
   if (csv.rows.length < 96 || !map.request || map.mode || map.quality) return prior;
@@ -66,12 +83,15 @@ export function candidate(csv, map, prior) {
   const dt = sorted(t.slice(1).map((v, i) => v - t[i]));
   if (dt[0] <= 0 || dt.at(-1) > 1.25 * dt[0]) return prior;
   const [low, high] = limits(pv);
-  if (Math.max(...sp) - Math.min(...sp) > .1 * (high - low)) return prior;
-  const p = crossings(pv), o = crossings(op);
-  if (!p || !o || Math.max(p, o) > 1.25 * Math.min(p, o)) return prior;
-  // Require quadrature phase lag (|corr0| < 0.75) and non-sinusoidal slip-jumps (kurt(dPV) >= 2.2)
+  if (high <= low || Math.max(...sp) - Math.min(...sp) > .1 * (high - low)) return prior;
+
   const c0 = zeroLagCorr(pv, op);
   const kurtDpv = diffKurtosis(pv);
   if (Math.abs(c0) >= 0.75 || kurtDpv < 2.2) return prior;
+
+  const p = crossings(pv), o = crossings(op);
+  const periodicStickSlip = Boolean(p && o && Math.max(p, o) <= 1.25 * Math.min(p, o));
+  const dwellStickSlip = stickDwellFraction(pv, op) >= 0.12;
+  if (!periodicStickSlip && !dwellStickSlip) return prior;
   return travelCheck;
 }

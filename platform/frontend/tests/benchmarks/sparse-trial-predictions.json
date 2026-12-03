@@ -242,7 +242,7 @@
     "sha256": "aa4040f64f421eb4cb631bfc62fe26b496c214d100c5b3e68aefb9f185d31a07",
     "rows": 1441,
     "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
-    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
   },
   {
     "id": "chemicals-061",
@@ -382,7 +382,7 @@
     "sha256": "056a49719e3f24c5f1ee99f68d0248f9def0f6f8967178401472705d990af3c8",
     "rows": 849,
     "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
-    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
   },
   {
     "id": "pulpPapers-002",
@@ -448,7 +448,7 @@
     "sha256": "b38726a3432339fc2767b0951d16b5f86d80bc4d3f9617d78686f3d77aa84bd1",
     "rows": 1800,
     "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
-    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
   },
   {
     "id": "tracking-step",

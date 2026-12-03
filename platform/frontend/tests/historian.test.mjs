@@ -207,3 +207,21 @@ test("stick-slip quadrature reversals prompt actuator travel while smooth linear
   assert.match(sineAdvice.firstCheckDetail || "", /Period alone cannot separate an external cycle/i);
   assert.doesNotMatch(sineAdvice.firstCheckDetail || "", /measured actuator travel/i);
 });
+
+test("irregular-period stick-slip dwell triggers measured actuator travel check", () => {
+  const rows = [];
+  let t = 0;
+  for (let c = 0; c < 10; c++) {
+    const len = c % 2 === 0 ? 18 : 50; // >2x period variation so crossings() returns null
+    for (let k = 0; k < len; k++) {
+      const f = k / len;
+      const op = f < 0.5 ? 40 + 20 * (f * 2) : 60 - 20 * ((f - 0.5) * 2);
+      const pvBase = f < 0.44 ? 49 : f < 0.5 ? 49 + 2 * ((f - 0.44) / 0.06) : f < 0.94 ? 51 : 51 - 2 * ((f - 0.94) / 0.06);
+      const pv = +(pvBase + 0.005 * Math.sin(t * 1.9)).toFixed(4);
+      rows.push([t++, 50, pv, op]);
+    }
+  }
+  const csv = parseCsv(["Time,SP,PV,OP", ...rows.map(r => r.join(","))].join("\n"));
+  const advice = explain(summarize(csv, autoMap(csv.headers)));
+  assert.match(advice.firstCheckDetail || "", /measured actuator travel/i);
+});
