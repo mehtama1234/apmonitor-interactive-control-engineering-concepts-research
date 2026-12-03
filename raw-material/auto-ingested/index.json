@@ -1,160 +1,178 @@
-{
-  "source_base": "https://apmonitor.com/apps/books/",
-  "count": 22,
-  "items": [
-    {
-      "file": "raw-material/auto-ingested/series-topics-index.md",
-      "url": "https://apmonitor.com/apps/books/topics.html",
-      "label": "Series Index (All 20 Volumes & 237 Chapters)",
-      "chars": 137037,
-      "sha256": "ffc0499f74a6d151cb35c96df1736d27caaee8d6fe1185e3d7111d3a72d62f51"
-    },
-    {
-      "file": "raw-material/auto-ingested/v01-dynamics-modeling.md",
-      "url": "https://apmonitor.com/apps/books/v01-dynamics-modeling/",
-      "label": "Volume v01-dynamics-modeling",
-      "chars": 8051,
-      "sha256": "d7997785154f927f5edc096f45b5c9f7db672f8cf0b5d10119c6b503d5f75ce7"
-    },
-    {
-      "file": "raw-material/auto-ingested/v02-practical-pid.md",
-      "url": "https://apmonitor.com/apps/books/v02-practical-pid/",
-      "label": "Volume v02-practical-pid",
-      "chars": 7479,
-      "sha256": "b9471aea8fcf85f035e06a1d51f17252fecafef4e2c369e7b0b01446d902b63b"
-    },
-    {
-      "file": "raw-material/auto-ingested/v03-feedforward-cascade.md",
-      "url": "https://apmonitor.com/apps/books/v03-feedforward-cascade/",
-      "label": "Volume v03-feedforward-cascade",
-      "chars": 7544,
-      "sha256": "486db8bb8bb10f1e55454f700ff197a0cb9520e8cbf3f253d257c479388ce87b"
-    },
-    {
-      "file": "raw-material/auto-ingested/v04-override-constraint.md",
-      "url": "https://apmonitor.com/apps/books/v04-override-constraint/",
-      "label": "Volume v04-override-constraint",
-      "chars": 9199,
-      "sha256": "1322dd82c1ec506f82831fe6434ecccf69a370a96a43fcfbf6da8d6f31395166"
-    },
-    {
-      "file": "raw-material/auto-ingested/v05-delays-estimation.md",
-      "url": "https://apmonitor.com/apps/books/v05-delays-estimation/",
-      "label": "Volume v05-delays-estimation",
-      "chars": 8358,
-      "sha256": "f321726a7f351670420965ffab4eba8a6831ee845e1cafb14ab6199ff3e4ea9f"
-    },
-    {
-      "file": "raw-material/auto-ingested/v06-multivariable-plantwide.md",
-      "url": "https://apmonitor.com/apps/books/v06-multivariable-plantwide/",
-      "label": "Volume v06-multivariable-plantwide",
-      "chars": 7428,
-      "sha256": "d330557f2eeaa86f8f1aa07ea5faed3ca67ac685df2843a85296c6ae22388e50"
-    },
-    {
-      "file": "raw-material/auto-ingested/v07-nonlinear-stabilization.md",
-      "url": "https://apmonitor.com/apps/books/v07-nonlinear-stabilization/",
-      "label": "Volume v07-nonlinear-stabilization",
-      "chars": 8563,
-      "sha256": "213c8ffcb7f9cfae92d962751b56530bae83e89ebb983279ff22dbaed170634d"
-    },
-    {
-      "file": "raw-material/auto-ingested/v08-batch-hybrid.md",
-      "url": "https://apmonitor.com/apps/books/v08-batch-hybrid/",
-      "label": "Volume v08-batch-hybrid",
-      "chars": 9073,
-      "sha256": "124cfd398c56c797ea8b2020a50c02538221e93e6a344dcf26c9113dcb24d47f"
-    },
-    {
-      "file": "raw-material/auto-ingested/v09-mpc-optimization.md",
-      "url": "https://apmonitor.com/apps/books/v09-mpc-optimization/",
-      "label": "Volume v09-mpc-optimization",
-      "chars": 7837,
-      "sha256": "2b21fdc128164b48490be53e83d963939f1197bdddac4196177b9c12194c8ca5"
-    },
-    {
-      "file": "raw-material/auto-ingested/v10-oil-gas.md",
-      "url": "https://apmonitor.com/apps/books/v10-oil-gas/",
-      "label": "Volume v10-oil-gas",
-      "chars": 9720,
-      "sha256": "60a8ce3958dfa479b22a3790143187eb0c81acac5c90579da7fd640f9d1374b9"
-    },
-    {
-      "file": "raw-material/auto-ingested/v11-refining.md",
-      "url": "https://apmonitor.com/apps/books/v11-refining/",
-      "label": "Volume v11-refining",
-      "chars": 9116,
-      "sha256": "5e031f7058a2c2954d6341aeb38fc9764559ec7c350858674bf9390bb18f1919"
-    },
-    {
-      "file": "raw-material/auto-ingested/v12-petrochemicals-polymers.md",
-      "url": "https://apmonitor.com/apps/books/v12-petrochemicals-polymers/",
-      "label": "Volume v12-petrochemicals-polymers",
-      "chars": 7873,
-      "sha256": "8e862d59e8f8c9c9c8c32daeff4e4da1d262911a8d0445a78ad71c28f2808966"
-    },
-    {
-      "file": "raw-material/auto-ingested/v13-chemical-plants.md",
-      "url": "https://apmonitor.com/apps/books/v13-chemical-plants/",
-      "label": "Volume v13-chemical-plants",
-      "chars": 7356,
-      "sha256": "33c9b69bd189e4d2e6c02f5e7f7807a30e07a02ad32bed6532b9b324ef29d9a0"
-    },
-    {
-      "file": "raw-material/auto-ingested/v14-semiconductor.md",
-      "url": "https://apmonitor.com/apps/books/v14-semiconductor/",
-      "label": "Volume v14-semiconductor",
-      "chars": 7025,
-      "sha256": "14ad63391c3c258009ca73550fa5b2815c375617b2619c130ce0a53117478f8b"
-    },
-    {
-      "file": "raw-material/auto-ingested/v15-mining-minerals.md",
-      "url": "https://apmonitor.com/apps/books/v15-mining-minerals/",
-      "label": "Volume v15-mining-minerals",
-      "chars": 7068,
-      "sha256": "30be42b024220a392afb3c5598082882b43ba9aaa29f7cb778cf38611d83b93e"
-    },
-    {
-      "file": "raw-material/auto-ingested/v16-iron-steel-metals.md",
-      "url": "https://apmonitor.com/apps/books/v16-iron-steel-metals/",
-      "label": "Volume v16-iron-steel-metals",
-      "chars": 7140,
-      "sha256": "7d599af6935e47df2090505699710321013b9620b012baeb908c530fac1937f0"
-    },
-    {
-      "file": "raw-material/auto-ingested/v17-energy.md",
-      "url": "https://apmonitor.com/apps/books/v17-energy/",
-      "label": "Volume v17-energy",
-      "chars": 8069,
-      "sha256": "85c34a6a4a4cef21a8b0fecda1a00ac7f34f52414388774b5e416f1475969397"
-    },
-    {
-      "file": "raw-material/auto-ingested/v18-nuclear-fusion.md",
-      "url": "https://apmonitor.com/apps/books/v18-nuclear-fusion/",
-      "label": "Volume v18-nuclear-fusion",
-      "chars": 8284,
-      "sha256": "712f6c69be2e01367927fe234b0b75c56a30ce84be9eecce6d6112dfcff97d76"
-    },
-    {
-      "file": "raw-material/auto-ingested/v19-biological-human.md",
-      "url": "https://apmonitor.com/apps/books/v19-biological-human/",
-      "label": "Volume v19-biological-human",
-      "chars": 8894,
-      "sha256": "a7ba6d703c81120e35e15ab0acfa7b8fc24cf07804465835027f8eff2f72d9bb"
-    },
-    {
-      "file": "raw-material/auto-ingested/v20-motion-robotics.md",
-      "url": "https://apmonitor.com/apps/books/v20-motion-robotics/",
-      "label": "Volume v20-motion-robotics",
-      "chars": 9128,
-      "sha256": "b058a882a9b4d94692f3e7d323c36f2e31ade12aec19ef81e9b2e0f9dc445a01"
-    },
-    {
-      "file": "raw-material/auto-ingested/https-apmonitor-com-apps-books.txt",
-      "url": "https://apmonitor.com/apps/books/",
-      "label": "Books Landing Page (bootstrap)",
-      "chars": 2976,
-      "sha256": "e8ee26523247f1fa9b72aeafe2fa419ccf2ff046f02e39a03fe6412d953ecf09"
-    }
-  ]
-}
+[
+  {
+    "key": "series-topics-index",
+    "file": "raw-material/auto-ingested/series-topics-index.md",
+    "url": "https://apmonitor.com/apps/books/topics.html",
+    "label": "Series Index (All 20 Volumes & 237 Chapters)",
+    "chars": 137037,
+    "sha256": "ffc0499f74a6d151cb35c96df1736d27caaee8d6fe1185e3d7111d3a72d62f51"
+  },
+  {
+    "key": "v01-dynamics-modeling",
+    "file": "raw-material/auto-ingested/v01-dynamics-modeling.md",
+    "url": "https://apmonitor.com/apps/books/v01-dynamics-modeling/",
+    "label": "Volume v01-dynamics-modeling",
+    "chars": 8051,
+    "sha256": "d7997785154f927f5edc096f45b5c9f7db672f8cf0b5d10119c6b503d5f75ce7"
+  },
+  {
+    "key": "v02-practical-pid",
+    "file": "raw-material/auto-ingested/v02-practical-pid.md",
+    "url": "https://apmonitor.com/apps/books/v02-practical-pid/",
+    "label": "Volume v02-practical-pid",
+    "chars": 7479,
+    "sha256": "b9471aea8fcf85f035e06a1d51f17252fecafef4e2c369e7b0b01446d902b63b"
+  },
+  {
+    "key": "v03-feedforward-cascade",
+    "file": "raw-material/auto-ingested/v03-feedforward-cascade.md",
+    "url": "https://apmonitor.com/apps/books/v03-feedforward-cascade/",
+    "label": "Volume v03-feedforward-cascade",
+    "chars": 7544,
+    "sha256": "486db8bb8bb10f1e55454f700ff197a0cb9520e8cbf3f253d257c479388ce87b"
+  },
+  {
+    "key": "v04-override-constraint",
+    "file": "raw-material/auto-ingested/v04-override-constraint.md",
+    "url": "https://apmonitor.com/apps/books/v04-override-constraint/",
+    "label": "Volume v04-override-constraint",
+    "chars": 9199,
+    "sha256": "1322dd82c1ec506f82831fe6434ecccf69a370a96a43fcfbf6da8d6f31395166"
+  },
+  {
+    "key": "v05-delays-estimation",
+    "file": "raw-material/auto-ingested/v05-delays-estimation.md",
+    "url": "https://apmonitor.com/apps/books/v05-delays-estimation/",
+    "label": "Volume v05-delays-estimation",
+    "chars": 8358,
+    "sha256": "f321726a7f351670420965ffab4eba8a6831ee845e1cafb14ab6199ff3e4ea9f"
+  },
+  {
+    "key": "v06-multivariable-plantwide",
+    "file": "raw-material/auto-ingested/v06-multivariable-plantwide.md",
+    "url": "https://apmonitor.com/apps/books/v06-multivariable-plantwide/",
+    "label": "Volume v06-multivariable-plantwide",
+    "chars": 7428,
+    "sha256": "d330557f2eeaa86f8f1aa07ea5faed3ca67ac685df2843a85296c6ae22388e50"
+  },
+  {
+    "key": "v07-nonlinear-stabilization",
+    "file": "raw-material/auto-ingested/v07-nonlinear-stabilization.md",
+    "url": "https://apmonitor.com/apps/books/v07-nonlinear-stabilization/",
+    "label": "Volume v07-nonlinear-stabilization",
+    "chars": 8563,
+    "sha256": "213c8ffcb7f9cfae92d962751b56530bae83e89ebb983279ff22dbaed170634d"
+  },
+  {
+    "key": "v08-batch-hybrid",
+    "file": "raw-material/auto-ingested/v08-batch-hybrid.md",
+    "url": "https://apmonitor.com/apps/books/v08-batch-hybrid/",
+    "label": "Volume v08-batch-hybrid",
+    "chars": 9073,
+    "sha256": "124cfd398c56c797ea8b2020a50c02538221e93e6a344dcf26c9113dcb24d47f"
+  },
+  {
+    "key": "v09-mpc-optimization",
+    "file": "raw-material/auto-ingested/v09-mpc-optimization.md",
+    "url": "https://apmonitor.com/apps/books/v09-mpc-optimization/",
+    "label": "Volume v09-mpc-optimization",
+    "chars": 7837,
+    "sha256": "2b21fdc128164b48490be53e83d963939f1197bdddac4196177b9c12194c8ca5"
+  },
+  {
+    "key": "v10-oil-gas",
+    "file": "raw-material/auto-ingested/v10-oil-gas.md",
+    "url": "https://apmonitor.com/apps/books/v10-oil-gas/",
+    "label": "Volume v10-oil-gas",
+    "chars": 9720,
+    "sha256": "60a8ce3958dfa479b22a3790143187eb0c81acac5c90579da7fd640f9d1374b9"
+  },
+  {
+    "key": "v11-refining",
+    "file": "raw-material/auto-ingested/v11-refining.md",
+    "url": "https://apmonitor.com/apps/books/v11-refining/",
+    "label": "Volume v11-refining",
+    "chars": 9116,
+    "sha256": "5e031f7058a2c2954d6341aeb38fc9764559ec7c350858674bf9390bb18f1919"
+  },
+  {
+    "key": "v12-petrochemicals-polymers",
+    "file": "raw-material/auto-ingested/v12-petrochemicals-polymers.md",
+    "url": "https://apmonitor.com/apps/books/v12-petrochemicals-polymers/",
+    "label": "Volume v12-petrochemicals-polymers",
+    "chars": 7873,
+    "sha256": "8e862d59e8f8c9c9c8c32daeff4e4da1d262911a8d0445a78ad71c28f2808966"
+  },
+  {
+    "key": "v13-chemical-plants",
+    "file": "raw-material/auto-ingested/v13-chemical-plants.md",
+    "url": "https://apmonitor.com/apps/books/v13-chemical-plants/",
+    "label": "Volume v13-chemical-plants",
+    "chars": 7356,
+    "sha256": "33c9b69bd189e4d2e6c02f5e7f7807a30e07a02ad32bed6532b9b324ef29d9a0"
+  },
+  {
+    "key": "v14-semiconductor",
+    "file": "raw-material/auto-ingested/v14-semiconductor.md",
+    "url": "https://apmonitor.com/apps/books/v14-semiconductor/",
+    "label": "Volume v14-semiconductor",
+    "chars": 7025,
+    "sha256": "14ad63391c3c258009ca73550fa5b2815c375617b2619c130ce0a53117478f8b"
+  },
+  {
+    "key": "v15-mining-minerals",
+    "file": "raw-material/auto-ingested/v15-mining-minerals.md",
+    "url": "https://apmonitor.com/apps/books/v15-mining-minerals/",
+    "label": "Volume v15-mining-minerals",
+    "chars": 7068,
+    "sha256": "30be42b024220a392afb3c5598082882b43ba9aaa29f7cb778cf38611d83b93e"
+  },
+  {
+    "key": "v16-iron-steel-metals",
+    "file": "raw-material/auto-ingested/v16-iron-steel-metals.md",
+    "url": "https://apmonitor.com/apps/books/v16-iron-steel-metals/",
+    "label": "Volume v16-iron-steel-metals",
+    "chars": 7140,
+    "sha256": "7d599af6935e47df2090505699710321013b9620b012baeb908c530fac1937f0"
+  },
+  {
+    "key": "v17-energy",
+    "file": "raw-material/auto-ingested/v17-energy.md",
+    "url": "https://apmonitor.com/apps/books/v17-energy/",
+    "label": "Volume v17-energy",
+    "chars": 8069,
+    "sha256": "85c34a6a4a4cef21a8b0fecda1a00ac7f34f52414388774b5e416f1475969397"
+  },
+  {
+    "key": "v18-nuclear-fusion",
+    "file": "raw-material/auto-ingested/v18-nuclear-fusion.md",
+    "url": "https://apmonitor.com/apps/books/v18-nuclear-fusion/",
+    "label": "Volume v18-nuclear-fusion",
+    "chars": 8284,
+    "sha256": "712f6c69be2e01367927fe234b0b75c56a30ce84be9eecce6d6112dfcff97d76"
+  },
+  {
+    "key": "v19-biological-human",
+    "file": "raw-material/auto-ingested/v19-biological-human.md",
+    "url": "https://apmonitor.com/apps/books/v19-biological-human/",
+    "label": "Volume v19-biological-human",
+    "chars": 8894,
+    "sha256": "a7ba6d703c81120e35e15ab0acfa7b8fc24cf07804465835027f8eff2f72d9bb"
+  },
+  {
+    "key": "v20-motion-robotics",
+    "file": "raw-material/auto-ingested/v20-motion-robotics.md",
+    "url": "https://apmonitor.com/apps/books/v20-motion-robotics/",
+    "label": "Volume v20-motion-robotics",
+    "chars": 9128,
+    "sha256": "b058a882a9b4d94692f3e7d323c36f2e31ade12aec19ef81e9b2e0f9dc445a01"
+  },
+  {
+    "key": "https-apmonitor-com-apps-books",
+    "file": "raw-material/auto-ingested/https-apmonitor-com-apps-books.txt",
+    "url": "https://apmonitor.com/apps/books/",
+    "label": "Books Landing Page (bootstrap)",
+    "chars": 2976,
+    "sha256": "e8ee26523247f1fa9b72aeafe2fa419ccf2ff046f02e39a03fe6412d953ecf09"
+  }
+]

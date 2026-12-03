@@ -9,7 +9,7 @@ Full-depth **Signal-Desk OS** synthesis of John D. Hedengren's 20-volume series 
 ## Repository Map
 
 - [`raw-material/extracted-volumes/`](raw-material/extracted-volumes/index.json) — Full text extracted from all **20 volume PDFs** (`v01`–`v20`, **7,422 pages**, 24,402,509 chars) with SHA-256 hashes of both original PDFs and extracted text.
-- [`raw-material/auto-ingested/`](raw-material/auto-ingested/index.json) — 22 SHA-256 pinned syllabus & series index files (`series-topics-index.md` + `v01`–`v20`).
+- [`raw-material/auto-ingested/`](raw-material/auto-ingested/series-source-index.json) — 22 SHA-256 pinned syllabus & series index files (`series-topics-index.md` + `v01`–`v20`).
 - [`raw-material/frontier-sources/`](raw-material/frontier-sources/index.json) — 10 SHA-256 pinned primary papers & industry surveys (Åström 2000, Skogestad 2003 & 2004, Qin & Badgwell 2003, Ellis/Durand/Christofides 2014–2016, Beal/Hedengren 2018 GEKKO, Coulson et al. 2019 DeePC, Ames et al. 2019 CBFs, Degrave et al. 2022 Tokamak RL, Desborough/Miller & ABB/Bauer LPM + Moyne/Del Castillo R2R).
 - [`analysis/survey/themes-and-3-lens-survey.md`](analysis/survey/themes-and-3-lens-survey.md) — Unified 3-lens survey & gap diagnosis.
 - [`analysis/findings/`](analysis/findings/INDEX.md) — Structured per-paper finding cards (`by-paper/`), Theme × Subtheme × Literature matrix, and 6-Fundamental-Limits map (`by-taxonomy/`).
