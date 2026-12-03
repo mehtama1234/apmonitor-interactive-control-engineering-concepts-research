@@ -166,3 +166,15 @@ test("moving output at steady demand prompts a command-source check without assu
   assert.match(explain(w).firstCheckDetail, /who commanded/);
   assert.match(explain(w).disposition, /Abstain/);
 });
+
+test("sourced observations change the investigation and disagreements keep it open", async () => {
+  const { revise } = await import("../src/lib/investigation.ts");
+  const run = (...kinds) => revise(kinds.map(observation => ({ observation })));
+  assert.match(run("travel-stalled"), /positioner/);
+  assert.match(run("travel-followed"), /Deprioritize/);
+  assert.match(run("selection-differed"), /owned the output/);
+  assert.match(run("upstream-led"), /comparable events/);
+  assert.match(run("unavailable"), /Keep the cause open/);
+  assert.match(run("travel-stalled", "travel-followed"), /disagree/);
+  assert.match(run("upstream-led", "travel-stalled"), /Several observations/);
+});
