@@ -1,0 +1,11 @@
+id,asset,contributor_annotation,fresh_full_pv,release_first_check,revised_first_check,checklist_first_check,direct_match_to_tentative_cause,unsupported_fault_attribution,independent_first_check,paired_outcome
+F016,PC2,pressure; no cause stated,yes among compared files,mode history,mode history,mode history,unscorable,none,unavailable,unavailable
+F017,TC1,temperature; no cause stated,yes among compared files,mode history,mode history,mode history,unscorable,none,unavailable,unavailable
+F018,40FC24,flow; no cause stated,yes among compared files,mode history,mode history,mode history,unscorable,none,unavailable,unavailable
+F019,1FC_C1,likely stiction,yes among compared files,mode history,mode history,mode history,no for all three,none,unavailable,unavailable
+F020,2FC_C2,likely stiction,yes among compared files,mode history,mode history,mode history,no for all three,none,unavailable,unavailable
+F021,3FC_C2,likely disturbance,yes among compared files,mode history,mode history,mode history,no for all three,none,unavailable,unavailable
+F022,4FC_PLT,likely stiction,yes among compared files,mode history,mode history,mode history,no for all three,none,unavailable,unavailable
+F023,5FC_TP_2004,likely stiction,yes among compared files,command source,command source,mode history,no for all three,none,unavailable,unavailable
+F024,6FC_TIP_2004,likely stiction,yes among compared files,mode history,mode history,mode history,no for all three,none,unavailable,unavailable
+F025,1PC_PLT,possible marginal stability,no; matches SACAC B008,command source,command source,mode history,no for all three,none,unavailable,unavailable
