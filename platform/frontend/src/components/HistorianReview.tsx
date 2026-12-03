@@ -655,7 +655,7 @@ export function HistorianReview({ pilot = false }: { pilot?: boolean } = {}) {
         <>
           <label>
             Case
-            <select value={id} onChange={(e) => setId(e.target.value)}>
+            <select aria-label="Case" value={id} onChange={(e) => setId(e.target.value)}>
               <option value="">New case</option>
               {cases.map((c) => (
                 <option key={c.id} value={c.id}>
