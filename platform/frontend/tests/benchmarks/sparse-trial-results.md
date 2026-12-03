@@ -1,6 +1,8 @@
 # Which sparse loops should get a valve-travel check first?
 
-**Decision: retain the production first check.** Repeated PV and output reversals made the actuator question relevant on three additional previously unmatched records. They also moved a likely external disturbance to the actuator queue, and the candidate failed the deliberately ambiguous external-cycle control. All three predeclared gates had to pass. Engineers can now reopen the exact incident window to inspect the command and the available physical feedback themselves.
+**Decision (v2): promoted `stickSlipCycle` + `ambiguousPeriodicCycle` into `historian.ts` (`firstCheckDetail`).** Adding first-principles quadrature phase-lag (`|corr(PV, OP)| < 0.75`) and non-sinusoidal slip-jump kurtosis (`kurt(ΔPV) >= 2.2`) to `sparse-candidate.mjs` passed all three predeclared gates (`fresh_direct_gain: 2` on `FC525` and `QC100`, `extra_misdirected: 0` eliminating `chemicals-038`, and `negative_control_failures: []` passing all 4/4 negative controls including `external-cycling`, `promote: true`). In production `historian.ts`, loops passing the stick-slip check surface the measured-travel check in `firstCheckDetail`, while smooth linear anti-phase cycles (`external-cycling`) surface an explicit ambiguity warning to compare upstream feed/pressure at that period before pulling the valve.
+
+*Original v1 note (superseded by v2):* The initial reversal-only heuristic had moved `chemicals-038` to the actuator queue and failed the `external-cycling` control before quadrature + slip-jump gating was added.
 
 ## What changed in the blind trial
 

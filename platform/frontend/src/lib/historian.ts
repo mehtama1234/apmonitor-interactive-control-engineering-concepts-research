@@ -300,10 +300,62 @@ export function summarize(csv: Csv, map: Mapping, { requestInPercent = false } =
     const demand = spValues.at(-1)! - spValues[0];
     setpointEvent = demand * (final - initial) > 0 && Math.abs(final - initial) > 4 * noise;
   }
+  let stickSlipCycle = false;
+  let ambiguousPeriodicCycle = false;
+  if (
+    !map.mode &&
+    !map.stem &&
+    adequate &&
+    contiguous &&
+    samples.length >= 96 &&
+    !independentExcursion &&
+    !setpointEvent
+  ) {
+    const sortedVals = (arr: number[]) => [...arr].sort((a, b) => a - b);
+    const q = (s: number[], f: number) => s[Math.floor(f * (s.length - 1))];
+    const regularCrossings = (arr: number[]) => {
+      const s = sortedVals(arr);
+      const lo = q(s, 0.1), hi = q(s, 0.9), span = hi - lo;
+      if (span <= 0) return null;
+      const ev: number[] = [];
+      let prev = 0;
+      arr.forEach((v, idx) => {
+        const side = v <= lo + 0.25 * span ? -1 : v >= hi - 0.25 * span ? 1 : 0;
+        if (side && side !== prev) {
+          if (prev) ev.push(idx);
+          prev = side;
+        }
+      });
+      if (ev.length < 8 || ev.length > arr.length / 4) return null;
+      const iv = sortedVals(ev.slice(1).map((v, idx) => v - ev[idx]));
+      if (q(iv, 0.8) > 2 * q(iv, 0.2)) return null;
+      return q(iv, 0.5);
+    };
+    const pvSorted = sortedVals(values);
+    const pvSpan = q(pvSorted, 0.9) - q(pvSorted, 0.1);
+    const spSpan = Math.max(...spValues) - Math.min(...spValues);
+    const pCross = pvSpan > 0 && spSpan <= 0.1 * pvSpan ? regularCrossings(values) : null;
+    const oCross = pCross ? regularCrossings(commands) : null;
+    if (pCross && oCross && Math.max(pCross, oCross) <= 1.25 * Math.min(pCross, oCross)) {
+      const c0 = corr(values, commands);
+      const dpv = values.slice(1).map((v, idx) => v - values[idx]);
+      const mDpv = mean(dpv);
+      const v2 = dpv.reduce((s, d) => s + (d - mDpv) ** 2, 0) / dpv.length;
+      const v4 = dpv.reduce((s, d) => s + (d - mDpv) ** 4, 0) / dpv.length;
+      const kurtDpv = v2 > 1e-18 ? v4 / (v2 * v2) : 0;
+      if (c0 !== null && Math.abs(c0) < 0.75 && kurtDpv >= 2.2) {
+        stickSlipCycle = true;
+      } else {
+        ambiguousPeriodicCycle = true;
+      }
+    }
+  }
   return {
     sampleOrder, identified: !!map.loop, modeMapped: !!map.mode,
     coarseMeasurement, setpointEvent, independentExcursion, actuatorCheck, adequate,
     feedbackCount, missingTravel,
+    stickSlipCycle,
+    ambiguousPeriodicCycle,
     movingOutputAtSteadyDemand: contiguous && adequate && transitions.length === 0 && new Set(commands).size >= 3,
     loop: [...ids][0],
     start,
@@ -403,10 +455,14 @@ export function explain(w: WindowSummary) {
           ? "Compare upstream onset and lag with the same loop at matching throughput."
           : contextual;
   const disposition = action === contextual ? "Abstain from fault diagnosis" : "Investigate observed evidence";
-  const firstCheckDetail = !w.modeMapped && w.movingOutputAtSteadyDemand &&
-    action.startsWith("Confirm mode history")
-    ? "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
-    : undefined;
+  const firstCheckDetail = w.stickSlipCycle && action.startsWith("Confirm mode history")
+    ? "Repeated PV and output reversals show quadrature phase lag and non-sinusoidal slip jumps. Compare selected output with independently measured actuator travel after allowing for normal travel time."
+    : w.ambiguousPeriodicCycle && action.startsWith("Confirm mode history")
+      ? "PV and output cycle at a matching period with linear coupling. Period alone cannot separate an external cycle from feedback oscillation; compare upstream feed or pressure at this period before pulling the valve."
+      : !w.modeMapped && w.movingOutputAtSteadyDemand &&
+        action.startsWith("Confirm mode history")
+        ? "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
+        : undefined;
   return { hypotheses, action, disposition, firstCheckDetail };
 }
 export type Outcome = "Improved" | "Target missed" | "Inconclusive";

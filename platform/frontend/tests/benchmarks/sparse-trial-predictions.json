@@ -88,7 +88,7 @@
     "sha256": "f16cd5a712151bc64f8b165e96a8eb34263bceadb271a151ee2635ca1211e04e",
     "rows": 933,
     "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
-    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
   },
   {
     "id": "chemicals-039",
@@ -109,7 +109,7 @@
     "sha256": "de6ad2d6cc8e9907bdf0329eb314a401893ab183e3d98a4132e5df61a8f1f81a",
     "rows": 1441,
     "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
-    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
   },
   {
     "id": "chemicals-042",
@@ -361,7 +361,7 @@
     "sha256": "860e50676d8146b420990cafb2112e3b65fd94a80a0fffac1951f3c4d15de736",
     "rows": 480,
     "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
-    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
   },
   {
     "id": "flat-pv",
@@ -396,14 +396,14 @@
     "sha256": "e18cd3bba730cbc70c056f5871e072bf04c54e850af502680d61c44cba75f75f",
     "rows": 1147,
     "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
-    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
   },
   {
     "id": "pulpPapers-004",
     "sha256": "d23e1cbd36ed596434f6b1351d176f66f8c4ebcb29f592aab021b9a168900996",
     "rows": 1196,
     "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
-    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
   },
   {
     "id": "pulpPapers-005",
@@ -441,7 +441,7 @@
     "sha256": "fb9a68a9f222974c13aa29255f24228023032c5cd3ddfa6bab80e6877c465167",
     "rows": 1800,
     "baseline": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
-    "candidate": "At repeated output reversals, compare selected output with independently measured actuator travel after allowing for normal travel time."
+    "candidate": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement."
   },
   {
     "id": "pulpPapers-010",

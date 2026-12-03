@@ -182,3 +182,28 @@ test("sourced observations change the investigation and disagreements keep it op
   assert.match(run("owner-confirmed", "unavailable"), /Keep the cause open/);
   assert.match(run("other"), /Keep the cause open/);
 });
+
+test("stick-slip quadrature reversals prompt actuator travel while smooth linear cycles warn of ambiguity", () => {
+  const rowsStick = [];
+  const rowsSine = [];
+  for (let i = 0; i < 240; i++) {
+    const phase = (i % 40) / 40;
+    // Stick-slip: OP ramps triangle wave; PV sticks flat then jumps sharply (quadrature + high kurtosis)
+    const opStick = phase < 0.5 ? 40 + 20 * (phase * 2) : 60 - 20 * ((phase - 0.5) * 2);
+    const pvBase = phase < 0.42 ? 49 : phase < 0.5 ? 49 + 2 * ((phase - 0.42) / 0.08) : phase < 0.92 ? 51 : 51 - 2 * ((phase - 0.92) / 0.08);
+    const pvStick = +(pvBase + 0.01 * Math.sin(i * 1.7)).toFixed(4);
+    rowsStick.push([i, 50, pvStick, opStick]);
+
+    // Linear external sine wave: anti-phase, zero lag, low kurtosis
+    const wave = Math.sin((2 * Math.PI * i) / 40);
+    rowsSine.push([i, 50, 50 + wave, 45 - 2 * wave]);
+  }
+  const toCsv = (rows) => parseCsv(["Time,SP,PV,OP", ...rows.map(r => r.join(","))].join("\n"));
+  const stickCsv = toCsv(rowsStick);
+  const sineCsv = toCsv(rowsSine);
+  const stickAdvice = explain(summarize(stickCsv, autoMap(stickCsv.headers)));
+  const sineAdvice = explain(summarize(sineCsv, autoMap(sineCsv.headers)));
+  assert.match(stickAdvice.firstCheckDetail || "", /measured actuator travel/i);
+  assert.match(sineAdvice.firstCheckDetail || "", /Period alone cannot separate an external cycle/i);
+  assert.doesNotMatch(sineAdvice.firstCheckDetail || "", /measured actuator travel/i);
+});
