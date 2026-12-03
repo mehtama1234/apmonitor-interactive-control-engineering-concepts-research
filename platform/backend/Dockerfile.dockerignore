@@ -1,0 +1,13 @@
+**
+!platform/
+!platform/backend/
+!platform/backend/app/**
+!platform/backend/pyproject.toml
+!labs/**
+!mml/**
+!analysis/
+!analysis/findings/**
+!data/
+!data/exports/
+!data/exports/lab-verification-results.json
+**/__pycache__

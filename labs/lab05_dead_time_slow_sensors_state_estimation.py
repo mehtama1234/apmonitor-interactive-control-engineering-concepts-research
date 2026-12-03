@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import deque
 
 
-def _run_dead_time(mode: str, true_delay_s: float = 10.0, model_delay_s: float = 10.0) -> dict:
+def _run_dead_time(mode: str, true_delay_s: float = 10.0, model_delay_s: float = 10.0, trace=None) -> dict:
     # Delay-dominated FOPDT plant: tau * dy/dt = -y + Kp * u(t - theta)
     dt = 0.2
     tau = 4.0
@@ -53,13 +53,20 @@ def _run_dead_time(mode: str, true_delay_s: float = 10.0, model_delay_s: float =
 
         iae += abs(sp - y) * dt
         max_y = max(max_y, y)
+        if trace is not None:
+            trace.append(y)
 
     return {"iae": round(iae, 3), "peak_overshoot": round(max(0.0, max_y - sp), 4)}
 
 
 def simulate() -> dict:
-    simc = _run_dead_time("simc_pi", true_delay_s=10.0, model_delay_s=10.0)
-    smith_exact = _run_dead_time("smith", true_delay_s=10.0, model_delay_s=10.0)
+    return run_experiment()
+
+
+def run_experiment(delay_s=10, traces=None) -> dict:
+    traces = traces or {}
+    simc = _run_dead_time("simc_pi", true_delay_s=delay_s, model_delay_s=10.0, trace=traces.get("naive"))
+    smith_exact = _run_dead_time("smith", true_delay_s=delay_s, model_delay_s=10.0, trace=traces.get("control_os"))
     smith_mismatch = _run_dead_time("smith", true_delay_s=13.5, model_delay_s=10.0)
 
     return {

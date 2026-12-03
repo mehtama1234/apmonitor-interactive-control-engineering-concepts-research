@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 
-def _sim_grid_day(reserve_soc_min: float) -> dict:
+def _sim_grid_day(reserve_soc_min: float, trace=None, channels=None) -> dict:
     # 10 MWh battery, max power 5 MW. Hourly arbitrage over 24h, followed by a sudden
     # 4 MW generator trip at hour 19 (during peak evening discharge) lasting 0.5h (2 MWh needed).
     cap_mwh = 10.0
     soc = 0.50  # 5 MWh start
     prices = [25.0 if h < 7 else (120.0 if 16 <= h < 20 else 45.0) for h in range(24)]
+    if channels is not None:
+        channels['tariff'] = prices
     revenue = 0.0
 
     for h in range(24):
@@ -31,6 +33,8 @@ def _sim_grid_day(reserve_soc_min: float) -> dict:
             # Grid frequency nadir drop proportional to unarrested power shortfall
             freq_nadir_hz = 60.0 - (0.12 + 0.45 * shortfall)
             soc -= delivered / cap_mwh
+        if trace is not None:
+            trace.append(soc)
 
     return {
         "arbitrage_revenue_usd": round(revenue, 2),
@@ -41,8 +45,13 @@ def _sim_grid_day(reserve_soc_min: float) -> dict:
 
 
 def simulate() -> dict:
-    arb_only = _sim_grid_day(reserve_soc_min=0.0)
-    buffered = _sim_grid_day(reserve_soc_min=0.25)
+    return run_experiment()
+
+
+def run_experiment(reserve_soc_min=0.25, traces=None) -> dict:
+    traces = traces or {}
+    arb_only = _sim_grid_day(reserve_soc_min=0.0, trace=traces.get("naive"))
+    buffered = _sim_grid_day(reserve_soc_min=reserve_soc_min, trace=traces.get("control_os"), channels=traces if traces else None)
 
     return {
         "lab_id": "lab13_grid_energy_storage_dispatch_control",

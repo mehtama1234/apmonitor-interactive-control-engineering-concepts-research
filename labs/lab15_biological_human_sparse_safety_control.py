@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 
-def _run_pancreas(iob_aware: bool, patient_sensitivity: float = 1.8) -> dict:
+def _run_pancreas(iob_aware: bool, patient_sensitivity: float = 1.8, trace=None) -> dict:
     # Minimal physiological glucose-insulin compartment model (dt = 1 min, 360 min horizon):
     #   dG/dt = -0.012*(G - 100) - patient_sensitivity * I_eff + meal_rate(t)
     #   dI_sub/dt = u(t) - I_sub / 35.0          (subcutaneous depot: insulin-on-board)
@@ -47,6 +47,8 @@ def _run_pancreas(iob_aware: bool, patient_sensitivity: float = 1.8) -> dict:
         i_eff = max(0.0, i_eff + dt * di_eff)
 
         min_g = min(min_g, g)
+        if trace is not None:
+            trace.append(g)
         max_g = max(max_g, g)
         if g < 70.0:
             hypo_mins += dt
@@ -60,15 +62,20 @@ def _run_pancreas(iob_aware: bool, patient_sensitivity: float = 1.8) -> dict:
 
 
 def simulate() -> dict:
-    naive = _run_pancreas(iob_aware=False, patient_sensitivity=3.2)
-    safe = _run_pancreas(iob_aware=True, patient_sensitivity=3.2)
+    return run_experiment()
+
+
+def run_experiment(patient_sensitivity=3.2, traces=None) -> dict:
+    traces = traces or {}
+    naive = _run_pancreas(iob_aware=False, patient_sensitivity=patient_sensitivity, trace=traces.get("naive"))
+    safe = _run_pancreas(iob_aware=True, patient_sensitivity=patient_sensitivity, trace=traces.get("control_os"))
 
     return {
         "lab_id": "lab15_biological_human_sparse_safety_control",
         "topic": "Artificial Pancreas — One-Sided Insulin, IOB & Asymmetric Risk (Vol 19)",
         "fundamental_limit": "sample_support",
         "metrics": {
-            "patient_sensitivity_multiplier": 3.2,
+            "patient_sensitivity_multiplier": patient_sensitivity,
             "naive_min_glucose_mg_dl": naive["min_glucose_mg_dl"],
             "naive_hypoglycemia_minutes": naive["hypoglycemia_minutes"],
             "iob_safe_min_glucose_mg_dl": safe["min_glucose_mg_dl"],

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 
-def _run_tank(use_cascade: bool, use_ff: bool) -> dict:
+def _run_tank(use_cascade: bool, use_ff: bool, demand=0.7, trace=None) -> dict:
     # Tank level h (slow outer plant, tau_h=12s) fed by valve flow q (fast inner lag, tau_q=1.2s)
     # Two upsets:
     #   1) Supply pressure drop dp(t) hits valve flow at t=5s
@@ -22,7 +22,7 @@ def _run_tank(use_cascade: bool, use_ff: bool) -> dict:
     for k in range(1000):
         t = k * dt
         dp = -0.8 if t >= 5.0 else 0.0
-        d_out = 0.7 if t >= 25.0 else 0.0
+        d_out = demand if t >= 25.0 else 0.0
 
         err_h = sp_h - h
         # Outer PI computes desired inlet flow (or direct valve command)
@@ -44,6 +44,8 @@ def _run_tank(use_cascade: bool, use_ff: bool) -> dict:
         q += dt * dq
         dh = (q - (2.0 + d_out)) / A
         h += dt * dh
+        if trace is not None:
+            trace.append(h)
 
         peak_err = max(peak_err, abs(sp_h - h))
         iae += abs(sp_h - h) * dt
@@ -52,8 +54,13 @@ def _run_tank(use_cascade: bool, use_ff: bool) -> dict:
 
 
 def simulate() -> dict:
-    fb_only = _run_tank(use_cascade=False, use_ff=False)
-    ff_cascade = _run_tank(use_cascade=True, use_ff=True)
+    return run_experiment()
+
+
+def run_experiment(demand=0.7, traces=None) -> dict:
+    traces = traces or {}
+    fb_only = _run_tank(use_cascade=False, use_ff=False, demand=demand, trace=traces.get("naive"))
+    ff_cascade = _run_tank(use_cascade=True, use_ff=True, demand=demand, trace=traces.get("control_os"))
     iae_reduction = (fb_only["iae"] - ff_cascade["iae"]) / max(fb_only["iae"], 1e-9)
     return {
         "lab_id": "lab03_feedforward_cascade_disturbance_structure",

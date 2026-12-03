@@ -3,6 +3,11 @@ from __future__ import annotations
 
 
 def simulate() -> dict:
+    return run_experiment()
+
+
+def run_experiment(tmt_ceiling=1050, traces=None) -> dict:
+    traces = traces or {}
     # 4 parallel furnace passes with asymmetric coke fouling resistance R_coke:
     # Pass 1 is heavily fouled (R=55 C/(MW/pass)), Passes 2-4 are cleaner (R=25, 28, 30)
     # Outlet gas temp: COT_i = T_in + k_gas * (Q_i / F_i)
@@ -10,7 +15,7 @@ def simulate() -> dict:
     # Simplified exact thermal balance per pass under uniform radiant heat Q_pass = 1.0 * F_total / 4:
     # Higher feed F_i through a fouled tube cools both COT_i and its metal wall TMT_i!
     t_in = 620.0
-    tmt_limit = 1050.0
+    tmt_limit = tmt_ceiling
     r_coke = [68.0, 26.0, 28.0, 30.0]  # Pass 1 heavily fouled
 
     def eval_passes(total_feed: float, splits: list[float]) -> tuple[list[float], list[float]]:
@@ -54,6 +59,9 @@ def simulate() -> dict:
         splits = [x / s_sum for x in splits]
 
     feed_tmt, tmts_tmt = max_safe_feed(splits)
+    if traces:
+        traces['naive'].extend(tmts_cot)
+        traces['control_os'].extend(tmts_tmt)
     throughput_gain_pct = (feed_tmt - feed_cot) / feed_cot * 100.0
 
     return {

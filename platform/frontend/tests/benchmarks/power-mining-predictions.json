@@ -1,0 +1,62 @@
+[
+  {
+    "sector": "power",
+    "id": "F001",
+    "sha256": "6f431d60aae6ba870182fb704843cfabe0f29cc653a78fcbb965c23904239cc4",
+    "scope": "whole",
+    "rows": 8641,
+    "action": "Confirm mode history and the operator-reported excursion for this interval.",
+    "firstCheck": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "disposition": "Abstain from fault diagnosis"
+  },
+  {
+    "sector": "power",
+    "id": "F002",
+    "sha256": "fc5c2f4b2ea926f2bbd192e76968db04294d3dfdf068d5d3a31f704e7d936499",
+    "scope": "whole",
+    "rows": 8641,
+    "action": "Confirm mode history and the operator-reported excursion for this interval.",
+    "firstCheck": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "disposition": "Abstain from fault diagnosis"
+  },
+  {
+    "sector": "power",
+    "id": "F003",
+    "sha256": "a896ca6f68919711ac59089d5b9f5617e7986c067254f4357373e536fa8bbe96",
+    "scope": "whole",
+    "rows": 8641,
+    "action": "Confirm mode history and the operator-reported excursion for this interval.",
+    "firstCheck": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "disposition": "Abstain from fault diagnosis"
+  },
+  {
+    "sector": "power",
+    "id": "F004",
+    "sha256": "4d8e8bce0f4b69c9d26e8ced2567135bf7fce91c24518e048ddcb312b33a1825",
+    "scope": "whole",
+    "rows": 8641,
+    "action": "Confirm mode history and the operator-reported excursion for this interval.",
+    "firstCheck": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "disposition": "Abstain from fault diagnosis"
+  },
+  {
+    "sector": "power",
+    "id": "F005",
+    "sha256": "81f556c67d95e981b194d405ee0e46d0611997aba8bbe7cd5b75698762e4da2e",
+    "scope": "whole",
+    "rows": 8641,
+    "action": "Confirm mode history and the operator-reported excursion for this interval.",
+    "firstCheck": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "disposition": "Abstain from fault diagnosis"
+  },
+  {
+    "sector": "mining",
+    "id": "F001",
+    "sha256": "6ddee06ec9da2a41cfe732ee73670d62ca8a6e9ad990a2f847c5da04eef9dd3a",
+    "scope": "whole",
+    "rows": 2641,
+    "action": "Confirm mode history and the operator-reported excursion for this interval.",
+    "firstCheck": "The setpoint stayed steady while the output moved. Overlay controller request and selected output, or check the mode and selector history to identify who commanded the movement.",
+    "disposition": "Abstain from fault diagnosis"
+  }
+]

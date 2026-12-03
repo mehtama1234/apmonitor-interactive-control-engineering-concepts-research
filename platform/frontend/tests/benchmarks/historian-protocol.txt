@@ -1,0 +1,10 @@
+Protocol frozen before implementation. Hold out all eight ISDB BAS loops (Singhal and Salsbury). The SACAC development set contains no BAS sector. Use all records and only original Time, SP, PV, OP where supplied, no mode assumptions. Never pass notes or labels to the evaluator. Run old and new release on identical anonymous exports. Compare import, abstention, unsupported escalations and action relevance; author comments can support directional relevance but cannot verify intervention success. Keep all eight denominators; report unavailable labels and repeated runs. Freeze predictions before reading comments.
+
+Pre-reveal size amendment: additionally run first min(12000, total) records from every BAS loop. Report whole-file and window coverage separately. BAS IDs refer to archive loop numbers; physical asset independence is unverified.
+isdb.zip SHA-256 3d79af7bc51d4597173771697d85412f658acac95df4c6139ca39eeb6a4a662b
+bas-new.json SHA-256 828bf9abbd118f737fbaea4a4d8292ee061a2746a00c0600cd942c1cac7572ca
+bas-old.json SHA-256 8a9cbc7506bbb0d9ffad85ce0a4fa7e030fd95f20591b90cdb95ff618ac17859
+bas-window-new.json SHA-256 1e4192d4e6e13e0b6c4bad80c63c9e89a11ac8fc2fb95e6d071becc1dcbc09ac
+bas-window-old.json SHA-256 b260ecd04744c05eda848f942cce1c2ff8e77fcb69b30f0569d0a450976d6db8
+sacac-new.json SHA-256 a116df1ea8fdf7556e4469e4a91a68aa68b90ae1a8f15912854ed55a2f325a14
+sacac-old.json SHA-256 701aee4cd8bc25f56479b925280050aaf5a2d4c7c70faaada6a62a608388ddfa
