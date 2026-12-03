@@ -51,6 +51,8 @@ Pilot recruitment, field efficacy, savings and expansion are open. A favorable b
 
 ## Offline Loop Doctor shadow pilot
 
+For a prebuilt copy, download `loop-doctor-offline` from the successful Loop Doctor shadow pilot GitHub Actions run. Extract it, run `python -m http.server 8080` in the directory containing `pilot.html`, and open `http://localhost:8080/pilot.html`. The exported pilot runs on localhost without a plant connection.
+
 Serve the frontend production export from localhost. From the frontend directory, run `npm ci`, `npm run build`, then `python -m http.server 8080 --directory out`. Open `http://localhost:8080/pilot.html`. This entry point opens only the historian review, requires an independent check before reveal, and stores cases separately from the demonstration workspace.
 
 1. Import one loop's historian CSV and select the incident window before revealing advice. Record units and map only channels whose meaning is known.
