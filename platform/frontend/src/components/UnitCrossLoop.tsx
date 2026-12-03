@@ -1,19 +1,29 @@
 "use client";
 import { useState } from "react";
-import { analyzeUnitCsv, UnitAnalysis } from "../lib/multiLoop";
+import {
+  analyzeUnitCsv,
+  CounterfactualResult,
+  simulateFeedforwardRemediation,
+  UnitAnalysis,
+} from "../lib/multiLoop";
 
 export function UnitCrossLoop() {
   const [analysis, setAnalysis] = useState<UnitAnalysis | null>(null);
+  const [rawText, setRawText] = useState("");
+  const [remediation, setRemediation] = useState<CounterfactualResult | null>(null);
   const [sourceName, setSourceName] = useState("");
   const [error, setError] = useState("");
 
   async function loadText(text: string, name: string) {
     try {
       setError("");
+      setRemediation(null);
       setAnalysis(analyzeUnitCsv(text));
+      setRawText(text);
       setSourceName(name);
     } catch (e) {
       setAnalysis(null);
+      setRawText("");
       setError(String(e instanceof Error ? e.message : e));
     }
   }
@@ -84,13 +94,46 @@ export function UnitCrossLoop() {
                         {lk.source} → {lk.target}
                       </strong>{" "}
                       ({lk.relation}, lead {lk.leadSamples}, r={lk.correlation.toFixed(2)}):{" "}
-                      {lk.recommendation}
+                      {lk.recommendation}{" "}
+                      {lk.relation === "upstream_source" && rawText && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            try {
+                              setRemediation(
+                                simulateFeedforwardRemediation(
+                                  rawText,
+                                  lk.source,
+                                  lk.target,
+                                  lk.leadSamples,
+                                ),
+                              );
+                            } catch (err) {
+                              setError(String(err instanceof Error ? err.message : err));
+                            }
+                          }}
+                        >
+                          Simulate Feedforward + Shield
+                        </button>
+                      )}
                     </li>
                   ))}
                 </ul>
               )}
             </div>
           </div>
+          {remediation && (
+            <div style={{ marginTop: "1rem" }}>
+              <h3>
+                Counterfactual remediation · {remediation.source} → {remediation.target}
+              </h3>
+              <p>{remediation.plainExplanation}</p>
+              <p>
+                Peak error: {remediation.peakNaive.toFixed(2)} (reactive PI) →{" "}
+                {remediation.peakControlOs.toFixed(2)} (Control OS FF)
+              </p>
+            </div>
+          )}
         </div>
       )}
     </section>

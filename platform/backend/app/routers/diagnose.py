@@ -6,7 +6,9 @@ from ..kernel.layer_a_diagnose import (
     diagnose_lpm,
     screen_excitation,
 )
+from ..kernel.remediation import counterfactual_feedforward_replay
 from ..schemas import (
+    CounterfactualReplayRequest,
     CrossLoopDiagnosisRequest,
     RGADiagnosisRequest,
     RGADiagnosisResponse,
@@ -50,6 +52,20 @@ def excitation(request: ExcitationRequest):
 def cross_loop(request: CrossLoopDiagnosisRequest):
     payload = {k: v.model_dump() for k, v in request.loops.items()}
     return checked(analyze_cross_loop_lead_lag, payload, request.max_lag)
+
+
+@router.post("/counterfactual")
+def counterfactual(request: CounterfactualReplayRequest):
+    return checked(
+        counterfactual_feedforward_replay,
+        request.upstream_pv,
+        request.downstream_pv,
+        request.downstream_sp,
+        request.lead_samples,
+        request.safety_hi,
+        request.u_min,
+        request.u_max,
+    )
 
 
 @router.get("/fleet-demo")

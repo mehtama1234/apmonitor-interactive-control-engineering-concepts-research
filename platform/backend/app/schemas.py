@@ -85,3 +85,13 @@ class CrossLoopSeries(Request):
 class CrossLoopDiagnosisRequest(Request):
     loops: dict[str, CrossLoopSeries]
     max_lag: int = Field(default=12, ge=1, le=60)
+
+
+class CounterfactualReplayRequest(Request):
+    upstream_pv: list[FiniteFloat]
+    downstream_pv: list[FiniteFloat]
+    downstream_sp: list[FiniteFloat]
+    lead_samples: int = Field(default=2, ge=1, le=60)
+    safety_hi: FiniteFloat | None = None
+    u_min: FiniteFloat = 0.0
+    u_max: FiniteFloat = 100.0

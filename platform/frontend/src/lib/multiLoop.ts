@@ -216,3 +216,111 @@ export function analyzeUnitCsv(input: string, maxLag = 12): UnitAnalysis {
 
   return { loopCount: ids.length, alignedSamples: n, loops, links };
 }
+
+export type CounterfactualResult = {
+  source: string;
+  target: string;
+  leadSamples: number;
+  estimatedGain: number;
+  iaeNaive: number;
+  iaeControlOs: number;
+  iaeReductionPct: number;
+  peakNaive: number;
+  peakControlOs: number;
+  naiveY: number[];
+  controlOsY: number[];
+  sp: number[];
+  plainExplanation: string;
+};
+
+export function simulateFeedforwardRemediation(
+  input: string,
+  sourceId: string,
+  targetId: string,
+  leadSamples: number,
+): CounterfactualResult {
+  const csv = parseUnitRows(input);
+  const idx = (names: string[]) =>
+    csv.headers.findIndex((h) => names.includes(h.trim().toLowerCase()));
+  const iTime = idx(["timestamp", "time", "sample"]);
+  const iLoop = idx(["loop", "tag", "loop_id"]);
+  const iPv = idx(["pv", "value"]);
+  const iSp = idx(["sp", "setpoint", "target"]);
+  if (iTime < 0 || iLoop < 0 || iPv < 0 || iSp < 0) {
+    throw Error("Multi-loop CSV requires timestamp/time, loop, pv, and sp columns.");
+  }
+
+  const srcMap = new Map<string, { pv: number; sp: number }>();
+  const dstMap = new Map<string, { pv: number; sp: number }>();
+  const order: string[] = [];
+  for (const row of csv.rows) {
+    const t = row[iTime]?.trim();
+    const lid = row[iLoop]?.trim();
+    const pv = Number(row[iPv]?.trim().replace(",", "."));
+    const sp = Number(row[iSp]?.trim().replace(",", "."));
+    if (!t || !lid || !Number.isFinite(pv) || !Number.isFinite(sp)) continue;
+    if (lid === sourceId) {
+      if (!srcMap.has(t)) order.push(t);
+      srcMap.set(t, { pv, sp });
+    } else if (lid === targetId) {
+      dstMap.set(t, { pv, sp });
+    }
+  }
+  const times = order.filter((t) => dstMap.has(t));
+  if (times.length < 24 || leadSamples < 1 || leadSamples >= times.length / 2) {
+    throw Error("Insufficient aligned samples or invalid lead_samples.");
+  }
+
+  const uPv = times.map((t) => srcMap.get(t)!.pv);
+  const yPv = times.map((t) => dstMap.get(t)!.pv);
+  const sp = times.map((t) => dstMap.get(t)!.sp);
+  const du = uPv.map((v) => v - uPv[0]);
+  const err = yPv.map((v, i) => v - sp[i]);
+
+  let num = 0, den = 0;
+  for (let i = leadSamples; i < times.length; i++) {
+    num += du[i - leadSamples] * err[i];
+    den += du[i - leadSamples] * du[i - leadSamples];
+  }
+  if (den <= 1e-10) throw Error("Upstream signal lacks sample_support variation.");
+  const distGain = Math.max(-5, Math.min(5, num / den));
+  const tau = 4.0;
+  const dTrue = times.map((_, k) => (k >= leadSamples ? distGain * du[k - leadSamples] : 0));
+
+  const run = (useFf: boolean) => {
+    let y = sp[0], integ = 0;
+    const ys: number[] = [];
+    const kc = 0.85, ti = 4.0;
+    for (let k = 0; k < times.length; k++) {
+      const e = sp[k] - y;
+      const ff = useFf && k >= leadSamples ? -distGain * du[k - leadSamples] : 0;
+      const uNom = 50 + kc * e + integ + ff;
+      const uSafe = Math.max(0, Math.min(100, uNom));
+      integ += (kc / ti) * e + 0.5 * (uSafe - uNom);
+      y = y + (-(y - sp[k]) + (uSafe - 50) + dTrue[k]) / tau;
+      ys.push(Number(y.toFixed(4)));
+    }
+    const iae = ys.reduce((s, v, k) => s + Math.abs(v - sp[k]), 0);
+    const peak = Math.max(...ys.map((v, k) => Math.abs(v - sp[k])));
+    return { ys, iae, peak };
+  };
+
+  const naive = run(false);
+  const os = run(true);
+  const red = (100 * (naive.iae - os.iae)) / Math.max(naive.iae, 1e-9);
+  return {
+    source: sourceId,
+    target: targetId,
+    leadSamples,
+    estimatedGain: Number(distGain.toFixed(4)),
+    iaeNaive: Number(naive.iae.toFixed(3)),
+    iaeControlOs: Number(os.iae.toFixed(3)),
+    iaeReductionPct: Number(red.toFixed(2)),
+    peakNaive: Number(naive.peak.toFixed(3)),
+    peakControlOs: Number(os.peak.toFixed(3)),
+    naiveY: naive.ys,
+    controlOsY: os.ys,
+    sp,
+    plainExplanation: `Feedforward from ${sourceId} (gain ${distGain.toFixed(2)}, lead ${leadSamples}) cuts ${targetId} tracking IAE by ${red.toFixed(1)}% (${naive.iae.toFixed(2)} → ${os.iae.toFixed(2)}).`,
+  };
+}

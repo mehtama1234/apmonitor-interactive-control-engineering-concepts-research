@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { analyzeUnitCsv } from "../src/lib/multiLoop.ts";
+import { analyzeUnitCsv, simulateFeedforwardRemediation } from "../src/lib/multiLoop.ts";
 
 test("detects upstream disturbance lead, symmetric coupling, and isolated loops in unit CSV", () => {
   const raw = fs.readFileSync(
@@ -17,6 +17,10 @@ test("detects upstream disturbance lead, symmetric coupling, and isolated loops 
   assert.equal(ptToLc.relation, "upstream_source");
   assert.equal(ptToLc.leadSamples, 3);
   assert.match(ptToLc.recommendation, /feedforward or cascade/i);
+
+  const rem = simulateFeedforwardRemediation(raw, "PT-101", "LC-102", ptToLc.leadSamples);
+  assert.ok(rem.iaeReductionPct > 50, `expected >50% IAE reduction, got ${rem.iaeReductionPct}`);
+  assert.ok(rem.peakControlOs < rem.peakNaive);
 
   const coupled = res.links.find(
     (l) => l.source === "TC-201" && l.target === "FC-202" && l.relation === "coupling_conflict",
