@@ -1,7 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { analyzeUnitCsv, simulateFeedforwardRemediation } from "../src/lib/multiLoop.ts";
+import {
+  analyzeUnitCsv,
+  formatUnitHandoffJson,
+  formatUnitHandoffText,
+  simulateFeedforwardRemediation,
+} from "../src/lib/multiLoop.ts";
 
 test("detects upstream disturbance lead, symmetric coupling, and isolated loops in unit CSV", () => {
   const raw = fs.readFileSync(
@@ -21,6 +26,20 @@ test("detects upstream disturbance lead, symmetric coupling, and isolated loops 
   const rem = simulateFeedforwardRemediation(raw, "PT-101", "LC-102", ptToLc.leadSamples);
   assert.ok(rem.iaeReductionPct > 50, `expected >50% IAE reduction, got ${rem.iaeReductionPct}`);
   assert.ok(rem.peakControlOs < rem.peakNaive);
+
+  const shielded = simulateFeedforwardRemediation(raw, "PT-101", "LC-102", ptToLc.leadSamples, 50.05);
+  assert.ok(shielded.cbfInterventions > 0, "expected active Layer C CBF interventions");
+  assert.equal(shielded.safetyHi, 50.05);
+
+  const handoffJson = JSON.parse(
+    formatUnitHandoffJson(res, shielded, "unit-multi-loop.csv", "abc123"),
+  );
+  assert.equal(handoffJson.schema, "control-os.unit-handoff.v1");
+  assert.equal(handoffJson.source.sha256, "abc123");
+  assert.equal(handoffJson.layerB_and_C_counterfactual.cbfInterventions, shielded.cbfInterventions);
+  const handoffTxt = formatUnitHandoffText(res, shielded, "unit-multi-loop.csv", "abc123");
+  assert.match(handoffTxt, /CBF interventions:/);
+  assert.match(handoffTxt, /plant staff retain authority/i);
 
   const coupled = res.links.find(
     (l) => l.source === "TC-201" && l.target === "FC-202" && l.relation === "coupling_conflict",

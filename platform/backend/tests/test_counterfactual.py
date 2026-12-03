@@ -28,3 +28,23 @@ def test_counterfactual_rejects_flat_upstream_sample_support():
         "lead_samples": 2,
     })
     assert resp.status_code == 422
+
+
+def test_counterfactual_http_endpoint_returns_cbf_and_trajectory():
+    client = TestClient(app)
+    pt = [50.0 + (4.0 * math.sin(0.18 * (t - 20)) if 20 <= t <= 95 else 0.0) for t in range(120)]
+    lc = [60.0 + (0.75 * (pt[t - 3] - 50.0) if t >= 3 else 0.0) for t in range(120)]
+    sp = [60.0] * 120
+    resp = client.post("/api/v1/diagnose/counterfactual", json={
+        "upstream_pv": pt,
+        "downstream_pv": lc,
+        "downstream_sp": sp,
+        "lead_samples": 3,
+        "safety_hi": 60.05,
+    })
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["iae_reduction_pct"] > 50.0
+    assert body["cbf_interventions"] > 0
+    assert max(body["control_os_y"]) <= 60.2
+    assert len(body["naive_y"]) == 120 and len(body["control_os_y"]) == 120

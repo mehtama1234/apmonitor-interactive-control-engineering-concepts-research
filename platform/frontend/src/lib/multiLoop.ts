@@ -222,6 +222,9 @@ export type CounterfactualResult = {
   target: string;
   leadSamples: number;
   estimatedGain: number;
+  sampleSupportStd: number;
+  safetyHi: number | null;
+  cbfInterventions: number;
   iaeNaive: number;
   iaeControlOs: number;
   iaeReductionPct: number;
@@ -230,14 +233,44 @@ export type CounterfactualResult = {
   naiveY: number[];
   controlOsY: number[];
   sp: number[];
+  uNom: number[];
+  uSafe: number[];
   plainExplanation: string;
 };
+
+function cbfSafetyFilterScalar(
+  y: number,
+  uDev: number,
+  safetyHi: number,
+  tau: number,
+  alpha: number,
+  uDevMin: number,
+  uDevMax: number,
+): { selected: number; intervened: boolean } {
+  const slope = -1.0 / tau;
+  const margin = alpha * (safetyHi - y);
+  let lo = uDevMin;
+  let hi = uDevMax;
+  if (slope > 0) {
+    lo = Math.max(lo, -margin / slope);
+  } else if (slope < 0) {
+    hi = Math.min(hi, -margin / slope);
+  } else if (margin < 0) {
+    throw Error("Infeasible barrier");
+  }
+  if (lo > hi) {
+    hi = lo;
+  }
+  const selected = Math.max(lo, Math.min(uDev, hi));
+  return { selected, intervened: Math.abs(selected - uDev) > 1e-9 };
+}
 
 export function simulateFeedforwardRemediation(
   input: string,
   sourceId: string,
   targetId: string,
   leadSamples: number,
+  safetyHi: number | null = null,
 ): CounterfactualResult {
   const csv = parseUnitRows(input);
   const idx = (names: string[]) =>
@@ -274,6 +307,14 @@ export function simulateFeedforwardRemediation(
   const uPv = times.map((t) => srcMap.get(t)!.pv);
   const yPv = times.map((t) => dstMap.get(t)!.pv);
   const sp = times.map((t) => dstMap.get(t)!.sp);
+  const uMean = uPv.reduce((s, v) => s + v, 0) / uPv.length;
+  const sampleSupportStd = Math.sqrt(
+    uPv.reduce((s, v) => s + (v - uMean) ** 2, 0) / uPv.length,
+  );
+  if (sampleSupportStd <= 1e-8) {
+    throw Error("Upstream signal lacks sample_support variation.");
+  }
+
   const du = uPv.map((v) => v - uPv[0]);
   const err = yPv.map((v, i) => v - sp[i]);
 
@@ -288,21 +329,31 @@ export function simulateFeedforwardRemediation(
   const dTrue = times.map((_, k) => (k >= leadSamples ? distGain * du[k - leadSamples] : 0));
 
   const run = (useFf: boolean) => {
-    let y = sp[0], integ = 0;
+    let y = sp[0], integ = 0, cbfHits = 0;
     const ys: number[] = [];
+    const uNoms: number[] = [];
+    const uSafes: number[] = [];
     const kc = 0.85, ti = 4.0;
     for (let k = 0; k < times.length; k++) {
       const e = sp[k] - y;
       const ff = useFf && k >= leadSamples ? -distGain * du[k - leadSamples] : 0;
       const uNom = 50 + kc * e + integ + ff;
-      const uSafe = Math.max(0, Math.min(100, uNom));
+      const uCmd = Math.max(0, Math.min(100, uNom));
+      let uSafe = uCmd;
+      if (useFf && safetyHi !== null && Number.isFinite(safetyHi)) {
+        const res = cbfSafetyFilterScalar(y, uCmd - 50, safetyHi, tau, 0.5, -50, 50);
+        uSafe = 50 + res.selected;
+        if (res.intervened) cbfHits += 1;
+      }
       integ += (kc / ti) * e + 0.5 * (uSafe - uNom);
       y = y + (-(y - sp[k]) + (uSafe - 50) + dTrue[k]) / tau;
       ys.push(Number(y.toFixed(4)));
+      uNoms.push(Number(uNom.toFixed(4)));
+      uSafes.push(Number(uSafe.toFixed(4)));
     }
     const iae = ys.reduce((s, v, k) => s + Math.abs(v - sp[k]), 0);
     const peak = Math.max(...ys.map((v, k) => Math.abs(v - sp[k])));
-    return { ys, iae, peak };
+    return { ys, uNoms, uSafes, cbfHits, iae, peak };
   };
 
   const naive = run(false);
@@ -313,6 +364,9 @@ export function simulateFeedforwardRemediation(
     target: targetId,
     leadSamples,
     estimatedGain: Number(distGain.toFixed(4)),
+    sampleSupportStd: Number(sampleSupportStd.toFixed(4)),
+    safetyHi: safetyHi !== null && Number.isFinite(safetyHi) ? safetyHi : null,
+    cbfInterventions: os.cbfHits,
     iaeNaive: Number(naive.iae.toFixed(3)),
     iaeControlOs: Number(os.iae.toFixed(3)),
     iaeReductionPct: Number(red.toFixed(2)),
@@ -321,6 +375,92 @@ export function simulateFeedforwardRemediation(
     naiveY: naive.ys,
     controlOsY: os.ys,
     sp,
-    plainExplanation: `Feedforward from ${sourceId} (gain ${distGain.toFixed(2)}, lead ${leadSamples}) cuts ${targetId} tracking IAE by ${red.toFixed(1)}% (${naive.iae.toFixed(2)} → ${os.iae.toFixed(2)}).`,
+    uNom: os.uNoms,
+    uSafe: os.uSafes,
+    plainExplanation: `Feedforward from ${sourceId} (gain ${distGain.toFixed(2)}, lead ${leadSamples}) with anti-windup and Layer C shield cuts ${targetId} tracking IAE by ${red.toFixed(1)}% (${naive.iae.toFixed(2)} → ${os.iae.toFixed(2)}) with ${os.cbfHits} CBF shield interventions.`,
   };
+}
+
+export function formatUnitHandoffJson(
+  analysis: UnitAnalysis,
+  remediation: CounterfactualResult | null,
+  sourceName: string,
+  sourceSha256: string,
+): string {
+  return JSON.stringify(
+    {
+      schema: "control-os.unit-handoff.v1",
+      generatedAt: new Date().toISOString(),
+      authorityBoundary:
+        "Read-only counterfactual replay. Plant personnel retain authority to investigate, tune, or defer.",
+      source: {
+        name: sourceName,
+        sha256: sourceSha256,
+        loopCount: analysis.loopCount,
+        alignedSamples: analysis.alignedSamples,
+      },
+      layerA_attribution: {
+        loops: analysis.loops,
+        links: analysis.links,
+      },
+      layerB_and_C_counterfactual: remediation
+        ? {
+            source: remediation.source,
+            target: remediation.target,
+            leadSamples: remediation.leadSamples,
+            estimatedGain: remediation.estimatedGain,
+            sampleSupportStd: remediation.sampleSupportStd,
+            safetyHi: remediation.safetyHi,
+            cbfInterventions: remediation.cbfInterventions,
+            iaeNaive: remediation.iaeNaive,
+            iaeControlOs: remediation.iaeControlOs,
+            iaeReductionPct: remediation.iaeReductionPct,
+            peakNaive: remediation.peakNaive,
+            peakControlOs: remediation.peakControlOs,
+            plainExplanation: remediation.plainExplanation,
+          }
+        : null,
+    },
+    null,
+    2,
+  );
+}
+
+export function formatUnitHandoffText(
+  analysis: UnitAnalysis,
+  remediation: CounterfactualResult | null,
+  sourceName: string,
+  sourceSha256: string,
+): string {
+  const lines = [
+    "CONTROL OS — UNIT CROSS-LOOP & COUNTERFACTUAL SHIFT HANDOFF",
+    `Source: ${sourceName} (SHA-256: ${sourceSha256})`,
+    `Coverage: ${analysis.loopCount} loops · ${analysis.alignedSamples} aligned samples`,
+    "Authority: Read-only engineering replay; plant staff retain authority to act or defer.",
+    "",
+    "LAYER A — LOOP ROLES",
+    ...analysis.loops.map(
+      (l) => `- ${l.loop}: ${l.role} (MAE ${l.trackingMae.toFixed(3)})`,
+    ),
+    "",
+    "LAYER A — CROSS-LOOP LINKS",
+    ...(analysis.links.length
+      ? analysis.links.map(
+          (lk) =>
+            `- ${lk.source} -> ${lk.target} [${lk.relation}, lead=${lk.leadSamples}, r=${lk.correlation.toFixed(2)}]: ${lk.recommendation}`,
+        )
+      : ["- None above |r| = 0.65"]),
+  ];
+  if (remediation) {
+    lines.push(
+      "",
+      `LAYER B + C — COUNTERFACTUAL REPLAY (${remediation.source} -> ${remediation.target})`,
+      `- Summary: ${remediation.plainExplanation}`,
+      `- Sample support std(${remediation.source}): ${remediation.sampleSupportStd.toFixed(3)}`,
+      `- Tracking IAE: ${remediation.iaeNaive.toFixed(2)} (reactive PI) -> ${remediation.iaeControlOs.toFixed(2)} (Control OS) [${remediation.iaeReductionPct.toFixed(1)}% reduction]`,
+      `- Peak error: ${remediation.peakNaive.toFixed(3)} -> ${remediation.peakControlOs.toFixed(3)}`,
+      `- Layer C safety ceiling: ${remediation.safetyHi ?? "Disabled"} · CBF interventions: ${remediation.cbfInterventions}`,
+    );
+  }
+  return lines.join("\n");
 }
