@@ -120,6 +120,21 @@ try:
                          d["advice"]["action"], "Review upstream pressure first.",
                          "Deprioritize sticking", "The feedback points disagree", "Operating constraints", "Historical replay", "Inconclusive", "75.0%"]:
             assert expected in note, expected
+        if pilot:
+            page.get_by_label("Case",exact=True).select_option("")
+            trend="Time,PV,SP,OP\n"+"\n".join(f"{i},{50+i%4 if 10<=i<50 else 1000},50,{i}" for i in range(100))
+            sparse=dict(name="sparse.csv",mimeType="text/csv",buffer=trend.encode())
+            page.get_by_label("Upload baseline CSV").set_input_files(sparse)
+            page.get_by_label("First sample (inclusive)").fill("11")
+            page.get_by_label("Last sample (inclusive)").fill("50")
+            page.get_by_role("button",name="Open case").click()
+            expect(page.get_by_label("Reviewer",exact=True)).to_be_visible()
+            page.get_by_label("Reopen baseline trend").set_input_files(sparse)
+            expect(page.get_by_text("Verified original export",exact=False)).to_contain_text("11–50")
+            expect(page.get_by_role("option",name="Selected output and measured travel (%)")).to_be_disabled()
+            page.get_by_label("Trend channels").select_option("command")
+            expect(page.locator("figcaption").filter(has_text="PV (teal)")).to_contain_text("range 50 to 53")
+            expect(page.locator("figcaption").filter(has_text="OP (teal)")).to_contain_text("range 10 to 49")
         assert not any("PIC-204" in x or "PT204.VALUE" in x for x in external_posts)
         assert not errors,errors
         browser.close()

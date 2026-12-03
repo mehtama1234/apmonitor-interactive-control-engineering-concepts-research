@@ -32,13 +32,19 @@ def replay(raw):
                 writer = csv.writer(f)
                 writer.writerow(headers)
                 writer.writerows(rows)
+        errors = []
         for family, indices in [("chemicals", sorted(int(k[4:]) for k in db["chemicals"] if int(k[4:]) >= 26)),
                                 ("pulpPapers", range(1, 11))]:
             for i in indices:
                 case = db[family]["loop" + str(i)]
                 fields = [k for k in ("t", "SP", "PV", "OP") if k in case]
+                arrays = [np.atleast_1d(case[k]).reshape(-1) for k in fields]
+                lengths = {k: len(v) for k, v in zip(fields, arrays, strict=True)}
+                if not lengths or len(set(lengths.values())) != 1:
+                    errors.append(dict(id=f"{family}-{i:03}", error="Source channel lengths cannot be aligned", lengths=lengths))
+                    continue
                 write(f"{family}-{i:03}", ["Time" if k == "t" else k for k in fields],
-                      zip(*(np.atleast_1d(case[k]).reshape(-1) for k in fields), strict=True))
+                      zip(*arrays, strict=True))
         for name in ("external-cycling", "tracking-step", "flat-pv", "gapped-clock"):
             rows = []
             for i in range(480):
@@ -48,8 +54,9 @@ def replay(raw):
                 pv = 50 if name == "flat-pv" else sp + wave
                 rows.append([t, sp, pv, 45 - 2 * wave])
             write(name, ["Time","SP","PV","OP"], rows)
-        return json.loads(subprocess.check_output(["node","--experimental-strip-types",
+        predictions = json.loads(subprocess.check_output(["node","--experimental-strip-types",
             str(HERE / "sparse-trial.mjs"),str(engine),str(root)]))
+        return sorted(predictions + errors, key=lambda r: r["id"])
 
 
 if __name__ == "__main__":

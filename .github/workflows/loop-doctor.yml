@@ -28,7 +28,7 @@ jobs:
       - name: Freeze experimental predictions
         run: |
           python tests/replay_sparse_trial.py --freeze
-          python -c "import base64,pathlib; print('PREDICTION_BYTES=' + base64.b64encode(pathlib.Path('tests/benchmarks/sparse-trial-predictions.json').read_bytes()).decode())"
+          python -c "import json,pathlib; [print('TRIAL_ROW '+json.dumps(r)) for r in json.loads(pathlib.Path('tests/benchmarks/sparse-trial-predictions.json').read_text())]"
       - run: python -m playwright install --with-deps chromium
       - run: python tests/shadow_review_browser.py --pilot
       - run: python tests/replay_power_mining.py
