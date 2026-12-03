@@ -29,6 +29,8 @@ jobs:
       - run: python tests/shadow_review_browser.py --pilot
       - run: python tests/replay_power_mining.py
       - run: python tests/replay_investigation.py
+      - run: python tests/replay_sparse_trial.py
+      - run: python tests/score_sparse_trial.py
       - run: node --experimental-strip-types tests/replay_casebook.mjs
       - run: python -m unittest discover -s tests -p test_shadow_scoring.py
       - uses: actions/upload-artifact@v4
