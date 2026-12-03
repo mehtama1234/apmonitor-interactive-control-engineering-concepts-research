@@ -49,6 +49,10 @@ Evidence pins (selected sections read): [ADCONIP industrial case, section D and 
 
 Pilot recruitment, field efficacy, savings and expansion are open. A favorable before/after comparison supports follow-up discussion; contemporaneous changes can also explain it.
 
+## Timed shadow-review study
+
+The offline pilot records active seconds from the moment the independent review form opens until the reviewer records a first check. The study scorer requires counterbalanced unaided and assisted rows, independent reviewers, ISO timestamps consistent with active seconds, a blinded adjudicator, and a judgment for every row. It reports the full enrolled denominator and only computes paired time differences for two defensible judgments. No engineering time benefit is claimed until the study contains independent reviewer records. [Study protocol](../platform/frontend/tests/benchmarks/shadow-review-study-protocol.md)
+
 ## Offline Loop Doctor shadow pilot
 
 For a prebuilt copy, download `loop-doctor-offline` from the successful Loop Doctor shadow pilot GitHub Actions run. Extract it, run `python -m http.server 8080` in the directory containing `pilot.html`, and open `http://localhost:8080/pilot.html`. The exported pilot runs on localhost without a plant connection.
