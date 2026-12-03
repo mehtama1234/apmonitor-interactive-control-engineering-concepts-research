@@ -69,3 +69,7 @@ Predictions were frozen at commit `90897c0` before the comments were inspected. 
 ## Investigation evidence and pilot decision
 
 The offline pilot records a sourced observation after the independent first check and preserves the revised investigation in the handoff. Nine fresh public chemical recordings supplied no demonstrated first-check advantage. Prioritize cases with independently measured feedback for a timed shadow trial, and keep sparse historian cases in the study denominator. [Results, limitations and independent-review protocol](../platform/frontend/tests/benchmarks/investigation-results.md)
+
+## Sparse first-check promotion decision
+
+Keep production advice unchanged. A blinded reversal-based candidate found three additional relevant actuator checks but also referred a likely disturbance and failed an external-cycle control. The pilot now restores the exact baseline window for independent process, output and travel inspection. [Trial results and per-case evidence](../platform/frontend/tests/benchmarks/sparse-trial-results.md)

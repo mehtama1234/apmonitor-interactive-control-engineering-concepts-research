@@ -25,15 +25,12 @@ jobs:
       - run: node --experimental-strip-types --test tests/historian.test.mjs
       - run: npm run build
       - run: python -m pip install playwright scipy
-      - run: python tests/replay_sparse_trial.py
-      - name: Audit raw overlap and reveal source annotations
-        run: |
-          python tests/reveal_sparse_trial.py > "$RUNNER_TEMP/sparse-reveal.json"
-          python -c "import json,os,pathlib; a=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'sparse-reveal.json').read_text()); print('UNCHECKED_PV',a['sacac_pv_unavailable']); [print('REVEAL_ROW '+json.dumps(r)) for r in a['rows']]"
       - run: python -m playwright install --with-deps chromium
       - run: python tests/shadow_review_browser.py --pilot
       - run: python tests/replay_power_mining.py
       - run: python tests/replay_investigation.py
+      - run: python tests/replay_sparse_trial.py
+      - run: python tests/score_sparse_trial.py
       - run: node --experimental-strip-types tests/replay_casebook.mjs
       - run: python -m unittest discover -s tests -p test_shadow_scoring.py
       - uses: actions/upload-artifact@v4
