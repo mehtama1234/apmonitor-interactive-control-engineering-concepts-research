@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   assess,
   autoMap,
@@ -41,7 +41,7 @@ type Review = {
   id: string;
   shadow?: {
     frozenAt: string;
-    independent?: { reviewer: string; firstCheck: string; recordedAt: string };
+    independent?: { reviewer: string; firstCheck: string; recordedAt: string; activeSeconds: number };
   };
   baseline: Evidence;
   advice: ReturnType<typeof explain>;
@@ -547,18 +547,21 @@ function RecordAction({
   );
 }
 function IndependentCheck({ record }: {
-  record: (reviewer: string, firstCheck: string) => void;
+  record: (reviewer: string, firstCheck: string, activeSeconds: number) => void;
 }) {
   const [reviewer, setReviewer] = useState("");
   const [firstCheck, setFirstCheck] = useState("");
+  const started = useRef(performance.now());
   return <form onSubmit={event => {
     event.preventDefault();
-    if (reviewer.trim() && firstCheck.trim()) record(reviewer.trim(), firstCheck.trim());
+    if (reviewer.trim() && firstCheck.trim())
+      record(reviewer.trim(), firstCheck.trim(), Math.max(1, Math.round((performance.now() - started.current) / 1000)));
   }}>
     <h3>Independent engineering review</h3>
     <p>Loop Doctor has saved its recommendation. Record the check you would make from the selected trend, including a decision to monitor or ask for more evidence.</p>
     <label>Reviewer<input required value={reviewer} onChange={e => setReviewer(e.target.value)} /></label>
     <label>Your independent first check<textarea required value={firstCheck} onChange={e => setFirstCheck(e.target.value)} /></label>
+    <p>Active review time is recorded when you reveal the recommendation.</p>
     <button disabled={!reviewer.trim() || !firstCheck.trim()}>Record and reveal recommendation</button>
   </form>;
 }
@@ -670,14 +673,14 @@ export function HistorianReview({ pilot = false }: { pilot?: boolean } = {}) {
               <WindowFacts e={item.baseline} />
               <ReopenBaseline evidence={item.baseline} />
               {item.shadow && !item.shadow.independent ? (
-                <IndependentCheck record={(reviewer, firstCheck) => save({
+                <IndependentCheck record={(reviewer, firstCheck, activeSeconds) => save({
                   ...item, shadow: { frozenAt: item.shadow!.frozenAt,
-                    independent: { reviewer, firstCheck, recordedAt: new Date().toISOString() } },
+                    independent: { reviewer, firstCheck, activeSeconds, recordedAt: new Date().toISOString() } },
                 })}/>
               ) : <>
               {item.shadow?.independent && <>
                 <h3>Independent first check</h3>
-                <p>{item.shadow.independent.reviewer} · {item.shadow.independent.firstCheck}</p>
+                <p>{item.shadow.independent.reviewer} · {item.shadow.independent.firstCheck} · {item.shadow.independent.activeSeconds}s active review</p>
               </>}
               <h3>Competing explanations</h3>
               {item.advice.hypotheses.map((h) => (
