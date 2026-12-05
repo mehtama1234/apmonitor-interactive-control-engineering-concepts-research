@@ -8,7 +8,7 @@
     "test:historian": "node --experimental-strip-types --test tests/historian.test.mjs"
   },
   "dependencies": {
-    "next": "^15.5.0",
+    "next": "^16.5.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
