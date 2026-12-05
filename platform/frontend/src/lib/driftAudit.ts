@@ -1,3 +1,7 @@
+import { describeTimeAxis, formatDataRowPositions } from "./sourceScope.js";
+import { parseCsv, parseFiniteCsvNumber } from "./csvParser.js";
+import { maxDiagnosisSamples } from "./analysisLimits.ts";
+
 export type RegimeStatus =
   | "healthy_comparable"
   | "low_excitation_unidentifiable"
@@ -24,26 +28,17 @@ type WindowSeries = {
   pv: number[];
   sp: number[];
   op?: number[];
+  inputScope: string;
 };
 
-function parseCsvRows(input: string): { headers: string[]; rows: string[][] } {
-  const clean = input.replace(/^\uFEFF/, "").trim();
-  if (!clean) throw Error("CSV input is empty.");
-  const lines = clean.split(/\r?\n/).filter((l) => l.trim().length > 0);
-  if (lines.length < 2) throw Error("CSV must include a header row and data rows.");
-  const sep = lines[0].includes(";") && !lines[0].includes(",") ? ";" : ",";
-  const splitLine = (line: string) =>
-    line.split(sep).map((cell) => cell.trim().replace(/^"|"$/g, ""));
-  return {
-    headers: splitLine(lines[0]),
-    rows: lines.slice(1).map(splitLine),
-  };
-}
-
 function extractWindowSeries(input: string, loopId?: string): WindowSeries {
-  const { headers, rows } = parseCsvRows(input);
+  const { headers, rows } = parseCsv(input);
   const idx = (names: string[]) =>
-    headers.findIndex((h) => names.includes(h.trim().toLowerCase()));
+    headers.findIndex((h) => {
+      const normalized = h.trim().toLowerCase();
+      return names.includes(normalized) || names.some((name) => normalized.endsWith("." + name));
+    });
+  const iTime = idx(["time", "timestamp", "sample", "hour"]);
   const iLoop = idx(["loop", "tag", "loop_id"]);
   const iPv = idx(["pv", "value"]);
   const iSp = idx(["sp", "setpoint", "target"]);
@@ -55,20 +50,35 @@ function extractWindowSeries(input: string, loopId?: string): WindowSeries {
   const pv: number[] = [];
   const sp: number[] = [];
   const op: number[] = [];
+  const validRows: number[] = [];
+  const excludedRowPositions: number[] = [];
+  const validTimeLabels: string[] = [];
+  let consideredRows = 0;
+  const loopFilterApplied = iLoop >= 0 && Boolean(loopId?.trim());
   let hasOp = iOp >= 0;
 
-  for (const row of rows) {
-    if (iLoop >= 0 && loopId && row[iLoop]?.trim() !== loopId.trim()) {
+  for (const [rowIndex, row] of rows.entries()) {
+    if (loopFilterApplied && row[iLoop]?.trim() !== loopId!.trim()) {
+      excludedRowPositions.push(rowIndex + 1);
       continue;
     }
-    const pvVal = Number(row[iPv]?.trim().replace(",", "."));
-    const spVal = Number(row[iSp]?.trim().replace(",", "."));
-    if (!Number.isFinite(pvVal) || !Number.isFinite(spVal)) continue;
+    consideredRows += 1;
+    const pvVal = parseFiniteCsvNumber(row[iPv]);
+    const spVal = parseFiniteCsvNumber(row[iSp]);
+    if (pvVal === undefined || spVal === undefined) {
+      excludedRowPositions.push(rowIndex + 1);
+      continue;
+    }
     pv.push(pvVal);
     sp.push(spVal);
+    validRows.push(rowIndex + 1);
+    if (iTime >= 0) {
+      const label = row[iTime]?.trim() ?? "";
+      if (label) validTimeLabels.push(label);
+    }
     if (hasOp) {
-      const opVal = Number(row[iOp]?.trim().replace(",", "."));
-      if (Number.isFinite(opVal)) {
+      const opVal = parseFiniteCsvNumber(row[iOp]);
+      if (opVal !== undefined) {
         op.push(opVal);
       } else {
         hasOp = false;
@@ -83,7 +93,44 @@ function extractWindowSeries(input: string, loopId?: string): WindowSeries {
         : "Window has fewer than 16 valid finite samples.",
     );
   }
-  return hasOp && op.length === pv.length ? { pv, sp, op } : { pv, sp };
+  if (pv.length > maxDiagnosisSamples)
+    throw Error(`Drift audit supports at most ${maxDiagnosisSamples} valid samples per window.`);
+  const excludedRows = consideredRows - pv.length;
+  const otherLoopRows = rows.length - consideredRows;
+  const loopScope = loopFilterApplied
+    ? ` for loop ${loopId!.trim()}; ${otherLoopRows} rows from other loops skipped`
+    : loopId?.trim() ? `; requested loop filter ${loopId.trim()} was not applied because the CSV has no loop column` : "";
+  const inputScope = `${pv.length} valid samples from data-row positions ${validRows[0]}–${validRows.at(-1)} of ${rows.length} after blank-line removal${loopScope}; ${excludedRows} selected rows without finite PV/SP excluded; ${describeTimeAxis(validTimeLabels, pv.length)}; excluded data-row positions ${formatDataRowPositions(excludedRowPositions)}.`;
+  return hasOp && op.length === pv.length ? { pv, sp, op, inputScope } : { pv, sp, inputScope };
+}
+
+export function driftInputScopeFromCsv(baselineCsv: string, currentCsv: string, loopId?: string): string {
+  const baseline = extractWindowSeries(baselineCsv, loopId);
+  const current = extractWindowSeries(currentCsv, loopId);
+  return `Baseline · ${baseline.inputScope} Current · ${current.inputScope}`;
+}
+
+export function driftAuditPayloadFromCsv(
+  baselineCsv: string,
+  currentCsv: string,
+  loopId?: string,
+): {
+  baseline_pv: number[];
+  baseline_sp: number[];
+  current_pv: number[];
+  current_sp: number[];
+  baseline_op?: number[];
+  current_op?: number[];
+} {
+  const baseline = extractWindowSeries(baselineCsv, loopId);
+  const current = extractWindowSeries(currentCsv, loopId);
+  return {
+    baseline_pv: baseline.pv,
+    baseline_sp: baseline.sp,
+    current_pv: current.pv,
+    current_sp: current.sp,
+    ...(baseline.op && current.op ? { baseline_op: baseline.op, current_op: current.op } : {}),
+  };
 }
 
 function mean(arr: number[]): number {

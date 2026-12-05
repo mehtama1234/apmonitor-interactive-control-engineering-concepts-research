@@ -1,7 +1,9 @@
-# Frontend Control-Room Spec: Visionary UI & Interactive Visualizers
+# Historical Frontend Control-Room Spec: Research UI & Interactive Visualizers
+
+> **Status:** Archived interface proposal, not the current product specification. The authoritative scope is the [read-only platform north star](../PLATFORM-NORTH-STAR.md). The running studio visualizes simulations and reviews bounded exports; it is not a live plant control room or a field-validated product.
 
 - **Scope:** Unified frontend application architecture (**Next.js / React / TypeScript + Tailwind + Canvas/SVG Visualizers**) serving all 4 North Star Products from one Control-Room Shell.
-- **Design Principle:** *Everyday-Words First + Proof-Visible.* Every screen shows (1) the plain-language diagnosis, (2) the live physical boundary/telemetry, and (3) a side-by-side **Naive vs. Control OS** counterfactual replay backed by deterministic Zero-GPU simulations.
+- **Design Principle (research proposal):** *Everyday-Words First + Evidence-Visible.* Screens show (1) a plain-language interpretation, (2) declared data or simulated boundaries, and (3) a side-by-side candidate comparison. Simulation results are not plant outcomes.
 
 ---
 
@@ -50,4 +52,4 @@ Control OS Studio (App Shell)
   - `telemetrySlice`: Ring-buffered WebSocket frames (last 500 ticks per active asset at 10–20 Hz, decimated smoothly for SVG/Canvas).
   - `sandboxSlice`: Holds deterministic Zero-GPU counterfactual runs (`POST /api/v1/sandbox/run`) so users can drag parameters (e.g., `delay_s`, `lambda_1`, `reserve_soc_min`, `patient_sensitivity`) and see instant recomputed curves.
   - `auditSlice`: Live stream of Layer C safety interventions and Layer 1 plain-language explanations.
-- **Zero-GPU Offline Fallback:** Every workspace can run in **Static/Demo Mode** backed directly by pre-exported JSON or Pyodide/FastAPI sandbox endpoints—so the frontend works for both live plant demos and static GitHub Pages previews.
+- **Zero-GPU Offline Fallback:** Static/demo workspaces use pre-exported JSON or local/FastAPI sandbox calculations. This supports research previews, not live plant connectivity or operation.

@@ -12,25 +12,36 @@ from zipfile import ZipFile
 from scipy.io import loadmat
 from replay_public_cases import HERE, ISDB_SHA, ISDB_URL, fetch
 
+ENGINE_FREEZE = "90897c0"
 
-def predict(raw):
+
+def predict(raw, engine_source=None):
     if hashlib.sha256(raw).hexdigest() != ISDB_SHA:
         raise ValueError("ISDB archive hash mismatch")
     with ZipFile(io.BytesIO(raw)) as archive:
         sectors = loadmat(io.BytesIO(archive.read("isdb10.mat")), simplify_cells=True)["cdata"]
     results = []
-    for sector in ("power", "mining"):
-        with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        engine = engine_source
+        if engine is None:
+            engine = root / "frozen-historian.ts"
+            engine.write_bytes(subprocess.check_output([
+                "git", "show", ENGINE_FREEZE + ":platform/frontend/src/lib/historian.ts"
+            ], cwd=HERE))
+        for sector in ("power", "mining"):
+            folder = root / sector
+            folder.mkdir()
             for key, record in sectors[sector].items():
                 name = f"F{int(key.removeprefix('loop')):03}"
                 fields = [k for k in ("t", "SP", "PV", "OP") if k in record]
-                with (Path(tmp) / (name + ".csv")).open("w", newline="") as output:
+                with (folder / (name + ".csv")).open("w", newline="") as output:
                     writer = csv.writer(output)
                     writer.writerow(["Time" if k == "t" else k for k in fields])
                     writer.writerows(zip(*(record[k].reshape(-1) for k in fields), strict=True))
             data = subprocess.check_output([
                 "node", "--experimental-strip-types", str(HERE / "replay-event-windows.mjs"),
-                str(HERE.parent / "src/lib/historian.ts"), tmp, "--first-check",
+                str(engine), str(folder), "--first-check",
             ])
             results.extend(dict(sector=sector, **r) for r in json.loads(data) if r["scope"] == "whole")
     return results

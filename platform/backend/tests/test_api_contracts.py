@@ -10,7 +10,14 @@ client = TestClient(app)
 def test_simulated_fleet_matches_offline_export():
     records = client.get("/api/v1/diagnose/fleet-demo").json()
     snapshot = ROOT / "platform/frontend/public/demo/fleet.json"
-    assert records == json.loads(snapshot.read_text())
+    offline = json.loads(snapshot.read_text())
+    assert len(records) == len(offline)
+    for record, expected in zip(records, offline):
+        assert record["id"] == expected["id"]
+        assert record["classification"] == expected["classification"]
+        for field in ("output", "pv"):
+            # Python and JavaScript libm can differ by a few ulps for sin().
+            assert record[field] == pytest.approx(expected[field], rel=1e-14, abs=1e-14)
     assert len({record["id"] for record in records}) == 120
     assert len({record["classification"] for record in records}) == 6
 
@@ -70,6 +77,16 @@ def test_diagnostics():
     assert not post("excitation", {"u_series": [1] * 10, "y_series": [1] * 10}).json()[
         "sample_support"
     ]
+
+
+def test_api_rejects_oversized_body_before_json_validation():
+    response = client.post(
+        "/api/v1/diagnose/rga",
+        content=b" " * (16 * 1024 * 1024 + 1),
+        headers={"Content-Type": "application/json"},
+    )
+    assert response.status_code == 413
+    assert response.json() == {"detail": "Request body exceeds the 16 MiB limit."}
 
 
 def test_invalid_lab_or_parameter():

@@ -1,6 +1,8 @@
-# Codex Implementation Handoff Spec: Building the Control OS Platform
+# Historical Codex Handoff: Control OS Research Platform
 
-- **Purpose:** Actionable engineering handoff for **Codex** (or an implementation team) to build the full-stack **3-Layer Control OS** platform directly on top of the verified physics kernels in this repository (`labs/lab01_*.py` .. `labs/lab16_*.py`, `mml/*.json`, `analysis/findings/`).
+> **Status:** Archived implementation sketch. The [read-only platform north star](../PLATFORM-NORTH-STAR.md) and [current roadmap](../ROADMAP.md) supersede this draft. Proposed runtime control, actuation, and plant integration components below are not approved product scope or deployment guidance; repository kernels and labs establish software/simulation behavior only.
+
+- **Purpose:** Historical engineering handoff draft for the research platform, based on deterministic simulation kernels and research material in this repository (`labs/lab01_*.py` .. `labs/lab16_*.py`, `mml/*.json`, `analysis/findings/`). It is not a current implementation plan or field deployment authorization.
 - **Target Stack:**
   - **Backend:** Python 3.12 · FastAPI · Pydantic v2 · WebSockets · pure-Python/NumPy/SciPy (optional `gekko` adapter) · DuckDB/SQLite for local state.
   - **Frontend:** Next.js 15 (App Router) + TypeScript + Tailwind CSS + Recharts/Canvas (or standalone Vite + React + TypeScript).

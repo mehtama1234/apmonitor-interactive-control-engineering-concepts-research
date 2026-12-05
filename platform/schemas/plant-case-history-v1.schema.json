@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://control-os.invalid/schemas/plant-case-history-v1.schema.json",
+  "title": "Control OS Plant Case History v1",
+  "description": "Portable correction-chain shape. Hashes and JSON Schema do not authenticate the declared editor or prove the recorded actions occurred; verify lineage and embedded Plant Case bundles with the application verifier.",
+  "type": "object",
+  "required": ["schema", "caseId", "revisions", "historySha256"],
+  "properties": {
+    "schema": { "const": "control-os.plant-case-history.v1" },
+    "caseId": { "type": "string", "minLength": 1 },
+    "revisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/revision" }
+    },
+    "historySha256": { "$ref": "plant-case-v1.schema.json#/$defs/sha256" }
+  },
+  "$defs": {
+    "revision": {
+      "type": "object",
+      "required": ["sequence", "bundle", "supersedesBundleSha256", "change", "changedPaths", "revisionSha256"],
+      "properties": {
+        "sequence": { "type": "integer", "minimum": 1 },
+        "bundle": { "$ref": "plant-case-v1.schema.json" },
+        "supersedesBundleSha256": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "plant-case-v1.schema.json#/$defs/sha256" }
+          ]
+        },
+        "change": { "$ref": "#/$defs/change" },
+        "changedPaths": { "type": "array", "items": { "type": "string", "pattern": "^/" } },
+        "revisionSha256": { "$ref": "plant-case-v1.schema.json#/$defs/sha256" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "sequence": { "const": 1 } }, "required": ["sequence"] },
+          "then": {
+            "properties": {
+              "supersedesBundleSha256": { "type": "null" },
+              "change": { "properties": { "kind": { "const": "origin" } } },
+              "changedPaths": { "maxItems": 0 }
+            }
+          },
+          "else": {
+            "properties": {
+              "supersedesBundleSha256": { "$ref": "plant-case-v1.schema.json#/$defs/sha256" },
+              "change": { "properties": { "kind": { "const": "correction" } } },
+              "changedPaths": { "minItems": 1 }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "change": {
+      "type": "object",
+      "required": ["kind", "recordedAt", "actorRole", "reason"],
+      "properties": {
+        "kind": { "enum": ["origin", "correction"] },
+        "recordedAt": { "$ref": "plant-case-v1.schema.json#/$defs/timestamp" },
+        "actorRole": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 8 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}

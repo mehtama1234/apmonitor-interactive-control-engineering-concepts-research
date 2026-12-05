@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://control-os.invalid/schemas/artifact-attestation-v3.schema.json",
+  "title": "Control OS role-bearing artifact attestation v3",
+  "description": "Detached Ed25519 signature envelope binding artifact kind, declared signer role, basename, and SHA-256. Verification still requires an independently pinned key or root-pinned signer policy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "algorithm",
+    "artifact_kind",
+    "signer_role",
+    "artifact",
+    "artifact_sha256",
+    "key_fingerprint_sha256",
+    "signature_base64"
+  ],
+  "properties": {
+    "schema": { "const": "control-os.artifact-attestation.v3" },
+    "algorithm": { "const": "Ed25519" },
+    "artifact_kind": { "$ref": "#/$defs/artifactKind" },
+    "signer_role": { "$ref": "#/$defs/signerRole" },
+    "artifact": { "$ref": "#/$defs/artifactName" },
+    "artifact_sha256": { "$ref": "#/$defs/sha256" },
+    "key_fingerprint_sha256": { "$ref": "#/$defs/sha256" },
+    "signature_base64": { "$ref": "#/$defs/signature" }
+  },
+  "$defs": {
+    "artifactKind": {
+      "type": "string",
+      "enum": [
+        "plant-case-bundle",
+        "plant-case-history",
+        "casebook-archive",
+        "plant-case-audit-archive",
+        "casebook-audit-archive",
+        "shadow-study-envelope",
+        "shadow-study-audit-package",
+        "offline-release-manifest",
+        "signer-policy",
+        "other"
+      ]
+    },
+    "signerRole": {
+      "type": "string",
+      "enum": [
+        "case-author",
+        "study-reviewer",
+        "study-adjudicator",
+        "site-approver",
+        "release-publisher"
+      ]
+    },
+    "artifactName": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/\\\\\\r\\n]+$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "signature": {
+      "type": "string",
+      "contentEncoding": "base64",
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+    }
+  }
+}

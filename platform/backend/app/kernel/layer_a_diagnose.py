@@ -1,5 +1,10 @@
 from itertools import permutations
 import numpy as np
+from ..analysis_limits import (
+    MAX_CROSS_LOOP_COUNT,
+    MAX_DIAGNOSIS_SAMPLES,
+    assert_cross_loop_work,
+)
 
 
 def screen_excitation(u_series, y_series):
@@ -106,6 +111,8 @@ def analyze_cross_loop_lead_lag(loops, max_lag=12):
     """Identify directed upstream->downstream disturbance propagation vs zero-lag ambiguity or coupling."""
     if not isinstance(loops, dict) or len(loops) < 2:
         raise ValueError("Supply at least two aligned loops")
+    if len(loops) > MAX_CROSS_LOOP_COUNT:
+        raise ValueError(f"Cross-loop analysis supports at most {MAX_CROSS_LOOP_COUNT} loops")
     if max_lag < 1 or max_lag > 60:
         raise ValueError("max_lag must be between 1 and 60")
 
@@ -118,11 +125,15 @@ def analyze_cross_loop_lead_lag(loops, max_lag=12):
         sp = np.asarray(entry["sp"], float)
         if pv.ndim != 1 or pv.shape != sp.shape or len(pv) < 24 or not np.isfinite([pv, sp]).all():
             raise ValueError(f"Loop {lid} needs >= 24 aligned finite pv and sp samples")
+        if len(pv) > MAX_DIAGNOSIS_SAMPLES:
+            raise ValueError(f"Cross-loop analysis supports at most {MAX_DIAGNOSIS_SAMPLES} aligned samples")
         if length is None:
             length = len(pv)
         elif len(pv) != length:
             raise ValueError("All loops must have identical aligned length")
         parsed[lid] = {"pv": pv, "err": pv - sp}
+
+    assert_cross_loop_work(len(ids), length or 0, max_lag)
 
     def corr_at(a, b, lag):
         # Positive lag: a leads b (a[:-lag] vs b[lag:])

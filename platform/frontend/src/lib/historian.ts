@@ -1,4 +1,9 @@
 /** Read-only, single-loop CSV review. Raw rows never leave the browser. */
+import { parseOffsetIsoTimestamp } from "./sourceScope.js";
+import { maxLocalImportBytes } from "./importLimits.js";
+import { maxDiagnosisSamples } from "./analysisLimits.ts";
+export { parseCsv, parseFiniteCsvNumber } from "./csvParser.js";
+
 export const fields = [
   "timestamp",
   "loop",
@@ -35,71 +40,13 @@ export const labels: Record<Field, string> = {
   quality: "Sample quality",
 };
 export type Csv = { headers: string[]; rows: string[][] };
-export const maxExportBytes = 32_000_000;
-export const maxWindowSamples = 30_000;
+export const maxExportBytes = maxLocalImportBytes;
+export const maxWindowSamples = maxDiagnosisSamples;
 export function selectWindow(csv: Csv, first: number, last: number): Csv {
   if (!Number.isInteger(first) || !Number.isInteger(last) || first < 1 ||
       last > csv.rows.length || last <= first || last - first + 1 > maxWindowSamples)
     throw Error("Choose two to 30,000 consecutive samples within the export.");
   return { headers: csv.headers, rows: csv.rows.slice(first - 1, last) };
-}
-export function parseCsv(input: string): Csv {
-  if (input.length > maxExportBytes) throw Error("Use an export under 32 MB.");
-  const text = input.replace(/^\uFEFF/, "");
-  const firstLine = text.split(/[\r\n]/, 1)[0].replace(/"(?:[^"]|"")*"/g, "");
-  const delimiter = [";", "\t", ","].sort(
-    (a, b) => firstLine.split(b).length - firstLine.split(a).length,
-  )[0];
-  const records: string[][] = [];
-  let row: string[] = [],
-    cell = "",
-    quoted = false,
-    closed = false;
-  function finishRow() {
-    row.push(cell.trim());
-    if (row.length > 1 || row[0]) records.push(row);
-    row = [];
-    cell = "";
-    closed = false;
-  }
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (quoted) {
-      if (ch !== '"') cell += ch;
-      else if (text[i + 1] === '"') {
-        cell += '"';
-        i++;
-      } else {
-        quoted = false;
-        closed = true;
-      }
-    } else if (ch === delimiter) {
-      row.push(cell.trim());
-      cell = "";
-      closed = false;
-    } else if (ch === "\r" || ch === "\n") {
-      if (ch === "\r" && text[i + 1] === "\n") i++;
-      finishRow();
-    } else if (ch === '"' && !cell && !closed) quoted = true;
-    else if (ch === '"' || (closed && ch.trim()))
-      throw Error("Malformed quoted CSV field.");
-    else cell += ch;
-  }
-  if (quoted) throw Error("Unclosed quoted CSV field.");
-  finishRow();
-  const [headers, ...rows] = records;
-  if (
-    !headers ||
-    !rows.length ||
-    headers.some((h) => !h) ||
-    new Set(headers).size !== headers.length
-  )
-    throw Error(
-      "Supply a delimited header with unique column names and data rows.",
-    );
-  if (rows.some((r) => r.length !== headers.length))
-    throw Error("Each row must have the same number of columns as the header.");
-  return { headers, rows };
 }
 export function autoMap(headers: string[]): Mapping {
   const mapping: Mapping = {};
@@ -149,9 +96,10 @@ export function summarize(csv: Csv, map: Mapping, { requestInPercent = false } =
   ) as Record<Field, number>;
   const ids = new Set<string>(),
     grades = new Set<string>();
-  const utcPattern = /^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/i;
+  const timestampValues = csv.rows.map((row) => row[ix.timestamp]?.trim() ?? "");
+  const hasDateLikeValue = timestampValues.some((value) => /^\d{4}[-/]\d{2}[-/]\d{2}/.test(value));
   const sampleOrder = map.timestamp?.toLowerCase() !== "timestamp" &&
-    csv.rows.every(row => !utcPattern.test(row[ix.timestamp]));
+    !hasDateLikeValue && timestampValues.every((value) => parseOffsetIsoTimestamp(value) === undefined);
   // Generic OP can be centred, normalized or expressed in engineering units.
   let previous = -Infinity;
   const samples = csv.rows.map((row, i) => {
@@ -171,14 +119,15 @@ export function summarize(csv: Csv, map: Mapping, { requestInPercent = false } =
         fail("invalid " + labels[f]);
       return +raw;
     };
-    const ts = get("timestamp"),
-      time = sampleOrder ? i : Date.parse(ts);
+    const ts = get("timestamp");
+    const parsedTime = parseOffsetIsoTimestamp(ts);
+    const time = sampleOrder ? i : parsedTime ?? Number.NaN;
     if (
-      !ts || (!sampleOrder && !utcPattern.test(ts)) ||
+      !ts || (!sampleOrder && parsedTime === undefined) ||
       !Number.isFinite(time) ||
       time <= previous
     )
-      fail("use strictly increasing ISO timestamps with timezone.");
+      fail("use strictly increasing ISO-8601 timestamps with an explicit timezone, at millisecond precision or coarser.");
     previous = time;
     const loop = map.loop ? get("loop") : "Unidentified loop";
     if (!loop) fail("missing loop ID");
@@ -486,6 +435,7 @@ export function assess(
   after: WindowSummary,
   actionTime: number,
   target: number,
+  comparability?: { comparable: boolean; reason?: string },
 ): { status: Outcome; reason: string; change: number | null } {
   const unknown = (reason: string) => ({
     status: "Inconclusive" as const,
@@ -546,6 +496,12 @@ export function assess(
   if (before.mae === null || before.mae <= 1e-9 || after.mae === null)
     return unknown("No measurable baseline error or follow-up error.");
   const change = (100 * (before.mae - after.mae)) / before.mae;
+  if (comparability?.comparable === false)
+    return {
+      status: "Inconclusive",
+      reason: comparability.reason || "Drift audit marked the follow-up non-comparable; observed change cannot be credited as improvement.",
+      change,
+    };
   return {
     status: change >= target ? "Improved" : "Target missed",
     reason:

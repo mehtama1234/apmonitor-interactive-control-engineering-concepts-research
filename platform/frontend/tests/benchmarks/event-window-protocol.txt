@@ -7,3 +7,5 @@ isdb.zip SHA-256 3d79af7bc51d4597173771697d85412f658acac95df4c6139ca39eeb6a4a662
 event-freeze.json SHA-256 6b02aa5bee702e48a04e218a34da60d662d6fac156e6de54f7c7899ead3e0a23
 event-final-freeze.json SHA-256 4d464c5d4f625cb97890eeb8029a86c8843b226a1449a11999a733277a09bb36
 event-final-sensitivity.json SHA-256 9e2c51c782a9890960b3ea2f2c07f79844529c91c08fa32d0f526cc4f94c2560
+
+The committed event-window scorecard freezes the final rule set at `918c8d3`. The replay verifier must extract that historical engine from Git and compare it with the frozen predictions; it must not silently substitute current production rules. In the same run it reports a separately classified post-freeze comparison of current rules, keyed by case and source digest and pinned by the current historian SHA-256. This retrospective comparison cannot rewrite the scorecard or establish independent first-check usefulness.

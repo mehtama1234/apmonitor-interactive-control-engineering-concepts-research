@@ -1,11 +1,13 @@
-# System Design: The 3-Layer Control OS (Backend & Runtime Architecture)
+# Historical System Design: 3-Layer Control OS Research Architecture
 
-- **Scope:** Full backend, real-time control kernel, data/model plane, and safety-shield architecture uniting all 4 North Star products (**Loop Doctor**, **Constraint-Edge Safety Shield**, **Hybrid Economic Twin**, **Sparse-Metrology Drift Guardian**).
-- **Grounding:** Every module maps 1-to-1 to our 16 validated first-principles themes, 6 fundamental limits, and 10 pinned frontier papers (`analysis/findings/INDEX.md`).
+> **Status:** Archived research specification. Its closed-loop runtime, telemetry integration, and intervention concepts are not current product scope or deployment instructions. The authoritative scope is the [read-only platform north star](../PLATFORM-NORTH-STAR.md); the current product is a local-first evidence-to-action workflow with simulations and read-only decision support. No partner-approved site integration or field validation is recorded in the [roadmap](../ROADMAP.md).
+
+- **Scope:** Historical proposal for a backend, real-time control kernel, data/model plane, and safety-shield architecture. It is not the current 3-Layer Control OS product contract.
+- **Grounding:** Research concepts map to themes, fundamental limits, and papers in `analysis/findings/INDEX.md`; mapping and simulation results do not validate deployment.
 
 ---
 
-## 1. Architectural Thesis: One Deterministic Control OS, Four Product Lenses
+## 1. Archived Architectural Thesis: One Control OS, Four Research Lenses
 
 Industrial automation fails when estimation, optimization, and physical safety are built as separate vendor silos. Our backend runs a **single unified 3-Layer Control OS** with two execution planes:
 1. **Shadow / Digital-Twin Sandbox Plane (Zero-GPU Python / GEKKO / SciPy):** Runs replay, counterfactual "what-if" comparison (`naive` vs `Control OS`), and pre-deployment stress testing (delay mismatch, valve stiction, 3.2x patient sensitivity, generator trips).
@@ -104,4 +106,4 @@ Every runtime loop operates inside a 4-state safety automaton:
 
 - **Time-Series Telemetry:** `ts_telemetry(time, asset_id, tag, value, quality)` (TimescaleDB/PostgreSQL or DuckDB/Parquet for local Zero-GPU mode).
 - **Control OS State Snapshots:** `control_state(tick_id, asset_id, os_mode, u_nom, u_safe, active_constraints_json, layer_a_health_json)`.
-- **Provenance & Audit Ledger:** Every tuning change, EMPC plan, or CBF intervention logs `{input_hash, config_sha256, policy_version, explanation}` so operators can audit *why* the OS intervened.
+- **Provenance & Audit Ledger (research proposal):** A simulation or read-only option review can log `{input_hash, config_sha256, policy_version, explanation}` so a reviewer can inspect why a candidate plan or intervention appeared. This does not describe a live OS intervention or authorize writes.

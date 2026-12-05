@@ -4,3 +4,4 @@ __pycache__/
 raw-material/lectures/*.pdf
 node_modules/
 .venv/
+platform/verification/

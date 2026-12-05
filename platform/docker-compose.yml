@@ -3,10 +3,51 @@ services:
     build:
       context: ..
       dockerfile: platform/backend/Dockerfile
+      args:
+        CONTROL_OS_BUILD_REVISION: ${CONTROL_OS_BUILD_REVISION:-unreleased}
+      secrets:
+        - build_ca_bundle
     ports:
-      - "8000:8000"
+      - "127.0.0.1:${CONTROL_OS_API_PORT:-8000}:8000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
   frontend:
     build:
       context: frontend
+      args:
+        CONTROL_OS_BUILD_REVISION: ${CONTROL_OS_BUILD_REVISION:-unreleased}
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+      secrets:
+        - build_ca_bundle
     ports:
-      - "3000:3000"
+      - "127.0.0.1:${CONTROL_OS_STUDIO_PORT:-3000}:3000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    healthcheck:
+      test: ["CMD-SHELL", "wget -Y off -q -O /dev/null http://127.0.0.1:3000/ || exit 1"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+secrets:
+  build_ca_bundle:
+    file: ${BUILD_CA_BUNDLE_FILE:-/dev/null}

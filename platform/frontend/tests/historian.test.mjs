@@ -108,6 +108,16 @@ test("outcome measures observed change against the predeclared target", () => {
   assert.ok(Math.abs(assess(before, after, action, 20).change - 75) < 0.1);
   assert.equal(assess(before, after, action, 90).status, "Target missed");
 });
+
+test("a non-comparable drift audit gates an apparent improvement but preserves the measured change", () => {
+  const result = assess(before, after, action, 20, {
+    comparable: false,
+    reason: "Regime drift detected.",
+  });
+  assert.equal(result.status, "Inconclusive");
+  assert.equal(result.reason, "Regime drift detected.");
+  assert.ok(Math.abs(result.change - 75) < 0.1);
+});
 test("guard invalid follow-ups", () => {
   for (const w of [
     { ...after, grade: null },

@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
   analyzeUnitCsv,
+  crossLoopPayloadFromCsv,
+  counterfactualPayloadFromCsv,
   formatUnitHandoffJson,
   formatUnitHandoffText,
   simulateFeedforwardRemediation,
@@ -14,6 +16,9 @@ test("detects upstream disturbance lead, symmetric coupling, and isolated loops 
     "utf8",
   );
   const res = analyzeUnitCsv(raw);
+  const apiPayload = crossLoopPayloadFromCsv(raw);
+  assert.deepEqual(Object.keys(apiPayload.loops), ["FC-202", "FC-301", "LC-102", "PT-101", "TC-201"]);
+  assert.equal(apiPayload.loops["PT-101"].pv.length, 120);
   assert.equal(res.loopCount, 5);
   assert.equal(res.alignedSamples, 120);
 
@@ -24,6 +29,9 @@ test("detects upstream disturbance lead, symmetric coupling, and isolated loops 
   assert.match(ptToLc.recommendation, /feedforward or cascade/i);
 
   const rem = simulateFeedforwardRemediation(raw, "PT-101", "LC-102", ptToLc.leadSamples);
+  const remPayload = counterfactualPayloadFromCsv(raw, "PT-101", "LC-102", ptToLc.leadSamples);
+  assert.equal(remPayload.upstream_pv.length, rem.sp.length);
+  assert.equal(remPayload.downstream_sp.length, 120);
   assert.ok(rem.iaeReductionPct > 50, `expected >50% IAE reduction, got ${rem.iaeReductionPct}`);
   assert.ok(rem.peakControlOs < rem.peakNaive);
 
@@ -63,4 +71,27 @@ test("zero-lag common-cause cycle abstains from assigning upstream direction", (
   assert.equal(ab.relation, "ambiguous_common_cycle");
   assert.equal(ab.leadSamples, 0);
   assert.match(ab.recommendation, /cannot assign upstream direction/i);
+});
+
+function loopCsv(loopCount, samples) {
+  const rows = ["time,loop,pv,sp"];
+  for (let t = 0; t < samples; t++) {
+    for (let loop = 0; loop < loopCount; loop++) rows.push(`${t},L${loop},${loop + t % 7},${loop}`);
+  }
+  return rows.join("\n");
+}
+
+test("cross-loop input applies the shared loop and aligned-sample bounds before analysis", () => {
+  assert.throws(() => crossLoopPayloadFromCsv(loopCsv(17, 24)), /at most 16 loops/);
+  assert.throws(() => crossLoopPayloadFromCsv(loopCsv(2, 30_001)), /at most 30000 aligned samples/);
+});
+
+test("cross-loop payload and offline kernel share the bounded compute budget", () => {
+  assert.throws(() => crossLoopPayloadFromCsv(loopCsv(5, 30_000), 60), /bounded compute budget/);
+  assert.throws(() => analyzeUnitCsv(loopCsv(5, 30_000), 60), /bounded compute budget/);
+});
+
+test("counterfactual CSV boundaries match the bounded diagnosis request contract", () => {
+  assert.throws(() => counterfactualPayloadFromCsv(loopCsv(2, 30_001), "L0", "L1", 2), /at most 30000 aligned samples/);
+  assert.throws(() => simulateFeedforwardRemediation(loopCsv(2, 30_001), "L0", "L1", 2), /at most 30000 aligned samples/);
 });

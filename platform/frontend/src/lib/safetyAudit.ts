@@ -1,3 +1,7 @@
+import { describeTimeAxis, formatDataRowPositions } from "./sourceScope.js";
+import { parseCsv, parseFiniteCsvNumber } from "./csvParser.js";
+import { maxDiagnosisSamples } from "./analysisLimits.ts";
+
 export type SafetyShieldAuditResult = {
   safetyHi: number;
   alpha: number;
@@ -31,29 +35,50 @@ export function buildSurgeExampleSeries(): { pv: number[]; sp: number[] } {
   return { pv, sp };
 }
 
-export function parseSafetyCsv(input: string): { pv: number[]; sp: number[] } {
-  const clean = input.replace(/^\uFEFF/, "").trim();
-  if (!clean) throw Error("CSV input is empty.");
-  const lines = clean.split(/\r?\n/).filter((l) => l.trim().length > 0);
-  if (lines.length < 21) throw Error("CSV requires a header and at least 20 samples.");
-  const sep = lines[0].includes(";") && !lines[0].includes(",") ? ";" : ",";
-  const headers = lines[0].split(sep).map((h) => h.trim().toLowerCase().replace(/^"|"$/g, ""));
-  const iPv = headers.findIndex((h) => ["pv", "value", "pressure", "temp"].includes(h));
-  const iSp = headers.findIndex((h) => ["sp", "setpoint", "target"].includes(h));
+export function parseSafetyCsvWithScope(input: string): {
+  pv: number[];
+  sp: number[];
+  inputScope: string;
+} {
+  const { headers, rows: dataRows } = parseCsv(input);
+  const normalizedHeaders = headers.map((header) => header.toLowerCase());
+  const iTime = normalizedHeaders.findIndex((h) => ["time", "timestamp", "sample"].includes(h));
+  const iPv = normalizedHeaders.findIndex((h) => ["pv", "value", "pressure", "temp"].includes(h));
+  const iSp = normalizedHeaders.findIndex((h) => ["sp", "setpoint", "target"].includes(h));
   if (iPv < 0 || iSp < 0) throw Error("CSV requires pv and sp columns.");
+  if (dataRows.length < 20) throw Error("CSV requires a header and at least 20 samples.");
 
   const pv: number[] = [];
   const sp: number[] = [];
-  for (const line of lines.slice(1)) {
-    const parts = line.split(sep);
-    const pvVal = Number(parts[iPv]?.trim().replace(/^"|"$/g, "").replace(",", "."));
-    const spVal = Number(parts[iSp]?.trim().replace(/^"|"$/g, "").replace(",", "."));
-    if (Number.isFinite(pvVal) && Number.isFinite(spVal)) {
+  const validRows: number[] = [];
+  const excludedRowPositions: number[] = [];
+  const validTimeLabels: string[] = [];
+  for (const [rowIndex, line] of dataRows.entries()) {
+    const pvVal = parseFiniteCsvNumber(line[iPv]);
+    const spVal = parseFiniteCsvNumber(line[iSp]);
+    if (pvVal !== undefined && spVal !== undefined) {
       pv.push(pvVal);
       sp.push(spVal);
-    }
+      validRows.push(rowIndex + 1);
+      if (iTime >= 0) {
+        const label = line[iTime] ?? "";
+        if (label) validTimeLabels.push(label);
+      }
+    } else excludedRowPositions.push(rowIndex + 1);
   }
   if (pv.length < 20) throw Error("At least 20 valid finite pv/sp samples are required.");
+  if (pv.length > maxDiagnosisSamples)
+    throw Error(`Safety analysis supports at most ${maxDiagnosisSamples} valid samples.`);
+  const excludedRows = dataRows.length - pv.length;
+  return {
+    pv,
+    sp,
+    inputScope: `${pv.length} parsed PV/SP samples from data-row positions ${validRows[0]}–${validRows.at(-1)} of ${dataRows.length} after blank-line removal; ${excludedRows} rows without finite PV/SP were excluded (rows ${formatDataRowPositions(excludedRowPositions)}); ${describeTimeAxis(validTimeLabels, pv.length)}.`,
+  };
+}
+
+export function parseSafetyCsv(input: string): { pv: number[]; sp: number[] } {
+  const { pv, sp } = parseSafetyCsvWithScope(input);
   return { pv, sp };
 }
 
@@ -66,6 +91,8 @@ export function auditSafetyShield(
   uMin = 0.0,
   uMax = 100.0,
 ): SafetyShieldAuditResult {
+  if (pv.length > maxDiagnosisSamples)
+    throw Error(`Safety analysis supports at most ${maxDiagnosisSamples} aligned samples.`);
   if (pv.length < 20 || pv.length !== sp.length) {
     throw Error("Supply at least 20 aligned finite pv and sp samples.");
   }
