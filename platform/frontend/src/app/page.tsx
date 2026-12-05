@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Catalog, Run, Tick, origin, request, snapshot } from "../lib/api";
+import { Catalog, Run, Tick, origin, request, snapshot, isApiTransportSecure, isDiagnosisTransportSecure, isLocalApiOrigin, refreshRemoteConsentFromStorage, setRemoteDemoTrafficEnabled, setRemoteDiagnosisEnabled } from "../lib/api";
 import { groups, limits, ShellNav, titles } from "../components/ShellNav";
 import { Channels } from "../components/Channels";
 import { Chart } from "../components/Chart";
@@ -22,6 +22,10 @@ export default function Studio() {
     [error, setError] = useState("");
   const [setting, setSetting] = useState<number>(),
     [revision, reload] = useState(0);
+  const localApiOrigin = isLocalApiOrigin();
+  const secureDiagnosisTransport = isDiagnosisTransportSecure();
+  const [remoteDemoConsent, setRemoteDemoConsent] = useState(false);
+  const [remoteDiagnosisConsent, setRemoteDiagnosisConsent] = useState(false);
   const socket = useRef<WebSocket | null>(null),
     seq = useRef(0);
   const lab = "lab" + String(id).padStart(2, "0"),
@@ -38,6 +42,20 @@ export default function Studio() {
       active = false;
     };
   }, [revision]);
+  useEffect(() => {
+    const refreshConsent = () => {
+      const consent = refreshRemoteConsentFromStorage();
+      setRemoteDemoConsent(consent.demoTraffic);
+      setRemoteDiagnosisConsent(consent.diagnosis);
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === null || event.key.startsWith("control-os.remote-diagnosis.v1:") ||
+          event.key.startsWith("control-os.remote-demo-traffic.v1:")) refreshConsent();
+    };
+    refreshConsent();
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
   useEffect(() => {
     let active = true;
     const key = ++seq.current;
@@ -64,6 +82,7 @@ export default function Studio() {
     let active = true,
       timer: ReturnType<typeof setTimeout>;
     setFrames([]);
+    if (!isApiTransportSecure() || (!localApiOrigin && !remoteDemoConsent)) return;
     function connect() {
       const ws = new WebSocket(
         origin.replace(/^http/, "ws") + "/ws/stream/" + lab,
@@ -88,7 +107,7 @@ export default function Studio() {
       clearTimeout(timer);
       socket.current?.close();
     };
-  }, [lab]);
+  }, [lab, localApiOrigin, remoteDemoConsent]);
   function choose(n: number) {
     setView(n);
     setId(groups[n][0]);
@@ -138,6 +157,9 @@ export default function Studio() {
             </select>
           </label>
           <span className="mode">{frame?.os_mode ?? "STATIC DEMO"}</span>
+          {view !== 1 && (
+            <button onClick={() => choose(1)}>Case timeline ↗</button>
+          )}
           <button onClick={() => setDrawer(true)}>Why ladder ↗</button>
         </div>
         <div className="strip">
@@ -147,6 +169,60 @@ export default function Studio() {
             </span>
           ))}
         </div>
+        <aside className="authority-note" aria-label="Read-only authority boundary">
+          <strong>READ-ONLY DECISION SUPPORT</strong>
+          <span>Simulation controls change demo scenarios only. Diagnosis requests analyze evidence; they do not issue plant commands.</span>
+          <p role="note">Cross-loop diagnosis includes your loop/tag labels with aligned numeric arrays. Requests are limited to reviewed analysis fields; raw files, filenames, timestamps, source-row positions, Plant Case IDs, and case notes stay in this browser.</p>
+          <span>{localApiOrigin
+            ? <>Cross-loop, drift, safety, economic, and RGA analyses can send parsed inputs—not the uploaded CSV file—to the local API at <code>{origin}</code>. Offline TypeScript analysis runs in this browser.</>
+            : remoteDiagnosisConsent && secureDiagnosisTransport
+              ? <>Remote diagnosis is enabled. Cross-loop, drift, safety, economic, and RGA analyses may send parsed inputs—not the uploaded CSV file—to <code>{origin}</code> over HTTPS. Offline TypeScript analysis runs in this browser when the API is unavailable.</>
+              : remoteDiagnosisConsent
+                ? <>Remote consent is saved, but diagnosis is blocked because this endpoint does not use HTTPS. Configure a secure remote endpoint or use the local API.</>
+              : <>Remote diagnosis is off. These analyses run in this browser unless you enable sending parsed inputs to <code>{origin}</code>.</>}</span>
+          {!localApiOrigin && <label className="api-consent">
+            <input
+              type="checkbox"
+              checked={remoteDiagnosisConsent}
+              disabled={!secureDiagnosisTransport && !remoteDiagnosisConsent}
+              onChange={(event) => {
+                const enabled = event.target.checked;
+                setRemoteDiagnosisConsent(enabled);
+                setRemoteDiagnosisEnabled(enabled);
+              }}
+            />
+            Allow parsed diagnosis inputs to this API host (remember on this device)
+          </label>}
+          {!localApiOrigin && <p role="note">This browser preference is not site approval. Use remote diagnosis only with a site-approved endpoint and data-handling plan.</p>}
+          {!localApiOrigin && !secureDiagnosisTransport && <p role="note">Remote diagnosis requires HTTPS. Local loopback APIs may use HTTP.</p>}
+          {!localApiOrigin && <p role="note">Catalog and synthetic demo traffic uses this API host only after separate opt-in. It sends lab settings and simulated fault labels, not historian CSVs or Plant Case records. Remote demo traffic requires HTTPS; review <code>vision/architecture/REMOTE-DATA-FLOW.md</code> before a site deployment.</p>}
+          {!localApiOrigin && <label className="api-consent">
+            <input
+              type="checkbox"
+              checked={remoteDemoConsent}
+              disabled={!secureDiagnosisTransport && !remoteDemoConsent}
+              onChange={(event) => {
+                const enabled = event.target.checked;
+                setRemoteDemoConsent(enabled);
+                setRemoteDemoTrafficEnabled(enabled);
+              }}
+            />
+            Allow synthetic catalog and simulator traffic to this API host (remember on this device)
+          </label>}
+          {!localApiOrigin && !secureDiagnosisTransport && <p role="note">Remote API and diagnosis traffic require HTTPS. Local loopback APIs may use HTTP.</p>}
+          <details className="api-payload-details">
+            <summary>Diagnosis payload fields</summary>
+            <p>Only fields for the selected analysis are sent. Uploaded CSV files, filenames, timestamps, source-row metadata, and case notes are not included in diagnosis requests.</p>
+            <ul>
+              <li>Cross-loop: loop identifiers, aligned PV/SP arrays, and maximum lag.</li>
+              <li>Counterfactual remediation: aligned upstream PV and downstream PV/SP arrays, lead samples, optional safety ceiling, and command bounds; the CSV, loop labels, timestamps, and case ID stay in the browser.</li>
+              <li>Drift: baseline/current PV and SP arrays, plus OP arrays when both windows provide them.</li>
+              <li>Safety: PV/SP arrays, safety ceiling, response time, alpha, and command bounds.</li>
+              <li>Economic: tariff values, reserve and dispatch settings, and contingency settings.</li>
+              <li>RGA: the edited gain matrix and a zero feed-step setting.</li>
+            </ul>
+          </details>
+        </aside>
         <div className="heading">
           <small>CONTROL ENGINEERING / STUDIO</small>
           <h1>{titles[view]}</h1>

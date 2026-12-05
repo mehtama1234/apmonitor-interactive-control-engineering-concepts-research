@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://control-os.invalid/schemas/signer-policy-v1.schema.json",
+  "title": "Control OS signer policy v1",
+  "description": "Root-signed roster of Ed25519 keys, opaque principal IDs, roles, artifact-kind scope, validity, and revocation state. This schema checks shape; the verifier also checks key fingerprints, policy windows, signer windows, and root signature.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "policy_id", "version", "issued_at", "expires_at", "signers"],
+  "properties": {
+    "schema": { "const": "control-os.signer-policy.v1" },
+    "policy_id": { "$ref": "#/$defs/identifier" },
+    "version": { "type": "integer", "minimum": 1 },
+    "issued_at": { "$ref": "#/$defs/utcTimestamp" },
+    "expires_at": { "$ref": "#/$defs/utcTimestamp" },
+    "signers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "items": { "$ref": "#/$defs/signer" }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "utcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{3})?Z$"
+    },
+    "artifactKind": {
+      "type": "string",
+      "enum": [
+        "plant-case-bundle",
+        "plant-case-history",
+        "casebook-archive",
+        "plant-case-audit-archive",
+        "casebook-audit-archive",
+        "shadow-study-envelope",
+        "shadow-study-audit-package",
+        "offline-release-manifest",
+        "signer-policy",
+        "other"
+      ]
+    },
+    "signerRole": {
+      "type": "string",
+      "enum": [
+        "case-author",
+        "study-reviewer",
+        "study-adjudicator",
+        "site-approver",
+        "release-publisher"
+      ]
+    },
+    "signer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "principal_id",
+        "key_fingerprint_sha256",
+        "public_key_pem",
+        "roles",
+        "artifact_kinds",
+        "status",
+        "valid_from",
+        "valid_until",
+        "revoked_at"
+      ],
+      "properties": {
+        "principal_id": { "$ref": "#/$defs/identifier" },
+        "key_fingerprint_sha256": { "$ref": "#/$defs/sha256" },
+        "public_key_pem": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^-----BEGIN PUBLIC KEY-----[\\s\\S]+-----END PUBLIC KEY-----\\s*$"
+        },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/signerRole" }
+        },
+        "artifact_kinds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/artifactKind" }
+        },
+        "status": { "enum": ["active", "revoked"] },
+        "valid_from": { "$ref": "#/$defs/utcTimestamp" },
+        "valid_until": { "$ref": "#/$defs/utcTimestamp" },
+        "revoked_at": {
+          "oneOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/utcTimestamp" }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "active" } }, "required": ["status"] },
+          "then": { "properties": { "revoked_at": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "revoked" } }, "required": ["status"] },
+          "then": { "properties": { "revoked_at": { "$ref": "#/$defs/utcTimestamp" } } }
+        }
+      ]
+    }
+  }
+}

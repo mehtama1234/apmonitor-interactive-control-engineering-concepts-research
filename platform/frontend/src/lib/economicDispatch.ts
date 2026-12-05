@@ -1,3 +1,6 @@
+import { describeTimeAxis, formatDataRowPositions } from "./sourceScope.js";
+import { parseCsv, parseFiniteCsvNumber } from "./csvParser.js";
+
 export type EconomicDispatchResult = {
   horizonHours: number;
   prices: number[];
@@ -85,27 +88,42 @@ function empcTariffPlan(
   return best!.path;
 }
 
-export function parseTariffCsv(input: string): number[] {
-  const clean = input.replace(/^\uFEFF/, "").trim();
-  if (!clean) throw Error("Tariff CSV is empty.");
-  const lines = clean.split(/\r?\n/).filter((l) => l.trim().length > 0);
-  if (lines.length < 5) throw Error("Tariff CSV needs a header and at least 4 hourly rows.");
-  const sep = lines[0].includes(";") && !lines[0].includes(",") ? ";" : ",";
-  const headers = lines[0].split(sep).map((h) => h.trim().toLowerCase().replace(/^"|"$/g, ""));
-  const iPrice = headers.findIndex((h) =>
+export function parseTariffCsvWithScope(input: string): { prices: number[]; inputScope: string } {
+  const { headers, rows: dataRows } = parseCsv(input);
+  const normalizedHeaders = headers.map((header) => header.toLowerCase());
+  if (dataRows.length < 4) throw Error("Tariff CSV needs a header and at least 4 hourly rows.");
+  const iTime = normalizedHeaders.findIndex((h) => ["hour", "time", "timestamp", "period"].includes(h));
+  const iPrice = normalizedHeaders.findIndex((h) =>
     ["price", "tariff", "rate", "usd_mwh", "cost"].includes(h),
   );
   const col = iPrice >= 0 ? iPrice : headers.length > 1 ? 1 : 0;
   const prices: number[] = [];
-  for (const line of lines.slice(1)) {
-    const parts = line.split(sep);
-    const val = Number(parts[col]?.trim().replace(/^"|"$/g, "").replace(",", "."));
-    if (Number.isFinite(val)) prices.push(val);
+  const validRows: number[] = [];
+  const excludedRowPositions: number[] = [];
+  const validTimeLabels: string[] = [];
+  for (const [rowIndex, row] of dataRows.entries()) {
+    const val = parseFiniteCsvNumber(row[col]);
+    if (val !== undefined) {
+      prices.push(val);
+      validRows.push(rowIndex + 1);
+      if (iTime >= 0) {
+        const label = row[iTime] ?? "";
+        if (label) validTimeLabels.push(label);
+      }
+    } else excludedRowPositions.push(rowIndex + 1);
   }
   if (prices.length < 4 || prices.length > 72) {
     throw Error("Tariff CSV must contain between 4 and 72 finite hourly prices.");
   }
-  return prices;
+  const excludedRows = dataRows.length - prices.length;
+  return {
+    prices,
+    inputScope: `${prices.length} ordered hourly prices from data-row positions ${validRows[0]}–${validRows.at(-1)} of ${dataRows.length} after blank-line removal; ${excludedRows} rows without a finite price were excluded (rows ${formatDataRowPositions(excludedRowPositions)}); ${describeTimeAxis(validTimeLabels, prices.length)}.`,
+  };
+}
+
+export function parseTariffCsv(input: string): number[] {
+  return parseTariffCsvWithScope(input).prices;
 }
 
 export function planEconomicDispatch(

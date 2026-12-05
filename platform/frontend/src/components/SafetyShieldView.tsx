@@ -1,10 +1,13 @@
 "use client";
-import { useState } from "react";
-import { Tick, Run } from "../lib/api";
+import { useEffect, useRef, useState } from "react";
+import { diagnoseWithFallback, DiagnosisExecution, Tick, Run } from "../lib/api";
+import { appendWorkspaceEventStatus, getActivePlantCase } from "../lib/caseWorkspaceStore";
+import { assertSafetyResponse } from "../lib/diagnosisResponse";
+import { recordRejectedDiagnosis, rejectedDiagnosisStorageNotice } from "../lib/diagnosisRejection";
 import {
   auditSafetyShield,
   buildSurgeExampleSeries,
-  parseSafetyCsv,
+  parseSafetyCsvWithScope,
   SafetyShieldAuditResult,
 } from "../lib/safetyAudit";
 
@@ -23,7 +26,7 @@ function ShieldAuditChart({ res }: { res: SafetyShieldAuditResult }) {
     <svg
       viewBox={`0 0 ${w} ${h}`}
       role="img"
-      aria-label="Safety shield trajectory comparing naive PI, no-reset override, and Control OS CBF-QP"
+      aria-label="Simulated safety-shield response comparing naive PI, no-reset override, and a candidate CBF-QP policy"
       style={{ width: "100%", maxWidth: "680px", display: "block", marginTop: "0.75rem" }}
     >
       <rect x="44" y="18" width={w - 60} height={h - 44} fill="#0e1b1e" stroke="#2c4449" />
@@ -49,7 +52,7 @@ function ShieldAuditChart({ res }: { res: SafetyShieldAuditResult }) {
       <polyline points={pathOf(res.naiveY)} fill="none" stroke="#eda780" strokeWidth="1.8" />
       <polyline points={pathOf(res.controlOsY)} fill="none" stroke="#5ce4bf" strokeWidth="2.0" />
       <text x="48" y={h - 6} fill="#92a9ad" fontSize="10">
-        Amber: Naive PI · Dashed: No-Reset Override · Teal: Control OS (CBF-QP + External Reset)
+        Amber: Naive PI · Dashed: No-Reset Override · Teal: Candidate policy (simulated)
       </text>
       <text x="4" y="24" fill="#92a9ad" fontSize="10">
         {hi.toFixed(0)}
@@ -61,6 +64,8 @@ function ShieldAuditChart({ res }: { res: SafetyShieldAuditResult }) {
   );
 }
 
+type AuditSource = { name: string; sha256: string[]; evidenceClass: "simulated" | "historical" | "observed"; inputScope: string; evidenceClassBasis: string };
+
 export function SafetyShieldView({
   frames,
   run,
@@ -69,6 +74,7 @@ export function SafetyShieldView({
   run: Run;
 }) {
   const frame = frames.at(-1);
+  const activeCase = getActivePlantCase();
   const state = frame?.state.soc ?? 0.5,
     floor = frame?.state.reserve_floor ?? 0.25;
   const nominal = frame?.u_nom ?? -0.3,
@@ -92,28 +98,106 @@ export function SafetyShieldView({
     buildSurgeExampleSeries(),
   );
   const [sourceLabel, setSourceLabel] = useState("Vessel pressure surge (Default)");
+  const [inputSource, setInputSource] = useState<AuditSource>({
+    name: "Vessel pressure surge (Default)", sha256: [] as string[], evidenceClass: "simulated" as const,
+    inputScope: "60 generated PV/SP samples; no historian source window.", evidenceClassBasis: "built-in example dataset",
+  });
+  const [uploadEvidenceClass, setUploadEvidenceClass] = useState<AuditSource["evidenceClass"]>("historical");
   const [safetyHi, setSafetyHi] = useState(80.0);
   const [alpha, setAlpha] = useState(0.5);
   const [auditError, setAuditError] = useState("");
+  const [execution, setExecution] = useState<DiagnosisExecution>("offline-kernel");
+  const requestSequence = useRef(0);
   const [audit, setAudit] = useState<SafetyShieldAuditResult | null>(() => {
     const def = buildSurgeExampleSeries();
     return auditSafetyShield(def.pv, def.sp, 80.0, 4.0, 0.5);
   });
 
-  function recompute(nextSeries: { pv: number[]; sp: number[] }, hi: number, a: number) {
+  async function recompute(
+    nextSeries: { pv: number[]; sp: number[] },
+    hi: number,
+    a: number,
+    source: AuditSource = inputSource,
+    record = false,
+  ) {
+    const sequence = ++requestSequence.current;
+    const caseIdAtStart = getActivePlantCase();
     try {
       setAuditError("");
-      setAudit(auditSafetyShield(nextSeries.pv, nextSeries.sp, hi, 4.0, a));
+      const response = await diagnoseWithFallback(
+        "safety-shield",
+        { pv: nextSeries.pv, sp: nextSeries.sp, safety_hi: hi, tau: 4.0, alpha: a, u_min: 0.0, u_max: 100.0 },
+        () => auditSafetyShield(nextSeries.pv, nextSeries.sp, hi, 4.0, a),
+        (value) => {
+          const result = assertSafetyResponse(value, nextSeries.pv.length, hi, a) as unknown as SafetyShieldAuditResult;
+          return { ...result, sp: nextSeries.sp };
+        },
+      );
+      if (sequence === requestSequence.current) {
+        setAudit(response.value);
+        setExecution(response.execution);
+        if (record) {
+          const saveStatus = await appendWorkspaceEventStatus({
+          workspace: "safety",
+          status: "completed",
+          execution: response.execution,
+          engine: response.engine, engineVersion: response.engineVersion, engineRevision: response.engineRevision, engineMetadataSource: response.engineMetadataSource,
+          fallbackReason: response.fallbackReason,
+          apiHostClass: response.apiHostClass,
+          apiRequestAttempted: response.apiRequestAttempted,
+          evidenceClass: "simulated",
+          inputEvidenceClass: source.evidenceClass,
+          inputEvidenceClassBasis: source.evidenceClassBasis,
+          sourceSha256: source.sha256,
+          assumptions: {
+            source: source.name,
+            inputEvidenceClass: source.evidenceClass,
+            inputEvidenceClassBasis: source.evidenceClassBasis,
+            safetyHi: hi,
+            tau: 4.0,
+            alpha: a,
+            layer: "C",
+            inputScope: source.inputScope,
+          },
+          result: response.value,
+          }, caseIdAtStart);
+          if (saveStatus !== "saved") setAuditError(saveStatus === "no-active-case"
+            ? "Safety result is available, but no Plant Case is selected to save it."
+            : saveStatus === "evidence-class-conflict"
+              ? "The result's execution mode conflicts with its evidence class, so it was not attached to the Plant Case."
+              : saveStatus === "recovery-blocked"
+              ? "A Plant Case recovery journal is unreadable or malformed; this analysis was not attached."
+              : "Safety result is available, but local case storage rejected the save.");
+        }
+      }
     } catch (e) {
-      setAudit(null);
-      setAuditError(String(e instanceof Error ? e.message : e));
+      if (sequence === requestSequence.current) {
+        setAudit(null);
+        const rejection = record
+          ? await recordRejectedDiagnosis(e, {
+              workspace: "safety",
+              inputEvidenceClass: source.evidenceClass,
+              inputEvidenceClassBasis: source.evidenceClassBasis,
+              sourceSha256: source.sha256,
+              assumptions: { source: source.name, safetyHi: hi, alpha: a, layer: "C", inputScope: source.inputScope },
+            }, caseIdAtStart)
+          : null;
+        setAuditError(String(e instanceof Error ? e.message : e) + rejectedDiagnosisStorageNotice(rejection));
+      }
     }
   }
 
+  useEffect(() => {
+    void recompute(series, 80.0, 0.5);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <section className="panel">
-      <small>{frame ? "LIVE STORAGE TWIN" : "REFERENCE STORAGE TWIN"}</small>
-      <h2>Safety envelope</h2>
+      <small>{frame ? "LIVE SIMULATION · STORAGE TWIN" : "REFERENCE SIMULATION · STORAGE TWIN"}</small>
+      <h2>Safety-envelope simulation</h2>
+      {activeCase && <p>Linked case · {activeCase}</p>}
+      {!activeCase && <p>Analysis is not attached to a case. Select a case in Loop review to preserve it in the shift bundle.</p>}
       <svg
         viewBox="0 0 500 180"
         role="img"
@@ -173,9 +257,19 @@ export function SafetyShieldView({
       )}
 
       <div style={{ marginTop: "1rem", borderTop: "1px solid #2c4449", paddingTop: "0.75rem" }}>
-        <small>OFFLINE LAYER C STRESS TEST · OVERRIDE, EXTERNAL RESET &amp; CBF-QP SHIELD</small>
+        <small>OFFLINE STRESS TEST · simulated CBF-QP behavior (not a live interlock)</small>
         <h3>{sourceLabel}</h3>
+        <p>Current input evidence · {inputSource.evidenceClass} ({inputSource.evidenceClassBasis})</p>
         <div style={{ display: "flex", gap: "0.9rem", flexWrap: "wrap", alignItems: "center" }}>
+          <label>
+            Next upload data class{" "}
+            <select value={uploadEvidenceClass} onChange={(e) => setUploadEvidenceClass(e.target.value as AuditSource["evidenceClass"])}>
+              <option value="historical">Historical</option>
+              <option value="observed">Observed</option>
+              <option value="simulated">Simulated</option>
+            </select>
+          </label>
+          <small>Choose from the source context; the class is recorded as a reviewer declaration, not inferred from the filename.</small>
           <label>
             Upload loop CSV (<code>time,pv,sp</code>){" "}
             <input
@@ -184,14 +278,23 @@ export function SafetyShieldView({
               onChange={(e) => {
                 const f = e.target.files?.[0];
                 if (f) {
-                  void f.text().then((txt) => {
+                  void f.text().then(async (txt) => {
                     try {
-                      const parsed = parseSafetyCsv(txt);
+                      const parsed = parseSafetyCsvWithScope(txt);
                       const nextHi = Number((Math.max(...parsed.sp) + 10).toFixed(1));
+                      const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+                      const source = {
+                        name: f.name,
+                        sha256: [Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("")],
+                        evidenceClass: uploadEvidenceClass,
+                        inputScope: parsed.inputScope,
+                        evidenceClassBasis: "reviewer-declared in the upload control",
+                      };
                       setSeries(parsed);
                       setSafetyHi(nextHi);
                       setSourceLabel(f.name);
-                      recompute(parsed, nextHi, alpha);
+                      setInputSource(source);
+                      void recompute(parsed, nextHi, alpha, source, true);
                     } catch (err) {
                       setAuditError(String(err instanceof Error ? err.message : err));
                     }
@@ -205,11 +308,19 @@ export function SafetyShieldView({
             type="button"
             onClick={() => {
               const def = buildSurgeExampleSeries();
+              const source = {
+                name: "Vessel pressure surge (Default)",
+                sha256: [] as string[],
+                evidenceClass: "simulated" as const,
+                inputScope: "60 generated PV/SP samples; no historian source window.",
+                evidenceClassBasis: "built-in example dataset",
+              };
               setSeries(def);
               setSafetyHi(80.0);
               setAlpha(0.5);
               setSourceLabel("Vessel pressure surge (Default)");
-              recompute(def, 80.0, 0.5);
+              setInputSource(source);
+              void recompute(def, 80.0, 0.5, source, true);
             }}
           >
             Reset pressure-surge example
@@ -223,7 +334,7 @@ export function SafetyShieldView({
               onChange={(e) => {
                 const v = Number(e.target.value);
                 setSafetyHi(v);
-                if (Number.isFinite(v)) recompute(series, v, alpha);
+                if (Number.isFinite(v)) void recompute(series, v, alpha, inputSource, true);
               }}
               style={{ width: "5.5rem" }}
             />
@@ -239,7 +350,7 @@ export function SafetyShieldView({
               onChange={(e) => {
                 const v = Number(e.target.value);
                 setAlpha(v);
-                recompute(series, safetyHi, v);
+                void recompute(series, safetyHi, v, inputSource, true);
               }}
             />
           </label>
@@ -249,8 +360,9 @@ export function SafetyShieldView({
           <div style={{ marginTop: "0.75rem" }}>
             <p>{audit.plainExplanation}</p>
             <div className="chips">
+              <span>Kernel · {execution === "fastapi" ? "configured API" : "offline TypeScript"}</span>
               <span>
-                Violations · {audit.naiveViolations} (Naive) → {audit.controlOsViolations} (Control OS)
+                Simulated violations · {audit.naiveViolations} (Naive) → {audit.controlOsViolations} (Candidate policy)
               </span>
               <span>CBF interventions · {audit.cbfInterventions}</span>
               <span>

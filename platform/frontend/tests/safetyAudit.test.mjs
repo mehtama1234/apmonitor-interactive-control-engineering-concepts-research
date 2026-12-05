@@ -27,3 +27,10 @@ test("parseSafetyCsv parses single-loop pv/sp CSV for safety audit", () => {
   const res = auditSafetyShield(pv, sp, 80.0);
   assert.ok(res.cbfInterventions > 0);
 });
+
+test("safety parser and offline kernel enforce the shared diagnosis sample bound", () => {
+  const rows = ["time,pv,sp"];
+  for (let t = 0; t <= 30_000; t++) rows.push(`${t},${70 + (t % 3)},70`);
+  assert.throws(() => parseSafetyCsv(rows.join("\n")), /at most 30000 valid samples/);
+  assert.throws(() => auditSafetyShield(Array(30_001).fill(70), Array(30_001).fill(70), 80), /at most 30000 aligned samples/);
+});

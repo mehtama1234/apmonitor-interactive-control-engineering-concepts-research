@@ -1,10 +1,13 @@
 "use client";
-import { useState } from "react";
-import { Tick } from "../lib/api";
+import { useEffect, useRef, useState } from "react";
+import { diagnoseWithFallback, DiagnosisExecution, Tick } from "../lib/api";
+import { appendWorkspaceEventStatus, getActivePlantCase } from "../lib/caseWorkspaceStore";
+import { assertEconomicResponse } from "../lib/diagnosisResponse";
+import { recordRejectedDiagnosis, rejectedDiagnosisStorageNotice } from "../lib/diagnosisRejection";
 import {
   EconomicDispatchResult,
   EXAMPLE_TOU_TARIFF_24H,
-  parseTariffCsv,
+  parseTariffCsvWithScope,
   planEconomicDispatch,
 } from "../lib/economicDispatch";
 
@@ -52,7 +55,7 @@ function DispatchChart({ res }: { res: EconomicDispatchResult }) {
       <polyline points={pathOf(res.socUnshielded)} fill="none" stroke="#eda780" strokeWidth="1.8" />
       <polyline points={pathOf(res.socShielded)} fill="none" stroke="#5ce4bf" strokeWidth="2.0" />
       <text x="48" y={h - 6} fill="#92a9ad" fontSize="10">
-        Amber: Arbitrage-Only (0% reserve) · Teal: Control OS (Layer B eMPC + Layer C reserve)
+        Amber: Arbitrage-only model · Teal: Candidate reserve model (simulation)
       </text>
       <text x="4" y="24" fill="#92a9ad" fontSize="10">
         100%
@@ -64,6 +67,8 @@ function DispatchChart({ res }: { res: EconomicDispatchResult }) {
   );
 }
 
+type TariffSource = { name: string; sha256: string[]; evidenceClass: "simulated" | "historical" | "observed"; inputScope: string; evidenceClassBasis: string };
+
 export function EconomicTwinView({
   frame,
   inject,
@@ -71,31 +76,106 @@ export function EconomicTwinView({
   frame?: Tick;
   inject: (s: string) => void;
 }) {
+  const activeCase = getActivePlantCase();
   const [prices, setPrices] = useState<number[]>(EXAMPLE_TOU_TARIFF_24H);
   const [sourceLabel, setSourceLabel] = useState("24h Industrial TOU Tariff (Default)");
+  const [inputSource, setInputSource] = useState<TariffSource>({
+    name: "24h Industrial TOU Tariff (Default)", sha256: [], evidenceClass: "simulated",
+    inputScope: "24 generated hourly price entries; no absolute tariff dates.", evidenceClassBasis: "built-in example dataset",
+  });
+  const [uploadEvidenceClass, setUploadEvidenceClass] = useState<TariffSource["evidenceClass"]>("historical");
   const [reserve, setReserve] = useState(0.25);
   const [draw, setDraw] = useState(0.2);
   const [error, setError] = useState("");
+  const [execution, setExecution] = useState<DiagnosisExecution>("offline-kernel");
+  const requestSequence = useRef(0);
   const [result, setResult] = useState<EconomicDispatchResult | null>(() =>
     planEconomicDispatch(EXAMPLE_TOU_TARIFF_24H, 0.5, 0.25, 0.1, 0.05, null, 0.2),
   );
 
-  function recompute(nextPrices: number[], nextReserve: number, nextDraw: number) {
+  async function recompute(nextPrices: number[], nextReserve: number, nextDraw: number, source: TariffSource = inputSource, record = false) {
+    const sequence = ++requestSequence.current;
+    const caseIdAtStart = getActivePlantCase();
     try {
       setError("");
-      setResult(
-        planEconomicDispatch(nextPrices, 0.5, nextReserve, 0.1, 0.05, null, nextDraw),
+      const response = await diagnoseWithFallback(
+        "economic-dispatch",
+        { prices: nextPrices, soc: 0.5, reserve: nextReserve, max_move: 0.1, ramp: 0.05, contingency_hour: null, contingency_draw: nextDraw },
+        () => planEconomicDispatch(nextPrices, 0.5, nextReserve, 0.1, 0.05, null, nextDraw),
+        (value) => assertEconomicResponse(value, nextPrices) as unknown as EconomicDispatchResult,
       );
+      if (sequence === requestSequence.current) {
+        setResult(response.value);
+        setExecution(response.execution);
+        if (record) {
+          const saveStatus = await appendWorkspaceEventStatus({
+          workspace: "economic",
+          status: "completed",
+          execution: response.execution,
+          engine: response.engine, engineVersion: response.engineVersion, engineRevision: response.engineRevision, engineMetadataSource: response.engineMetadataSource,
+          fallbackReason: response.fallbackReason,
+          apiHostClass: response.apiHostClass,
+          apiRequestAttempted: response.apiRequestAttempted,
+          evidenceClass: "simulated",
+          inputEvidenceClass: source.evidenceClass,
+          inputEvidenceClassBasis: source.evidenceClassBasis,
+          sourceSha256: source.sha256,
+          assumptions: {
+            source: source.name,
+            inputEvidenceClass: source.evidenceClass,
+            inputEvidenceClassBasis: source.evidenceClassBasis,
+            initialSoc: 0.5,
+            reserve: nextReserve,
+            contingencyDraw: nextDraw,
+            layer: "B+C",
+            inputScope: source.inputScope,
+          },
+          result: response.value,
+          }, caseIdAtStart);
+          if (saveStatus !== "saved") setError(saveStatus === "no-active-case"
+            ? "Economic result is available, but no Plant Case is selected to save it."
+            : saveStatus === "evidence-class-conflict"
+              ? "The result's execution mode conflicts with its evidence class, so it was not attached to the Plant Case."
+              : saveStatus === "recovery-blocked"
+              ? "A Plant Case recovery journal is unreadable or malformed; this analysis was not attached."
+              : "Economic result is available, but local case storage rejected the save.");
+        }
+      }
     } catch (e) {
-      setResult(null);
-      setError(String(e instanceof Error ? e.message : e));
+      if (sequence === requestSequence.current) {
+        setResult(null);
+        const rejection = record
+          ? await recordRejectedDiagnosis(e, {
+              workspace: "economic",
+              inputEvidenceClass: source.evidenceClass,
+              inputEvidenceClassBasis: source.evidenceClassBasis,
+              sourceSha256: source.sha256,
+              assumptions: {
+                source: source.name,
+                reserve: nextReserve,
+                contingencyDraw: nextDraw,
+                layer: "B+C",
+                inputScope: source.inputScope,
+              },
+            }, caseIdAtStart)
+          : null;
+        setError(String(e instanceof Error ? e.message : e) + rejectedDiagnosisStorageNotice(rejection));
+      }
     }
   }
+
+  useEffect(() => {
+    void recompute(prices, reserve, draw);
+    // Initial request only; controls call recompute with their current values.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <section className="panel">
       <small>CONTINGENCY SIMULATOR &amp; ECONOMIC TWIN</small>
       <h2>Dispatch &amp; reserve</h2>
+      {activeCase && <p>Linked case · {activeCase}</p>}
+      {!activeCase && <p>Analysis is not attached to a case. Select a case in Loop review to preserve it in the shift bundle.</p>}
       <p>
         Generator trip draws on stored energy. A delay shift changes the model
         delay by 35%.
@@ -117,7 +197,17 @@ export function EconomicTwinView({
       <div style={{ marginTop: "1rem", borderTop: "1px solid #2c4449", paddingTop: "0.75rem" }}>
         <small>OFFLINE TARIFF PLANNER · LAYER B ECONOMIC MPC VS. LAYER C RESERVE</small>
         <h3>{sourceLabel}</h3>
+        <p>Current input evidence · {inputSource.evidenceClass} ({inputSource.evidenceClassBasis})</p>
         <div style={{ display: "flex", gap: "0.9rem", flexWrap: "wrap", alignItems: "center" }}>
+          <label>
+            Next upload data class{" "}
+            <select value={uploadEvidenceClass} onChange={(e) => setUploadEvidenceClass(e.target.value as TariffSource["evidenceClass"])}>
+              <option value="historical">Historical</option>
+              <option value="observed">Observed</option>
+              <option value="simulated">Simulated</option>
+            </select>
+          </label>
+          <small>Choose from the source context; the class is recorded as a reviewer declaration, not inferred from the filename.</small>
           <label>
             Upload tariff CSV (<code>hour,price</code>){" "}
             <input
@@ -126,12 +216,21 @@ export function EconomicTwinView({
               onChange={(e) => {
                 const f = e.target.files?.[0];
                 if (f) {
-                  void f.text().then((txt) => {
+                  void f.text().then(async (txt) => {
                     try {
-                      const parsed = parseTariffCsv(txt);
-                      setPrices(parsed);
+                      const parsed = parseTariffCsvWithScope(txt);
+                      const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+                      const source = {
+                        name: f.name,
+                        sha256: [Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, "0")).join("")],
+                        evidenceClass: uploadEvidenceClass,
+                        inputScope: parsed.inputScope,
+                        evidenceClassBasis: "reviewer-declared in the upload control",
+                      };
+                      setPrices(parsed.prices);
                       setSourceLabel(f.name);
-                      recompute(parsed, reserve, draw);
+                      setInputSource(source);
+                      void recompute(parsed.prices, reserve, draw, source, true);
                     } catch (err) {
                       setError(String(err instanceof Error ? err.message : err));
                     }
@@ -144,9 +243,17 @@ export function EconomicTwinView({
           <button
             type="button"
             onClick={() => {
+              const source = {
+                name: "24h Industrial TOU Tariff (Default)",
+                sha256: [] as string[],
+                evidenceClass: "simulated" as const,
+                inputScope: "24 generated hourly price entries; no absolute tariff dates.",
+                evidenceClassBasis: "built-in example dataset",
+              };
               setPrices(EXAMPLE_TOU_TARIFF_24H);
               setSourceLabel("24h Industrial TOU Tariff (Default)");
-              recompute(EXAMPLE_TOU_TARIFF_24H, reserve, draw);
+              setInputSource(source);
+              void recompute(EXAMPLE_TOU_TARIFF_24H, reserve, draw, source, true);
             }}
           >
             Reset 24h TOU tariff
@@ -162,7 +269,7 @@ export function EconomicTwinView({
               onChange={(e) => {
                 const v = Number(e.target.value);
                 setReserve(v);
-                recompute(prices, v, draw);
+                void recompute(prices, v, draw, inputSource, true);
               }}
             />
           </label>
@@ -177,7 +284,7 @@ export function EconomicTwinView({
               onChange={(e) => {
                 const v = Number(e.target.value);
                 setDraw(v);
-                recompute(prices, reserve, v);
+                void recompute(prices, reserve, v, inputSource, true);
               }}
             />
           </label>
@@ -187,11 +294,12 @@ export function EconomicTwinView({
           <div style={{ marginTop: "0.75rem" }}>
             <p>{result.plainExplanation}</p>
             <div className="chips">
+              <span>Kernel · {execution === "fastapi" ? "configured API" : "offline TypeScript"}</span>
               <span>
                 Arbitrage-Only · {result.unshieldedTrip ? "TRIP (Shortfall)" : "Survived"}
               </span>
               <span>
-                Control OS · {result.shieldedTrip ? "TRIP (Raise reserve)" : "Survived (0% shortfall)"}
+                Candidate model · {result.shieldedTrip ? "TRIP (Raise reserve)" : "Survived (0% shortfall)"}
               </span>
               <span>Reserve insurance · {result.reserveInsuranceCost.toFixed(2)}</span>
               <span>Min SOC · {(result.shieldedMinSoc * 100).toFixed(0)}%</span>

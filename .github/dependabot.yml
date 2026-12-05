@@ -1,0 +1,54 @@
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /platform/backend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: Etc/UTC
+    labels:
+      - dependencies
+      - containers
+
+  - package-ecosystem: docker
+    directory: /platform/frontend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: Etc/UTC
+    labels:
+      - dependencies
+      - containers
+
+  - package-ecosystem: npm
+    directory: /platform/frontend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: Etc/UTC
+    labels:
+      - dependencies
+
+  - package-ecosystem: pip
+    directory: /platform/backend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: Etc/UTC
+    labels:
+      - dependencies
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "08:00"
+      timezone: Etc/UTC
+    labels:
+      - dependencies
+      - ci

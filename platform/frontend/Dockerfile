@@ -1,9 +1,23 @@
-FROM node:24-alpine AS builder
+# syntax=docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+FROM node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS builder
 WORKDIR /studio
+ARG CONTROL_OS_BUILD_REVISION=unreleased
+ENV NEXT_PUBLIC_CONTROL_OS_BUILD_REVISION=$CONTROL_OS_BUILD_REVISION
+ARG NEXT_PUBLIC_API_URL=http://localhost:8000
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN --mount=type=secret,id=build_ca_bundle,target=/run/secrets/build-ca.pem,required=false \
+    if [ -s /run/secrets/build-ca.pem ]; then \
+      NODE_EXTRA_CA_CERTS=/run/secrets/build-ca.pem npm ci; \
+    else \
+      npm ci; \
+    fi
 COPY . .
 RUN npm run build
-FROM nginx:alpine
+FROM nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
 COPY --from=builder /studio/out /usr/share/nginx/html
-RUN sed -i 's/listen  *80;/listen 3000;/g' /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/nginx.conf
+RUN chmod -R a+rX /usr/share/nginx/html && chmod 0644 /etc/nginx/nginx.conf
+USER 101:101
+ENTRYPOINT ["nginx"]
+CMD ["-g","daemon off;"]

@@ -1,18 +1,6 @@
-function parseUnitRows(input: string): { headers: string[]; rows: string[][] } {
-  const lines = input
-    .replace(/^\uFEFF/, "")
-    .split(/\r?\n/)
-    .map((l) => l.trim())
-    .filter(Boolean);
-  if (lines.length < 2) {
-    throw Error("Supply a delimited header with unique column names and data rows.");
-  }
-  const delim = [";", "\t", ","].sort(
-    (a, b) => lines[0].split(b).length - lines[0].split(a).length,
-  )[0];
-  const splitRow = (line: string) => line.split(delim).map((c) => c.trim().replace(/^"|"$/g, ""));
-  return { headers: splitRow(lines[0]), rows: lines.slice(1).map(splitRow) };
-}
+import { describeTimeAxis, formatDataRowPositions } from "./sourceScope.js";
+import { parseCsv, parseFiniteCsvNumber } from "./csvParser.js";
+import { assertCrossLoopWork, maxCrossLoopCount, maxDiagnosisSamples } from "./analysisLimits.ts";
 
 export type CrossLoopRelation =
   | "upstream_source"
@@ -43,6 +31,111 @@ export type UnitAnalysis = {
   links: CrossLoopLink[];
 };
 
+function assertCrossLoopSize(loopCount: number, samples: number, maxLag: number): void {
+  if (loopCount > maxCrossLoopCount)
+    throw Error(`Cross-loop analysis supports at most ${maxCrossLoopCount} loops.`);
+  if (samples > maxDiagnosisSamples)
+    throw Error(`Cross-loop analysis supports at most ${maxDiagnosisSamples} aligned samples.`);
+  if (!Number.isInteger(maxLag) || maxLag < 1 || maxLag > 60)
+    throw Error("max_lag must be between 1 and 60.");
+  assertCrossLoopWork(loopCount, samples, maxLag);
+}
+
+type AlignedUnitCsv = {
+  ids: string[];
+  times: string[];
+  rowsByLoop: Map<string, Map<string, { pv: number; sp: number; row: number }>>;
+  sourceRows: number;
+  validRows: number;
+  validRowPositions: number[];
+  invalidRowPositions: number[];
+};
+
+function alignedUnitCsv(input: string, maxLag: number): AlignedUnitCsv {
+  const csv = parseCsv(input);
+  const idx = (names: string[]) => csv.headers.findIndex((h) => names.includes(h.trim().toLowerCase()));
+  const iTime = idx(["timestamp", "time", "sample"]);
+  const iLoop = idx(["loop", "tag", "loop_id"]);
+  const iPv = idx(["pv", "value"]);
+  const iSp = idx(["sp", "setpoint", "target"]);
+  if (iTime < 0 || iLoop < 0 || iPv < 0 || iSp < 0)
+    throw Error("Multi-loop CSV requires timestamp/time, loop, pv, and sp columns.");
+  const byLoop = new Map<string, Map<string, { pv: number; sp: number; row: number }>>();
+  const timeOrder: string[] = [];
+  const seen = new Set<string>();
+  let validRows = 0;
+  const validRowPositions: number[] = [];
+  const invalidRowPositions: number[] = [];
+  for (const [rowIndex, row] of csv.rows.entries()) {
+    const time = row[iTime]?.trim(), loop = row[iLoop]?.trim();
+    const pv = parseFiniteCsvNumber(row[iPv]);
+    const sp = parseFiniteCsvNumber(row[iSp]);
+    if (!time || !loop || pv === undefined || sp === undefined) {
+      invalidRowPositions.push(rowIndex + 1);
+      continue;
+    }
+    validRows += 1;
+    validRowPositions.push(rowIndex + 1);
+    if (!seen.has(time)) { seen.add(time); timeOrder.push(time); }
+    if (!byLoop.has(loop)) byLoop.set(loop, new Map());
+    byLoop.get(loop)!.set(time, { pv, sp, row: rowIndex + 1 });
+  }
+  const ids = [...byLoop.keys()].sort();
+  if (ids.length < 2) throw Error("Supply at least two distinct loops for cross-loop attribution.");
+  if (ids.length > maxCrossLoopCount) throw Error(`Cross-loop analysis supports at most ${maxCrossLoopCount} loops.`);
+  const times = timeOrder.filter((time) => ids.every((id) => byLoop.get(id)!.has(time)));
+  if (times.length < 24) throw Error("Need at least 24 aligned timestamps shared across all loops.");
+  assertCrossLoopSize(ids.length, times.length, maxLag);
+  return { ids, times, rowsByLoop: byLoop, sourceRows: csv.rows.length, validRows, validRowPositions, invalidRowPositions };
+}
+
+function payloadFromAlignedCsv(aligned: AlignedUnitCsv, maxLag: number) {
+  const { ids, times, rowsByLoop } = aligned;
+  return {
+    loops: Object.fromEntries(ids.map((id) => [id, {
+      pv: times.map((time) => rowsByLoop.get(id)!.get(time)!.pv),
+      sp: times.map((time) => rowsByLoop.get(id)!.get(time)!.sp),
+    }])),
+    max_lag: maxLag,
+  };
+}
+
+function inputScopeFromAlignedCsv(aligned: AlignedUnitCsv): string {
+  const { ids, times, rowsByLoop, sourceRows } = aligned;
+  let firstRow = Number.MAX_SAFE_INTEGER;
+  let lastRow = 0;
+  const contributingRows = new Set<number>();
+  for (const time of times) {
+    for (const id of ids) {
+      const row = rowsByLoop.get(id)!.get(time)!.row;
+      contributingRows.add(row);
+      firstRow = Math.min(firstRow, row);
+      lastRow = Math.max(lastRow, row);
+    }
+  }
+  const invalidRows = sourceRows - aligned.validRows;
+  const validRowsOutsideAnalysis = aligned.validRowPositions.filter((row) => !contributingRows.has(row));
+  return `${times.length} aligned timestamps across ${ids.join(", ")}; contributing data-row positions ${firstRow}–${lastRow} of ${sourceRows} after blank-line removal; ${describeTimeAxis(times)}. ${validRowsOutsideAnalysis.length} valid duplicate or unaligned rows excluded (rows ${formatDataRowPositions(validRowsOutsideAnalysis)}); ${invalidRows} invalid rows excluded (rows ${formatDataRowPositions(aligned.invalidRowPositions)}).`;
+}
+
+export function crossLoopPayloadWithScopeFromCsv(input: string, maxLag = 12): {
+  payload: ReturnType<typeof payloadFromAlignedCsv>;
+  inputScope: string;
+} {
+  const aligned = alignedUnitCsv(input, maxLag);
+  return {
+    payload: payloadFromAlignedCsv(aligned, maxLag),
+    inputScope: inputScopeFromAlignedCsv(aligned),
+  };
+}
+
+export function crossLoopPayloadFromCsv(input: string, maxLag = 12): {
+  loops: Record<string, { pv: number[]; sp: number[] }>;
+  max_lag: number;
+} {
+  return crossLoopPayloadWithScopeFromCsv(input, maxLag).payload;
+}
+
 function corrAt(a: number[], b: number[], lag: number): number {
   const n = a.length;
   const startA = lag < 0 ? -lag : 0;
@@ -67,7 +160,7 @@ function corrAt(a: number[], b: number[], lag: number): number {
 }
 
 export function analyzeUnitCsv(input: string, maxLag = 12): UnitAnalysis {
-  const csv = parseUnitRows(input);
+  const csv = parseCsv(input);
   const idx = (names: string[]) =>
     csv.headers.findIndex((h) => names.includes(h.trim().toLowerCase()));
   const iTime = idx(["timestamp", "time", "sample"]);
@@ -86,9 +179,9 @@ export function analyzeUnitCsv(input: string, maxLag = 12): UnitAnalysis {
     const row = csv.rows[r];
     const t = row[iTime]?.trim();
     const lid = row[iLoop]?.trim();
-    const pv = Number(row[iPv]?.trim().replace(",", "."));
-    const sp = Number(row[iSp]?.trim().replace(",", "."));
-    if (!t || !lid || !Number.isFinite(pv) || !Number.isFinite(sp)) continue;
+    const pv = parseFiniteCsvNumber(row[iPv]);
+    const sp = parseFiniteCsvNumber(row[iSp]);
+    if (!t || !lid || pv === undefined || sp === undefined) continue;
     if (!seenTimes.has(t)) {
       seenTimes.add(t);
       timeOrder.push(t);
@@ -101,6 +194,7 @@ export function analyzeUnitCsv(input: string, maxLag = 12): UnitAnalysis {
   if (ids.length < 2) {
     throw Error("Supply at least two distinct loops for cross-loop attribution.");
   }
+  if (ids.length > maxCrossLoopCount) throw Error(`Cross-loop analysis supports at most ${maxCrossLoopCount} loops.`);
   const commonTimes = timeOrder.filter((t) => ids.every((id) => byLoop.get(id)!.has(t)));
   if (commonTimes.length < 24) {
     throw Error("Need at least 24 aligned timestamps shared across all loops.");
@@ -124,6 +218,7 @@ export function analyzeUnitCsv(input: string, maxLag = 12): UnitAnalysis {
 
   const n = commonTimes.length;
   const lagCap = Math.min(maxLag, Math.floor(n / 4));
+  assertCrossLoopSize(ids.length, n, maxLag);
   const links: CrossLoopLink[] = [];
 
   for (const src of ids) {
@@ -238,6 +333,108 @@ export type CounterfactualResult = {
   plainExplanation: string;
 };
 
+export function counterfactualPayloadFromCsv(
+  input: string,
+  sourceId: string,
+  targetId: string,
+  leadSamples: number,
+  safetyHi: number | null = null,
+): {
+  upstream_pv: number[];
+  downstream_pv: number[];
+  downstream_sp: number[];
+  lead_samples: number;
+  safety_hi: number | null;
+  u_min: number;
+  u_max: number;
+  sp: number[];
+} {
+  const csv = parseCsv(input);
+  const idx = (names: string[]) => csv.headers.findIndex((h) => names.includes(h.trim().toLowerCase()));
+  const iTime = idx(["timestamp", "time", "sample"]), iLoop = idx(["loop", "tag", "loop_id"]);
+  const iPv = idx(["pv", "value"]), iSp = idx(["sp", "setpoint", "target"]);
+  if (iTime < 0 || iLoop < 0 || iPv < 0 || iSp < 0)
+    throw Error("Multi-loop CSV requires timestamp/time, loop, pv, and sp columns.");
+  const src = new Map<string, number>(), dst = new Map<string, { pv: number; sp: number }>(), order: string[] = [];
+  for (const row of csv.rows) {
+    const time = row[iTime]?.trim(), loop = row[iLoop]?.trim();
+    const pv = parseFiniteCsvNumber(row[iPv]), sp = parseFiniteCsvNumber(row[iSp]);
+    if (!time || !loop || pv === undefined || sp === undefined) continue;
+    if (loop === sourceId) { if (!src.has(time)) order.push(time); src.set(time, pv); }
+    else if (loop === targetId) dst.set(time, { pv, sp });
+  }
+  const times = order.filter((time) => dst.has(time));
+  if (times.length < 24 || leadSamples < 1 || leadSamples >= times.length / 2)
+    throw Error("Insufficient aligned samples or invalid lead_samples.");
+  if (times.length > maxDiagnosisSamples)
+    throw Error(`Counterfactual analysis supports at most ${maxDiagnosisSamples} aligned samples.`);
+  const downstream = times.map((time) => dst.get(time)!);
+  return {
+    upstream_pv: times.map((time) => src.get(time)!),
+    downstream_pv: downstream.map((point) => point.pv),
+    downstream_sp: downstream.map((point) => point.sp),
+    lead_samples: leadSamples,
+    safety_hi: safetyHi,
+    u_min: 0,
+    u_max: 100,
+    sp: downstream.map((point) => point.sp),
+  };
+}
+
+export function counterfactualInputScopeFromCsv(
+  input: string,
+  sourceId: string,
+  targetId: string,
+): string {
+  const csv = parseCsv(input);
+  const idx = (names: string[]) => csv.headers.findIndex((h) => names.includes(h.trim().toLowerCase()));
+  const iTime = idx(["timestamp", "time", "sample"]), iLoop = idx(["loop", "tag", "loop_id"]);
+  const iPv = idx(["pv", "value"]), iSp = idx(["sp", "setpoint", "target"]);
+  if (iTime < 0 || iLoop < 0 || iPv < 0 || iSp < 0)
+    throw Error("Multi-loop CSV requires timestamp/time, loop, pv, and sp columns.");
+  const src = new Map<string, number>(), dst = new Map<string, number>(), order: string[] = [];
+  let validRows = 0;
+  let pairRows = 0;
+  const invalidRowPositions: number[] = [];
+  const pairRowPositions: number[] = [];
+  const otherLoopRowPositions: number[] = [];
+  for (const [rowIndex, row] of csv.rows.entries()) {
+    const time = row[iTime]?.trim(), loop = row[iLoop]?.trim();
+    const pv = parseFiniteCsvNumber(row[iPv]), sp = parseFiniteCsvNumber(row[iSp]);
+    if (!time || !loop || pv === undefined || sp === undefined) {
+      invalidRowPositions.push(rowIndex + 1);
+      continue;
+    }
+    validRows += 1;
+    if (loop === sourceId) {
+      pairRows += 1;
+      pairRowPositions.push(rowIndex + 1);
+      if (!src.has(time)) order.push(time);
+      src.set(time, rowIndex + 1);
+    } else if (loop === targetId) {
+      pairRows += 1;
+      pairRowPositions.push(rowIndex + 1);
+      dst.set(time, rowIndex + 1);
+    } else otherLoopRowPositions.push(rowIndex + 1);
+  }
+  const times = order.filter((time) => dst.has(time));
+  if (times.length < 24) throw Error("Insufficient aligned samples for the selected loop pair.");
+  let firstRow = Number.MAX_SAFE_INTEGER;
+  let lastRow = 0;
+  const contributingRows = new Set<number>();
+  for (const time of times) {
+    for (const row of [src.get(time)!, dst.get(time)!]) {
+      contributingRows.add(row);
+      firstRow = Math.min(firstRow, row);
+      lastRow = Math.max(lastRow, row);
+    }
+  }
+  const invalidRows = csv.rows.length - validRows;
+  const otherLoopRows = validRows - pairRows;
+  const pairRowsOutsideAnalysis = pairRowPositions.filter((row) => !contributingRows.has(row));
+  return `${times.length} aligned samples for ${sourceId} → ${targetId}; contributing data-row positions ${firstRow}–${lastRow} of ${csv.rows.length} after blank-line removal; ${describeTimeAxis(times)}. ${otherLoopRows} valid rows from other loops excluded (rows ${formatDataRowPositions(otherLoopRowPositions)}); ${pairRowsOutsideAnalysis.length} duplicate or unaligned pair rows excluded (rows ${formatDataRowPositions(pairRowsOutsideAnalysis)}); ${invalidRows} invalid rows excluded (rows ${formatDataRowPositions(invalidRowPositions)}).`;
+}
+
 function cbfSafetyFilterScalar(
   y: number,
   uDev: number,
@@ -272,7 +469,7 @@ export function simulateFeedforwardRemediation(
   leadSamples: number,
   safetyHi: number | null = null,
 ): CounterfactualResult {
-  const csv = parseUnitRows(input);
+  const csv = parseCsv(input);
   const idx = (names: string[]) =>
     csv.headers.findIndex((h) => names.includes(h.trim().toLowerCase()));
   const iTime = idx(["timestamp", "time", "sample"]);
@@ -289,9 +486,9 @@ export function simulateFeedforwardRemediation(
   for (const row of csv.rows) {
     const t = row[iTime]?.trim();
     const lid = row[iLoop]?.trim();
-    const pv = Number(row[iPv]?.trim().replace(",", "."));
-    const sp = Number(row[iSp]?.trim().replace(",", "."));
-    if (!t || !lid || !Number.isFinite(pv) || !Number.isFinite(sp)) continue;
+    const pv = parseFiniteCsvNumber(row[iPv]);
+    const sp = parseFiniteCsvNumber(row[iSp]);
+    if (!t || !lid || pv === undefined || sp === undefined) continue;
     if (lid === sourceId) {
       if (!srcMap.has(t)) order.push(t);
       srcMap.set(t, { pv, sp });
@@ -303,6 +500,8 @@ export function simulateFeedforwardRemediation(
   if (times.length < 24 || leadSamples < 1 || leadSamples >= times.length / 2) {
     throw Error("Insufficient aligned samples or invalid lead_samples.");
   }
+  if (times.length > maxDiagnosisSamples)
+    throw Error(`Counterfactual analysis supports at most ${maxDiagnosisSamples} aligned samples.`);
 
   const uPv = times.map((t) => srcMap.get(t)!.pv);
   const yPv = times.map((t) => dstMap.get(t)!.pv);

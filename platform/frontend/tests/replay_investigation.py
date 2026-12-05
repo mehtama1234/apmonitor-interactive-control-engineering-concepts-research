@@ -14,11 +14,12 @@ from scipy.io import loadmat
 from replay_public_cases import HERE, ISDB_SHA, ISDB_URL, fetch
 
 BASELINE = "5b2e16b2f9b0821577a62ccbfd94a6c7f9f6fa87"
+REVISED_FREEZE = "e30cb7f"
 CHECKLIST = ["Confirm operating mode.", "Compare selected output with measured travel.", "Check upstream onset."]
 FROZEN = HERE / "benchmarks/investigation-predictions.json"
 
 
-def replay(raw):
+def replay(raw, revised_engine=None):
     if hashlib.sha256(raw).hexdigest() != ISDB_SHA:
         raise ValueError("Source archive has changed")
     with ZipFile(io.BytesIO(raw)) as z:
@@ -35,12 +36,16 @@ def replay(raw):
         engine_path = "platform/frontend/src/lib/historian.ts"
         old = root / "release.ts"
         old.write_bytes(subprocess.check_output(["git", "show", BASELINE + ":" + engine_path], cwd=HERE))
+        revised = revised_engine
+        if revised is None:
+            revised = root / "revised-freeze.ts"
+            revised.write_bytes(subprocess.check_output(["git", "show", REVISED_FREEZE + ":" + engine_path], cwd=HERE))
         def run(engine):
             result = subprocess.check_output(["node", "--experimental-strip-types",
                 str(HERE / "replay-event-windows.mjs"), str(engine), str(root), "--first-check"])
             return [r for r in json.loads(result) if r["scope"] == "whole"]
         baseline = run(old)
-        current = run(HERE.parent / "src/lib/historian.ts")
+        current = run(revised)
     comparison = []
     for a, b in zip(baseline, current, strict=True):
         assert (a["id"], a["sha256"]) == (b["id"], b["sha256"])

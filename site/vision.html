@@ -86,7 +86,7 @@
     <div class="wrap">
       <h1>Platform Visionary &amp; Findings Explorer</h1>
       <p class="sub">
-        APMonitor <em>Interactive Control Engineering</em> (20 Volumes · 7,422 Pages · 16 Themes · 16 Verified Zero-GPU Labs · 10 Frontier Papers) → Unified 3-Layer Control OS &amp; 4 North Star Products
+        APMonitor <em>Interactive Control Engineering</em> (20 Volumes · 7,422 Pages · 16 Themes · 16 Deterministic Simulation Labs · 10 Frontier Papers) → Unified 3-Layer Control OS &amp; Plant Case
       </p>
       <div class="nav-pills">
         <a class="pill" href="learn.html">Active Learning Workbench (16 Themes)</a>
@@ -98,56 +98,58 @@
   </header>
 
   <main class="wrap">
+    <p class="metric" role="note"><strong>Evidence boundary:</strong> Lab values on this page come from deterministic simulations. They check model behavior; they are not plant results, safety validation, clinical advice, or evidence of field effectiveness or savings. The Control OS is read-only decision support. It does not tune or write controllers, dispatch work, or actuate equipment.</p>
     <h2>1. Unified 3-Layer Control OS (Platform Architecture)</h2>
     <div class="grid-3">
       <div class="card">
         <span class="layer-badge la">Layer A · Observe &amp; Diagnose</span>
         <div><strong><code>sample_support</code> + <code>information</code></strong></div>
-        <p class="muted">Physics-anchored MHE &amp; DAE digital twins (GEKKO), confidence-gated Virtual Metrology, LPM stiction/oscillation fingerprinting, RGA &amp; pole-delay feasibility screens.</p>
+        <p class="muted">Preserve a bounded historian window, source identity, signal meaning, units, missing data, and operating context. Compare explanations and show the observation that could distinguish them.</p>
       </div>
       <div class="card">
         <span class="layer-badge lb">Layer B · Plan &amp; Optimize</span>
         <div><strong><code>incentive_or_proxy_gap</code> + <code>waiting_or_movement</code></strong></div>
-        <p class="muted">Rate-constrained Economic MPC, regularized DeePC, Double-EWMA Run-to-Run, slow-fast mid-ranging, Stanley speed normalization, and over-actuated control allocation.</p>
+        <p class="muted">Compare feasible choices and their assumptions, operating trade-offs, and uncertainty. Record the independent first check, the team's decision, action owner, and what actually happened.</p>
       </div>
       <div class="card">
-        <span class="layer-badge lc">Layer C · Shield &amp; Execute</span>
+        <span class="layer-badge lc">Layer C · Bound Options</span>
         <div><strong><code>boundary_constraint</code> + <code>feedback_or_delay</code></strong></div>
-        <p class="muted">Runtime CBF-QP safety shields, min/max override selectors with external reset feedback, velocity-form anti-windup, 9x split-range gain scaling, and IOB asymmetric barriers.</p>
+        <p class="muted">Expose safety and operating limits, mark options that exceed them, and keep requested output, selected command, and measured travel distinct. People retain authority to investigate, defer, or act.</p>
       </div>
     </div>
 
-    <h2>2. Four North Star Products</h2>
+    <h2>2. Four Workspaces, One Case</h2>
     <div class="grid-2">
       <div class="card">
         <span class="tag prod">Product 01</span>
-        <h3 style="margin:6px 0">Loop Doctor &amp; Auto-Structurer</h3>
-        <p class="muted">Fixes the 98% PID base layer: screens passive logs for closed-loop confounding, catches negative-RGA fighting &amp; recycle snowballs, deploys SIMC + anti-windup + FF/cascade + mid-ranging.</p>
-        <div class="metric"><strong>Verified Impact:</strong> -78.7% overshoot (lab02) · -95.0% IAE (lab03) · 11x lower upset IAE (lab11)</div>
+        <h3 style="margin:6px 0">Loop Doctor &amp; Case Entry</h3>
+        <p class="muted">Starts a bounded review, preserves signal mappings and data limits, compares explanations, and records the reviewer's first check before advice is revealed.</p>
+        <div class="metric"><strong>Simulation examples:</strong> lab02 anti-windup response · lab03 disturbance response · lab11 delayed mid-ranging response.</div>
       </div>
       <div class="card">
         <span class="tag prod">Product 02</span>
-        <h3 style="margin:6px 0">Constraint-Edge Safety Shield</h3>
-        <p class="muted">Lets refineries, reactors, fusion coils, medical pumps, and vehicles run right on hard limits using TMT headroom balancing, CBF-QP filters, external reset overrides, and IOB barriers.</p>
-        <div class="metric"><strong>Verified Impact:</strong> 0.0s safety violation (lab04) · +35.0% cracker feed (lab10) · 0 min hypo (lab15)</div>
+        <h3 style="margin:6px 0">Constraint &amp; Safety Review</h3>
+        <p class="muted">Shows the limits and assumptions that bound an option. It flags infeasible proposals for human review and never interposes on a live controller.</p>
+        <div class="metric"><strong>Simulation examples:</strong> lab04 override handoff · lab10 furnace constraint comparison · lab15 one-sided dose model.</div>
       </div>
       <div class="card">
         <span class="tag prod">Product 03</span>
-        <h3 style="margin:6px 0">Hybrid Economic Twin (EMPC + DeePC + MHE)</h3>
-        <p class="muted">Replaces fixed proxy setpoints with rate-constrained Economic MPC, adaptive-delay MHE, SOC frequency-reserve co-optimization, and speed-normalized vehicle/drone allocation.</p>
-        <div class="metric"><strong>Verified Impact:</strong> -10.1% power bill (lab08) · 0 grid trips at 59.88 Hz (lab13) · 0.000m @ 25 m/s (lab16)</div>
+        <h3 style="margin:6px 0">Economic Options Review</h3>
+        <p class="muted">Compares operating trade-offs and reserves under declared assumptions. Results remain proposals for site personnel; the workspace does not change setpoints or dispatch actions.</p>
+        <div class="metric"><strong>Simulation examples:</strong> lab08 tariff scenario · lab13 reserve scenario · lab16 speed-normalized steering model.</div>
       </div>
       <div class="card">
         <span class="tag prod">Product 04</span>
-        <h3 style="margin:6px 0">Sparse-Metrology Drift Guardian</h3>
-        <p class="muted">Eliminates linear ramp lag, noise over-adjustment, and hidden reagent buildup between late wafer/bio lab checks via Double-EWMA, context threading, and confidence-gated VM.</p>
-        <div class="metric"><strong>Verified Impact:</strong> Zero ramp bias -0.001 vs +0.262 (lab12) · 3.9x calmer recipe moves (lab07)</div>
+        <h3 style="margin:6px 0">Drift &amp; Comparability Review</h3>
+        <p class="muted">Surfaces regime changes, missing support, and limits on before/after comparisons. It preserves an inconclusive result when the evidence does not support a fair comparison.</p>
+        <div class="metric"><strong>Simulation examples:</strong> lab12 linear-drift model · lab07 noisy batch model.</div>
       </div>
     </div>
 
-    <h2>3. Interactive Explorer: Themes, Labs &amp; Frontier Papers</h2>
+    <h2>3. Interactive Explorer: Themes, Simulation Labs &amp; Frontier Papers</h2>
+    <p class="muted">Each lab uses declared model inputs to test a specific mechanism. A successful run validates that simulation's expected behavior, not an industrial intervention or safety outcome.</p>
     <div class="tabs">
-      <button class="tab-btn active" onclick="showTab('themes', this)">16 Themes &amp; Labs</button>
+      <button class="tab-btn active" onclick="showTab('themes', this)">16 Themes &amp; Simulations</button>
       <button class="tab-btn" onclick="showTab('papers', this)">10 Frontier Papers</button>
     </div>
 
@@ -162,7 +164,7 @@
         <option value="incentive_or_proxy_gap">incentive_or_proxy_gap</option>
       </select>
       <select id="prodFilter" onchange="render()">
-        <option value="all">All 4 North Star Products</option>
+        <option value="all">All 4 Case Workspaces</option>
         <option value="01 Loop Doctor">01 Loop Doctor</option>
         <option value="02 Constraint-Edge Shield">02 Constraint-Edge Shield</option>
         <option value="03 Hybrid Economic Twin">03 Hybrid Economic Twin</option>

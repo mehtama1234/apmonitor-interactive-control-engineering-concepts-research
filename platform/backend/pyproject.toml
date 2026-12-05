@@ -2,7 +2,12 @@
 name = "control-os-studio"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["fastapi", "uvicorn[standard]", "pydantic>=2", "numpy", "pytest", "httpx", "websockets"]
+dependencies = ["fastapi", "uvicorn[standard]", "pydantic>=2", "numpy"]
+
+[project.optional-dependencies]
+test = ["pytest", "httpx"]
+audit = ["pip-audit==2.10.1"]
+verification = ["playwright", "scipy"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

@@ -30,3 +30,24 @@ test("auditRegimeDriftCsv flags flat current window as low_excitation_unidentifi
   assert.equal(flat.comparable, false);
   assert.match(flat.vmGate, /sample_support/);
 });
+
+test("auditRegimeDriftCsv accepts common vendor PV and target suffixes", () => {
+  const baseline = ["time,loop,PT204.VALUE,PC204.TARGET"];
+  const current = ["time,loop,PT204.VALUE,PC204.TARGET"];
+  for (let t = 0; t < 48; t++) {
+    const wave = Math.sin(t * 0.31);
+    baseline.push(`${t},PIC-204,${(70 + wave).toFixed(4)},100`);
+    current.push(`${t},PIC-204,${(90 + 0.5 * wave).toFixed(4)},100`);
+  }
+  const result = auditRegimeDriftCsv(baseline.join("\n"), current.join("\n"), "PIC-204");
+  assert.equal(result.comparable, false);
+  assert.ok(result.maeCurrent < result.maeBaseline);
+  assert.equal(result.sampleCountBaseline, 48);
+  assert.equal(result.sampleCountCurrent, 48);
+});
+
+test("drift parser rejects a window above the shared diagnosis sample bound", () => {
+  const rows = ["time,pv,sp"];
+  for (let t = 0; t <= 30_000; t++) rows.push(`${t},${40 + (t % 5)},40`);
+  assert.throws(() => auditRegimeDriftCsv(rows.join("\n"), rows.join("\n")), /at most 30000 valid samples/);
+});

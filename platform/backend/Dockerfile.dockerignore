@@ -1,11 +1,16 @@
 **
 !platform/
 !platform/backend/
+!platform/backend/app/
 !platform/backend/app/**
+!platform/backend/requirements-runtime.txt
 !platform/backend/pyproject.toml
+!labs/
 !labs/**
+!mml/
 !mml/**
 !analysis/
+!analysis/findings/
 !analysis/findings/**
 !data/
 !data/exports/
