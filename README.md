@@ -274,3 +274,18 @@ The portable JSON Schema contracts for [Plant Case Bundle v1](platform/schemas/p
 The [proposed site trust operations runbook](vision/architecture/SITE-TRUST-OPERATIONS.md) describes the bootstrap and lifecycle decisions a site would need to own before using signer policy for a real workflow. It is a review document, not an implemented policy service or approved partner procedure.
 
 For one complete readiness run, execute `make verify-platform` from `platform/`. It runs dependency lock/security checks, `test`, `test-browser`, `test-evidence`, `test-compose`, and `release-artifact` in order, stopping on the first failure. The dependency gate checks the Python lock/export, audits the backend runtime requirements, and runs `npm audit` against the frontend lock. It writes an unsigned JSON receipt and per-step logs under `platform/verification/`. The receipt binds the base commit and a digest of tracked and non-ignored worktree inputs, records step exit codes, durations, and log hashes, and names the exact offline release manifest by SHA-256. Dirty worktrees are supported and identified by that digest. Passing these software gates does not establish site approval, partner usefulness, or field efficacy.
+
+## Website
+
+`site/index.html` is the course's start page, built from the signal-desk-ui kit: one page for each unit, a sources page
+with every number, its source and where in it, and the kit's own CSS, one script and fonts in `site/sd-kit/`. It makes
+no network request.
+
+To rebuild it, with a signal-desk-ui checkout beside this one (run `npm ci` there once):
+
+```bash
+scripts/build_site_from_kit.sh ../signal-desk-ui
+```
+
+Open `site/index.html` in a browser; the folder also works from any static host. `site/site.json` records the kit
+commit and the export date.
