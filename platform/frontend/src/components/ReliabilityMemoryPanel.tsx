@@ -1,14 +1,14 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { maxPlantCasebookBytes, verifyPlantCasebook } from "../lib/plantCasebook";
-import type { PlantCaseBundle } from "../lib/plantCase";
-import { workspaceRecordsForCase } from "../lib/caseWorkspaceStore";
+import { createPlantCaseBundle, type PlantCaseBundle } from "../lib/plantCase";
+import { getActivePlantCase, workspaceRecordsForCase } from "../lib/caseWorkspaceStore";
 import {
   buildReliabilityMemoryIndex,
   formatMemoryBriefText,
   queryReliabilityMemory,
 } from "../lib/reliabilityMemory";
-import { queryVaultMemory } from "../lib/caseVaultClient";
+import { pushCaseToVault, queryVaultMemory } from "../lib/caseVaultClient";
 
 const CASE_STORAGE_KEY = "loop-doctor.cases.v1";
 
@@ -133,6 +133,30 @@ export function ReliabilityMemoryPanel() {
     }
   }
 
+  async function pushActiveCaseToVault() {
+    try {
+      setError("");
+      setVaultSummary("");
+      const activeId = getActivePlantCase();
+      if (!activeId) throw Error("Select an active ordinary Plant Case before pushing to the Site Vault.");
+      const local = loadLocalOrdinaryBundles().find((b) => b.caseId === activeId);
+      if (!local) throw Error("Active Plant Case could not be found in local browser storage.");
+      const signed = await createPlantCaseBundle({
+        caseId: local.caseId,
+        createdAt: local.createdAt,
+        sources: local.sources,
+        record: local.record,
+        workspaces: local.workspaces,
+      });
+      const res = await pushCaseToVault(signed, vaultToken, "Synced from Control OS Studio");
+      setVaultSummary(
+        `Pushed case ${res.case_id} (rev ${res.revision_number}, ${String(res.bundle_sha256).slice(0, 12)}) to Site Vault (${res.site_id}) as ${res.actor_role}.`,
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  }
+
   return (
     <section className="panel">
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.75rem", flexWrap: "wrap" }}>
@@ -186,6 +210,9 @@ export function ReliabilityMemoryPanel() {
         </label>
         <button type="button" disabled={!vaultToken.trim()} onClick={() => void runVaultQuery()}>
           Query Site Case Vault
+        </button>
+        <button type="button" disabled={!vaultToken.trim()} onClick={() => void pushActiveCaseToVault()}>
+          Push active case to Vault
         </button>
       </div>
       {vaultSummary && <p role="status"><strong>{vaultSummary}</strong></p>}

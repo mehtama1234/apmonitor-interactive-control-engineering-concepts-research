@@ -100,6 +100,25 @@ def append_revision(
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
 
+class CaseWithdrawRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    reason: str = Field(min_length=3, max_length=400)
+
+
+@router.post("/{case_id}/withdraw")
+def withdraw_case(
+    case_id: str,
+    request: CaseWithdrawRequest,
+    actor: ActorIdentity = Depends(require_writer),
+):
+    try:
+        return get_vault().withdraw_case(case_id, actor, request.reason)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+
 @router.get("/{case_id}/audit-log")
 def get_audit_log(case_id: str, actor: ActorIdentity = Depends(require_actor)):
     return get_vault().get_audit_log(case_id, actor)

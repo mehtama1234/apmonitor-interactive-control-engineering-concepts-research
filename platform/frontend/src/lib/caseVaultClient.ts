@@ -51,6 +51,40 @@ export async function pushCaseToVault(
   return res.json();
 }
 
+export async function appendCaseRevisionToVault(
+  caseId: string,
+  bundle: PlantCaseBundle,
+  parentSha256: string,
+  token: string,
+  reason: string,
+  apiOrigin = origin,
+) {
+  const base = assertVaultTransportAllowed(apiOrigin);
+  const res = await fetch(`${base}/api/v1/cases/${encodeURIComponent(caseId)}/revisions`, {
+    method: "POST",
+    headers: authHeaders(token),
+    body: JSON.stringify({ bundle, parent_sha256: parentSha256, reason }),
+  });
+  if (!res.ok) throw Error(`Vault revision append failed (${res.status})`);
+  return res.json();
+}
+
+export async function withdrawCaseInVault(
+  caseId: string,
+  token: string,
+  reason: string,
+  apiOrigin = origin,
+) {
+  const base = assertVaultTransportAllowed(apiOrigin);
+  const res = await fetch(`${base}/api/v1/cases/${encodeURIComponent(caseId)}/withdraw`, {
+    method: "POST",
+    headers: authHeaders(token),
+    body: JSON.stringify({ reason }),
+  });
+  if (!res.ok) throw Error(`Vault withdrawal failed (${res.status})`);
+  return res.json();
+}
+
 export async function queryVaultMemory(
   token: string,
   params: { tag?: string; text?: string; signature?: string; excludeSimulatedOnly?: boolean } = {},

@@ -366,22 +366,20 @@ export function ProcessCharacterization() {
       {result && (
         <div className="characterization-results" aria-live="polite">
           <article>
-            <small>
-              LOOP PERFORMANCE MONITOR ·{" "}
-              {result.lpmExecution === "fastapi" ? "configured API" : "offline TypeScript"}
-            </small>
+            <small>LOOP PERFORMANCE MONITOR</small>
             <h3>{result.lpm.replaceAll("_", " ")}</h3>
             <p>
               {result.sampleCount} paired samples
               {result.skippedRows > 0 ? ` (${result.skippedRows} non-finite rows skipped)` : ""}.
               Validate against operating mode and actuator travel before acting.
             </p>
+            <small>
+              Kernel ·{" "}
+              {result.lpmExecution === "fastapi" ? "configured API" : "offline TypeScript"}
+            </small>
           </article>
           <article>
-            <small>
-              EXCITATION SUPPORT ·{" "}
-              {result.excitationExecution === "fastapi" ? "configured API" : "offline TypeScript"}
-            </small>
+            <small>EXCITATION SUPPORT</small>
             <h3>{result.excitation.classification.replaceAll("_", " ")}</h3>
             <p>
               Sample support: {String(result.excitation.sampleSupport)} · rank{" "}
@@ -390,6 +388,10 @@ export function ProcessCharacterization() {
                 ? "Excitation passes 3-lag rank and correlation screens; still verify open-loop vs. closed-loop intent."
                 : "Low rank or high instantaneous correlation warns of closed-loop confounding; do not fit passive gains without a planned test."}
             </p>
+            <small>
+              Kernel ·{" "}
+              {result.excitationExecution === "fastapi" ? "configured API" : "offline TypeScript"}
+            </small>
           </article>
         </div>
       )}

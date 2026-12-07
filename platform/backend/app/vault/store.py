@@ -218,9 +218,23 @@ class PlantCaseVault:
             )
 
     def _log(self, site_id: str, case_id: str | None, event_type: str, actor: ActorIdentity, detail: dict[str, Any]) -> None:
+        recorded_at = utc_now()
         self._conn.execute(
             "INSERT INTO audit_log (site_id, case_id, event_type, actor_id, actor_role, detail_json, recorded_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (site_id, case_id, event_type, actor.actor_id, actor.role, json.dumps(detail), utc_now()),
+            (site_id, case_id, event_type, actor.actor_id, actor.role, json.dumps(detail), recorded_at),
+        )
+        import logging
+        logging.getLogger("control_os.audit").info(
+            json.dumps({
+                "schema": "control-os.audit-event.v1",
+                "recorded_at": recorded_at,
+                "site_id": site_id,
+                "case_id": case_id,
+                "event_type": event_type,
+                "actor_id": actor.actor_id,
+                "actor_role": actor.role,
+                "detail": detail,
+            }, sort_keys=True)
         )
 
     def create_case(self, bundle: dict[str, Any], actor: ActorIdentity, reason: str = "Initial case submission") -> dict[str, Any]:
@@ -363,11 +377,42 @@ class PlantCaseVault:
             "actor_role": actor.role,
         }
 
+    def withdraw_case(self, case_id: str, actor: ActorIdentity, reason: str) -> dict[str, Any]:
+        if not reason or not reason.strip():
+            raise ValueError("Withdrawal reason is required")
+        row = self._conn.execute(
+            "SELECT withdrawn, latest_sha256 FROM cases WHERE site_id = ? AND case_id = ?",
+            (actor.site_id, case_id),
+        ).fetchone()
+        if row is None:
+            raise KeyError(f"Case {case_id} not found")
+        now = utc_now()
+        with self._conn:
+            self._conn.execute(
+                "UPDATE cases SET withdrawn = 1, updated_at = ? WHERE site_id = ? AND case_id = ?",
+                (now, actor.site_id, case_id),
+            )
+            self._log(
+                actor.site_id,
+                case_id,
+                "case_withdrawn",
+                actor,
+                {"latest_sha256": row["latest_sha256"], "reason": reason.strip()},
+            )
+        return {
+            "case_id": case_id,
+            "site_id": actor.site_id,
+            "withdrawn": True,
+            "recorded_at": now,
+            "actor_id": actor.actor_id,
+            "actor_role": actor.role,
+        }
+
     def list_cases(self, actor: ActorIdentity) -> dict[str, Any]:
         rows = self._conn.execute(
             """
             SELECT case_id, latest_sha256, revision_count, tag, unit, outcome_status,
-                   drift_comparable, simulated_only, workspace_tags_json, evidence_classes_json,
+                   drift_comparable, simulated_only, withdrawn, workspace_tags_json, evidence_classes_json,
                    first_check, action_summary, owner, created_at, updated_at
             FROM cases WHERE site_id = ? ORDER BY updated_at DESC, case_id ASC
             """,
@@ -383,6 +428,7 @@ class PlantCaseVault:
                 "outcome_status": r["outcome_status"],
                 "drift_comparable": True if r["drift_comparable"] == "True" else (False if r["drift_comparable"] == "False" else "not_run"),
                 "simulated_only": bool(r["simulated_only"]),
+                "withdrawn": bool(r["withdrawn"]),
                 "workspace_tags": json.loads(r["workspace_tags_json"]),
                 "evidence_classes": json.loads(r["evidence_classes_json"]),
                 "first_check": r["first_check"],
@@ -396,6 +442,7 @@ class PlantCaseVault:
         return {
             "site_id": actor.site_id,
             "total_cases": len(items),
+            "withdrawn_cases": sum(1 for item in items if item["withdrawn"]),
             "cases": items,
         }
 
@@ -455,13 +502,15 @@ class PlantCaseVault:
         exclude_simulated_only: bool = True,
     ) -> dict[str, Any]:
         listing = self.list_cases(actor)["cases"]
+        active_listing = [item for item in listing if not item.get("withdrawn")]
+        withdrawn_excluded = len(listing) - len(active_listing)
         tag_needle = tag.strip().lower()
         tokens = [t for t in text.strip().lower().replace(",", " ").split() if len(t) >= 2]
         sig = signature.strip()
         has_filters = bool(tag_needle or tokens or sig)
 
         matches = []
-        for item in listing:
+        for item in active_listing:
             if exclude_simulated_only and item["simulated_only"]:
                 continue
             score = 0
@@ -520,7 +569,8 @@ class PlantCaseVault:
 
         return {
             "site_id": actor.site_id,
-            "total_indexed": len(listing),
+            "total_indexed": len(active_listing),
+            "withdrawn_excluded": withdrawn_excluded,
             "total_candidates": len(matches),
             "supporting_cases": supporting,
             "counterexamples": counterexamples,

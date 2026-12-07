@@ -130,3 +130,16 @@ def test_case_vault_rbac_integrity_concurrency_audit_and_memory():
     assert len(mem2["supporting_cases"]) == 2
     assert len(mem2["counterexamples"]) == 1
     assert mem2["counterexamples"][0]["entry"]["case_id"] == "case-3"
+
+    # 10. Auditable withdrawal removes case from memory precedent while preserving audit trail
+    wd = client.post(
+        "/api/v1/cases/case-2/withdraw",
+        json={"reason": "Sensor calibration fault discovered during post-audit"},
+        headers=eng_headers,
+    )
+    assert wd.status_code == 200
+    assert wd.json()["withdrawn"] is True
+    mem3 = client.get("/api/v1/cases/memory/query?tag=LC-102&signature=lpm:valve_stiction", headers=aud_headers).json()
+    assert mem3["withdrawn_excluded"] == 1
+    assert mem3["abstain"] is True
+    assert client.get("/api/v1/cases/case-2/audit-log", headers=aud_headers).json()["events"][-1]["event_type"] == "case_withdrawn"
