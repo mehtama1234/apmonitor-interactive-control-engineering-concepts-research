@@ -152,6 +152,15 @@ export function loadCourseManifest(): CourseManifest {
   if (cachedManifest) return cachedManifest;
 
   const root = findRepoRoot();
+  const mmlDir = path.join(root, "mml");
+  if (!fs.existsSync(mmlDir)) {
+    const snapshotPath = path.join(process.cwd(), "src/data/course-manifest.json");
+    if (fs.existsSync(snapshotPath)) {
+      cachedManifest = JSON.parse(fs.readFileSync(snapshotPath, "utf-8")) as CourseManifest;
+      return cachedManifest;
+    }
+  }
+
   const sdPath = path.join(root, "signal-desk.json");
   const sd = fs.existsSync(sdPath)
     ? (JSON.parse(fs.readFileSync(sdPath, "utf-8")) as { domain_id?: string; source_type?: string })
@@ -172,7 +181,6 @@ export function loadCourseManifest(): CourseManifest {
     labBySlug.set(slug, { item, order: idx + 1 });
   });
 
-  const mmlDir = path.join(root, "mml");
   const mmlFiles = fs.existsSync(mmlDir)
     ? fs.readdirSync(mmlDir).filter((f) => f.endsWith(".json")).sort()
     : [];

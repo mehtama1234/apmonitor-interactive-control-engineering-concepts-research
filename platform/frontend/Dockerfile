@@ -6,6 +6,7 @@ ENV NEXT_PUBLIC_CONTROL_OS_BUILD_REVISION=$CONTROL_OS_BUILD_REVISION
 ARG NEXT_PUBLIC_API_URL=http://localhost:8000
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 COPY package.json package-lock.json ./
+COPY vendor ./vendor
 RUN --mount=type=secret,id=build_ca_bundle,target=/run/secrets/build-ca.pem,required=false \
     if [ -s /run/secrets/build-ca.pem ]; then \
       NODE_EXTRA_CA_CERTS=/run/secrets/build-ca.pem npm ci; \
