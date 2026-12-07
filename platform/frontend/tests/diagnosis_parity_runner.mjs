@@ -2,6 +2,7 @@ import { auditRegimeDriftCsv } from "../src/lib/driftAudit.ts";
 import { planEconomicDispatch } from "../src/lib/economicDispatch.ts";
 import { auditSafetyShield } from "../src/lib/safetyAudit.ts";
 import { analyzeUnitCsv, simulateFeedforwardRemediation } from "../src/lib/multiLoop.ts";
+import { diagnoseLpm, screenExcitation } from "../src/lib/processCharacterization.ts";
 import { relativeGainArray2x2 } from "../src/lib/rga.ts";
 import { readFileSync } from "node:fs";
 
@@ -20,6 +21,10 @@ const unitCsv = readFileSync(new URL("../public/examples/loop-doctor/unit-multi-
 const crossLoop = analyzeUnitCsv(unitCsv);
 const counterfactual = simulateFeedforwardRemediation(unitCsv, "PT-101", "LC-102", 3);
 const rga = relativeGainArray2x2([[1, 2], [2, 1]]);
+const charU = Array.from({ length: 32 }, (_, i) => 40 + Math.sin(i * 0.63) * 8 + (i % 7 === 0 ? 4 : 0));
+const charY = Array.from({ length: 32 }, (_, i) => 55 + Math.sin((i - 2) * 0.63) * 5);
+const lpm = { classification: diagnoseLpm({ u: charU, y: charY, manual: false, uMin: 0, uMax: 100 }) };
+const excitation = screenExcitation(charU, charY);
 
 const capture = (run) => {
   try { return { ok: true, value: run() }; }
@@ -64,5 +69,10 @@ const boundary = {
   counterfactualNoSupport: capture(() => simulateFeedforwardRemediation(constantSourceRows.join("\n"), "A1", "B1", 3)),
   rgaIdentity: relativeGainArray2x2([[1, 0], [0, 1]]),
   rgaIllConditioned: capture(() => relativeGainArray2x2([[1, 1], [1, 1 + 1e-12]])),
+  lpmSaturated: { classification: diagnoseLpm({ u: Array.from({ length: 16 }, (_, i) => (i < 8 ? 100 : 50)), y: Array.from({ length: 16 }, (_, i) => 50 + i * 0.1) }) },
+  lpmStiction: { classification: diagnoseLpm({ u: Array.from({ length: 16 }, (_, i) => 40 + i), y: Array.from({ length: 16 }, (_, i) => (i < 12 ? 50 : 55)) }) },
+  lpmInvalidBounds: capture(() => diagnoseLpm({ u: charU, y: charY, uMin: 100, uMax: 0 })),
+  excitationConfounded: screenExcitation(charU, charU.map((v) => 10 + 2 * v)),
+  excitationTooShort: capture(() => screenExcitation([1, 2, 3], [1, 2, 3])),
 };
-process.stdout.write(JSON.stringify({ safety, economic, drift, crossLoop, counterfactual, rga, boundary }));
+process.stdout.write(JSON.stringify({ safety, economic, drift, crossLoop, counterfactual, rga, lpm, excitation, boundary }));

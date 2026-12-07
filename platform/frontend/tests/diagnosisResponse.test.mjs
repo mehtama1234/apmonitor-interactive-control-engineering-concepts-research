@@ -5,6 +5,8 @@ import {
   assertCrossLoopResponse,
   assertDriftResponse,
   assertEconomicResponse,
+  assertExcitationResponse,
+  assertLpmResponse,
   assertRgaResponse,
   assertSafetyResponse,
 } from "../src/lib/diagnosisResponse.ts";
@@ -42,14 +44,20 @@ const counterfactual = {
   plainExplanation: "replay",
 };
 const rga = { rga: [[0.4, 0.6], [0.6, 0.4]] };
+const lpm = { classification: "healthy" };
+const excitation = {
+  sampleSupport: true, rank: 3, correlation: 0.42, classification: "persistently_exciting",
+};
 
-test("all six workspace response contracts accept complete results", () => {
+test("all eight diagnosis response contracts accept complete results", () => {
   assert.equal(assertDriftResponse(drift), drift);
   assert.equal(assertSafetyResponse(safety, 3, 80, 0.5), safety);
   assert.equal(assertEconomicResponse(economic, [10, 20, 30, 40]), economic);
   assert.equal(assertCrossLoopResponse(crossLoop, 24, ["A", "B"]), crossLoop);
   assert.equal(assertCounterfactualResponse(counterfactual, 3, 2), counterfactual);
   assert.deepEqual(assertRgaResponse(rga), rga.rga);
+  assert.equal(assertLpmResponse(lpm), "healthy");
+  assert.deepEqual(assertExcitationResponse(excitation), excitation);
 });
 
 test("response contracts reject incomplete nested analysis results", () => {
@@ -69,6 +77,10 @@ test("response contracts reject incomplete nested analysis results", () => {
   assert.throws(() => assertCounterfactualResponse({ ...counterfactual, peakErrorNaive: undefined }, 3, 2));
   assert.throws(() => assertCounterfactualResponse(counterfactual, 3, 3));
   assert.throws(() => assertRgaResponse({ rga: [[1, 0], [0, Infinity]] }));
+  assert.throws(() => assertLpmResponse({ classification: "unknown_mode" }));
+  assert.throws(() => assertExcitationResponse({ ...excitation, sampleSupport: false }));
+  assert.throws(() => assertExcitationResponse({ ...excitation, rank: 4 }));
+  assert.throws(() => assertExcitationResponse({ ...excitation, correlation: NaN }));
 });
 
 test("incompatible successful API responses fall back to the offline kernel", async () => {

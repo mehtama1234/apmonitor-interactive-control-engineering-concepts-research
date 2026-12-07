@@ -13,7 +13,12 @@ sys.path.insert(0, str(ROOT / "platform" / "backend"))
 
 from app.kernel.drift_audit import audit_regime_drift  # noqa: E402
 from app.kernel.economic_dispatch import plan_economic_dispatch  # noqa: E402
-from app.kernel.layer_a_diagnose import analyze_cross_loop_lead_lag, compute_rga  # noqa: E402
+from app.kernel.layer_a_diagnose import (  # noqa: E402
+    analyze_cross_loop_lead_lag,
+    compute_rga,
+    diagnose_lpm,
+    screen_excitation,
+)
 from app.kernel.remediation import counterfactual_feedforward_replay  # noqa: E402
 from app.kernel.safety_audit import audit_safety_shield  # noqa: E402
 from app.main import app  # noqa: E402
@@ -150,6 +155,15 @@ def test_drift_safety_and_dispatch_match_typescript_kernels():
         "counterfactual",
     )
 
+    char_u = [40 + math.sin(i * 0.63) * 8 + (4 if i % 7 == 0 else 0) for i in range(32)]
+    char_y = [55 + math.sin((i - 2) * 0.63) * 5 for i in range(32)]
+    _assert_equivalent(
+        {"classification": diagnose_lpm({"u": char_u, "y": char_y, "manual": False, "u_min": 0, "u_max": 100})},
+        ts["lpm"],
+        "lpm",
+    )
+    _assert_equivalent(screen_excitation(char_u, char_y), ts["excitation"], "excitation")
+
 
 def test_kernel_boundaries_abstentions_and_invalid_inputs_match_typescript():
     """Exercise declared min/max horizons, an abstention, and fail-closed invalid inputs."""
@@ -232,6 +246,32 @@ def test_kernel_boundaries_abstentions_and_invalid_inputs_match_typescript():
     with pytest.raises(ValueError, match="ill-conditioned"):
         compute_rga([[1, 1], [1, 1 + 1e-12]])
     assert ts["rgaIllConditioned"]["ok"] is False
+
+    char_u = [40 + math.sin(i * 0.63) * 8 + (4 if i % 7 == 0 else 0) for i in range(32)]
+    char_y = [55 + math.sin((i - 2) * 0.63) * 5 for i in range(32)]
+    _assert_equivalent(
+        {"classification": diagnose_lpm({"u": [100 if i < 8 else 50 for i in range(16)], "y": [50 + i * 0.1 for i in range(16)]})},
+        ts["lpmSaturated"],
+        "lpmSaturated",
+    )
+    _assert_equivalent(
+        {"classification": diagnose_lpm({"u": [40 + i for i in range(16)], "y": [50 if i < 12 else 55 for i in range(16)]})},
+        ts["lpmStiction"],
+        "lpmStiction",
+    )
+    with pytest.raises(ValueError):
+        diagnose_lpm({"u": char_u, "y": char_y, "u_min": 100, "u_max": 0})
+    assert ts["lpmInvalidBounds"]["ok"] is False
+
+    _assert_equivalent(
+        screen_excitation(char_u, [10 + 2 * v for v in char_u]),
+        ts["excitationConfounded"],
+        "excitationConfounded",
+    )
+    assert ts["excitationConfounded"]["sampleSupport"] is False
+    with pytest.raises(ValueError):
+        screen_excitation([1, 2, 3], [1, 2, 3])
+    assert ts["excitationTooShort"]["ok"] is False
 
 
 def test_deterministic_multi_scenario_cohort_matches_typescript_kernels():

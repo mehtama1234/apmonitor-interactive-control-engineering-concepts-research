@@ -148,3 +148,53 @@ export function assertRgaResponse(value: unknown, order = 2): number[][] {
     throw Error("Unexpected RGA response shape.");
   return result.rga as number[][];
 }
+
+const LPM_CLASSES = [
+  "manual_mode",
+  "saturated",
+  "valve_stiction",
+  "disturbance_coupled",
+  "oscillating_tuning",
+  "healthy",
+] as const;
+
+const EXCITATION_CLASSES = [
+  "persistently_exciting",
+  "possible_closed_loop_confounding",
+] as const;
+
+export function assertLpmResponse(value: unknown): (typeof LPM_CLASSES)[number] {
+  const result = record(value, "LPM");
+  if (!text(result.classification) || !LPM_CLASSES.includes(result.classification as (typeof LPM_CLASSES)[number]))
+    throw Error("Unexpected LPM response shape.");
+  return result.classification as (typeof LPM_CLASSES)[number];
+}
+
+export function assertExcitationResponse(value: unknown): {
+  sampleSupport: boolean;
+  rank: number;
+  correlation: number;
+  classification: (typeof EXCITATION_CLASSES)[number];
+} {
+  const result = record(value, "excitation");
+  if (
+    typeof result.sampleSupport !== "boolean" ||
+    !number(result.rank) ||
+    !Number.isInteger(result.rank) ||
+    result.rank < 0 ||
+    result.rank > 3 ||
+    !number(result.correlation) ||
+    Math.abs(result.correlation) > 1.000001 ||
+    !text(result.classification) ||
+    !EXCITATION_CLASSES.includes(result.classification as (typeof EXCITATION_CLASSES)[number]) ||
+    result.sampleSupport !== (result.classification === "persistently_exciting")
+  ) {
+    throw Error("Unexpected excitation response shape.");
+  }
+  return {
+    sampleSupport: result.sampleSupport,
+    rank: result.rank,
+    correlation: result.correlation,
+    classification: result.classification as (typeof EXCITATION_CLASSES)[number],
+  };
+}
