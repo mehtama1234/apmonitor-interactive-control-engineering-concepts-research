@@ -90,7 +90,7 @@ export function ActiveCaseRibbon({ onOpenLoopDoctor }: { onOpenLoopDoctor: () =>
           );
         })}
         <button type="button" onClick={onOpenLoopDoctor}>
-          Open case ↗
+          Loop Doctor ↗
         </button>
       </div>
     </aside>
