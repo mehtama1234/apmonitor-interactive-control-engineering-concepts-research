@@ -8,7 +8,12 @@ import {
   formatMemoryBriefText,
   queryReliabilityMemory,
 } from "../lib/reliabilityMemory";
-import { pushCaseToVault, queryVaultMemory } from "../lib/caseVaultClient";
+import {
+  fetchCaseAuditLog,
+  pushCaseToVault,
+  queryVaultMemory,
+  withdrawCaseInVault,
+} from "../lib/caseVaultClient";
 
 const CASE_STORAGE_KEY = "loop-doctor.cases.v1";
 
@@ -78,7 +83,9 @@ export function ReliabilityMemoryPanel() {
   const [wsTagFilter, setWsTagFilter] = useState("");
   const [excludeSim, setExcludeSim] = useState(true);
   const [vaultToken, setVaultToken] = useState("");
+  const [withdrawReason, setWithdrawReason] = useState("");
   const [vaultSummary, setVaultSummary] = useState<string>("");
+  const [auditEntries, setAuditEntries] = useState<Array<{ action: string; actor_id: string; actor_role: string; created_at: string; detail: Record<string, unknown> }>>([]);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -157,6 +164,38 @@ export function ReliabilityMemoryPanel() {
     }
   }
 
+  async function inspectActiveCaseAuditLog() {
+    try {
+      setError("");
+      setAuditEntries([]);
+      const activeId = getActivePlantCase();
+      if (!activeId) throw Error("Select an active ordinary Plant Case before inspecting its Vault audit log.");
+      const res = await fetchCaseAuditLog(activeId, vaultToken);
+      setAuditEntries(res.entries ?? []);
+      setVaultSummary(`Loaded ${res.entries?.length ?? 0} Vault audit record(s) for ${activeId}.`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  }
+
+  async function withdrawActiveCaseFromVault() {
+    try {
+      setError("");
+      const activeId = getActivePlantCase();
+      if (!activeId) throw Error("Select an active ordinary Plant Case before withdrawing from the Site Vault.");
+      if (withdrawReason.trim().length < 5) {
+        throw Error("Enter a withdrawal reason (at least 5 characters) for the audit trail.");
+      }
+      const res = await withdrawCaseInVault(activeId, vaultToken, withdrawReason.trim());
+      setWithdrawReason("");
+      setVaultSummary(
+        `Withdrew case ${res.case_id} (${res.status}) in Site Vault (${res.site_id}) as ${res.actor_role}. Reason: ${res.reason}`,
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  }
+
   return (
     <section className="panel">
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.75rem", flexWrap: "wrap" }}>
@@ -214,8 +253,39 @@ export function ReliabilityMemoryPanel() {
         <button type="button" disabled={!vaultToken.trim()} onClick={() => void pushActiveCaseToVault()}>
           Push active case to Vault
         </button>
+        <button type="button" disabled={!vaultToken.trim()} onClick={() => void inspectActiveCaseAuditLog()}>
+          Inspect Vault Audit Log
+        </button>
+      </div>
+      <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center", marginBottom: "0.75rem" }}>
+        <label>
+          Withdrawal reason (reviewer/admin){" "}
+          <input
+            type="text"
+            placeholder="e.g. Superseded by recalibrated historian export"
+            value={withdrawReason}
+            onChange={(e) => setWithdrawReason(e.target.value)}
+            style={{ width: "20rem" }}
+          />
+        </label>
+        <button
+          type="button"
+          disabled={!vaultToken.trim() || withdrawReason.trim().length < 5}
+          onClick={() => void withdrawActiveCaseFromVault()}
+        >
+          Withdraw active case
+        </button>
       </div>
       {vaultSummary && <p role="status"><strong>{vaultSummary}</strong></p>}
+      {auditEntries.length > 0 && (
+        <ul style={{ marginTop: "0.25rem", marginBottom: "0.75rem", fontSize: "0.85rem" }}>
+          {auditEntries.map((entry, idx) => (
+            <li key={`${entry.created_at}-${idx}`}>
+              <code>{entry.created_at}</code> · <strong>{entry.action}</strong> by {entry.actor_id} ({entry.actor_role})
+            </li>
+          ))}
+        </ul>
+      )}
       {error && (
         <p role="alert" className="bad">
           {error}

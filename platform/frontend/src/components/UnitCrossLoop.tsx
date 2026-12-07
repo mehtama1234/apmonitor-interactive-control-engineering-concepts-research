@@ -39,68 +39,26 @@ function downloadBlob(filename: string, content: string, mime: string) {
   URL.revokeObjectURL(url);
 }
 
-function CounterfactualChart({ rem }: { rem: CounterfactualResult }) {
-  const allVals = [
-    ...rem.naiveY,
-    ...rem.controlOsY,
-    ...rem.sp,
-    ...(rem.safetyHi !== null ? [rem.safetyHi] : []),
-  ];
-  const minV = Math.min(...allVals);
-  const maxV = Math.max(...allVals);
-  const pad = Math.max((maxV - minV) * 0.12, 0.25);
-  const lo = minV - pad;
-  const hi = maxV + pad;
-  const w = 640;
-  const h = 190;
-  const x = (i: number) => 44 + (i / Math.max(rem.sp.length - 1, 1)) * (w - 60);
-  const y = (v: number) => h - 24 - ((v - lo) / (hi - lo)) * (h - 40);
-  const pathOf = (arr: number[]) =>
-    arr.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+import { InteractiveTrendChart } from "./InteractiveTrendChart";
 
+function CounterfactualChart({ rem }: { rem: CounterfactualResult }) {
+  const excursionIndices =
+    rem.safetyHi !== null
+      ? rem.naiveY.reduce<number[]>((acc, v, i) => (v > rem.safetyHi! ? [...acc, i] : acc), [])
+      : [];
   return (
-    <svg
-      viewBox={`0 0 ${w} ${h}`}
-      role="img"
-      aria-label={`Counterfactual trajectory for ${rem.target}`}
-      style={{ width: "100%", maxWidth: "680px", display: "block", marginTop: "0.75rem" }}
-    >
-      <rect x="44" y="16" width={w - 60} height={h - 40} fill="#0e1b1e" stroke="#2c4449" />
-      {rem.safetyHi !== null && (
-        <>
-          <line
-            x1="44"
-            x2={w - 16}
-            y1={y(rem.safetyHi)}
-            y2={y(rem.safetyHi)}
-            stroke="#e86f68"
-            strokeDasharray="5 4"
-            strokeWidth="1.5"
-          />
-          <text x="50" y={Math.max(28, y(rem.safetyHi) - 4)} fill="#e86f68" fontSize="10">
-            Layer C safety ceiling ({rem.safetyHi.toFixed(2)})
-          </text>
-        </>
-      )}
-      <polyline
-        points={pathOf(rem.sp)}
-        fill="none"
-        stroke="#7e979c"
-        strokeDasharray="3 3"
-        strokeWidth="1.2"
-      />
-      <polyline points={pathOf(rem.naiveY)} fill="none" stroke="#eda780" strokeWidth="1.8" />
-      <polyline points={pathOf(rem.controlOsY)} fill="none" stroke="#5ce4bf" strokeWidth="2.0" />
-      <text x="48" y={h - 6} fill="#92a9ad" fontSize="10">
-        Amber: Reactive PI · Teal: Candidate response (simulated) · Dashed: SP
-      </text>
-      <text x="4" y="24" fill="#92a9ad" fontSize="10">
-        {hi.toFixed(1)}
-      </text>
-      <text x="4" y={h - 26} fill="#92a9ad" fontSize="10">
-        {lo.toFixed(1)}
-      </text>
-    </svg>
+    <InteractiveTrendChart
+      ariaLabel={`Counterfactual trajectory for ${rem.target}`}
+      ceiling={rem.safetyHi}
+      ceilingLabel="Layer C safety ceiling"
+      highlightIndices={excursionIndices}
+      highlightLabel="Reactive PI above ceiling"
+      series={[
+        { label: "SP", values: rem.sp, color: "#7e979c", dashed: true, strokeWidth: 1.2 },
+        { label: "Reactive PI", values: rem.naiveY, color: "#eda780", strokeWidth: 1.8 },
+        { label: "Candidate response (simulated)", values: rem.controlOsY, color: "#5ce4bf", strokeWidth: 2.0 },
+      ]}
+    />
   );
 }
 

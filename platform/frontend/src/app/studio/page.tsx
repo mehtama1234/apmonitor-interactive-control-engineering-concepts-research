@@ -10,6 +10,7 @@ import { SafetyShieldView } from "../../components/SafetyShieldView";
 import { EconomicTwinView } from "../../components/EconomicTwinView";
 import { DriftGuardianView } from "../../components/DriftGuardianView";
 import { WhyLadderDrawer } from "../../components/WhyLadderDrawer";
+import { ActiveCaseRibbon } from "../../components/ActiveCaseRibbon";
 
 export default function Studio() {
   const [view, setView] = useState(0),
@@ -129,6 +130,23 @@ export default function Studio() {
     const studioPath = window.location.pathname.endsWith(".html") ? "/studio.html" : "/studio";
     window.history.replaceState(null, "", `${studioPath}?workspace=${key}`);
   }
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setDrawer(false);
+        return;
+      }
+      if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+        const idx = Number(e.key) - 1;
+        if (idx >= 0 && idx < groups.length) {
+          e.preventDefault();
+          choose(idx);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
   function inject(type: string) {
     if (socket.current?.readyState === WebSocket.OPEN)
       socket.current.send(JSON.stringify({ action: "inject_fault", type }));
@@ -190,6 +208,7 @@ export default function Studio() {
           )}
           <button onClick={() => setDrawer(true)}>Why ladder ↗</button>
         </div>
+        <ActiveCaseRibbon onOpenLoopDoctor={() => choose(1)} />
         <div className="strip">
           {limits.map((l) => (
             <span

@@ -496,6 +496,43 @@ main { max-width: min(100%, 96rem); }
 .heading h1, h2, h3 { font-family: var(--font-display); letter-spacing: var(--title-tracking); }
 .panel, .cards article, .drawer { border-radius: var(--radius); }
 :focus-visible { outline: var(--ring); outline-offset: 3px; }
+.active-case-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--rust);
+  border-radius: var(--radius);
+  font-size: var(--text-13);
+}
+.active-case-ribbon__id,
+.active-case-ribbon__pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.trend-inspector {
+  margin-top: 0.75rem;
+}
+.trend-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 7px 10px;
+  margin-bottom: 6px;
+  background: #0e1b1e;
+  color: #e6f0f2;
+  border: 1px solid #2c4449;
+  border-radius: var(--radius);
+  font: 500 12px/1.4 var(--font-label);
+}
 @media (max-width: 800px) {
   .shell > nav { position: sticky; z-index: var(--z-sticky); height: auto; top: 0; }
 }

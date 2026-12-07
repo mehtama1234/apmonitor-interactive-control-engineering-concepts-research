@@ -85,6 +85,20 @@ export async function withdrawCaseInVault(
   return res.json();
 }
 
+export async function fetchCaseAuditLog(
+  caseId: string,
+  token: string,
+  apiOrigin = origin,
+) {
+  const base = assertVaultTransportAllowed(apiOrigin);
+  const res = await fetch(`${base}/api/v1/cases/${encodeURIComponent(caseId)}/audit-log`, {
+    method: "GET",
+    headers: authHeaders(token),
+  });
+  if (!res.ok) throw Error(`Vault audit log fetch failed (${res.status})`);
+  return res.json();
+}
+
 export async function queryVaultMemory(
   token: string,
   params: { tag?: string; text?: string; signature?: string; excludeSimulatedOnly?: boolean } = {},

@@ -11,59 +11,24 @@ import {
   planEconomicDispatch,
 } from "../lib/economicDispatch";
 
-function DispatchChart({ res }: { res: EconomicDispatchResult }) {
-  const w = 640;
-  const h = 190;
-  const n = res.horizonHours;
-  const x = (i: number) => 44 + (i / Math.max(n - 1, 1)) * (w - 60);
-  const y = (soc: number) => h - 26 - soc * (h - 44);
-  const pathOf = (arr: number[]) =>
-    arr.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+import { InteractiveTrendChart } from "./InteractiveTrendChart";
 
+function DispatchChart({ res }: { res: EconomicDispatchResult }) {
   return (
-    <svg
-      viewBox={`0 0 ${w} ${h}`}
-      role="img"
-      aria-label="Arbitrage-only vs Layer C shielded state-of-charge trajectory"
-      style={{ width: "100%", maxWidth: "680px", display: "block", marginTop: "0.75rem" }}
-    >
-      <rect x="44" y="18" width={w - 60} height={h - 44} fill="#0e1b1e" stroke="#2c4449" />
-      <line
-        x1="44"
-        x2={w - 16}
-        y1={y(res.reserveFloor)}
-        y2={y(res.reserveFloor)}
-        stroke="#e86f68"
-        strokeDasharray="5 4"
-        strokeWidth="1.5"
-      />
-      <text x="50" y={Math.max(30, y(res.reserveFloor) - 4)} fill="#e86f68" fontSize="10">
-        Layer C reserve floor ({(res.reserveFloor * 100).toFixed(0)}%)
-      </text>
-      <line
-        x1={x(res.contingencyHour)}
-        x2={x(res.contingencyHour)}
-        y1="18"
-        y2={h - 26}
-        stroke="#f2bd91"
-        strokeDasharray="3 3"
-        strokeWidth="1.2"
-      />
-      <text x={Math.min(w - 135, x(res.contingencyHour) + 4)} y="30" fill="#f2bd91" fontSize="10">
-        Trip hr {res.contingencyHour} (-{(res.contingencyDraw * 100).toFixed(0)}%)
-      </text>
-      <polyline points={pathOf(res.socUnshielded)} fill="none" stroke="#eda780" strokeWidth="1.8" />
-      <polyline points={pathOf(res.socShielded)} fill="none" stroke="#5ce4bf" strokeWidth="2.0" />
-      <text x="48" y={h - 6} fill="#92a9ad" fontSize="10">
-        Amber: Arbitrage-only model · Teal: Candidate reserve model (simulation)
-      </text>
-      <text x="4" y="24" fill="#92a9ad" fontSize="10">
-        100%
-      </text>
-      <text x="12" y={h - 26} fill="#92a9ad" fontSize="10">
-        0%
-      </text>
-    </svg>
+    <InteractiveTrendChart
+      ariaLabel="Arbitrage-only vs Layer C shielded state-of-charge trajectory"
+      ceiling={res.reserveFloor * 100}
+      ceilingLabel="Layer C reserve floor"
+      markerIndex={res.contingencyHour}
+      markerLabel={`Trip hr ${res.contingencyHour} (-${(res.contingencyDraw * 100).toFixed(0)}%)`}
+      yMin={0}
+      yMax={100}
+      unit="%"
+      series={[
+        { label: "Arbitrage-only model", values: res.socUnshielded.map((v) => v * 100), color: "#eda780", strokeWidth: 1.8 },
+        { label: "Candidate reserve model (simulation)", values: res.socShielded.map((v) => v * 100), color: "#5ce4bf", strokeWidth: 2.0 },
+      ]}
+    />
   );
 }
 
