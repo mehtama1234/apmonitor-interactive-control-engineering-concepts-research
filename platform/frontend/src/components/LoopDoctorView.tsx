@@ -6,6 +6,7 @@ import { assertRgaResponse } from "../lib/diagnosisResponse";
 import { recordRejectedDiagnosis, rejectedDiagnosisStorageNotice } from "../lib/diagnosisRejection";
 import { FleetTriage } from "./FleetTriage";
 import { UnitCrossLoop } from "./UnitCrossLoop";
+import { ProcessCharacterization } from "./ProcessCharacterization";
 export function LoopDoctorView({ run }: { run: Run }) {
   const [g, setG] = useState([1, 2, 2, 1]),
     [feed, setFeed] = useState(15);
@@ -68,6 +69,7 @@ export function LoopDoctorView({ run }: { run: Run }) {
     <>
       <FleetTriage />
       <UnitCrossLoop />
+      <ProcessCharacterization />
       <section className="panel grid2">
         <div>
           <h2>Gain pairing</h2>

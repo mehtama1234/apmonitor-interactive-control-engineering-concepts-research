@@ -42,6 +42,13 @@ with ExitStack() as cleanup:
     errors=[]
     tab.on("pageerror", lambda e:errors.append(str(e)))
     tab.goto(web_origin,wait_until="domcontentloaded")
+    expect(tab.get_by_role("heading",name="Make the next control decision easier to explain.")).to_be_visible()
+    tab.goto(web_origin+"/platform.html",wait_until="domcontentloaded")
+    expect(tab.get_by_role("heading",name="An evidence-to-action workflow, with the boundaries in view.")).to_be_visible()
+    tab.goto(web_origin+"/workspaces.html",wait_until="domcontentloaded")
+    expect(tab.get_by_role("heading",name="Start with the question you need to answer.")).to_be_visible()
+    expect(tab.get_by_role("link",name="Open workspace ↗").first).to_have_attribute("href","/studio?workspace=fleet")
+    tab.goto(web_origin+"/studio.html?workspace=loop-doctor",wait_until="domcontentloaded")
     expect(tab.get_by_role("button",name="Reconnect")).to_be_visible(timeout=20000)
     for name in ["Loop Doctor","Safety Shield","Economic Twin","Drift Guardian","First Principles & Findings"]:
         tab.get_by_role("navigation").get_by_role("button",name=name).click()
@@ -87,6 +94,9 @@ with ExitStack() as cleanup:
     tab.reload()
     tab.get_by_role("navigation").get_by_role("button",name="Loop Doctor").click()
     expect(tab.get_by_text("Diagnosis API · 120 simulated loops")).to_be_visible(timeout=20000)
+    tab.get_by_role("button",name="Run characterization").click()
+    expect(tab.get_by_text("LOOP PERFORMANCE MONITOR",exact=True)).to_be_visible(timeout=15000)
+    expect(tab.get_by_text("EXCITATION SUPPORT",exact=True)).to_be_visible(timeout=15000)
     tab.get_by_role("navigation").get_by_role("button",name="Safety Shield").click()
     expect(tab.get_by_text("Kernel · configured API",exact=True)).to_be_visible(timeout=10000)
     rejected=[]

@@ -212,6 +212,8 @@ const reviewedFields = (required: string[], optional?: string[]) => Object.freez
 });
 export const DIAGNOSIS_REQUEST_FIELD_CONTRACT: Readonly<Record<string, { required: readonly string[]; optional?: readonly string[] }>> = Object.freeze({
   rga: reviewedFields(["G", "feed_step_pct"]),
+  lpm: reviewedFields(["u", "y", "manual", "u_min", "u_max"], ["disturbance"]),
+  excitation: reviewedFields(["u_series", "y_series"]),
   "cross-loop": reviewedFields(["loops", "max_lag"]),
   counterfactual: reviewedFields(["upstream_pv", "downstream_pv", "downstream_sp", "lead_samples", "safety_hi", "u_min", "u_max"]),
   drift: reviewedFields(["baseline_pv", "baseline_sp", "current_pv", "current_sp"], ["baseline_op", "current_op"]),
@@ -255,7 +257,7 @@ function copySeries(value: unknown): number[] {
 
 function serializeSafeJson(value: unknown): string {
   if (value === null) return "null";
-  if (typeof value === "number" || typeof value === "string") {
+  if (typeof value === "number" || typeof value === "string" || typeof value === "boolean") {
     const encoded = JSON.stringify(value);
     if (encoded !== undefined) return encoded;
   }
@@ -284,6 +286,11 @@ export function diagnosisRequestIsAllowlisted(path: string, body: unknown): bool
   const numericKeys = (fields: string[]) => fields.every((key) => typeof body[key] === "number" && Number.isFinite(body[key]));
   if (path === "rga")
     return Array.isArray(body.G) && body.G.length === 2 && body.G.every((row) => isFiniteSeries(row) && row.length === 2) && numericKeys(["feed_step_pct"]);
+  if (path === "lpm")
+    return seriesKeys(["u", "y"]) && (body.disturbance === undefined || isFiniteSeries(body.disturbance)) &&
+      typeof body.manual === "boolean" && numericKeys(["u_min", "u_max"]) && (body.u_max as number) > (body.u_min as number);
+  if (path === "excitation")
+    return seriesKeys(["u_series", "y_series"]) && (body.u_series as number[]).length === (body.y_series as number[]).length;
   if (path === "cross-loop") {
     if (!isRecord(body.loops) || !numericKeys(["max_lag"])) return false;
     const loops = Object.values(body.loops);
@@ -311,6 +318,9 @@ function approvedDiagnosisRequest(path: string, body: unknown): Record<string, u
   if (!diagnosisRequestIsAllowlisted(path, body) || !isRecord(body)) return undefined;
   const series = (key: string) => copySeries(body[key]);
   if (path === "rga") return safeJsonObject({ G: (body.G as number[][]).map(copySeries), feed_step_pct: body.feed_step_pct });
+  if (path === "lpm") return safeJsonObject({ u: series("u"), y: series("y"), manual: body.manual, u_min: body.u_min, u_max: body.u_max,
+    ...(Object.hasOwn(body, "disturbance") ? { disturbance: series("disturbance") } : {}) });
+  if (path === "excitation") return safeJsonObject({ u_series: series("u_series"), y_series: series("y_series") });
   if (path === "cross-loop") {
     const loops = safeJsonObject(Object.fromEntries(Object.entries(body.loops as Record<string, Record<string, number[]>>)
       .map(([label, loop]) => [label, safeJsonObject({ pv: copySeries(loop.pv), sp: copySeries(loop.sp) })])));
@@ -403,6 +413,21 @@ export async function diagnoseWithFallback<T>(
   } catch {
     return offlineResult("incompatible-response", true);
   }
+}
+
+/** API-only diagnosis for endpoints without a reviewed browser kernel. */
+export async function diagnoseApiOnly<T>(path: string, body: unknown, normalize: (value: unknown) => T): Promise<T> {
+  if (!remoteDiagnosisEnabled()) throw Error("Enable diagnosis traffic for this API host before running this analysis.");
+  if (!isDiagnosisTransportSecure()) throw Error("Remote diagnosis requires HTTPS.");
+  const requestBody = approvedDiagnosisRequest(path, body);
+  if (!requestBody) throw Error("The request does not match the reviewed diagnosis fields.");
+  const response = await fetch(origin + "/api/v1/diagnose/" + path, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: serializeSafeJson(requestBody), signal: AbortSignal.timeout(3500),
+  });
+  if (response.status >= 400 && response.status < 500) throw new DiagnosisRejectedError(path, response.status,
+    response.headers?.get?.("X-Control-OS-Version") || "unknown", response.headers?.get?.("X-Control-OS-Revision") || "unreleased", isLocalApiOrigin() ? "local" : "remote");
+  if (!response.ok) throw Error("Diagnosis API unavailable (" + response.status + ").");
+  return normalize(camelKeys(await response.json()));
 }
 
 export async function request<T>(path: string, body?: unknown): Promise<T> {
