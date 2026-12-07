@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T18:50:08+00:00",
+  "generated_at": "2026-12-07T21:13:37+00:00",
   "lab_count": 16,
   "labs": [
     {
@@ -84,7 +84,7 @@
         "rga_lambda_12_offdiag": 1.3333,
         "negative_rga_final_error": 20.9948,
         "positive_rga_final_error": 0.001,
-        "fresh_feed_step_pct": 15.0,
+        "fresh_feed_step_pct": 15,
         "recycle_snowball_surge_pct": 40.37
       },
       "takeaway": "Pairing on negative RGA (-0.33) leaves the 2x2 plant divergent (final error 20.9948), whereas positive RGA pairing (1.33) converges cleanly (error 0.001); meanwhile a +15% feed bump triggers a +40.4% recycle surge."
@@ -138,7 +138,7 @@
       "topic": "Refining & Petrochemical Active-Constraint Furnace Balancing (Vol 10-13)",
       "fundamental_limit": "boundary_constraint",
       "metrics": {
-        "tmt_ceiling_c": 1050.0,
+        "tmt_ceiling_c": 1050,
         "equal_cot_max_feed": 158.17,
         "equal_cot_tmt_spread_c": 52.82,
         "tmt_balanced_max_feed": 213.6,
@@ -198,7 +198,7 @@
       "topic": "PWR Pressurizer Asymmetric Split-Range Control (Vol 18)",
       "fundamental_limit": "boundary_constraint",
       "metrics": {
-        "spray_to_heater_gain_ratio": 9.0,
+        "spray_to_heater_gain_ratio": 9,
         "symmetric_pid_iae": 4.017,
         "symmetric_pid_undershoot_bar": 0.597,
         "symmetric_pid_reversals": 9,

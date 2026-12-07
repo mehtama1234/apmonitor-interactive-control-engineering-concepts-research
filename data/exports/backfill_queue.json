@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-02T05:58:46+00:00",
+  "generated_at": "2026-12-07T21:13:37+00:00",
   "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
   "source_type": "course",
   "drive_subfolder": "apmonitor-interactive-control-engineering-concepts-research",
-  "files_scanned": 69,
-  "new_files": 28,
+  "files_scanned": 82,
+  "new_files": 13,
   "changed_files": 0,
-  "unchanged_files": 41,
+  "unchanged_files": 69,
   "existing_mml_packets": 16,
   "cluster_count": 3,
   "wave_size": 4,
@@ -14,17 +14,48 @@
     {
       "wave": 1,
       "clusters": [
+        "analysis",
         "raw-material",
-        "research-deep-surveys",
-        "analysis"
+        "research-deep-surveys"
       ]
     }
   ],
   "clusters": [
     {
+      "cluster": "analysis",
+      "file_count": 14,
+      "new_or_changed": 13,
+      "total_kb": 54.9,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "analysis/findings/INDEX.md",
+        "analysis/findings/by-paper/ames-2019-control-barrier-functions.md",
+        "analysis/findings/by-paper/astrom-2000-control-performance-limitations.md",
+        "analysis/findings/by-paper/beal-hedengren-2018-gekko-optimization-suite.md",
+        "analysis/findings/by-paper/coulson-lygeros-dorfler-2019-deepc.md"
+      ],
+      "all_files": [
+        "analysis/findings/INDEX.md",
+        "analysis/findings/by-paper/ames-2019-control-barrier-functions.md",
+        "analysis/findings/by-paper/astrom-2000-control-performance-limitations.md",
+        "analysis/findings/by-paper/beal-hedengren-2018-gekko-optimization-suite.md",
+        "analysis/findings/by-paper/coulson-lygeros-dorfler-2019-deepc.md",
+        "analysis/findings/by-paper/degrave-2022-tokamak-plasma-rl.md",
+        "analysis/findings/by-paper/desborough-miller-starr-bauer-industrial-loop-health.md",
+        "analysis/findings/by-paper/ellis-durand-christofides-2014-2016-economic-mpc.md",
+        "analysis/findings/by-paper/qin-badgwell-2003-industrial-mpc-survey.md",
+        "analysis/findings/by-paper/skogestad-2003-simc-pid-tuning.md",
+        "analysis/findings/by-paper/skogestad-2004-plantwide-control-structure.md",
+        "analysis/findings/by-taxonomy/fundamental-limits-map.md",
+        "analysis/findings/by-taxonomy/theme-subtheme-matrix.md",
+        "analysis/survey/themes-and-3-lens-survey.md"
+      ]
+    },
+    {
       "cluster": "raw-material",
       "file_count": 52,
-      "new_or_changed": 20,
+      "new_or_changed": 0,
       "total_kb": 24382.2,
       "has_mml_packet": false,
       "needs_action": true,
@@ -93,7 +124,7 @@
     {
       "cluster": "research-deep-surveys",
       "file_count": 16,
-      "new_or_changed": 8,
+      "new_or_changed": 0,
       "total_kb": 72.3,
       "has_mml_packet": false,
       "needs_action": true,
@@ -121,20 +152,6 @@
         "research/deep-surveys/practical-pid-anti-windup.md",
         "research/deep-surveys/process-dynamics-system-identification.md",
         "research/deep-surveys/semiconductor-virtual-metrology-r2r.md"
-      ]
-    },
-    {
-      "cluster": "analysis",
-      "file_count": 1,
-      "new_or_changed": 0,
-      "total_kb": 17.0,
-      "has_mml_packet": false,
-      "needs_action": true,
-      "sample_files": [
-        "analysis/survey/themes-and-3-lens-survey.md"
-      ],
-      "all_files": [
-        "analysis/survey/themes-and-3-lens-survey.md"
       ]
     }
   ]
