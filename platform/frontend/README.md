@@ -12,3 +12,9 @@ npm run build
 ```
 
 For a remote API, set `NEXT_PUBLIC_API_URL` to the site-approved HTTPS endpoint at build time. The app keeps remote synthetic catalog/simulator traffic and parsed diagnosis inputs under separate, explicit per-origin browser preferences.
+
+To query verified Plant Case bundles or Casebooks offline from the command line (verifying canonical SHA-256 digests before indexing; exit `0` supported, `2` abstained, `1` verification failure):
+
+```sh
+node --experimental-strip-types tools/query-reliability-memory.mjs path/to/plant-casebook.json --tag LC-102 --format text
+```
