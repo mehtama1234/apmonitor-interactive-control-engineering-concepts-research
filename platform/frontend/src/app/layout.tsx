@@ -1,4 +1,6 @@
 import "./signal-desk-ui-kit.css";
+import "@mehtama1234/signal-desk-ui/css/industrial.css";
+import "@mehtama1234/signal-desk-ui/css/charts.css";
 import "./studio.css";
 export const metadata = {
   title: "Control OS · Evidence to decision support",

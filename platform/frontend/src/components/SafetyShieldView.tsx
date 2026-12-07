@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { FalsifierGauge } from "@mehtama1234/signal-desk-ui/charts";
 import { diagnoseWithFallback, DiagnosisExecution, Tick, Run } from "../lib/api";
 import { appendWorkspaceEventStatus, getActivePlantCase } from "../lib/caseWorkspaceStore";
 import { assertSafetyResponse } from "../lib/diagnosisResponse";
@@ -341,6 +342,46 @@ export function SafetyShieldView({
               </span>
             </div>
             <ShieldAuditChart res={audit} />
+            <div style={{ marginTop: "1rem" }}>
+              <FalsifierGauge
+                rows={[
+                  {
+                    id: "peak-pv",
+                    label: "Peak PV vs. safety ceiling",
+                    source: "Naive PI (prior) → Candidate CBF-QP (latest)",
+                    op: ">",
+                    threshold: Number(audit.safetyHi.toFixed(1)),
+                    prior: Number(audit.naiveMaxPv.toFixed(1)),
+                    latest: Number(audit.controlOsMaxPv.toFixed(1)),
+                    scale: Math.max(audit.safetyHi * 1.3, audit.naiveMaxPv * 1.1, 100),
+                    status: audit.controlOsMaxPv > audit.safetyHi ? "Tripped" : "Holding",
+                  },
+                  {
+                    id: "integrator-windup",
+                    label: "Peak integrator state (windup guard)",
+                    source: "No-Reset Override (prior) → External-Reset CBF (latest)",
+                    op: ">",
+                    threshold: 50,
+                    prior: Number(audit.noResetPeakIntegrator.toFixed(1)),
+                    latest: Number(audit.controlOsPeakIntegrator.toFixed(1)),
+                    scale: Math.max(audit.noResetPeakIntegrator * 1.15, 100),
+                    status: audit.controlOsPeakIntegrator > 50 ? "Tripped" : "Holding",
+                  },
+                  {
+                    id: "violations",
+                    label: "Simulated safety ceiling violations",
+                    source: "Naive PI (prior) → Candidate CBF-QP (latest)",
+                    op: ">",
+                    threshold: 0,
+                    prior: audit.naiveViolations,
+                    latest: audit.controlOsViolations,
+                    scale: Math.max(audit.naiveViolations + 2, 10),
+                    unit: " samples",
+                    status: audit.controlOsViolations > 0 ? "Tripped" : "Holding",
+                  },
+                ]}
+              />
+            </div>
           </div>
         )}
       </div>

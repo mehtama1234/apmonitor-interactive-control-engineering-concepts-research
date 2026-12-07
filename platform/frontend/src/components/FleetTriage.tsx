@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { AlarmList, NetworkPath, type Alarm, type AlarmPriority } from "@mehtama1234/signal-desk-ui/industrial";
 import { request, snapshot } from "../lib/api";
 import { runDropzoneBatchTriage } from "../lib/caseVaultClient";
 
@@ -29,6 +30,12 @@ const checks: Record<string, string> = {
   oscillating_tuning: "Compare the controller configuration with upstream disturbance timing.",
   disturbance_coupled: "Check whether the upstream change precedes the process response.",
 };
+
+function priorityForClass(cls: string): AlarmPriority {
+  if (cls === "saturated" || cls === "valve_stiction") return 1;
+  if (cls === "oscillating_tuning" || cls === "disturbance_coupled") return 2;
+  return 3;
+}
 
 export function FleetTriage() {
   const [loops, setLoops] = useState<Loop[]>([]);
@@ -72,6 +79,22 @@ export function FleetTriage() {
 
   const visible = loops.filter(loop => !filter || loop.classification === filter);
   const loop = visible.find(l => l.id === selected) ?? visible[0];
+
+  const fleetAlarms = useMemo<Alarm[]>(() => {
+    const abnormal = loops.filter((l) => l.classification !== "healthy").slice(0, 8);
+    return abnormal.map((l) => ({
+      id: `alm-${l.id}`,
+      priority: priorityForClass(l.classification),
+      what: `${l.id}: ${l.classification.replaceAll("_", " ")} — ${checks[l.classification] ?? "Review trend"}`,
+      where: `Simulated fleet · ${source}`,
+      raised: "Live",
+      state: "active",
+      example: true,
+    }));
+  }, [loops, source]);
+
+  const apiUp = source === "Diagnosis API";
+
   return <section className="panel">
     <h2>Loop triage heatmap</h2>
     <p>{source} · {loops.length} simulated loops</p>
@@ -93,7 +116,7 @@ export function FleetTriage() {
       <p>{loop.pv.length} samples · PV {Math.min(...loop.pv).toFixed(1)}–{Math.max(...loop.pv).toFixed(1)} ·
         output {Math.min(...loop.output).toFixed(1)}–{Math.max(...loop.output).toFixed(1)}%</p>
     </div>}
-    <div style={{ marginTop: "1rem", borderTop: "1px solid #2c4449", paddingTop: "0.75rem" }}>
+    <div style={{ marginTop: "1rem", borderTop: "1px solid var(--line)", paddingTop: "0.75rem" }}>
       <small>READ-ONLY HISTORIAN CONNECTOR · BATCH TRIAGE</small>
       <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap", marginTop: "0.35rem" }}>
         <button type="button" onClick={() => void runConnectorTriage()} disabled={batchBusy}>
@@ -122,5 +145,35 @@ export function FleetTriage() {
         </div>
       )}
     </div>
+    <div style={{ marginTop: "1.25rem", borderTop: "1px solid var(--line)", paddingTop: "1rem" }}>
+      <NetworkPath
+        title="Read-only Control OS telemetry & governance path"
+        columns={["Historian", "Kernel", "Site Vault", "Operator"]}
+        nodes={[
+          { id: "HIST-RO", kind: "CSV / PI Web API", column: 0 },
+          { id: "KERNEL", kind: apiUp ? "FastAPI Kernel" : "Browser TS Kernel", column: 1 },
+          { id: "VAULT", kind: "SQLite RBAC Vault", column: 2 },
+          { id: "STUDIO", kind: "Human Review", column: 3 },
+        ]}
+        links={[
+          { from: "HIST-RO", to: "KERNEL", state: batchReport ? "up" : apiUp ? "up" : "slow", delay: batchReport ? "SHA-256 verified" : "offline snapshot" },
+          { from: "KERNEL", to: "VAULT", state: apiUp ? "up" : "slow", delay: apiUp ? "append-only" : "local storage" },
+          { from: "VAULT", to: "STUDIO", state: "up", delay: "read-only" },
+        ]}
+        initial="HIST-RO"
+      />
+    </div>
+    {fleetAlarms.length > 0 && (
+      <div style={{ marginTop: "1.25rem", borderTop: "1px solid var(--line)", paddingTop: "1rem" }}>
+        <AlarmList
+          title="Prioritized fleet triage alerts (simulated)"
+          alarms={fleetAlarms}
+          role="Control engineer"
+          now="Session"
+          shelveReasons={["Scheduled maintenance", "Upstream disturbance active", "Instrument check pending"]}
+          shelveUntil={["Next shift", "2 hours", "After turnaround"]}
+        />
+      </div>
+    )}
   </section>;
 }

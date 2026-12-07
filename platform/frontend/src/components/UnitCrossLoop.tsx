@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { ProcessSchematic } from "@mehtama1234/signal-desk-ui/industrial";
 import { appendWorkspaceEventStatus, getActivePlantCase } from "../lib/caseWorkspaceStore";
 import { diagnoseWithFallback, DiagnosisExecution } from "../lib/api";
 import { assertCounterfactualResponse, assertCrossLoopResponse } from "../lib/diagnosisResponse";
@@ -359,6 +360,55 @@ export function UnitCrossLoop() {
               )}
             </div>
           </div>
+          {analysis.links.length > 0 && (
+            <div style={{ marginTop: "1rem" }}>
+              <ProcessSchematic
+                title={`Unit cross-loop propagation schematic (${analysis.links[0].source} → ${analysis.links[0].target})`}
+                blocks={[
+                  {
+                    id: "SRC",
+                    kind: "tag",
+                    name: `${activePair?.source ?? analysis.links[0].source} (upstream)`,
+                    x: 24,
+                    y: 44,
+                    reading: {
+                      value: (analysis.loops.find((l) => l.loop === (activePair?.source ?? analysis.links[0].source))?.trackingMae ?? 0).toFixed(2),
+                      unit: "MAE",
+                      range: "upstream",
+                    },
+                  },
+                  { id: "FFV", kind: "valve", name: "Feedforward / Coupling", x: 148, y: 56, state: remediation ? "run" : "unknown" },
+                  {
+                    id: "TGT",
+                    kind: "tag",
+                    name: `${activePair?.target ?? analysis.links[0].target} (downstream)`,
+                    x: 264,
+                    y: 44,
+                    reading: {
+                      value: (analysis.loops.find((l) => l.loop === (activePair?.target ?? analysis.links[0].target))?.trackingMae ?? 0).toFixed(2),
+                      unit: "MAE",
+                      range: "target",
+                      out:
+                        remediation &&
+                        remediation.safetyHi !== null &&
+                        remediation.naiveY.some((v) => v > remediation.safetyHi!)
+                          ? "above"
+                          : undefined,
+                    },
+                  },
+                  { id: "CBF", kind: "valve", name: "Layer C CBF-QP Shield", x: 392, y: 56, state: useShield ? "run" : "stop" },
+                ]}
+                lines={[
+                  { from: "SRC", to: "FFV", state: "flow" },
+                  { from: "FFV", to: "TGT", state: "flow" },
+                  { from: "TGT", to: "CBF", state: useShield ? "flow" : "none" },
+                ]}
+                flow={["SRC", "FFV", "TGT", "CBF"]}
+                width={500}
+                height={156}
+              />
+            </div>
+          )}
           {remediation && activePair && (
             <div style={{ marginTop: "1rem", borderTop: "1px solid #2c4449", paddingTop: "0.75rem" }}>
               <h3>

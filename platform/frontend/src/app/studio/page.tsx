@@ -203,6 +203,21 @@ export default function Studio() {
             <span className="sd-badge__dot" aria-hidden="true" />
             {frame?.os_mode ?? "STATIC DEMO"}
           </span>
+          <label>
+            Theme{" "}
+            <select
+              aria-label="Signal Desk theme"
+              defaultValue="research-light"
+              onChange={(e) => {
+                document.documentElement.dataset.theme = e.target.value;
+                try { window.localStorage.setItem("control-os.theme.v1", e.target.value); } catch {}
+              }}
+            >
+              <option value="research-light">Research Light</option>
+              <option value="research-dark">Control Room Dark</option>
+              <option value="pitch">High-Contrast Pitch</option>
+            </select>
+          </label>
           {view !== 1 && (
             <button onClick={() => choose(1)}>Case timeline ↗</button>
           )}
