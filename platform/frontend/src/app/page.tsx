@@ -16,6 +16,7 @@ export default function Studio() {
     [id, setId] = useState(13),
     [catalog, setCatalog] = useState<Catalog>(),
     [run, setRun] = useState<Run>();
+  const [catalogSource, setCatalogSource] = useState<"loading" | "backend" | "snapshot">("loading");
   const [frames, setFrames] = useState<Tick[]>([]),
     [drawer, setDrawer] = useState(false),
     [offline, setOffline] = useState(false),
@@ -33,7 +34,14 @@ export default function Studio() {
   useEffect(() => {
     let active = true;
     request<Catalog>("catalog/overview")
-      .catch(() => snapshot<Catalog>("catalog"))
+      .then((data) => {
+        if (active) setCatalogSource("backend");
+        return data;
+      })
+      .catch(async () => {
+        if (active) setCatalogSource("snapshot");
+        return snapshot<Catalog>("catalog");
+      })
       .then((data) => {
         if (active) setCatalog(data);
       })
@@ -156,7 +164,19 @@ export default function Studio() {
               ))}
             </select>
           </label>
-          <span className="mode">{frame?.os_mode ?? "STATIC DEMO"}</span>
+          <span
+            className={`api-status sd-badge sd-badge--status api-status--${catalogSource}`}
+            role="status"
+            aria-live="polite"
+            title="Catalog source for this session"
+          >
+            <span className="sd-badge__dot" aria-hidden="true" />
+            {catalogSource === "backend" ? "API connected" : catalogSource === "snapshot" ? "Browser snapshot" : "Connecting"}
+          </span>
+          <span className="mode sd-badge sd-badge--status">
+            <span className="sd-badge__dot" aria-hidden="true" />
+            {frame?.os_mode ?? "STATIC DEMO"}
+          </span>
           {view !== 1 && (
             <button onClick={() => choose(1)}>Case timeline ↗</button>
           )}
@@ -164,12 +184,15 @@ export default function Studio() {
         </div>
         <div className="strip">
           {limits.map((l) => (
-            <span className={frame?.active_limit === l ? "warn" : ""} key={l}>
+            <span
+              className={`sd-tag ${frame?.active_limit === l ? "sd-tag--proposal warn" : "sd-tag--reading"}`}
+              key={l}
+            >
               ● {l.replaceAll("_", " ")}
             </span>
           ))}
         </div>
-        <aside className="authority-note" aria-label="Read-only authority boundary">
+        <aside className="authority-note sd-note sd-note--read" aria-label="Read-only authority boundary">
           <strong>READ-ONLY DECISION SUPPORT</strong>
           <span>Simulation controls change demo scenarios only. Diagnosis requests analyze evidence; they do not issue plant commands.</span>
           <p role="note">Cross-loop diagnosis includes your loop/tag labels with aligned numeric arrays. Requests are limited to reviewed analysis fields; raw files, filenames, timestamps, source-row positions, Plant Case IDs, and case notes stay in this browser.</p>
