@@ -1,0 +1,98 @@
+"""Read-only Historian Ingest API (zero write or plant-command endpoints)."""
+from __future__ import annotations
+
+from typing import Any
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, ConfigDict, Field
+
+from ..connectors.dropzone import CsvDropzoneConnector
+from ..kernel.fleet_triage import triage_fleet_batch
+
+router = APIRouter(prefix="/ingest", tags=["ingest"])
+
+_default_connector: CsvDropzoneConnector | None = None
+
+
+def get_connector() -> CsvDropzoneConnector:
+    global _default_connector
+    if _default_connector is None:
+        _default_connector = CsvDropzoneConnector()
+    return _default_connector
+
+
+def set_connector_for_testing(connector: CsvDropzoneConnector) -> None:
+    global _default_connector
+    _default_connector = connector
+
+
+class IngestWindowRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    tag: str = Field(min_length=1, max_length=120)
+    start_utc: str | None = None
+    end_utc: str | None = None
+    max_samples: int = Field(default=5000, ge=8, le=30000)
+
+
+class FleetLoopItem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    tag: str = Field(min_length=1, max_length=120)
+    pv: list[float]
+    sp: list[float]
+    op: list[float]
+    manual: bool = False
+    u_min: float = 0.0
+    u_max: float = 100.0
+    followup_pv: list[float] | None = None
+    followup_sp: list[float] | None = None
+    followup_op: list[float] | None = None
+
+
+class FleetTriageBatchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    loops: list[FleetLoopItem] = Field(min_length=1, max_length=64)
+
+
+@router.get("/connectors")
+def list_connectors():
+    conn = get_connector()
+    return {
+        "authority_boundary": "Strict read-only historian ingest. No plant command or write endpoints exist.",
+        "connectors": [
+            {
+                "name": conn.name,
+                "read_only": conn.read_only,
+                "available_tags": len(conn.list_tags()),
+            }
+        ],
+    }
+
+
+@router.get("/tags")
+def list_tags():
+    conn = get_connector()
+    return {"connector": conn.name, "read_only": conn.read_only, "tags": conn.list_tags()}
+
+
+@router.post("/window")
+def fetch_window(request: IngestWindowRequest):
+    conn = get_connector()
+    try:
+        return conn.fetch_window(
+            tag=request.tag,
+            start_utc=request.start_utc,
+            end_utc=request.end_utc,
+            max_samples=request.max_samples,
+        ).to_dict()
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@router.post("/fleet-triage")
+def fleet_triage(request: FleetTriageBatchRequest):
+    try:
+        payload: list[dict[str, Any]] = [item.model_dump() for item in request.loops]
+        return triage_fleet_batch(payload)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc

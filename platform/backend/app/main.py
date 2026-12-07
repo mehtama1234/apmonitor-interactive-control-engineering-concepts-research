@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from .routers import catalog, diagnose, sandbox, stream
+from .routers import cases, catalog, diagnose, ingest, sandbox, stream
 
 MAX_HTTP_REQUEST_BODY_BYTES = 16 * 1024 * 1024
 
@@ -103,11 +103,11 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
     allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Content-Type", "Authorization"],
     expose_headers=["X-Control-OS-Version", "X-Control-OS-Revision"],
 )
 app.add_middleware(RequestBodyLimitMiddleware)
-for routes in (catalog, diagnose, sandbox):
+for routes in (catalog, diagnose, sandbox, cases, ingest):
     app.include_router(routes.router, prefix="/api/v1")
 app.include_router(stream.router)
 

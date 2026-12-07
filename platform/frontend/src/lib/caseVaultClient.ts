@@ -1,0 +1,92 @@
+import {
+  isDiagnosisTransportSecure,
+  isLocalApiOrigin,
+  origin,
+  remoteDiagnosisEnabled,
+} from "./api.ts";
+import type { PlantCaseBundle } from "./plantCase.ts";
+
+function assertVaultTransportAllowed(apiOrigin = origin): string {
+  if (!isDiagnosisTransportSecure(apiOrigin)) {
+    throw Error("Remote Site Case Vault requires HTTPS transport.");
+  }
+  if (!isLocalApiOrigin() && !remoteDiagnosisEnabled()) {
+    throw Error("Enable remote diagnosis sharing for this host before syncing with the Site Case Vault.");
+  }
+  return apiOrigin.replace(/\/+$/, "");
+}
+
+function authHeaders(token: string): Record<string, string> {
+  const clean = token.trim();
+  if (!clean) throw Error("A signed Bearer token is required for Site Case Vault access.");
+  return {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${clean}`,
+  };
+}
+
+export async function listVaultCases(token: string, apiOrigin = origin) {
+  const base = assertVaultTransportAllowed(apiOrigin);
+  const res = await fetch(`${base}/api/v1/cases`, {
+    method: "GET",
+    headers: authHeaders(token),
+  });
+  if (!res.ok) throw Error(`Vault list failed (${res.status})`);
+  return res.json();
+}
+
+export async function pushCaseToVault(
+  bundle: PlantCaseBundle,
+  token: string,
+  reason = "Synced from Control OS Studio",
+  apiOrigin = origin,
+) {
+  const base = assertVaultTransportAllowed(apiOrigin);
+  const res = await fetch(`${base}/api/v1/cases`, {
+    method: "POST",
+    headers: authHeaders(token),
+    body: JSON.stringify({ bundle, reason }),
+  });
+  if (!res.ok) throw Error(`Vault create failed (${res.status})`);
+  return res.json();
+}
+
+export async function queryVaultMemory(
+  token: string,
+  params: { tag?: string; text?: string; signature?: string; excludeSimulatedOnly?: boolean } = {},
+  apiOrigin = origin,
+) {
+  const base = assertVaultTransportAllowed(apiOrigin);
+  const qs = new URLSearchParams();
+  if (params.tag) qs.set("tag", params.tag);
+  if (params.text) qs.set("text", params.text);
+  if (params.signature) qs.set("signature", params.signature);
+  qs.set("exclude_simulated_only", String(params.excludeSimulatedOnly ?? true));
+  const res = await fetch(`${base}/api/v1/cases/memory/query?${qs.toString()}`, {
+    method: "GET",
+    headers: authHeaders(token),
+  });
+  if (!res.ok) throw Error(`Vault memory query failed (${res.status})`);
+  return res.json();
+}
+
+export async function listReadOnlyHistorianTags(apiOrigin = origin) {
+  const base = assertVaultTransportAllowed(apiOrigin);
+  const res = await fetch(`${base}/api/v1/ingest/tags`, { method: "GET" });
+  if (!res.ok) throw Error(`Historian tag listing failed (${res.status})`);
+  return res.json();
+}
+
+export async function fetchReadOnlyHistorianWindow(
+  request: { tag: string; start_utc?: string; end_utc?: string; max_samples?: number },
+  apiOrigin = origin,
+) {
+  const base = assertVaultTransportAllowed(apiOrigin);
+  const res = await fetch(`${base}/api/v1/ingest/window`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(request),
+  });
+  if (!res.ok) throw Error(`Historian window ingest failed (${res.status})`);
+  return res.json();
+}
