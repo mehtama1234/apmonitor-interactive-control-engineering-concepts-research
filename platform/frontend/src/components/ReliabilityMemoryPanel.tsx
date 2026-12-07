@@ -8,6 +8,7 @@ import {
   formatMemoryBriefText,
   queryReliabilityMemory,
 } from "../lib/reliabilityMemory";
+import { queryVaultMemory } from "../lib/caseVaultClient";
 
 const CASE_STORAGE_KEY = "loop-doctor.cases.v1";
 
@@ -76,6 +77,8 @@ export function ReliabilityMemoryPanel() {
   const [textFilter, setTextFilter] = useState("");
   const [wsTagFilter, setWsTagFilter] = useState("");
   const [excludeSim, setExcludeSim] = useState(true);
+  const [vaultToken, setVaultToken] = useState("");
+  const [vaultSummary, setVaultSummary] = useState<string>("");
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -106,6 +109,25 @@ export function ReliabilityMemoryPanel() {
       }
       setBundles(parsed.cases.map((item: { bundle: PlantCaseBundle }) => item.bundle));
       setSourceLabel(`Verified casebook · ${file.name}`);
+      setVaultSummary("");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  }
+
+  async function runVaultQuery() {
+    try {
+      setError("");
+      setVaultSummary("");
+      const res = await queryVaultMemory(vaultToken, {
+        tag: tagFilter,
+        text: textFilter,
+        signature: wsTagFilter,
+        excludeSimulatedOnly: excludeSim,
+      });
+      setVaultSummary(
+        `Site Vault (${res.site_id}): ${res.total_indexed} indexed · ${res.supporting_cases?.length ?? 0} supporting · ${res.counterexamples?.length ?? 0} counterexamples · ${res.abstain ? `ABSTAIN (${res.abstention_reason})` : "Supported"}`,
+      );
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     }
@@ -151,6 +173,22 @@ export function ReliabilityMemoryPanel() {
         </label>
         <small>Index source · {sourceLabel}</small>
       </div>
+      <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center", marginBottom: "0.75rem" }}>
+        <label>
+          Site Vault Bearer token (memory only){" "}
+          <input
+            type="password"
+            placeholder="Signed actor token"
+            value={vaultToken}
+            onChange={(e) => setVaultToken(e.target.value)}
+            style={{ width: "13rem" }}
+          />
+        </label>
+        <button type="button" disabled={!vaultToken.trim()} onClick={() => void runVaultQuery()}>
+          Query Site Case Vault
+        </button>
+      </div>
+      {vaultSummary && <p role="status"><strong>{vaultSummary}</strong></p>}
       {error && (
         <p role="alert" className="bad">
           {error}

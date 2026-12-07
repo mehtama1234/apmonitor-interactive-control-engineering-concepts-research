@@ -96,3 +96,33 @@ def fleet_triage(request: FleetTriageBatchRequest):
         return triage_fleet_batch(payload)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@router.post("/dropzone-triage")
+def dropzone_triage():
+    conn = get_connector()
+    loops: list[dict[str, Any]] = []
+    skipped: list[dict[str, str]] = []
+    hashes: dict[str, str] = {}
+    for tag in conn.list_tags()[:64]:
+        try:
+            win = conn.fetch_window(tag, max_samples=5000)
+            loops.append({
+                "tag": win.asset_tag,
+                "pv": win.pv,
+                "sp": win.sp,
+                "op": win.op,
+                "manual": win.manual,
+            })
+            hashes[win.asset_tag] = win.source_sha256
+        except Exception as exc:
+            skipped.append({"tag": tag, "reason": str(exc)})
+    if not loops:
+        raise HTTPException(status_code=422, detail="No compatible single-loop tags available in read-only connector")
+    report = triage_fleet_batch(loops)
+    for item in report["loops"]:
+        item["source_sha256"] = hashes.get(item["tag"])
+    report["connector"] = conn.name
+    report["read_only"] = conn.read_only
+    report["skipped_tags"] = skipped
+    return report

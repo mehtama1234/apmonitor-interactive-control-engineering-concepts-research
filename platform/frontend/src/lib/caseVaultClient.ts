@@ -90,3 +90,13 @@ export async function fetchReadOnlyHistorianWindow(
   if (!res.ok) throw Error(`Historian window ingest failed (${res.status})`);
   return res.json();
 }
+
+export async function runDropzoneBatchTriage(apiOrigin = origin) {
+  const base = assertVaultTransportAllowed(apiOrigin);
+  const res = await fetch(`${base}/api/v1/ingest/dropzone-triage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+  });
+  if (!res.ok) throw Error(`Read-only connector triage failed (${res.status})`);
+  return res.json();
+}

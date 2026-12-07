@@ -115,3 +115,21 @@ app.include_router(stream.router)
 @app.get("/api/v1/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/api/v1/ready")
+def ready():
+    from .vault.auth import validate_auth_config
+    from .routers.cases import get_vault
+    from .routers.ingest import get_connector
+
+    auth_status = validate_auth_config()
+    vault_status = get_vault().health_check()
+    conn = get_connector()
+    return {
+        "status": "ready",
+        "authority_boundary": "read-only",
+        "auth": auth_status,
+        "vault": vault_status,
+        "connector": {"name": conn.name, "read_only": conn.read_only, "tags": len(conn.list_tags())},
+    }

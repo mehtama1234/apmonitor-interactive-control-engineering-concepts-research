@@ -6,6 +6,10 @@ import { recordRejectedDiagnosis, rejectedDiagnosisStorageNotice } from "../lib/
 import { assertExcitationResponse, assertLpmResponse } from "../lib/diagnosisResponse";
 import { maxLocalImportBytes } from "../lib/importLimits.js";
 import {
+  fetchReadOnlyHistorianWindow,
+  listReadOnlyHistorianTags,
+} from "../lib/caseVaultClient";
+import {
   diagnoseLpm,
   ExcitationResult,
   LpmClassification,
@@ -62,7 +66,43 @@ export function ProcessCharacterization() {
   const [error, setError] = useState("");
   const [saveNotice, setSaveNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  const [connectorTags, setConnectorTags] = useState<string[]>([]);
+  const [selectedTag, setSelectedTag] = useState("");
   const requestSequence = useRef(0);
+
+  async function loadConnectorTags() {
+    try {
+      setError("");
+      const res = await listReadOnlyHistorianTags();
+      const tags = Array.isArray(res.tags) ? res.tags.map(String) : [];
+      setConnectorTags(tags);
+      if (tags.length > 0 && !selectedTag) setSelectedTag(tags[0]);
+      if (tags.length === 0) setSaveNotice("Read-only connector reported 0 available tags.");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  }
+
+  async function pullConnectorWindow() {
+    if (!selectedTag) return;
+    try {
+      setError("");
+      setSaveNotice("");
+      const win = await fetchReadOnlyHistorianWindow({ tag: selectedTag, max_samples: 2000 });
+      const pairs = (win.op as number[]).map((uVal: number, i: number) => `${uVal}, ${win.pv[i]}`).join("\n");
+      setText(pairs);
+      setManual(Boolean(win.manual));
+      setInputSource({
+        name: `${win.connector}:${win.asset_tag}`,
+        sha256: typeof win.source_sha256 === "string" ? [win.source_sha256] : [],
+        evidenceClass: "historical",
+        evidenceClassBasis: `read-only ${win.connector} ingest (${win.sample_count} samples, ${win.quality_rejected} quality-rejected)`,
+      });
+      setSaveNotice(`Loaded ${win.sample_count} samples from read-only connector (${win.asset_tag}).`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  }
 
   async function run() {
     const sequence = ++requestSequence.current;
@@ -273,6 +313,23 @@ export function ProcessCharacterization() {
             style={{ width: "4.5rem" }}
           />
         </label>
+        <button type="button" onClick={() => void loadConnectorTags()}>
+          List connector tags
+        </button>
+        {connectorTags.length > 0 && (
+          <>
+            <select value={selectedTag} onChange={(e) => setSelectedTag(e.target.value)}>
+              {connectorTags.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+            <button type="button" onClick={() => void pullConnectorWindow()}>
+              Pull read-only window
+            </button>
+          </>
+        )}
       </div>
       <label>
         Controller output, process value (or CSV)

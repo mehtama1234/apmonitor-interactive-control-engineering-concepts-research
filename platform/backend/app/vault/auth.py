@@ -33,9 +33,33 @@ class ActorIdentity:
 def _vault_secret() -> bytes:
     secret = os.getenv("CONTROL_OS_VAULT_SECRET", "").strip()
     if not secret:
+        if os.getenv("CONTROL_OS_ENV", "").strip().lower() == "production":
+            raise RuntimeError("CONTROL_OS_VAULT_SECRET must be set (>= 32 chars) when CONTROL_OS_ENV=production")
         # Local development fallback; production sites must set CONTROL_OS_VAULT_SECRET.
         secret = "control-os-local-dev-vault-secret-not-for-production"
     return secret.encode("utf-8")
+
+
+def _verification_secrets(explicit_secret: str | None = None) -> list[bytes]:
+    if explicit_secret is not None:
+        return [explicit_secret.encode("utf-8")]
+    keys = [_vault_secret()]
+    prev = os.getenv("CONTROL_OS_VAULT_PREVIOUS_SECRET", "").strip()
+    if prev:
+        keys.append(prev.encode("utf-8"))
+    return keys
+
+
+def validate_auth_config() -> dict[str, object]:
+    env = os.getenv("CONTROL_OS_ENV", "development").strip().lower() or "development"
+    secret = os.getenv("CONTROL_OS_VAULT_SECRET", "").strip()
+    if env == "production" and len(secret) < 32:
+        raise RuntimeError("CONTROL_OS_VAULT_SECRET must be at least 32 characters in production mode")
+    return {
+        "environment": env,
+        "secret_configured": bool(secret),
+        "rotation_key_configured": bool(os.getenv("CONTROL_OS_VAULT_PREVIOUS_SECRET", "").strip()),
+    }
 
 
 def issue_actor_token(
@@ -69,10 +93,14 @@ def verify_actor_token(token: str, secret: str | None = None) -> ActorIdentity:
     if len(parts) != 2 or not parts[0] or not parts[1]:
         raise HTTPException(status_code=401, detail="Malformed bearer token")
     b64_payload, b64_sig = parts
-    key = secret.encode("utf-8") if secret is not None else _vault_secret()
-    expected_sig = hmac.new(key, b64_payload.encode("ascii"), hashlib.sha256).digest()
-    expected_b64 = base64.urlsafe_b64encode(expected_sig).decode("ascii").rstrip("=")
-    if not hmac.compare_digest(b64_sig, expected_b64):
+    matched = False
+    for key in _verification_secrets(secret):
+        expected_sig = hmac.new(key, b64_payload.encode("ascii"), hashlib.sha256).digest()
+        expected_b64 = base64.urlsafe_b64encode(expected_sig).decode("ascii").rstrip("=")
+        if hmac.compare_digest(b64_sig, expected_b64):
+            matched = True
+            break
+    if not matched:
         raise HTTPException(status_code=401, detail="Invalid token signature")
 
     padded = b64_payload + "=" * (-len(b64_payload) % 4)

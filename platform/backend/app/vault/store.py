@@ -148,13 +148,21 @@ class PlantCaseVault:
     def __init__(self, db_path: str | Path | None = None):
         if db_path is None:
             env_path = os.getenv("CONTROL_OS_VAULT_DB", "").strip()
-            db_path = env_path or str(Path(__file__).resolve().parents[2] / "data" / "case_vault.sqlite3")
+            db_path = env_path or "/tmp/control-os-case-vault.sqlite3"
         self.db_path = str(db_path)
         if self.db_path != ":memory:":
             Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
         self._conn = sqlite3.connect(self.db_path, check_same_thread=False)
         self._conn.row_factory = sqlite3.Row
+        if self.db_path != ":memory:":
+            self._conn.execute("PRAGMA journal_mode=WAL;")
+            self._conn.execute("PRAGMA synchronous=NORMAL;")
+        self._conn.execute("PRAGMA foreign_keys=ON;")
         self._init_schema()
+
+    def health_check(self) -> dict[str, Any]:
+        row = self._conn.execute("SELECT COUNT(*) AS cnt FROM cases").fetchone()
+        return {"ok": True, "storage": "sqlite", "cases": int(row["cnt"])}
 
     def _init_schema(self) -> None:
         with self._conn:
@@ -170,6 +178,7 @@ class PlantCaseVault:
                     outcome_status TEXT NOT NULL,
                     drift_comparable TEXT NOT NULL,
                     simulated_only INTEGER NOT NULL,
+                    withdrawn INTEGER NOT NULL DEFAULT 0,
                     workspace_tags_json TEXT NOT NULL,
                     evidence_classes_json TEXT NOT NULL,
                     first_check TEXT NOT NULL,
