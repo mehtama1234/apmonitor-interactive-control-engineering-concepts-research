@@ -1,4 +1,4 @@
-import "../../../../site/sd-kit/site.css";
+import "./signal-desk-ui-kit.css";
 import "./studio.css";
 export const metadata = {
   title: "Control OS · Operator Studio",
