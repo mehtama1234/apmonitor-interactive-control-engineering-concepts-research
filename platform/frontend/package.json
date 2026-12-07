@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@mehtama1234/signal-desk-ui": "file:vendor/signal-desk-ui-0.4.0.tgz",
-    "next": "^15.5.0",
+    "next": "^16.5.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
