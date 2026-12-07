@@ -50,4 +50,4 @@ services:
 
 secrets:
   build_ca_bundle:
-    file: ${BUILD_CA_BUNDLE_FILE:-/dev/null}
+    file: ${BUILD_CA_BUNDLE_FILE:-scripts/empty-build-ca.pem}

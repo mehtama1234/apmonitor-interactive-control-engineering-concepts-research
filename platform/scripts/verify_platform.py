@@ -108,6 +108,14 @@ def run(report_path: Path) -> int:
         report["steps"].append(entry)
         print(f"[{index}/{len(STEPS)}] {target}: {entry['status']} ({duration:.1f}s)", flush=True)
         if result.returncode:
+            # The workflow uploads acceptance artifacts only after this gate succeeds. Show a
+            # bounded tail here so failed CI runs still expose the command's actual error.
+            try:
+                log_text = log_path.read_text(encoding="utf-8", errors="replace")
+            except OSError as error:
+                log_text = f"Could not read captured log: {error}"
+            print(f"--- {target} log tail (last 12000 characters) ---", flush=True)
+            print(log_text[-12000:], flush=True)
             report["status"] = "failed"
             break
         write_report(report_path, report)

@@ -48,4 +48,6 @@ if [ "$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "
 else
   ( cd "$KIT" && npm run --silent site:export -- "$SET" --out "$HERE/site" --commit "$COMMIT" )
 fi
+cp "$HERE/site/sd-kit/site.css" "$HERE/platform/frontend/src/app/signal-desk-ui-kit.css"
+cp "$HERE/site/sd-kit/"*.woff2 "$HERE/platform/frontend/src/app/"
 echo "Built $HERE/site from signal-desk-ui $COMMIT. Open site/index.html."

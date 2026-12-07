@@ -30,13 +30,15 @@ export function ShellNav({
   choose: (n: number) => void;
 }) {
   return (
-    <nav>
+    <nav aria-label="Control OS workspaces">
       <div className="brand">
-        <strong>∿</strong> Control OS
+        <strong aria-hidden="true">∿</strong>
+        <span>Control OS</span>
       </div>
-      <small>OPERATOR STUDIO</small>
+      <small>WORKSPACES</small>
       {titles.map((title, i) => (
         <button
+          className="sd-btn sd-btn--quiet"
           key={title}
           aria-current={view === i ? "page" : undefined}
           onClick={() => choose(i)}
