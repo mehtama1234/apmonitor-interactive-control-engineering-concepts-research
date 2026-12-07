@@ -105,6 +105,8 @@ Treat memory as a versioned index of reviewed Plant Cases, not an untraceable po
 
 Before operational use, freeze the retrieval method and evaluate it on held-out units, sites, and operating regimes selected before inspection. Report the full eligible and retrieved denominators, useful and misleading matches, abstentions, provenance failures, and reviewer overrides. Keep retrieval advisory and human-reviewed; it does not directly change a diagnosis, controller setting, work order, or operating action. Do not silently retrain or generalize from a site's cases, and do not turn retrieval into control authority.
 
+**Local site-scoped index prototype · 7 December 2026:** Loop Doctor now includes a read-only, browser-local Reliability Memory index (`reliabilityMemory.ts` + `ReliabilityMemoryPanel.tsx`) that indexes ordinary local Plant Cases or verified `control-os.plant-casebook.v1` JSON files, excludes sealed shadow-study records automatically, keeps counterexamples and non-comparable drift cases visible alongside comparable improved matches, abstains on low-support (`< 2` non-simulated cases), simulated-only, or conflicted queries, and exports a plain-language memory brief. This is a deterministic local software foundation; site identity, authorization, retention governance, cross-site federation, and held-out operational evaluation remain Phase 5/6 gates.
+
 These later phases are the strategic destination, not current capabilities. The persistent goal should remain active through the software lifecycle and site-partner validation; completing a repository build or historical replay does not complete the platform's evidence claim.
 
 ## Current pilot decision

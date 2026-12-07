@@ -7,6 +7,7 @@ import { recordRejectedDiagnosis, rejectedDiagnosisStorageNotice } from "../lib/
 import { FleetTriage } from "./FleetTriage";
 import { UnitCrossLoop } from "./UnitCrossLoop";
 import { ProcessCharacterization } from "./ProcessCharacterization";
+import { ReliabilityMemoryPanel } from "./ReliabilityMemoryPanel";
 export function LoopDoctorView({ run }: { run: Run }) {
   const [g, setG] = useState([1, 2, 2, 1]),
     [feed, setFeed] = useState(15);
@@ -70,6 +71,7 @@ export function LoopDoctorView({ run }: { run: Run }) {
       <FleetTriage />
       <UnitCrossLoop />
       <ProcessCharacterization />
+      <ReliabilityMemoryPanel />
       <section className="panel grid2">
         <div>
           <h2>Gain pairing</h2>
