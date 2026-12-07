@@ -127,7 +127,7 @@ try:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.on("request",lambda r:external_posts.append(r.post_data or "") if r.method=="POST" else None)
         page.route("http://localhost:8000/**",lambda r:r.abort())
-        page.goto("http://127.0.0.1:"+str(server.server_port) + ("/pilot.html" if pilot else "/"),wait_until="domcontentloaded")
+        page.goto("http://127.0.0.1:"+str(server.server_port) + ("/pilot.html" if pilot else "/studio.html"),wait_until="domcontentloaded")
         def open_view():
             if pilot:
                 expect(page.get_by_role("heading",name="Loop Doctor shadow pilot")).to_be_visible()

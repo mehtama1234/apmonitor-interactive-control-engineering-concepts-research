@@ -9,6 +9,8 @@ from app.main import app
 FRONTEND_ROOT = Path(__file__).resolve().parents[2] / "frontend"
 ROUTE_PATHS = {
     "rga": "/api/v1/diagnose/rga",
+    "lpm": "/api/v1/diagnose/lpm",
+    "excitation": "/api/v1/diagnose/excitation",
     "cross-loop": "/api/v1/diagnose/cross-loop",
     "counterfactual": "/api/v1/diagnose/counterfactual",
     "drift": "/api/v1/diagnose/drift",

@@ -171,7 +171,7 @@ test("diagnosis adapter does not hide backend validation errors", async () => {
   }
 });
 
-test("remote diagnosis sends only route-allowlisted reviewed fields for all six workspaces", async () => {
+test("remote diagnosis sends only route-allowlisted reviewed fields", async () => {
   const originalApiUrl = process.env.NEXT_PUBLIC_API_URL;
   const originalFetch = globalThis.fetch;
   const originalStorage = globalThis.localStorage;
@@ -190,6 +190,8 @@ test("remote diagnosis sends only route-allowlisted reviewed fields for all six 
     const series = [1, 2, 3];
     const requests = [
       ["rga", { G: [[1, 0], [0, 1]], feed_step_pct: 0 }],
+      ["lpm", { u: series, y: series, manual: false, u_min: 0, u_max: 100 }],
+      ["excitation", { u_series: series, y_series: series }],
       ["cross-loop", { loops: { "Unit A / TIC-1": { pv: series, sp: series }, "Unit A / PIC-2": { pv: series, sp: series } }, max_lag: 12 }],
       ["counterfactual", { upstream_pv: series, downstream_pv: series, downstream_sp: series, lead_samples: 1, safety_hi: null, u_min: 0, u_max: 100 }],
       ["drift", { baseline_pv: series, baseline_sp: series, current_pv: series, current_sp: series, baseline_op: series, current_op: series }],
