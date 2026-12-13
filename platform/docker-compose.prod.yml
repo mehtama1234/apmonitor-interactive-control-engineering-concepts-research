@@ -1,0 +1,47 @@
+# Production overlay for Control OS:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Required environment variables:
+#   CONTROL_OS_VAULT_SECRET        (>= 32 chars HMAC signing secret)
+#   CONTROL_OS_CORS_ORIGINS        (comma-separated HTTPS site origins)
+# Optional:
+#   CONTROL_OS_VAULT_PREVIOUS_SECRET (for zero-downtime key rotation)
+#   CONTROL_OS_RATE_LIMIT_RPM        (default: 600 requests/min per client)
+#   CONTROL_OS_DROPZONE_DIR          (mounted read-only historian CSV dropzone)
+
+services:
+  backend:
+    restart: unless-stopped
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+    environment:
+      CONTROL_OS_ENV: production
+      CONTROL_OS_VAULT_DB: /var/lib/control-os/case-vault.sqlite3
+      CONTROL_OS_VAULT_SECRET: ${CONTROL_OS_VAULT_SECRET:?Set CONTROL_OS_VAULT_SECRET (>= 32 chars)}
+      CONTROL_OS_VAULT_PREVIOUS_SECRET: ${CONTROL_OS_VAULT_PREVIOUS_SECRET:-}
+      CONTROL_OS_CORS_ORIGINS: ${CONTROL_OS_CORS_ORIGINS:?Set CONTROL_OS_CORS_ORIGINS}
+      CONTROL_OS_RATE_LIMIT_RPM: ${CONTROL_OS_RATE_LIMIT_RPM:-600}
+      CONTROL_OS_SIEM_AUDIT: "1"
+    volumes:
+      - control_os_vault_data:/var/lib/control-os
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready', timeout=3)"]
+      interval: 20s
+      timeout: 4s
+      retries: 3
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+
+  frontend:
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+volumes:
+  control_os_vault_data:

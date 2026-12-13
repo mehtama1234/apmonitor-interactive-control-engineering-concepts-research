@@ -6,6 +6,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
 from ..connectors.dropzone import CsvDropzoneConnector
+from ..connectors.registry import default_connector_registry
 from ..kernel.fleet_triage import triage_fleet_batch
 
 router = APIRouter(prefix="/ingest", tags=["ingest"])
@@ -64,6 +65,7 @@ def list_connectors():
                 "available_tags": len(conn.list_tags()),
             }
         ],
+        "registered_connectors": default_connector_registry.list_status(),
     }
 
 
