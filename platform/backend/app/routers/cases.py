@@ -1,6 +1,8 @@
 """Site-scoped Durable Plant Case Vault, Revision Lineage, Audit Log, and Memory API."""
 from __future__ import annotations
 
+import hashlib
+import json
 from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
@@ -68,6 +70,44 @@ def query_memory(
         signature=signature,
         exclude_simulated_only=exclude_simulated_only,
     )
+
+
+@router.get("/audit/export")
+def export_site_compliance_audit(actor: ActorIdentity = Depends(require_actor)):
+    """Export a tamper-evident, site-scoped compliance summary of vaulted cases."""
+    vault = get_vault()
+    listing = vault.list_cases(actor)
+    cases = listing.get("cases", []) if isinstance(listing, dict) else []
+    active_cases = [c for c in cases if c.get("status") != "withdrawn"]
+    withdrawn_cases = [c for c in cases if c.get("status") == "withdrawn"]
+    total_revisions = sum(int(c.get("revision_count", 1) or 1) for c in cases)
+    canonical = {
+        "schema": "control-os.vault-compliance-export.v1",
+        "site_id": actor.site_id,
+        "exported_by": actor.actor_id,
+        "actor_role": actor.role,
+        "authority_boundary": "Strict read-only governance export. Case records are append-only and site-isolated.",
+        "counts": {
+            "total_cases": len(cases),
+            "active_cases": len(active_cases),
+            "withdrawn_cases": len(withdrawn_cases),
+            "total_revisions": total_revisions,
+        },
+        "cases": [
+            {
+                "case_id": c.get("case_id"),
+                "status": c.get("status", "active"),
+                "revision_count": int(c.get("revision_count", 1) or 1),
+                "head_sha256": c.get("head_sha256") or c.get("latest_sha256"),
+                "updated_at": c.get("updated_at"),
+            }
+            for c in sorted(cases, key=lambda item: str(item.get("case_id", "")))
+        ],
+    }
+    digest = hashlib.sha256(
+        json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    return {**canonical, "export_sha256": digest}
 
 
 @router.get("/{case_id}")

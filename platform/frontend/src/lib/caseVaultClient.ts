@@ -162,3 +162,31 @@ export async function fetchPlatformReadiness(apiOrigin = origin) {
   if (!res.ok) throw Error(`Platform readiness check failed (${res.status})`);
   return res.json();
 }
+
+export async function generateShiftHandoverBrief(
+  payload: {
+    shift_label: string;
+    unit_name: string;
+    loops: Array<{ tag: string; pv: number[]; sp: number[]; op: number[]; manual?: boolean }>;
+  },
+  apiOrigin = origin,
+) {
+  const base = assertVaultTransportAllowed(apiOrigin);
+  const res = await fetch(`${base}/api/v1/ingest/shift-handover`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw Error(`Shift-handover brief generation failed (${res.status})`);
+  return res.json();
+}
+
+export async function exportSiteComplianceAudit(token: string, apiOrigin = origin) {
+  const base = assertVaultTransportAllowed(apiOrigin);
+  const res = await fetch(`${base}/api/v1/cases/audit/export`, {
+    method: "GET",
+    headers: { Authorization: `Bearer ${token.trim()}` },
+  });
+  if (!res.ok) throw Error(`Site compliance export failed (${res.status})`);
+  return res.json();
+}

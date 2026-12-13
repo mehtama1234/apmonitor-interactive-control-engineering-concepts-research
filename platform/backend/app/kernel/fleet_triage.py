@@ -1,6 +1,8 @@
-"""Automated Read-Only Fleet-to-Case Batch Triage & Comparability Watch."""
+"""Automated Read-Only Fleet-to-Case Batch Triage & Shift-Handover Briefings."""
 from __future__ import annotations
 
+import hashlib
+import json
 from typing import Any
 import numpy as np
 
@@ -14,6 +16,15 @@ SEVERITY_RANK = {
     "oscillating_tuning": 2,
     "manual_mode": 1,
     "healthy": 0,
+}
+
+LIMIT_BY_LPM = {
+    "saturated": "boundary_constraint",
+    "valve_stiction": "boundary_constraint",
+    "disturbance_coupled": "waiting_or_movement",
+    "oscillating_tuning": "feedback_or_delay",
+    "manual_mode": "incentive_or_proxy_gap",
+    "healthy": "information",
 }
 
 
@@ -78,6 +89,7 @@ def triage_fleet_batch(loops: list[dict[str, Any]]) -> dict[str, Any]:
         results.append({
             "tag": tag,
             "lpm": lpm,
+            "fundamental_limit": LIMIT_BY_LPM.get(lpm, "information"),
             "excitation": excitation,
             "tracking_mae": round(mae, 4),
             "triage_bucket": triage_bucket,
@@ -99,3 +111,76 @@ def triage_fleet_batch(loops: list[dict[str, Any]]) -> dict[str, Any]:
         "authority_boundary": "Read-only fleet triage. Draft recommendations require human engineering review.",
         "loops": results,
     }
+
+
+def build_shift_handover_brief(
+    loops: list[dict[str, Any]],
+    shift_label: str = "Shift Handover",
+    unit_name: str = "Plant Unit",
+) -> dict[str, Any]:
+    """Synthesize a deterministic, SHA-256 sealed shift-handover briefing from read-only fleet triage."""
+    triage = triage_fleet_batch(loops)
+    actionable = [r for r in triage["loops"] if r["triage_bucket"] == "actionable_offender"]
+    holds = [r for r in triage["loops"] if r["triage_bucket"] == "low_excitation_hold"]
+    manual_loops = [r for r in triage["loops"] if r["triage_bucket"] == "manual_deferred"]
+
+    priority_queue = [
+        {
+            "rank": idx + 1,
+            "tag": item["tag"],
+            "diagnosis": item["lpm"],
+            "fundamental_limit": item["fundamental_limit"],
+            "priority_score": item["priority_score"],
+            "tracking_mae": item["tracking_mae"],
+            "first_check": item["first_check"],
+        }
+        for idx, item in enumerate(actionable)
+    ]
+
+    lines = [
+        f"# Control OS Shift-Handover Brief — {unit_name.strip() or 'Plant Unit'} ({shift_label.strip() or 'Shift Handover'})",
+        "",
+        f"- **Authority Boundary:** Read-only decision support. Zero plant setpoints or actuator commands issued.",
+        f"- **Fleet Summary:** {triage['total_loops']} loops scanned · {triage['actionable_count']} actionable · {triage['low_excitation_hold_count']} low-excitation hold · {triage['manual_deferred_count']} manual · {triage['healthy_count']} healthy",
+        "",
+        "## Priority Verification Queue",
+    ]
+    if priority_queue:
+        for entry in priority_queue:
+            lines.append(
+                f"{entry['rank']}. **{entry['tag']}** (`{entry['diagnosis']}` · limit `{entry['fundamental_limit']}` · MAE `{entry['tracking_mae']}`) — {entry['first_check']}"
+            )
+    else:
+        lines.append("- No actionable loop offenders flagged in this shift window.")
+
+    if holds:
+        lines.extend(["", "## Low-Excitation Holds (Do Not Retune Without Step Test)"])
+        for item in holds:
+            lines.append(f"- **{item['tag']}**: {item['first_check']}")
+
+    if manual_loops:
+        lines.extend(["", "## Manual-Mode Loops (Confirm Operator Intent)"])
+        for item in manual_loops:
+            lines.append(f"- **{item['tag']}**: {item['first_check']}")
+
+    markdown = "\n".join(lines) + "\n"
+    canonical_body = {
+        "schema": "control-os.shift-handover.v1",
+        "shift_label": shift_label.strip() or "Shift Handover",
+        "unit_name": unit_name.strip() or "Plant Unit",
+        "authority_boundary": "Strict read-only shift handover brief. Human operator remains sole decision authority.",
+        "summary": {
+            "total_loops": triage["total_loops"],
+            "actionable_count": triage["actionable_count"],
+            "low_excitation_hold_count": triage["low_excitation_hold_count"],
+            "manual_deferred_count": triage["manual_deferred_count"],
+            "healthy_count": triage["healthy_count"],
+            "non_comparable_followup_count": triage["non_comparable_followup_count"],
+        },
+        "priority_queue": priority_queue,
+        "markdown": markdown,
+    }
+    digest = hashlib.sha256(
+        json.dumps(canonical_body, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    return {**canonical_body, "brief_sha256": digest}

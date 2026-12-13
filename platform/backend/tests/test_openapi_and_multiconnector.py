@@ -20,6 +20,7 @@ REQUIRED_OPENAPI_PATHS = {
     "/api/v1/ingest/tags",
     "/api/v1/ingest/window",
     "/api/v1/ingest/fleet-triage",
+    "/api/v1/ingest/shift-handover",
     "/api/v1/diagnose/lpm",
     "/api/v1/diagnose/excitation",
     "/api/v1/diagnose/rga",
@@ -29,6 +30,7 @@ REQUIRED_OPENAPI_PATHS = {
     "/api/v1/diagnose/safety-shield",
     "/api/v1/cases",
     "/api/v1/cases/memory/query",
+    "/api/v1/cases/audit/export",
 }
 
 

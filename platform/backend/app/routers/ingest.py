@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ..connectors.dropzone import CsvDropzoneConnector
 from ..connectors.registry import default_connector_registry
-from ..kernel.fleet_triage import triage_fleet_batch
+from ..kernel.fleet_triage import build_shift_handover_brief, triage_fleet_batch
 
 router = APIRouter(prefix="/ingest", tags=["ingest"])
 
@@ -184,3 +184,23 @@ def dropzone_triage():
     report["read_only"] = conn.read_only
     report["skipped_tags"] = skipped
     return report
+
+
+class ShiftHandoverRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    shift_label: str = Field(default="Shift Handover", min_length=1, max_length=120)
+    unit_name: str = Field(default="Plant Unit", min_length=1, max_length=120)
+    loops: list[FleetLoopItem] = Field(min_length=1, max_length=64)
+
+
+@router.post("/shift-handover")
+def shift_handover(request: ShiftHandoverRequest):
+    try:
+        payload: list[dict[str, Any]] = [item.model_dump() for item in request.loops]
+        return build_shift_handover_brief(
+            payload,
+            shift_label=request.shift_label,
+            unit_name=request.unit_name,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc

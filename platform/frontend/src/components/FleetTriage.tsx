@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AlarmList, NetworkPath, type Alarm, type AlarmPriority } from "@mehtama1234/signal-desk-ui/industrial";
 import { request, snapshot } from "../lib/api";
-import { runDropzoneBatchTriage } from "../lib/caseVaultClient";
+import { generateShiftHandoverBrief, runDropzoneBatchTriage } from "../lib/caseVaultClient";
 
 type Loop = { id: string; classification: string; pv: number[]; output: number[] };
 type BatchTriageLoop = {
@@ -21,6 +21,20 @@ type BatchTriageReport = {
   low_excitation_hold_count: number;
   healthy_count: number;
   loops: BatchTriageLoop[];
+};
+type ShiftHandoverBrief = {
+  schema: string;
+  shift_label: string;
+  unit_name: string;
+  brief_sha256: string;
+  summary: {
+    total_loops: number;
+    actionable_count: number;
+    low_excitation_hold_count: number;
+    manual_deferred_count: number;
+    healthy_count: number;
+  };
+  markdown: string;
 };
 const checks: Record<string, string> = {
   healthy: "Confirm the trend stays within its operating tolerance.",
@@ -45,6 +59,8 @@ export function FleetTriage() {
   const [batchReport, setBatchReport] = useState<BatchTriageReport | null>(null);
   const [batchError, setBatchError] = useState("");
   const [batchBusy, setBatchBusy] = useState(false);
+  const [handoverBrief, setHandoverBrief] = useState<ShiftHandoverBrief | null>(null);
+  const [handoverBusy, setHandoverBusy] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -74,6 +90,35 @@ export function FleetTriage() {
       setBatchError(e instanceof Error ? e.message : String(e));
     } finally {
       setBatchBusy(false);
+    }
+  }
+
+  async function runShiftHandover() {
+    if (!loops.length) return;
+    setHandoverBusy(true);
+    setBatchError("");
+    try {
+      const sampleLoops = loops.slice(0, 12).map((l) => {
+        const spVal = l.pv.length ? l.pv.reduce((a, b) => a + b, 0) / l.pv.length : 50;
+        return {
+          tag: l.id,
+          pv: l.pv,
+          sp: l.pv.map(() => spVal),
+          op: l.output,
+          manual: l.classification === "manual_mode",
+        };
+      });
+      const brief = (await generateShiftHandoverBrief({
+        shift_label: "Day-to-Night Shift Handover",
+        unit_name: "Simulated Plant Fleet",
+        loops: sampleLoops,
+      })) as ShiftHandoverBrief;
+      setHandoverBrief(brief);
+    } catch (e) {
+      setHandoverBrief(null);
+      setBatchError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setHandoverBusy(false);
     }
   }
 
@@ -117,14 +162,28 @@ export function FleetTriage() {
         output {Math.min(...loop.output).toFixed(1)}–{Math.max(...loop.output).toFixed(1)}%</p>
     </div>}
     <div style={{ marginTop: "1rem", borderTop: "1px solid var(--line)", paddingTop: "0.75rem" }}>
-      <small>READ-ONLY HISTORIAN CONNECTOR · BATCH TRIAGE</small>
+      <small>READ-ONLY HISTORIAN CONNECTOR · BATCH TRIAGE &amp; SHIFT HANDOVER</small>
       <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap", marginTop: "0.35rem" }}>
         <button type="button" onClick={() => void runConnectorTriage()} disabled={batchBusy}>
           {batchBusy ? "Scanning connector…" : "Run read-only connector triage"}
         </button>
-        <small>Scans configured dropzone tags via <code>/api/v1/ingest/dropzone-triage</code> with SHA-256 pinning.</small>
+        <button type="button" onClick={() => void runShiftHandover()} disabled={handoverBusy || !loops.length}>
+          {handoverBusy ? "Drafting brief…" : "Generate Shift-Handover Brief"}
+        </button>
+        <small>Scans dropzone tags via <code>/api/v1/ingest/dropzone-triage</code> or seals a shift brief via <code>/api/v1/ingest/shift-handover</code>.</small>
       </div>
       {batchError && <p role="alert">{batchError}</p>}
+      {handoverBrief && (
+        <div style={{ marginTop: "0.65rem", padding: "0.75rem", border: "1px solid var(--line)", borderRadius: "8px" }}>
+          <div className="chips" style={{ marginBottom: "0.45rem" }}>
+            <span>Schema · {handoverBrief.schema}</span>
+            <span>SHA-256 · {handoverBrief.brief_sha256.slice(0, 12)}</span>
+            <span>Actionable · {handoverBrief.summary.actionable_count}</span>
+            <span>Healthy · {handoverBrief.summary.healthy_count}</span>
+          </div>
+          <pre style={{ margin: 0, whiteSpace: "pre-wrap", fontSize: "0.82rem" }}>{handoverBrief.markdown}</pre>
+        </div>
+      )}
       {batchReport && (
         <div style={{ marginTop: "0.5rem" }}>
           <div className="chips">
