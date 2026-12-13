@@ -7,8 +7,6 @@ from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 
 from ..connectors.dropzone import CsvDropzoneConnector
-from ..connectors.opcua_bridge import OpcUaBridgeConnector
-from ..connectors.pi_web_api import PIWebApiConnector
 from ..connectors.registry import default_connector_registry
 from ..kernel.fleet_triage import triage_fleet_batch
 
@@ -52,6 +50,13 @@ def resolve_connector(connector_id: str = "csv_dropzone") -> Any:
                 status_code=503,
                 detail="Connector 'pi_web_api' is not configured (set CONTROL_OS_PI_WEB_API_URL).",
             )
+        try:
+            from ..connectors.pi_web_api import PIWebApiConnector
+        except ModuleNotFoundError as exc:
+            raise HTTPException(
+                status_code=503,
+                detail="Connector 'pi_web_api' requires optional dependency 'httpx'.",
+            ) from exc
         token = os.getenv("CONTROL_OS_PI_WEB_API_TOKEN", "").strip()
         return PIWebApiConnector(base_url=url, bearer_token=token)
     if cid == "opcua_bridge":
@@ -61,6 +66,13 @@ def resolve_connector(connector_id: str = "csv_dropzone") -> Any:
                 status_code=503,
                 detail="Connector 'opcua_bridge' is not configured (set CONTROL_OS_OPCUA_BRIDGE_URL).",
             )
+        try:
+            from ..connectors.opcua_bridge import OpcUaBridgeConnector
+        except ModuleNotFoundError as exc:
+            raise HTTPException(
+                status_code=503,
+                detail="Connector 'opcua_bridge' requires optional dependency 'httpx'.",
+            ) from exc
         token = os.getenv("CONTROL_OS_OPCUA_BRIDGE_TOKEN", "").strip()
         return OpcUaBridgeConnector(base_url=url, bearer_token=token)
     raise HTTPException(
