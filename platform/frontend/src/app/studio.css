@@ -810,6 +810,43 @@ main { max-width: min(100%, 96rem); }
   padding-left: 20px;
   line-height: 1.6;
 }
+.sd-sota-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+.sd-sota-card {
+  padding: 18px 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--rust);
+  border-radius: var(--radius);
+}
+.sd-sota-card h3 {
+  margin: 8px 0 6px;
+  font-size: 20px;
+}
+.sd-lens-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.sd-lens-cell {
+  padding: 12px 14px;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.sd-lens-cell--gap {
+  border-left: 3px solid var(--rust);
+}
+.sd-lens-cell p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
 @media (max-width: 800px) {
   .shell > nav { position: sticky; z-index: var(--z-sticky); height: auto; top: 0; }
   .sd-term-row { grid-template-columns: 1fr; gap: 4px; }

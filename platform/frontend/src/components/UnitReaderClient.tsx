@@ -332,6 +332,39 @@ export function UnitReaderClient({
             </div>
           )}
 
+          {unit.threeLens && (unit.threeLens.academia || unit.threeLens.gapDiagnosis) && (
+            <div style={{ marginTop: "1.5rem" }}>
+              <small>THREE-LENS SOTA TRIANGULATION · ACADEMIA · INDUSTRIAL LAB · INDUSTRY</small>
+              <h2>Where theory, lab recipes, and plant reality diverge</h2>
+              <div className="sd-lens-grid">
+                {unit.threeLens.academia && (
+                  <div className="sd-lens-cell">
+                    <small>ACADEMIA SIGNAL</small>
+                    <p>{unit.threeLens.academia}</p>
+                  </div>
+                )}
+                {unit.threeLens.industrialLab && (
+                  <div className="sd-lens-cell">
+                    <small>INDUSTRIAL LAB SIGNAL</small>
+                    <p>{unit.threeLens.industrialLab}</p>
+                  </div>
+                )}
+                {unit.threeLens.industry && (
+                  <div className="sd-lens-cell">
+                    <small>INDUSTRY PRODUCTION REALITY</small>
+                    <p>{unit.threeLens.industry}</p>
+                  </div>
+                )}
+                {unit.threeLens.gapDiagnosis && (
+                  <div className="sd-lens-cell sd-lens-cell--gap">
+                    <small>GAP DIAGNOSIS</small>
+                    <p>{unit.threeLens.gapDiagnosis}</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
           {unit.surveySections.length > 0 && (
             <div style={{ marginTop: "1.5rem" }}>
               <small>DEEP SURVEY WRITEUP · {unit.evidence.source}</small>

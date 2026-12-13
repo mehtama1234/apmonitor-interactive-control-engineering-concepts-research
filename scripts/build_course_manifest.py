@@ -52,6 +52,36 @@ def parse_survey_markdown(markdown: str) -> list[dict]:
     return sections[:10]
 
 
+def parse_three_lens(markdown: str) -> dict[str, str]:
+    def grab(pattern: str) -> str:
+        m = re.search(pattern, markdown, re.MULTILINE)
+        return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
+
+    return {
+        "academia": grab(r"^-\s+\*\*Academia[^*]*:\*\*\s*(.+)$"),
+        "industrialLab": grab(r"^-\s+\*\*Industrial Lab[^*]*:\*\*\s*(.+)$"),
+        "industry": grab(r"^-\s+\*\*Industry[^*]*:\*\*\s*(.+)$"),
+        "gapDiagnosis": grab(r"^-\s+\*\*Gap Diagnosis[^*]*:\*\*\s*(.+)$"),
+    }
+
+
+def extract_subtopics(markdown: str, precise_terms: list[dict]) -> list[str]:
+    numbered = [m.strip().rstrip(":") for m in re.findall(r"^\d+\.\s+\*\*([^*:]+?):?\*\*", markdown, re.MULTILINE)]
+    if numbered:
+        return numbered[:6]
+    bullets = [
+        m.strip().rstrip(":")
+        for m in re.findall(r"^-\s+\*\*([^*:]+?):?\*\*", markdown, re.MULTILINE)
+        if not any(
+            m.lower().startswith(p)
+            for p in ("slug", "wave", "fundamental", "primary", "pinned", "academia", "industrial lab", "industry", "gap diagnosis")
+        )
+    ]
+    if bullets:
+        return bullets[:6]
+    return [str(t.get("term", "")) for t in precise_terms if t.get("term")][:6]
+
+
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
     sd = json.loads((root / "signal-desk.json").read_text(encoding="utf-8"))
@@ -76,10 +106,13 @@ def main() -> None:
         fs_block = raw.get("familiar_situation", {})
         tr = raw.get("transfer", {})
         rb = raw.get("rubric", {})
+        order = lab_entry[1] if lab_entry else idx
+        precise_terms = list(raw.get("precise_terms", []))
 
         units.append({
             "slug": slug,
-            "order": lab_entry[1] if lab_entry else idx,
+            "order": order,
+            "domainTrack": "core-foundations" if order <= 8 else "industrial-frontiers",
             "id": str(raw.get("id", f"course_concept:{slug}")),
             "title": str(raw.get("title", slug)),
             "question": str(raw.get("question_and_purpose", raw.get("title", ""))),
@@ -101,7 +134,9 @@ def main() -> None:
             "relationships": list(raw.get("relationships", [])),
             "mechanism": list(raw.get("mechanism", [])),
             "boundary": str(raw.get("boundary", "")),
-            "preciseTerms": list(raw.get("precise_terms", [])),
+            "preciseTerms": precise_terms,
+            "subtopics": extract_subtopics(survey_md, precise_terms),
+            "threeLens": parse_three_lens(survey_md),
             "evidence": {
                 "source": str(ev.get("source", f"research/deep-surveys/{slug}.md")),
                 "inspection_scope": str(ev.get("inspection_scope", "selected_sections_read")),

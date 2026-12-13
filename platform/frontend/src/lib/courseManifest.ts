@@ -23,9 +23,17 @@ export type SurveySection = {
   body: string[];
 };
 
+export type ThreeLensData = {
+  academia: string;
+  industrialLab: string;
+  industry: string;
+  gapDiagnosis: string;
+};
+
 export type CourseUnit = {
   slug: string;
   order: number;
+  domainTrack: "core-foundations" | "industrial-frontiers";
   id: string;
   title: string;
   question: string;
@@ -41,6 +49,8 @@ export type CourseUnit = {
   mechanism: string[];
   boundary: string;
   preciseTerms: Array<{ term: string; plain_anchor: string }>;
+  subtopics: string[];
+  threeLens: ThreeLensData;
   evidence: {
     source: string;
     inspection_scope: string;
@@ -185,6 +195,29 @@ export function loadCourseManifest(): CourseManifest {
     ? fs.readdirSync(mmlDir).filter((f) => f.endsWith(".json")).sort()
     : [];
 
+  const parseThreeLens = (md: string): ThreeLensData => {
+    const grab = (re: RegExp) => {
+      const m = md.match(re);
+      return m ? m[1].replace(/\s+/g, " ").trim() : "";
+    };
+    return {
+      academia: grab(/^-\s+\*\*Academia[^*]*:\*\*\s*(.+)$/m),
+      industrialLab: grab(/^-\s+\*\*Industrial Lab[^*]*:\*\*\s*(.+)$/m),
+      industry: grab(/^-\s+\*\*Industry[^*]*:\*\*\s*(.+)$/m),
+      gapDiagnosis: grab(/^-\s+\*\*Gap Diagnosis[^*]*:\*\*\s*(.+)$/m),
+    };
+  };
+
+  const extractSubtopics = (md: string, preciseTerms: Array<{ term: string; plain_anchor: string }>): string[] => {
+    const numbered = Array.from(md.matchAll(/^\d+\.\s+\*\*([^*:]+?):?\*\*/gm), (m) => m[1].trim().replace(/:$/, ""));
+    if (numbered.length > 0) return numbered.slice(0, 6);
+    const skip = ["slug", "wave", "fundamental", "primary", "pinned", "academia", "industrial lab", "industry", "gap diagnosis"];
+    const bullets = Array.from(md.matchAll(/^-\s+\*\*([^*:]+?):?\*\*/gm), (m) => m[1].trim().replace(/:$/, ""))
+      .filter((s) => !skip.some((p) => s.toLowerCase().startsWith(p)));
+    if (bullets.length > 0) return bullets.slice(0, 6);
+    return preciseTerms.map((t) => t.term).filter(Boolean).slice(0, 6);
+  };
+
   const units: CourseUnit[] = mmlFiles.map((file, idx) => {
     const slug = file.replace(/\.json$/, "");
     const raw = JSON.parse(fs.readFileSync(path.join(mmlDir, file), "utf-8"));
@@ -192,10 +225,13 @@ export function loadCourseManifest(): CourseManifest {
     const surveyPath = path.join(root, "research/deep-surveys", `${slug}.md`);
     const surveyMd = fs.existsSync(surveyPath) ? fs.readFileSync(surveyPath, "utf-8") : "";
     const limit = String(raw.why_ladder?.fundamental_limit ?? "boundary_constraint");
+    const order = labEntry?.order ?? idx + 1;
+    const preciseTerms = Array.isArray(raw.precise_terms) ? raw.precise_terms : [];
 
     return {
       slug,
-      order: labEntry?.order ?? idx + 1,
+      order,
+      domainTrack: order <= 8 ? "core-foundations" : "industrial-frontiers",
       id: String(raw.id ?? `course_concept:${slug}`),
       title: String(raw.title ?? slug),
       question: String(raw.question_and_purpose ?? raw.title ?? ""),
@@ -217,7 +253,9 @@ export function loadCourseManifest(): CourseManifest {
       relationships: Array.isArray(raw.relationships) ? raw.relationships : [],
       mechanism: Array.isArray(raw.mechanism) ? raw.mechanism : [],
       boundary: String(raw.boundary ?? ""),
-      preciseTerms: Array.isArray(raw.precise_terms) ? raw.precise_terms : [],
+      preciseTerms,
+      subtopics: extractSubtopics(surveyMd, preciseTerms),
+      threeLens: parseThreeLens(surveyMd),
       evidence: {
         source: String(raw.evidence?.source ?? `research/deep-surveys/${slug}.md`),
         inspection_scope: String(raw.evidence?.inspection_scope ?? "selected_sections_read"),

@@ -16,6 +16,7 @@
     {
       "slug": "process-dynamics-system-identification",
       "order": 1,
+      "domainTrack": "core-foundations",
       "id": "domain_synthesis:process-dynamics-system-identification",
       "title": "Why does a quiet plant hide the model you need to control it?",
       "question": "Why can you not learn how a tank or heater responds by watching it sit steady at one level?",
@@ -89,6 +90,17 @@
           "plain_anchor": "balance equations linking storage change to inflows and outflows"
         }
       ],
+      "subtopics": [
+        "Quiet steady-state data is uninformative",
+        "Persistence of excitation",
+        "Operating-regime coverage"
+      ],
+      "threeLens": {
+        "academia": "Provides sharp identifiability conditions (Fisher information, persistence of excitation, Willems' Fundamental Lemma) and analytic reduction rules (Skogestad's half rule).",
+        "industrialLab": "Tools like **GEKKO** (Beal et al. 2018, `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md`) blend first-principles DAE structure with nonlinear parameter estimation so far fewer data samples are needed than black-box neural networks.",
+        "industry": "Across >600,000 monitored industrial loops (Starr, Petersen & Bauer 2016, `raw-material/frontier-sources/desborough-miller-starr-bauer-industrial-loop-health.md`), fouling, catalyst decay, and valve wear continuously drift plant dynamics\u2014yet operators resist invasive open-loop step tests because they risk off-spec product.",
+        "gapDiagnosis": "Many teams try to train black-box or linear models on passive historian \"dark data\" collected under tight feedback, then blame the optimizer when the identified gain has the wrong sign or magnitude. Physics-informed structure plus small, multi-level PRBS/step excitation across regimes is the only reliable escape from insufficient sample support."
+      },
       "evidence": {
         "source": "research/deep-surveys/process-dynamics-system-identification.md",
         "inspection_scope": "selected_sections_read",
@@ -158,6 +170,7 @@
     {
       "slug": "practical-pid-anti-windup",
       "order": 2,
+      "domainTrack": "core-foundations",
       "id": "domain_synthesis:practical-pid-anti-windup",
       "title": "Why does a stuck valve make a standard controller overshoot long after the jam clears?",
       "question": "Why does a controller that hits a full-open valve keep overshooting long after the upset ends?",
@@ -231,6 +244,18 @@
           "plain_anchor": "choosing one closed-loop speed knob that balances calm recovery against delay"
         }
       ],
+      "subtopics": [
+        "Actuator Saturation & Integral Windup",
+        "Velocity Form & Back-Calculation Anti-Windup",
+        "Derivative Kick & Measurement Noise",
+        "Nonlinear Gain Shifts"
+      ],
+      "threeLens": {
+        "academia": "Formalizes anti-windup stability, SIMC robustness margins, and actuator-saturation performance limits.",
+        "industrialLab": "Embeds velocity-form PID, derivative filtering, bumpless manual-to-auto transfer, and relay autotuning inside DCS and APMonitor/GEKKO blocks.",
+        "industry": "ABB's two-decade LPM audit across >600,000 loops (Starr, Petersen & Bauer 2016, `raw-material/frontier-sources/desborough-miller-starr-bauer-industrial-loop-health.md`) reveals that aging valves (stiction, backlash, undersized stops) and poorly tuned or manual-mode PID loops cause far more plant loss than missing advanced algorithms.",
+        "gapDiagnosis": "Engineers often blame \"PID\" and jump to complex controllers when the true root cause is an unclamped integrator hitting a boundary constraint, derivative amplification of sensor noise, or a sticky valve that no software algorithm can magically unstick."
+      },
       "evidence": {
         "source": "research/deep-surveys/practical-pid-anti-windup.md",
         "inspection_scope": "selected_sections_read",
@@ -297,6 +322,7 @@
     {
       "slug": "feedforward-cascade-disturbance-structure",
       "order": 3,
+      "domainTrack": "core-foundations",
       "id": "domain_synthesis:feedforward-cascade-disturbance-structure",
       "title": "Why wait for an upset to ruin the output when you can catch it upstream?",
       "question": "Why does a single feedback loop let big upsets hit the output before it reacts?",
@@ -370,6 +396,17 @@
           "plain_anchor": "keeping the inner loop several times faster than the outer loop so they do not fight"
         }
       ],
+      "subtopics": [
+        "Feedforward Control (Measurable External Disturbance)",
+        "Cascade Control (Disturbance Near the Actuator / Fast Inner Loop)",
+        "Ratio Control"
+      ],
+      "threeLens": {
+        "academia": "\u00c5str\u00f6m (2000, `raw-material/frontier-sources/astrom-2000-control-performance-limitations.md`) shows why feedback alone cannot beat process dead time and waterbed limits; Skogestad (2004, `raw-material/frontier-sources/skogestad-2004-plantwide-control-structure.md`) codifies fast inner regulatory loops as the mandatory foundation beneath supervisory control.",
+        "industrialLab": "Modern DCS and APC architectures treat cascade flow/pressure loops as the standard base layer underneath MPC so MPC commands clean flow setpoints rather than nonlinear sticky valves.",
+        "industry": "In refineries, chemical plants, and steel mills, engineers frequently neglect dynamic lead-lag matching in feedforward\u2014causing a fast feedforward kick to arrive *before* a slow disturbance and temporarily double the error\u2014or leave outer cascades running when operators switch inner loops to manual.",
+        "gapDiagnosis": "Adding a sensor and choosing the right structure (feedforward vs. cascade vs. ratio) routinely delivers 5x\u201310x better disturbance rejection than re-tuning a single feedback PID, but only when disturbance entry location, causality, and inner-loop speed are verified first."
+      },
       "evidence": {
         "source": "research/deep-surveys/feedforward-cascade-disturbance-structure.md",
         "inspection_scope": "selected_sections_read",
@@ -433,6 +470,7 @@
     {
       "slug": "override-constraint-safety-control",
       "order": 4,
+      "domainTrack": "core-foundations",
       "id": "domain_synthesis:override-constraint-safety-control",
       "title": "How do you run near a money-making edge without crossing the safety cliff?",
       "question": "How can a plant run close to its profitable limit without slamming past its safety cliff?",
@@ -506,6 +544,17 @@
           "plain_anchor": "a smooth mathematical guard that bends any command to keep the state inside the safe set"
         }
       ],
+      "subtopics": [
+        "Override / Auctioneering Selectors (`min` / `max`)",
+        "External Reset Feedback (Anti-Windup on Unselected Loops)",
+        "Split-Range Control"
+      ],
+      "threeLens": {
+        "academia": "CBF-QP theory (Ames et al. 2019) proves forward safety invariance for nonlinear multivariable systems, while warning that actuator saturation can still make the safety QP infeasible if the braking margin is too small.",
+        "industrialLab": "Even frontier Deep RL controllers\u2014such as DeepMind/EPFL's magnetic tokamak controller (Degrave et al. 2022, `raw-material/frontier-sources/degrave-2022-tokamak-plasma-rl.md`)\u2014run inside strict physical coil-current and operational protection constraints rather than relying on learned rewards alone for safety.",
+        "industry": "Hardwired and DCS override selectors (anti-surge, high-pressure, high-temperature) remain the non-negotiable safety backbone in refineries, power plants, and nuclear systems (Vol 11, 18), because they execute in deterministic milliseconds with zero solver-convergence risk.",
+        "gapDiagnosis": "Operators often disable poorly tuned override loops that chatter near the limit or suffer unselected-loop windup; conversely, learned or optimizing controllers without deterministic safety filters (overrides or CBFs) can exploit simulator gaps and cross real hardware cliffs."
+      },
       "evidence": {
         "source": "research/deep-surveys/override-constraint-safety-control.md",
         "inspection_scope": "selected_sections_read",
@@ -573,6 +622,7 @@
     {
       "slug": "dead-time-slow-sensors-state-estimation",
       "order": 5,
+      "domainTrack": "core-foundations",
       "id": "domain_synthesis:dead-time-slow-sensors-state-estimation",
       "title": "How do you steer a process when news of your last move arrives minutes or hours late?",
       "question": "Why does turning up the heat faster make a delayed oven or grill swing wildly hot and cold?",
@@ -646,6 +696,16 @@
           "plain_anchor": "running out of timing room as travel lag turns corrections into pushes in the wrong direction"
         }
       ],
+      "subtopics": [
+        "Smith Predictor",
+        "State Observers, Kalman Filters & Moving Horizon Estimation (MHE)"
+      ],
+      "threeLens": {
+        "academia": "Proves dead time sets an inescapable floor on disturbance-rejection settling time (no controller can react to an *unmeasured* disturbance before $\\theta$ elapses), while showing Smith Predictors and observers improve setpoint tracking and state reconstruction.",
+        "industrialLab": "GEKKO and industrial APC platforms pair MHE / EKF soft sensors directly with NMPC so controllers act on estimated states rather than waiting hours for lab assays.",
+        "industry": "In mining mills (Vol 15), steel casters (Vol 16), and bioreactors (Vol 19), Smith Predictors are notoriously fragile when transport delay $\\theta$ varies with throughput or belt speed\u2014a 25\u201340% delay mismatch can make an aggressive Smith Predictor oscillate *worse* than a conservative SIMC PI loop. Likewise, unmaintained soft sensors drift silently when raw material grades shift.",
+        "gapDiagnosis": "Predictive delay compensation and state estimation trade reactive lag for *model dependence*. They win decisively when dead time and state dynamics are well-tracked (e.g., adaptive delay $\\hat{\\theta}(q) = V/q$), and fail abruptly when flow-dependent delays or drifting assays go unmonitored."
+      },
       "evidence": {
         "source": "research/deep-surveys/dead-time-slow-sensors-state-estimation.md",
         "inspection_scope": "selected_sections_read",
@@ -710,6 +770,7 @@
     {
       "slug": "multivariable-coupling-plantwide-control",
       "order": 6,
+      "domainTrack": "core-foundations",
       "id": "domain_synthesis:multivariable-coupling-plantwide-control",
       "title": "Why does tightening one valve flood the next unit and set off a plantwide snowball?",
       "question": "Why does tightening one valve in a connected plant make another loop fight back and flood the line?",
@@ -783,6 +844,16 @@
           "plain_anchor": "the single chosen valve that sets overall production rate while inventories radiate away from it"
         }
       ],
+      "subtopics": [
+        "Top-Down",
+        "Bottom-Up"
+      ],
+      "threeLens": {
+        "academia": "RGA analysis and Skogestad's top-down/bottom-up plantwide procedure prove how structural pairing and inventory directionality govern plantwide stability and economic loss.",
+        "industrialLab": "Commercial multivariable MPC (Qin & Badgwell 2003) handles strong 2x2 to 50x50 interactions automatically inside a constrained QP, provided the underlying regulatory inventory loops are properly structured.",
+        "industry": "ABB's plantwide LPM studies (Starr et al. 2016, `raw-material/frontier-sources/desborough-miller-starr-bauer-industrial-loop-health.md`) show a single oscillating valve or badly paired loop propagates disturbances across entire clusters of downstream units via material and heat recycles.",
+        "gapDiagnosis": "Teams frequently try to \"tune their way out\" of a negative-RGA pairing or a recycle snowball by detuning PID gains\u2014making the plant sluggish without fixing the structural coupling. Fixing the pairing, fixing one recycle flow, or deploying coordinated multivariable decoupling removes the fighting at its root."
+      },
       "evidence": {
         "source": "research/deep-surveys/multivariable-coupling-plantwide-control.md",
         "inspection_scope": "selected_sections_read",
@@ -848,6 +919,7 @@
     {
       "slug": "nonlinear-stability-batch-run-to-run",
       "order": 7,
+      "domainTrack": "core-foundations",
       "id": "domain_synthesis:nonlinear-stability-batch-run-to-run",
       "title": "How do you control an unstable plant or a batch whose quality is only measured after it finishes?",
       "question": "How can a cold, calm batch reactor still explode, and how do you steer a wafer tool measured only after each run?",
@@ -921,6 +993,16 @@
           "plain_anchor": "estimating hidden wafer quality from live chamber traces between physical checks"
         }
       ],
+      "subtopics": [
+        "Small $\\lambda$",
+        "Large $\\lambda$"
+      ],
+      "threeLens": {
+        "academia": "Proves unstable-pole bandwidth lower bounds (\u00c5str\u00f6m 2000) and stability/variance regions for single- and double-EWMA R2R controllers under drift plus white noise.",
+        "industrialLab": "Semiconductor fabs combine EWMA R2R with **virtual metrology** (predicting wafer quality from chamber sensor traces between sparse physical metrology steps) and recipe bounds to protect yield.",
+        "industry": "In batch chemical plants (Vol 8, 12, 13), relying on temperature alone without tracking reagent accumulation causes delayed runaway; in semiconductor fabs (Vol 14), high-mix product threads with sparse metrology cause mis-threaded EWMA states to over-correct healthy tools.",
+        "gapDiagnosis": "When key internal states (unreacted reagent, chamber wall buildup) are unmeasured during a run, tight tracking of the *visible* variable can create a false sense of safety\u2014requiring accumulation-aware dosing and noise-bounded inter-run updates."
+      },
       "evidence": {
         "source": "research/deep-surveys/nonlinear-stability-batch-run-to-run.md",
         "inspection_scope": "selected_sections_read",
@@ -987,6 +1069,7 @@
     {
       "slug": "mpc-economic-optimization-frontier",
       "order": 8,
+      "domainTrack": "core-foundations",
       "id": "domain_synthesis:mpc-economic-optimization-frontier",
       "title": "When does planning moves ahead for real profit beat chasing a fixed setpoint?",
       "question": "Why can chasing a fixed steady setpoint waste money when a planner can look ahead at prices and limits?",
@@ -1060,6 +1143,17 @@
           "plain_anchor": "building the multi-step planner directly from past input-output trajectories instead of a fitted formula"
         }
       ],
+      "subtopics": [
+        "Nonlinear MPC & RTO (GEKKO)",
+        "Data-Enabled Predictive Control (DeePC)",
+        "Deep RL in Physical Plants"
+      ],
+      "threeLens": {
+        "academia": "Proves EMPC can strictly outperform steady-state tracking under time-varying prices/dynamics, provided Lyapunov stability and input rate-of-change constraints protect feasibility and actuator life (Ellis et al. 2016).",
+        "industrialLab": "Unifies physics-based NMPC/MHE (GEKKO) with data-driven predictive (DeePC) and sim-to-real RL controllers for complex multivariable plants.",
+        "industry": "Industrial MPC delivers substantial refinery/chemical margin (Qin & Badgwell 2003), yet in practice suffers two recurring failures: (1) **model-plant mismatch decay** as equipment fouls, causing the optimizer to push against false limits; and (2) **excessive valve wear** when economic objectives chase short-term price ripples without adequate move-suppression (`R`) or rate limits.",
+        "gapDiagnosis": "Replacing a proxy setpoint with an economic objective unlocks real savings\u2014such as pre-cooling or pre-heating ahead of peak energy prices\u2014only when the prediction model is maintained and move-rate constraints keep the optimizer from thrashing physical valves."
+      },
       "evidence": {
         "source": "research/deep-surveys/mpc-economic-optimization-frontier.md",
         "inspection_scope": "selected_sections_read",
@@ -1127,6 +1221,7 @@
     {
       "slug": "exothermic-runaway-nonlinear-stabilization",
       "order": 9,
+      "domainTrack": "industrial-frontiers",
       "id": "domain_synthesis:exothermic-runaway-nonlinear-stabilization",
       "title": "Why does slowing a controller down make an exothermic reactor run away instead of calming it?",
       "question": "Why can being cautious and turning down the controller gain trigger a runaway in a heat-making reactor?",
@@ -1200,6 +1295,17 @@
           "plain_anchor": "the safe zone of starting temperatures from which cooling still has enough power to recover"
         }
       ],
+      "subtopics": [
+        "Minimum Bandwidth Floor",
+        "Maximum Bandwidth Ceiling",
+        "The Uncontrollable Cliff ($p \\cdot \\theta$ Limit)"
+      ],
+      "threeLens": {
+        "academia": "Establishes sharp necessary conditions ($p\\theta < 1$\u2013$2$, minimum gain/bandwidth bounds, and Bode sensitivity amplification caused by RHP poles) plus Lyapunov/CBF regions of attraction under actuator saturation.",
+        "industrialLab": "Nonlinear MPC (GEKKO) and gain-scheduled cascade loops (fast inner jacket-temperature loop underneath outer reactor temperature) shrink effective actuator lag so the inner loop stays well inside the stabilizable window.",
+        "industry": "In petrochemical and polymer reactors (Vol 12\u201313), operators who detune a noisy reactor temperature loop to stop valve chatter can inadvertently drop closed-loop bandwidth below the unstable ignition pole\u2014or hit cooling-valve saturation where the region of attraction collapses into runaway.",
+        "gapDiagnosis": "Intuition built on stable tanks fails catastrophically on open-loop unstable plants: being \"conservative and slow\" is *destabilizing*, and shrinking measurement/jacket delay physically matters far more than exotic tuning formulas once $p\\theta$ nears its wall."
+      },
       "evidence": {
         "source": "research/deep-surveys/exothermic-runaway-nonlinear-stabilization.md",
         "inspection_scope": "selected_sections_read",
@@ -1265,6 +1371,7 @@
     {
       "slug": "oil-gas-refining-petrochemical-control",
       "order": 10,
+      "domainTrack": "industrial-frontiers",
       "id": "domain_synthesis:oil-gas-refining-petrochemical-control",
       "title": "Why do refineries and crackers lose money when they equalize outlet temperatures instead of watching the hottest limit?",
       "question": "Why does equalizing outlet temperatures across furnace tubes force an early shutdown when one tube has more coke?",
@@ -1338,6 +1445,18 @@
           "plain_anchor": "the narrow safe pressure corridor between formation kick and rock fracture"
         }
       ],
+      "subtopics": [
+        "Managed Pressure Drilling (Vol 10)",
+        "Ethane Cracking Furnace Pass Balancing (Vol 12)",
+        "Crude Desalter Mixing Optimum (Vol 11)",
+        "Ammonia & Urea Synthesis Loops (Vol 13)"
+      ],
+      "threeLens": {
+        "academia": "Formalizes active-constraint control, backoff economics, and self-optimizing controlled-variable selection (Skogestad 2004).",
+        "industrialLab": "Commercial refinery/olefins MPC (Qin & Badgwell 2003) pushes multi-unit constraints (furnace TMT, compressor surge, tower flooding) simultaneously against real-time linear/quadratic programs.",
+        "industry": "Many furnaces still run legacy equal-COT pass balancers that prematurely trip on one fouled tube, while uncalibrated interface probes (desalter rag layers) or sticky control valves force operators to widen safety backoffs manually.",
+        "gapDiagnosis": "Pushing closer to a physical **`boundary_constraint`** only pays off when you control the *true limiting variable* (hottest tube metal, bottomhole pressure window, settling interface) rather than an easier proxy\u2014and when base-layer variance is tight enough to shrink backoff safely."
+      },
       "evidence": {
         "source": "research/deep-surveys/oil-gas-refining-petrochemical-control.md",
         "inspection_scope": "selected_sections_read",
@@ -1404,6 +1523,7 @@
     {
       "slug": "mining-metals-sparse-assay-control",
       "order": 11,
+      "domainTrack": "industrial-frontiers",
       "id": "domain_synthesis:mining-metals-sparse-assay-control",
       "title": "How do you steer a blast furnace or grinding mill when one fuel takes five hours and ore shifts every hour?",
       "question": "How do you keep a blast furnace steady when coal acts in an hour, coke takes five hours, and ore changes every shift?",
@@ -1477,6 +1597,17 @@
           "plain_anchor": "estimating hidden ore charge inside a tumbling mill from power, pressure, and sound"
         }
       ],
+      "subtopics": [
+        "Three Feeders, One Belt Scale (Vol 15)",
+        "SAG Mill Impact-Zone Control (Vol 15)",
+        "Blast Furnace & Hydrogen Shaft Furnace Mid-Ranging (Vol 16)"
+      ],
+      "threeLens": {
+        "academia": "Establishes mid-ranging (habituating) control structure, moving horizon estimation (MHE), and variable-delay transport modeling.",
+        "industrialLab": "GEKKO/APMonitor dynamic MHE and mineral-processing APC platforms fuse fast indirect measurements (mill acoustics, furnace off-gas analysis) with sparse delayed assays under conservation bounds.",
+        "industry": "In mines and steelworks, raw ore composition changes continuously while harsh environments foul or destroy in-situ probes; controllers tuned for one ore hardness overload SAG mills or chill blast furnace hearths when operators leave slow/fast actuators uncoordinated.",
+        "gapDiagnosis": "Without mid-ranging coordination, the fast coal actuator saturates and leaves the furnace defenseless for 5 hours while waiting on coke; without speed-adapted delay models and balance-anchored soft sensors, sparse assays lack the sample support to track shifting ore regimes."
+      },
       "evidence": {
         "source": "research/deep-surveys/mining-metals-sparse-assay-control.md",
         "inspection_scope": "selected_sections_read",
@@ -1544,6 +1675,7 @@
     {
       "slug": "semiconductor-virtual-metrology-r2r",
       "order": 12,
+      "domainTrack": "industrial-frontiers",
       "id": "domain_synthesis:semiconductor-virtual-metrology-r2r",
       "title": "Why does a standard wafer adjuster still drift behind tool wear, and how does a second slope term fix it?",
       "question": "Why does a standard wafer-to-wafer adjuster always trail behind steady chamber wear, and how does tracking slope fix it?",
@@ -1617,6 +1749,17 @@
           "plain_anchor": "accounting for wafers already in flight so the adjuster does not double-correct the same error"
         }
       ],
+      "subtopics": [
+        "Gain Scheduling Under Extreme Geometry Growth (Siemens Polysilicon Reactor)",
+        "Mid-Ranging Across Two Integrators (Czochralski Crystal Puller)",
+        "Single- vs. Double-EWMA Run-to-Run (R2R) & Virtual Metrology"
+      ],
+      "threeLens": {
+        "academia": "Derives exact stability bounds and bias-variance formulas for single-EWMA, double-EWMA (PCC), and Kalman-filter R2R controllers under metrology delay and drift.",
+        "industrialLab": "Fab APC frameworks (Moyne, Del Castillo & Hurwitz 2000/2018) combine double-EWMA with recipe clamps, context-thread partitioning, and VM confidence gating (only trusting VM predictions when chamber trace inputs lie inside the validated calibration domain).",
+        "industry": "After chamber wet-cleans, virtual metrology models lose validity immediately until fresh physical metrology arrives; meanwhile, metrology queues of 5\u201320 wafers cause uncompensated R2R loops to over-correct and create sawtooth wafer-to-wafer oscillations.",
+        "gapDiagnosis": "Double-EWMA eliminates steady ramp bias under drift, and VM bridges metrology delay\u2014but both fail silently unless paired with delay-aware state updates and out-of-distribution confidence gates after chamber maintenance."
+      },
       "evidence": {
         "source": "research/deep-surveys/semiconductor-virtual-metrology-r2r.md",
         "inspection_scope": "selected_sections_read",
@@ -1680,6 +1823,7 @@
     {
       "slug": "grid-energy-storage-dispatch-control",
       "order": 13,
+      "domainTrack": "industrial-frontiers",
       "id": "domain_synthesis:grid-energy-storage-dispatch-control",
       "title": "Why can chasing daily electricity prices leave a grid battery unable to catch a one-second frequency drop?",
       "question": "Why can maximizing daily battery arbitrage revenue leave the power grid exposed during a sudden generator trip?",
@@ -1753,6 +1897,17 @@
           "plain_anchor": "planning hourly energy sales and reliability reserves inside one shared objective"
         }
       ],
+      "subtopics": [
+        "Reciprocating Gas Engine CHP",
+        "Solid Oxide Fuel Cell (SOFC) Starvation Cliff",
+        "Wind/Solar Droop + Battery Storage Arbitrage"
+      ],
+      "threeLens": {
+        "academia": "Economic MPC (Ellis et al. 2016) and grid-converter DeePC (Coulson et al. 2019) formalize constrained multi-timescale co-optimization of fast frequency regulation and slow economic dispatch.",
+        "industrialLab": "Dynamic optimization platforms (GEKKO / APMonitor; Beal et al. 2018) solve coupled electrical-thermal-storage dispatch with explicit SOC reserve bands and ramp-rate limits.",
+        "industry": "Grid-scale battery operators lose substantial lifetime value when naive arbitrage scripts cycle cells deeply without degradation pricing, or when aggressive ramp commands trip fuel-cell/inverter protection relays.",
+        "gapDiagnosis": "Treating fast regulation and slow economic dispatch as separate silos lets daily price chasing exhaust the exact SOC headroom needed for sub-second frequency survival."
+      },
       "evidence": {
         "source": "research/deep-surveys/grid-energy-storage-dispatch-control.md",
         "inspection_scope": "selected_sections_read",
@@ -1819,6 +1974,7 @@
     {
       "slug": "nuclear-fusion-protection-plasma-control",
       "order": 14,
+      "domainTrack": "industrial-frontiers",
       "id": "domain_synthesis:nuclear-fusion-protection-plasma-control",
       "title": "Why does one symmetric controller hunt wildly when a spray cools a vessel nine times faster than heaters warm it?",
       "question": "Why does a single symmetric pressure controller oscillate violently when cold spray cools a vessel nine times faster than heaters warm it?",
@@ -1892,6 +2048,17 @@
           "plain_anchor": "millisecond magnetic tip tendency that coils must catch before plasma hits the wall"
         }
       ],
+      "subtopics": [
+        "Pressurized Water Reactor (PWR) Inherent Feedback",
+        "PWR Pressurizer Asymmetric Split-Range Control",
+        "Tokamak Magnetic Plasma Control"
+      ],
+      "threeLens": {
+        "academia": "Connects asymmetric gain-scheduled split-range stability, unstable-pole minimum bandwidth (\u00c5str\u00f6m 2000), and provable safety invariance (Ames et al. 2019 CBFs).",
+        "industrialLab": "Degrave et al. (2022) show sim-to-real RL slashes manual coil-controller engineering effort for exotic tokamak shapes while still depending on accurate physics simulators and hard protection layers.",
+        "industry": "Nuclear fission plants enforce strict defense-in-depth separation between normal regulatory control (rods, pressurizer split-range) and independent safety-grade SCRAM protection systems; asymmetric actuator gains are a recurring source of limit-cycle wear if split-range tuning is not gain-matched.",
+        "gapDiagnosis": "Symmetric controller assumptions break cleanly when one actuator is 9x faster than its partner (pressurizer spray vs. heater), and even the most advanced learned plasma controller cannot substitute for deterministic physical protection envelopes."
+      },
       "evidence": {
         "source": "research/deep-surveys/nuclear-fusion-protection-plasma-control.md",
         "inspection_scope": "selected_sections_read",
@@ -1957,6 +2124,7 @@
     {
       "slug": "biological-human-sparse-safety-control",
       "order": 15,
+      "domainTrack": "industrial-frontiers",
       "id": "domain_synthesis:biological-human-sparse-safety-control",
       "title": "Why can an insulin pump that chases high blood sugar aggressively crash a patient into dangerous low sugar?",
       "question": "Why can an insulin pump tuned like a standard thermostat crash blood sugar dangerously low after a meal?",
@@ -2030,6 +2198,17 @@
           "plain_anchor": "the 2x-3x gap between an average textbook patient and the real person connected to the pump"
         }
       ],
+      "subtopics": [
+        "Artificial Pancreas (One-Sided Insulin Delivery)",
+        "Closed-Loop Anesthesia (Population Model vs. Individual Patient)",
+        "Bioreactors"
+      ],
+      "threeLens": {
+        "academia": "Formalizes asymmetric MPC cost functions, insulin-on-board predictive safety filters (CBFs), and robust/adaptive control under large parametric uncertainty (\u00c5str\u00f6m 2000).",
+        "industrialLab": "Commercial hybrid closed-loop artificial pancreas systems and GEKKO-style nonlinear physiological models combine meal feedforward boluses with predictive low-glucose suspend and asymmetric MPC.",
+        "industry": "Because every patient differs and unannounced meals or exercise cause large unmeasured disturbances, symmetric aggressive PID loops cause dangerous post-meal hypoglycemic crashes; clinical deployment prioritizes zero hypoglycemia over tight symmetric tracking.",
+        "gapDiagnosis": "Optimizing symmetric tracking error on a one-sided, delayed, variable-subject biological plant systematically overdoses\u2014only asymmetric risk weighting, pending-dose accounting, and patient-adaptive feedback keep living systems safe."
+      },
       "evidence": {
         "source": "research/deep-surveys/biological-human-sparse-safety-control.md",
         "inspection_scope": "selected_sections_read",
@@ -2095,6 +2274,7 @@
     {
       "slug": "motion-robotics-contact-allocation",
       "order": 16,
+      "domainTrack": "industrial-frontiers",
       "id": "domain_synthesis:motion-robotics-contact-allocation",
       "title": "Why does a steering rule that works smoothly in a parking lot swing wildly at highway speed?",
       "question": "Why does a lane-keeping steering gain that rides smoothly at slow speed weave violently on the highway?",
@@ -2168,6 +2348,17 @@
           "plain_anchor": "a geometric rolling-wheel approximation linking steering angle and speed to turn rate"
         }
       ],
+      "subtopics": [
+        "Autonomous Vehicle Lane Keeping (Stanley Path-Following Law)",
+        "Drone Taxi Urban Wind & Payload Control",
+        "Over-Actuated Control Allocation & Contact Compliance"
+      ],
+      "threeLens": {
+        "academia": "Establishes nonlinear path-following stability (Stanley), disturbance observers, CBF obstacle/contact invariance (Ames et al. 2019), and data-driven quadcopter predictive control (DeePC; Coulson et al. 2019).",
+        "industrialLab": "Autonomous vehicles, eVTOL/multirotor flight stacks, and spacecraft GNC separate trajectory planning, disturbance estimation, and constrained control allocation into modular real-time loops.",
+        "industry": "Fixed-gain steering or hover controllers tuned at nominal speed/weight destabilize at highway speed or under heavy urban payload/wind shifts; unallocated actuator saturation causes yaw/roll cross-coupling and loss of control.",
+        "gapDiagnosis": "Physical motion cannot teleport\u2014speed-normalized geometry (Stanley), payload/wind feedforward-observers, and prioritized control allocation are required so inertia and actuator limits never turn a tracking error into an unstable crash."
+      },
       "evidence": {
         "source": "research/deep-surveys/motion-robotics-contact-allocation.md",
         "inspection_scope": "selected_sections_read",
