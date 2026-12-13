@@ -42,7 +42,7 @@ def _revision_is_valid(value: object) -> bool:
 
 def _artifact_files(artifact_root: Path) -> list[dict[str, Any]]:
     entries = []
-    for path in sorted(artifact_root.rglob("*")):
+    for path in sorted(artifact_root.rglob("*"), key=lambda p: p.relative_to(artifact_root).as_posix()):
         if path.is_symlink():
             raise ValueError(f"Release artifact contains a symbolic link: {path.relative_to(artifact_root).as_posix()}")
         if not path.is_file():

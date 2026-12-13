@@ -1,5 +1,12 @@
 [
   {
+    "key": "https-apmonitor-com-apps-books",
+    "url": "https://apmonitor.com/apps/books/",
+    "file": "raw-material/auto-ingested/https-apmonitor-com-apps-books.txt",
+    "sha256": "ca85197017e93013a94940ce84d9e10187e47d34714aed0604a0d8eebd07d65d",
+    "chars": 4157
+  },
+  {
     "key": "series-topics-index",
     "file": "raw-material/auto-ingested/series-topics-index.md",
     "url": "https://apmonitor.com/apps/books/topics.html",
@@ -166,13 +173,5 @@
     "label": "Volume v20-motion-robotics",
     "chars": 9128,
     "sha256": "b058a882a9b4d94692f3e7d323c36f2e31ade12aec19ef81e9b2e0f9dc445a01"
-  },
-  {
-    "key": "https-apmonitor-com-apps-books",
-    "file": "raw-material/auto-ingested/https-apmonitor-com-apps-books.txt",
-    "url": "https://apmonitor.com/apps/books/",
-    "label": "Books Landing Page (bootstrap)",
-    "chars": 2976,
-    "sha256": "e8ee26523247f1fa9b72aeafe2fa419ccf2ff046f02e39a03fe6412d953ecf09"
   }
 ]

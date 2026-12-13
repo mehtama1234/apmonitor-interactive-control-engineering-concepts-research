@@ -85,7 +85,7 @@ export function FleetTriage() {
     return abnormal.map((l) => ({
       id: `alm-${l.id}`,
       priority: priorityForClass(l.classification),
-      what: `${l.id}: ${l.classification.replaceAll("_", " ")} — ${checks[l.classification] ?? "Review trend"}`,
+      what: `${l.id}: ${l.classification.replaceAll("_", " ")}`,
       where: `Simulated fleet · ${source}`,
       raised: "Live",
       state: "active",
