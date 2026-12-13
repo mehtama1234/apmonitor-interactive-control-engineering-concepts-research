@@ -1,17 +1,21 @@
 """Read-only Historian Ingest API (zero write or plant-command endpoints)."""
 from __future__ import annotations
 
+import os
 from typing import Any
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 
 from ..connectors.dropzone import CsvDropzoneConnector
+from ..connectors.opcua_bridge import OpcUaBridgeConnector
+from ..connectors.pi_web_api import PIWebApiConnector
 from ..connectors.registry import default_connector_registry
 from ..kernel.fleet_triage import triage_fleet_batch
 
 router = APIRouter(prefix="/ingest", tags=["ingest"])
 
 _default_connector: CsvDropzoneConnector | None = None
+_connector_overrides: dict[str, Any] = {}
 
 
 def get_connector() -> CsvDropzoneConnector:
@@ -26,8 +30,48 @@ def set_connector_for_testing(connector: CsvDropzoneConnector) -> None:
     _default_connector = connector
 
 
+def set_connector_override_for_testing(connector_id: str, connector: Any | None) -> None:
+    if connector is None:
+        _connector_overrides.pop(connector_id, None)
+    else:
+        if not getattr(connector, "read_only", False):
+            raise ValueError("Control OS ingest only permits strictly read-only connectors.")
+        _connector_overrides[connector_id] = connector
+
+
+def resolve_connector(connector_id: str = "csv_dropzone") -> Any:
+    cid = (connector_id or "csv_dropzone").strip()
+    if cid in _connector_overrides:
+        return _connector_overrides[cid]
+    if cid == "csv_dropzone":
+        return get_connector()
+    if cid == "pi_web_api":
+        url = os.getenv("CONTROL_OS_PI_WEB_API_URL", "").strip()
+        if not url:
+            raise HTTPException(
+                status_code=503,
+                detail="Connector 'pi_web_api' is not configured (set CONTROL_OS_PI_WEB_API_URL).",
+            )
+        token = os.getenv("CONTROL_OS_PI_WEB_API_TOKEN", "").strip()
+        return PIWebApiConnector(base_url=url, bearer_token=token)
+    if cid == "opcua_bridge":
+        url = os.getenv("CONTROL_OS_OPCUA_BRIDGE_URL", "").strip()
+        if not url:
+            raise HTTPException(
+                status_code=503,
+                detail="Connector 'opcua_bridge' is not configured (set CONTROL_OS_OPCUA_BRIDGE_URL).",
+            )
+        token = os.getenv("CONTROL_OS_OPCUA_BRIDGE_TOKEN", "").strip()
+        return OpcUaBridgeConnector(base_url=url, bearer_token=token)
+    raise HTTPException(
+        status_code=400,
+        detail=f"Unknown read-only connector '{cid}'. Supported: csv_dropzone, pi_web_api, opcua_bridge.",
+    )
+
+
 class IngestWindowRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
+    connector_id: str = Field(default="csv_dropzone", min_length=1, max_length=64)
     tag: str = Field(min_length=1, max_length=120)
     start_utc: str | None = None
     end_utc: str | None = None
@@ -70,14 +114,14 @@ def list_connectors():
 
 
 @router.get("/tags")
-def list_tags():
-    conn = get_connector()
+def list_tags(connector_id: str = Query(default="csv_dropzone", min_length=1, max_length=64)):
+    conn = resolve_connector(connector_id)
     return {"connector": conn.name, "read_only": conn.read_only, "tags": conn.list_tags()}
 
 
 @router.post("/window")
 def fetch_window(request: IngestWindowRequest):
-    conn = get_connector()
+    conn = resolve_connector(request.connector_id)
     try:
         return conn.fetch_window(
             tag=request.tag,

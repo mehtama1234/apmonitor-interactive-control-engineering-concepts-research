@@ -3,6 +3,31 @@ import { useState } from "react";
 import Link from "next/link";
 import { BoundaryNote, OpeningBand, StatStrip, StatusTag } from "@mehtama1234/signal-desk-ui";
 import { NetworkPath } from "@mehtama1234/signal-desk-ui/industrial";
+import { fetchConnectorRegistry, fetchPlatformReadiness } from "../lib/caseVaultClient";
+
+const CONNECTORS = [
+  {
+    id: "csv_dropzone",
+    name: "Read-Only CSV Historian Dropzone",
+    protocol: "filesystem-csv-readonly",
+    envVars: ["CONTROL_OS_DROPZONE_DIR"],
+    guarantee: "Hashes every CSV slice with SHA-256 and never mutates or writes back to plant folders.",
+  },
+  {
+    id: "pi_web_api",
+    name: "AVEVA PI Web API (GET-Only)",
+    protocol: "https-rest-get-only",
+    envVars: ["CONTROL_OS_PI_WEB_API_URL", "CONTROL_OS_PI_WEB_API_TOKEN"],
+    guarantee: "Enforces HTTPS for remote hosts, exposes zero POST/PUT/DELETE methods, and filters bad-quality flags.",
+  },
+  {
+    id: "opcua_bridge",
+    name: "OPC-UA Read-Only Telemetry Bridge",
+    protocol: "opcua-http-bridge",
+    envVars: ["CONTROL_OS_OPCUA_BRIDGE_URL", "CONTROL_OS_OPCUA_BRIDGE_TOKEN"],
+    guarantee: "Strict GET-only subscription bridge with zero write/method-call paths and deterministic quality rejection.",
+  },
+];
 
 const LAYERS = [
   {
@@ -24,7 +49,7 @@ const LAYERS = [
     limit: "waiting_or_movement & incentive_or_proxy_gap",
     summary:
       "Attributes cross-loop lead-lag propagation, evaluates RGA pairing stability, and compares economic arbitrage proposals against hard physical reserve and ramp constraints.",
-    endpoints: ["/api/v1/diagnose/rga", "/api/v1/diagnose/cross-loop", "/api/v1/diagnose/economic"],
+    endpoints: ["/api/v1/diagnose/rga", "/api/v1/diagnose/cross-loop", "/api/v1/diagnose/economic-dispatch"],
     tsKernel: "multiLoop.ts · economicDispatch.ts",
     catches: "Negative-RGA pairing instability, recycle snowball surges, and profit-only dispatch draining emergency reserves.",
     workspace: "/studio?workspace=economics",
@@ -68,7 +93,30 @@ const VERTICALS = [
 
 export function PlatformExplorerClient() {
   const [activeLayer, setActiveLayer] = useState(LAYERS[0].id);
+  const [probeSummary, setProbeSummary] = useState("");
+  const [probeError, setProbeError] = useState("");
   const current = LAYERS.find((l) => l.id === activeLayer) ?? LAYERS[0];
+
+  async function probeLivePlatform() {
+    try {
+      setProbeError("");
+      setProbeSummary("Probing configured Control OS backend...");
+      const [ready, reg] = await Promise.all([fetchPlatformReadiness(), fetchConnectorRegistry()]);
+      const connectors = Array.isArray(reg.registered_connectors)
+        ? reg.registered_connectors
+            .map((c: { connector_id: string; configured?: boolean }) => `${c.connector_id}:${c.configured ? "configured" : "idle"}`)
+            .join(", ")
+        : "none";
+      setProbeSummary(
+        `Backend ready (${ready.env ?? "dev"} · ${ready.authority_boundary}) · Vault: ${ready.vault?.storage ?? "sqlite"} (${ready.vault?.cases ?? 0} cases) · Connectors: ${connectors}`,
+      );
+    } catch (e) {
+      setProbeSummary("");
+      setProbeError(
+        `Offline / static bundle mode (${e instanceof Error ? e.message : String(e)}). Local browser TypeScript kernels remain fully operational.`,
+      );
+    }
+  }
 
   return (
     <>
@@ -98,8 +146,8 @@ export function PlatformExplorerClient() {
           items={[
             { label: "Control OS Stack Layers", value: "4" },
             { label: "Python ↔ TypeScript Parity Kernels", value: "8/8" },
-            { label: "Industrial Verticals Modeled", value: "8" },
-            { label: "Automated Verification Tests", value: "662+" },
+            { label: "Read-Only Historian Connectors", value: "3" },
+            { label: "Automated Verification Tests", value: "675+" },
           ]}
         />
       </div>
@@ -111,7 +159,7 @@ export function PlatformExplorerClient() {
           title="Control OS platform telemetry, diagnosis, and governance architecture"
           columns={["Plant Historian (RO)", "Control OS Kernel", "Site Case Vault", "Human Review"]}
           nodes={[
-            { id: "DROPZONE", kind: "CSV / PI Web API", column: 0 },
+            { id: "DROPZONE", kind: "CSV / PI / OPC-UA", column: 0 },
             { id: "PARITY", kind: "FastAPI + Browser TS", column: 1 },
             { id: "SQLITE", kind: "RBAC + SIEM Audit", column: 2 },
             { id: "OPERATOR", kind: "Studio / Pilot / Study", column: 3 },
@@ -198,6 +246,44 @@ export function PlatformExplorerClient() {
               <div className="sd-unit-card__foot">
                 <Link href={`/learn/${v.slug}`}>3-Layer Brief →</Link>
                 <Link href={`/projects#${v.slug}`}>Zero-GPU Lab →</Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="panel">
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
+          <div>
+            <small>MODULAR READ-ONLY HISTORIAN INGEST</small>
+            <h2 style={{ margin: "0.2rem 0 0" }}>Pluggable site connectors with zero plant write paths</h2>
+          </div>
+          <button type="button" className="sd-btn sd-btn--secondary sd-btn--sm" onClick={() => void probeLivePlatform()}>
+            Probe Local Platform Readiness
+          </button>
+        </div>
+        {probeSummary && (
+          <p role="status" style={{ marginTop: "0.75rem", fontSize: "0.9rem" }}>
+            <strong>Live Backend Status:</strong> {probeSummary}
+          </p>
+        )}
+        {probeError && (
+          <p role="status" style={{ marginTop: "0.75rem", fontSize: "0.9rem" }}>
+            {probeError}
+          </p>
+        )}
+        <div className="sd-unit-grid" style={{ marginTop: "1rem" }}>
+          {CONNECTORS.map((c) => (
+            <article key={c.id} className="sd-unit-card">
+              <div className="sd-unit-card__head">
+                <small>{c.id.toUpperCase()}</small>
+                <StatusTag kind="reading">Read-Only</StatusTag>
+              </div>
+              <h3>{c.name}</h3>
+              <p className="sd-unit-card__q">{c.guarantee}</p>
+              <div className="sd-unit-card__foot">
+                <span>Protocol: <code>{c.protocol}</code></span>
+                <span>Env: <code>{c.envVars[0]}</code></span>
               </div>
             </article>
           ))}
