@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-07T22:08:25+00:00",
+  "generated_at": "2026-12-13T06:43:10+00:00",
   "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
   "source_type": "course",
   "drive_subfolder": "apmonitor-interactive-control-engineering-concepts-research",
   "files_scanned": 82,
   "new_files": 0,
-  "changed_files": 0,
-  "unchanged_files": 82,
+  "changed_files": 1,
+  "unchanged_files": 81,
   "existing_mml_packets": 16,
   "cluster_count": 3,
   "wave_size": 4,
@@ -24,8 +24,8 @@
     {
       "cluster": "raw-material",
       "file_count": 52,
-      "new_or_changed": 0,
-      "total_kb": 24382.2,
+      "new_or_changed": 1,
+      "total_kb": 24383.4,
       "has_mml_packet": false,
       "needs_action": true,
       "sample_files": [

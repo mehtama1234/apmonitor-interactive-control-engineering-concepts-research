@@ -1,6 +1,6 @@
 # apmonitor-interactive-control-engineering-concepts-research — Collection: research-deep-surveys
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-07`) | Files: 16
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-13`) | Files: 16
 
 ## Source: `research/deep-surveys/biological-human-sparse-safety-control.md`
 
