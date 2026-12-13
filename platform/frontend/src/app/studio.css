@@ -756,6 +756,60 @@ main { max-width: min(100%, 96rem); }
   color: var(--muted);
   text-align: center;
 }
+.sd-concept-fig {
+  margin: 18px 0;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--rust);
+  border-radius: var(--radius);
+}
+.sd-concept-fig__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+  font: 600 12px/1.3 var(--font-label);
+  color: var(--muted);
+}
+.sd-why-spine {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sd-why-rung {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
+  background: var(--sand);
+  border-left: 3px solid var(--rust);
+  border-radius: var(--radius);
+}
+.sd-why-rung__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--rust);
+  color: var(--on-rust);
+  font: 700 12px/1 var(--font-label);
+}
+.sd-why-rung p {
+  margin: 4px 0 0;
+}
+.sd-survey-list {
+  margin: 6px 0 12px;
+  padding-left: 20px;
+  line-height: 1.6;
+}
 @media (max-width: 800px) {
   .shell > nav { position: sticky; z-index: var(--z-sticky); height: auto; top: 0; }
   .sd-term-row { grid-template-columns: 1fr; gap: 4px; }

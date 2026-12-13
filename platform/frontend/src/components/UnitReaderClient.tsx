@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BoundaryNote, OpeningBand, StatStrip, StatusTag } from "@mehtama1234/signal-desk-ui";
+import { UnitIllustration } from "./UnitIllustration";
 import type { CourseUnit } from "../lib/courseManifest";
 
 type MasteryState = {
@@ -30,6 +31,19 @@ function saveMastery(slug: string, next: MasteryState) {
   } catch {}
 }
 
+function renderInlineMarkdown(text: string): React.ReactNode[] {
+  const tokens = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return tokens.map((tok, i) => {
+    if (tok.startsWith("**") && tok.endsWith("**")) {
+      return <strong key={i}>{tok.slice(2, -2)}</strong>;
+    }
+    if (tok.startsWith("`") && tok.endsWith("`")) {
+      return <code key={i}>{tok.slice(1, -1)}</code>;
+    }
+    return <span key={i}>{tok}</span>;
+  });
+}
+
 export function UnitReaderClient({
   unit,
   prevUnit,
@@ -40,8 +54,8 @@ export function UnitReaderClient({
   nextUnit: { slug: string; title: string } | null;
 }) {
   const [layer, setLayer] = useState<1 | 2 | 3>(1);
-  const [rung, setRung] = useState<number>(0);
   const [selectedWord, setSelectedWord] = useState<string>(unit.concepts[0]?.word ?? "");
+  const [showChallenge, setShowChallenge] = useState(false);
   const [userPrediction, setUserPrediction] = useState("");
   const [revealRubric, setRevealRubric] = useState(false);
   const [mastery, setMastery] = useState<MasteryState>({ layersRead: [1] });
@@ -69,11 +83,15 @@ export function UnitReaderClient({
   }
 
   const ladderSteps = [
-    { key: "1. What changed", text: unit.whyLadder.what_changed },
-    { key: "2. Why it helps (causal mechanism)", text: unit.whyLadder.why_it_helps },
-    { key: `3. Fundamental limit (${unit.whyLadder.fundamental_limit.replaceAll("_", " ")})`, text: unit.whyLadder.why_that_matters },
-    { key: "4. Simple physical picture", text: unit.whyLadder.simple_picture },
-    { key: "5. Disproof test (falsifier)", text: unit.whyLadder.disproof_test },
+    { num: "01", label: "What changed", text: unit.whyLadder.what_changed },
+    { num: "02", label: "Why it helps (causal mechanism, no circular buzzwords)", text: unit.whyLadder.why_it_helps },
+    {
+      num: "03",
+      label: `Why that matters — Fundamental limit: ${unit.whyLadder.fundamental_limit.replaceAll("_", " ")}`,
+      text: unit.whyLadder.why_that_matters,
+    },
+    { num: "04", label: "Simple everyday physical picture", text: unit.whyLadder.simple_picture },
+    { num: "05", label: "Disproof test (what would prove this wrong)", text: unit.whyLadder.disproof_test },
   ];
 
   const labStats = unit.lab
@@ -88,7 +106,7 @@ export function UnitReaderClient({
   return (
     <article className="sd-unit-reader">
       <div className="sd-unit-breadcrumb">
-        <Link href="/learn">← All {16} Course Units</Link>
+        <Link href="/learn">← All 16 Course Units</Link>
         <span>
           Unit {String(unit.order).padStart(2, "0")} · {unit.whyLadder.fundamental_limit.replaceAll("_", " ")}
         </span>
@@ -109,6 +127,11 @@ export function UnitReaderClient({
             ? [unit.evidence.what_proof_does_not_establish]
             : undefined
         }
+      />
+
+      <UnitIllustration
+        limit={unit.whyLadder.fundamental_limit}
+        title={unit.lab?.topic ?? unit.title}
       />
 
       <div className="sd-layer-bar" role="tablist" aria-label="Explanation depth layers">
@@ -146,11 +169,11 @@ export function UnitReaderClient({
 
       {layer === 1 && (
         <section className="panel">
-          <small>LAYER 1 · EVERYDAY WORDS FIRST</small>
+          <small>LAYER 1 · EVERYDAY WORDS FIRST — ZERO JARGON</small>
           <h2>Plain-language core answer</h2>
           <p className="sd-lead-copy">{unit.layer1PlainAnswer}</p>
 
-          <h3>Declared everyday words</h3>
+          <h3>Declared everyday words (click to inspect)</h3>
           <div className="sd-word-chips">
             {unit.concepts.map((c) => (
               <button
@@ -170,22 +193,31 @@ export function UnitReaderClient({
             </p>
           )}
 
-          <h3>5-Rung Why-Ladder (down to the fundamental limit)</h3>
-          <div className="sd-ladder-tabs">
-            {ladderSteps.map((s, idx) => (
+          <h3>5-Rung Why-Ladder (keep asking &ldquo;why&rdquo; until you hit a physical limit)</h3>
+          <ol className="sd-why-spine">
+            {ladderSteps.map((s) => (
+              <li key={s.num} className="sd-why-rung">
+                <span className="sd-why-rung__num">{s.num}</span>
+                <div>
+                  <strong>{s.label}</strong>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className="sd-challenge-box" style={{ marginTop: "1rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
+              <strong>Deep &ldquo;Why&rdquo; Stress-Test: Challenge this explanation</strong>
               <button
                 type="button"
-                key={s.key}
-                className={`sd-btn sd-btn--sm ${rung === idx ? "sd-btn--primary" : "sd-btn--secondary"}`}
-                onClick={() => setRung(idx)}
+                className="sd-btn sd-btn--secondary sd-btn--sm"
+                onClick={() => setShowChallenge((v) => !v)}
               >
-                {s.key}
+                {showChallenge ? "Hide objection & check" : "Reveal objection & check"}
               </button>
-            ))}
-          </div>
-          <div className="sd-ladder-card">
-            <strong>{ladderSteps[rung].key}</strong>
-            <p>{ladderSteps[rung].text}</p>
+            </div>
+            {showChallenge && <p style={{ marginTop: "0.65rem", marginBottom: 0 }}>{unit.challenge}</p>}
           </div>
         </section>
       )}
@@ -194,23 +226,29 @@ export function UnitReaderClient({
         <section className="panel">
           <small>LAYER 2 · FAMILIAR ANALOGY &amp; UNFAMILIAR TRANSFER</small>
           <h2>Everyday picture &amp; where the analogy breaks</h2>
-          <p>{unit.familiarSituation.example}</p>
-          <BoundaryNote variant="limit" title="What this analogy does not preserve">
-            {unit.familiarSituation.what_analogy_does_not_preserve}
-          </BoundaryNote>
+          <div className="sd-rubric-grid" style={{ marginBottom: "1rem" }}>
+            <div className="sd-rubric-card">
+              <small>FAMILIAR SITUATION</small>
+              <p style={{ margin: 0 }}>{unit.familiarSituation.example}</p>
+            </div>
+            <div className="sd-rubric-card" style={{ borderLeft: "3px solid var(--rust)" }}>
+              <small>WHAT THE ANALOGY DOES NOT PRESERVE</small>
+              <p style={{ margin: 0 }}>{unit.familiarSituation.what_analogy_does_not_preserve}</p>
+            </div>
+          </div>
 
           <div style={{ marginTop: "1.25rem" }}>
             <small>ACTIVE TRANSFER PUZZLE</small>
-            <h3>Test your mental model in a new setting</h3>
+            <h3>Test your mental model in a completely different setting</h3>
             <p>{unit.transfer.scenario}</p>
             <p>
-              <strong>Prompt:</strong> {unit.transfer.question}
+              <strong>Deep Why Prompt:</strong> {unit.transfer.question}
             </p>
             <textarea
               rows={3}
               value={userPrediction}
               onChange={(e) => setUserPrediction(e.target.value)}
-              placeholder="Write your prediction before revealing the rubric…"
+              placeholder="Write your prediction in plain words before revealing the rubric…"
               style={{ width: "100%", padding: "10px", marginBottom: "0.75rem" }}
             />
             <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
@@ -256,7 +294,7 @@ export function UnitReaderClient({
 
       {layer === 3 && (
         <section className="panel">
-          <small>LAYER 3 · FORMAL TERMS, EVIDENCE &amp; DEEP SURVEY</small>
+          <small>LAYER 3 · FORMAL TERMS, EVIDENCE &amp; DETAILED RESEARCH WRITEUP</small>
           <h2>Anchored technical terms</h2>
           <dl className="sd-terms-list">
             {unit.preciseTerms.map((pt) => (
@@ -267,12 +305,22 @@ export function UnitReaderClient({
             ))}
           </dl>
 
-          <h3>Mechanism &amp; challenge check</h3>
+          <h3>Step-by-step causal mechanism</h3>
           <ol>
             {unit.mechanism.map((step, i) => (
               <li key={i}>{step}</li>
             ))}
           </ol>
+          {unit.relationships.length > 0 && (
+            <>
+              <h3>Key physical relationships</h3>
+              <ul>
+                {unit.relationships.map((rel, i) => (
+                  <li key={i}>{rel}</li>
+                ))}
+              </ul>
+            </>
+          )}
           <p className="sd-challenge-box">{unit.challenge}</p>
 
           {unit.lab && (
@@ -289,11 +337,19 @@ export function UnitReaderClient({
               <small>DEEP SURVEY WRITEUP · {unit.evidence.source}</small>
               <h2>Full research synthesis</h2>
               {unit.surveySections.map((sec, i) => (
-                <details key={i} open={i < 2} className="sd-survey-section">
+                <details key={i} open={i < 3} className="sd-survey-section">
                   <summary>{sec.heading}</summary>
-                  {sec.body.map((p, j) => (
-                    <p key={j}>{p}</p>
-                  ))}
+                  {sec.body.map((p, j) =>
+                    p.startsWith("- ") ? (
+                      <ul key={j} className="sd-survey-list">
+                        {p.split(/\s+-\s+/).map((item, k) => (
+                          <li key={k}>{renderInlineMarkdown(item.replace(/^-\s+/, ""))}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p key={j}>{renderInlineMarkdown(p)}</p>
+                    ),
+                  )}
                 </details>
               ))}
             </div>
