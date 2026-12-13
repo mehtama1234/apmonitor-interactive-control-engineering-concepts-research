@@ -148,3 +148,17 @@ export async function runDropzoneBatchTriage(apiOrigin = origin) {
   if (!res.ok) throw Error(`Read-only connector triage failed (${res.status})`);
   return res.json();
 }
+
+export async function fetchConnectorRegistry(apiOrigin = origin) {
+  const base = assertVaultTransportAllowed(apiOrigin);
+  const res = await fetch(`${base}/api/v1/ingest/connectors`, { method: "GET" });
+  if (!res.ok) throw Error(`Connector registry fetch failed (${res.status})`);
+  return res.json();
+}
+
+export async function fetchPlatformReadiness(apiOrigin = origin) {
+  const base = assertVaultTransportAllowed(apiOrigin);
+  const res = await fetch(`${base}/api/v1/ready`, { method: "GET" });
+  if (!res.ok) throw Error(`Platform readiness check failed (${res.status})`);
+  return res.json();
+}

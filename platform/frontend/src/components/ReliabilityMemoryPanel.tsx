@@ -10,6 +10,7 @@ import {
 } from "../lib/reliabilityMemory";
 import {
   fetchCaseAuditLog,
+  fetchPlatformReadiness,
   pushCaseToVault,
   queryVaultMemory,
   withdrawCaseInVault,
@@ -255,6 +256,27 @@ export function ReliabilityMemoryPanel() {
         </button>
         <button type="button" disabled={!vaultToken.trim()} onClick={() => void inspectActiveCaseAuditLog()}>
           Inspect Vault Audit Log
+        </button>
+        <button
+          type="button"
+          onClick={async () => {
+            try {
+              setError("");
+              const ready = await fetchPlatformReadiness();
+              const conns = Array.isArray(ready.registered_connectors)
+                ? ready.registered_connectors
+                    .map((c: { connector_id: string; configured?: boolean }) => `${c.connector_id}:${c.configured ? "configured" : "idle"}`)
+                    .join(", ")
+                : "none";
+              setVaultSummary(
+                `Platform ready (${ready.env ?? "dev"} · ${ready.authority_boundary}) · Vault: ${ready.vault?.storage ?? "sqlite"} (${ready.vault?.cases ?? 0} cases) · Key rotation: ${ready.auth?.rotation_key_configured ? "active" : "single-key"} · Connectors: ${conns}`,
+              );
+            } catch (e) {
+              setError(e instanceof Error ? e.message : String(e));
+            }
+          }}
+        >
+          Inspect Platform Readiness
         </button>
       </div>
       <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center", marginBottom: "0.75rem" }}>
