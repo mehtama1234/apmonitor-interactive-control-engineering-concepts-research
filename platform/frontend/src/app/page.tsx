@@ -23,7 +23,7 @@ export default function Home() {
         kicker="CONTROL ENGINEERING · FIRST PRINCIPLES TO DECISION SUPPORT"
         title={
           <>
-            Make every control decision <em>clear in plain words</em> before touching a plant.
+            Make the next control decision <em>easier to explain</em>.
           </>
         }
         dek="Sixteen illustrated first-principles units, sixteen deterministic Zero-GPU labs, and a read-only operator Studio — built to ask deep 'why' questions down to six physical limits."
