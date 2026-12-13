@@ -130,10 +130,18 @@ export default function Studio() {
     const studioPath = window.location.pathname.endsWith(".html") ? "/studio.html" : "/studio";
     window.history.replaceState(null, "", `${studioPath}?workspace=${key}`);
   }
+  const [studioCmd, setStudioCmd] = useState(false);
+  const [cmdQuery, setCmdQuery] = useState("");
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setStudioCmd((prev) => !prev);
+        return;
+      }
       if (e.key === "Escape") {
         setDrawer(false);
+        setStudioCmd(false);
         return;
       }
       if (e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
@@ -221,6 +229,7 @@ export default function Studio() {
           {view !== 1 && (
             <button onClick={() => choose(1)}>Case timeline ↗</button>
           )}
+          <button type="button" onClick={() => setStudioCmd(true)}>Jump ⌘K</button>
           <button onClick={() => setDrawer(true)}>Why ladder ↗</button>
         </div>
         <ActiveCaseRibbon onOpenLoopDoctor={() => choose(1)} />
@@ -422,6 +431,81 @@ export default function Studio() {
           frame={frame}
           close={() => setDrawer(false)}
         />
+      )}
+      {studioCmd && (
+        <div
+          className="sd-cmd-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Studio quick jump palette"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setStudioCmd(false);
+          }}
+        >
+          <div className="sd-cmd-panel">
+            <div className="sd-cmd-head">
+              <input
+                type="search"
+                autoFocus
+                placeholder="Jump to Studio workspace, 16 course units, 16 labs, or SOTA Atlas…"
+                value={cmdQuery}
+                onChange={(e) => setCmdQuery(e.target.value)}
+                aria-label="Studio quick jump search"
+              />
+              <button type="button" className="sd-btn sd-btn--quiet sd-btn--sm" onClick={() => setStudioCmd(false)}>
+                Esc
+              </button>
+            </div>
+            <ul className="sd-cmd-list">
+              {[
+                { label: "Workspace 1 · Plant & Fleet Pulse", sub: "Fleet heatmap, read-only connector triage, NetworkPath & AlarmList", action: () => choose(0) },
+                { label: "Workspace 2 · Loop Doctor", sub: "Historian LPM, excitation support, cross-loop ProcessSchematic & Plant Cases", action: () => choose(1) },
+                { label: "Workspace 3 · Safety Shield", sub: "Layer C CBF-QP stress-test, anti-windup & FalsifierGauge", action: () => choose(2) },
+                { label: "Workspace 4 · Economic Twin", sub: "Layer B TOU arbitrage vs Layer C physical reserve floor", action: () => choose(3) },
+                { label: "Workspace 5 · Drift Guardian", sub: "Layer A regime drift & sample-support comparability", action: () => choose(4) },
+                { label: "Workspace 6 · First Principles & Site Vault", sub: "Reliability memory, RBAC Vault audit log & auditable withdrawal", action: () => choose(5) },
+                { label: "Course & Illustrated Writeups (/learn)", sub: "All 16 3-layer MML units with diagrams, Why-Ladders & transfer puzzles", href: "/learn" },
+                { label: "Deterministic Zero-GPU Labs (/projects)", sub: "All 16 executable control labs with verified metrics", href: "/projects" },
+                { label: "SOTA Taxonomy & 3-Lens Atlas (/atlas)", sub: "Topics, subtopics, research problems, solution approaches & 3-Lens map", href: "/atlas" },
+                { label: "4-Layer Platform Architecture (/platform)", sub: "Control OS stack explorer & 8 industrial verticals", href: "/platform" },
+                { label: "Trust, Privacy & RBAC Boundaries (/trust)", sub: "Read-only authority, consent rules & Vault RBAC table", href: "/trust" },
+              ]
+                .filter((item) => {
+                  const q = cmdQuery.trim().toLowerCase();
+                  return !q || item.label.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q);
+                })
+                .map((item) => (
+                  <li key={item.label}>
+                    {"href" in item && item.href ? (
+                      <a href={item.href} className="sd-cmd-item" onClick={() => setStudioCmd(false)}>
+                        <span className="sd-tag sd-tag--reading">PAGE</span>
+                        <div>
+                          <strong>{item.label}</strong>
+                          <p>{item.sub}</p>
+                        </div>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        className="sd-cmd-item"
+                        style={{ width: "100%", border: 0, background: "transparent", textAlign: "left", cursor: "pointer" }}
+                        onClick={() => {
+                          item.action?.();
+                          setStudioCmd(false);
+                        }}
+                      >
+                        <span className="sd-tag sd-tag--proposal">STUDIO</span>
+                        <div>
+                          <strong>{item.label}</strong>
+                          <p>{item.sub}</p>
+                        </div>
+                      </button>
+                    )}
+                  </li>
+                ))}
+            </ul>
+          </div>
+        </div>
       )}
     </div>
   );

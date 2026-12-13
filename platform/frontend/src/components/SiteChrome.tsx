@@ -8,7 +8,7 @@ export function SiteChrome({
   searchItems = [],
   children,
 }: {
-  active: "home" | "learn" | "projects" | "atlas" | "studio" | "trust";
+  active: "home" | "learn" | "projects" | "atlas" | "platform" | "workspaces" | "studio" | "trust";
   searchItems?: SearchItem[];
   children: React.ReactNode;
 }) {
@@ -67,14 +67,20 @@ export function SiteChrome({
           ∿ CONTROL OS
         </Link>
         <nav aria-label="Primary navigation" className="sd-editorial-links">
+          <Link href="/platform" aria-current={active === "platform" ? "page" : undefined}>
+            Platform
+          </Link>
+          <Link href="/workspaces" aria-current={active === "workspaces" ? "page" : undefined}>
+            Workspaces
+          </Link>
           <Link href="/learn" aria-current={active === "learn" ? "page" : undefined}>
             Course &amp; Writeups
           </Link>
           <Link href="/projects" aria-current={active === "projects" ? "page" : undefined}>
-            Labs &amp; Projects
+            Labs
           </Link>
           <Link href="/atlas" aria-current={active === "atlas" ? "page" : undefined}>
-            Limit Atlas
+            SOTA Atlas
           </Link>
           <Link href="/trust" aria-current={active === "trust" ? "page" : undefined}>
             Trust
