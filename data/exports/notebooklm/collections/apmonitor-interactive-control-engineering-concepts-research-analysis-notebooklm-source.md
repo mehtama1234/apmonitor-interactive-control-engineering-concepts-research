@@ -1,6 +1,6 @@
 # apmonitor-interactive-control-engineering-concepts-research — Collection: analysis
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-13`) | Files: 14
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-15`) | Files: 14
 
 ## Source: `analysis/findings/INDEX.md`
 

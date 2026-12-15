@@ -1,0 +1,18 @@
+{
+  "handoff": {
+    "schema_version": "mission-spec-handoff.v1",
+    "mission_id": "mission-apmonitor-interactive-control-engineering-concepts-research-s2s",
+    "source_repo": "apmonitor-interactive-control-engineering-concepts-research",
+    "source_path": "signal-desk.json",
+    "source_sha256": "ca132d5e4e3479c4a3a8f978eba4c5e9dce648bfa49b38f8f04ea49d40e6f7f1",
+    "target_product": "citedesk",
+    "fundamental_limit": "boundary_constraint",
+    "objective": "Four interlocking products built on one shared evidence-pinned kernel for apmonitor-interactive-control-engineering-concepts-research.",
+    "max_budget_usd": 25.0,
+    "max_latency_ms": 5000,
+    "payload_sha256": "2745f7d458c7f9d958b865ab54326ecb689fc4634a6b094c8529893cde4dfa1e"
+  },
+  "handoff_b64": "eyJmdW5kYW1lbnRhbF9saW1pdCI6ImJvdW5kYXJ5X2NvbnN0cmFpbnQiLCJtYXhfYnVkZ2V0X3VzZCI6MjUuMCwibWF4X2xhdGVuY3lfbXMiOjUwMDAsIm1pc3Npb25faWQiOiJtaXNzaW9uLWFwbW9uaXRvci1pbnRlcmFjdGl2ZS1jb250cm9sLWVuZ2luZWVyaW5nLWNvbmNlcHRzLXJlc2VhcmNoLXMycyIsIm9iamVjdGl2ZSI6IkZvdXIgaW50ZXJsb2NraW5nIHByb2R1Y3RzIGJ1aWx0IG9uIG9uZSBzaGFyZWQgZXZpZGVuY2UtcGlubmVkIGtlcm5lbCBmb3IgYXBtb25pdG9yLWludGVyYWN0aXZlLWNvbnRyb2wtZW5naW5lZXJpbmctY29uY2VwdHMtcmVzZWFyY2guIiwicGF5bG9hZF9zaGEyNTYiOiIyNzQ1ZjdkNDU4YzdmOWQ5NThiODY1YWI1NDMyNmVjYjY4OWZjNDYzNGE2YjA5NGM4NTI5ODkzY2RlNGRmYTFlIiwic2NoZW1hX3ZlcnNpb24iOiJtaXNzaW9uLXNwZWMtaGFuZG9mZi52MSIsInNvdXJjZV9wYXRoIjoic2lnbmFsLWRlc2suanNvbiIsInNvdXJjZV9yZXBvIjoiYXBtb25pdG9yLWludGVyYWN0aXZlLWNvbnRyb2wtZW5naW5lZXJpbmctY29uY2VwdHMtcmVzZWFyY2giLCJzb3VyY2Vfc2hhMjU2IjoiY2ExMzJkNWU0ZTM0NzljNGEzYThmOTc4ZWJhNGM1ZTlkY2U2NDhiZmE0OWIzOGY4ZjA0ZWE0OWQ0MGU2ZjdmMSIsInRhcmdldF9wcm9kdWN0IjoiY2l0ZWRlc2sifQ==",
+  "review_status": "draft_awaiting_meaning_review",
+  "claims_allowed": false
+}

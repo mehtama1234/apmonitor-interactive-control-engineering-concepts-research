@@ -1,6 +1,6 @@
 # apmonitor-interactive-control-engineering-concepts-research — Collection: raw-material
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-13`) | Files: 52
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-15`) | Files: 52
 
 ## Source: `raw-material/auto-ingested/https-apmonitor-com-apps-books.txt`
 
