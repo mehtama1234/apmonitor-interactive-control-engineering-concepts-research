@@ -60,17 +60,30 @@ test("Layer 1 plain answers and Why-Ladder have zero clichés or circular result
   }
 });
 
-test("whitepaper and conference keynote deck exist and contain zero marketing clichés", () => {
+test("whitepaper and conference keynote deck exist and use plain everyday language (zero clichés, jargon, or analogies)", () => {
   const repoRoot = path.resolve(import.meta.dirname, "../../..");
   const files = [
     path.join(repoRoot, "docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md"),
     path.join(repoRoot, "docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md"),
   ];
+  const BANNED_JARGON_AND_ANALOGIES = [
+    "cbf-qp",
+    "rga",
+    "ewma",
+    "simc",
+    "hmac",
+    "siem",
+    "identifiability",
+    "bifurcation",
+    "triangulation",
+    "like a battery",
+    "as a battery",
+  ];
   for (const fp of files) {
     assert.ok(fs.existsSync(fp), `Missing conference publication file: ${fp}`);
     const text = fs.readFileSync(fp, "utf-8").toLowerCase();
-    for (const bad of CLICHES) {
-      assert.equal(text.includes(bad), false, `${path.basename(fp)} contains cliché '${bad}'`);
+    for (const bad of [...CLICHES, ...CIRCULAR_WHY, ...BANNED_JARGON_AND_ANALOGIES]) {
+      assert.equal(text.includes(bad), false, `${path.basename(fp)} contains banned term '${bad}'`);
     }
   }
 });
