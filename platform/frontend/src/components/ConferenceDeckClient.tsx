@@ -326,7 +326,7 @@ export function ConferenceDeckClient({ units }: { units: CourseUnit[] }) {
           style={{
             width: `${((index + 1) / total) * 100}%`,
             height: "100%",
-            background: "var(--accent)",
+            background: "var(--rust)",
             transition: "width 180ms ease",
           }}
         />
@@ -342,7 +342,7 @@ export function ConferenceDeckClient({ units }: { units: CourseUnit[] }) {
               style={{
                 textAlign: "left",
                 cursor: "pointer",
-                borderColor: idx === index ? "var(--accent)" : undefined,
+                borderColor: idx === index ? "var(--rust)" : undefined,
               }}
               onClick={() => {
                 setIndex(idx);

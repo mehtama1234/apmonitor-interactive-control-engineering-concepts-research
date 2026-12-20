@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { BoundaryNote, OpeningBand, StatStrip, StatusTag } from "@mehtama1234/signal-desk-ui";
+import { FirstPrinciplesSandbox } from "./FirstPrinciplesSandbox";
 import type { CourseUnit } from "../lib/courseManifest";
 
 export function ProjectsShowcaseClient({
@@ -34,6 +35,8 @@ export function ProjectsShowcaseClient({
         dek={`Every project runs deterministically with zero GPU requirements (data/exports/lab-verification-results.json${generatedAt ? ` · generated ${generatedAt.slice(0, 10)}` : ""}). Inspect exact numerical outcomes alongside the first-principles writeup and live Studio workspace.`}
         readFirstHref="#projects-boundary"
       />
+
+      <FirstPrinciplesSandbox />
 
       <div className="sd-filter-row" role="group" aria-label="Filter labs by fundamental limit">
         <button
