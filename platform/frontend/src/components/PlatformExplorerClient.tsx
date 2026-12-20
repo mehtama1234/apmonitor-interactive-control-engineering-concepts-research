@@ -135,6 +135,9 @@ export function PlatformExplorerClient() {
         <Link className="sd-btn sd-btn--secondary" href="/workspaces">
           Explore 6 Workspaces →
         </Link>
+        <Link className="sd-btn sd-btn--quiet" href="/api-reference">
+          API Reference (28 Ops)
+        </Link>
         <Link className="sd-btn sd-btn--quiet" href="/trust">
           Review Trust &amp; RBAC Boundaries
         </Link>
