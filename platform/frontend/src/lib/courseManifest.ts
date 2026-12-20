@@ -304,6 +304,8 @@ export function buildSearchIndex(manifest: CourseManifest): SearchItem[] {
     { id: "ws-econ", kind: "workspace", title: "Economic Twin", subtitle: "Studio · Bounded dispatch vs TOU tariffs & reserve floor", href: "/studio?workspace=economics", tags: ["studio", "economic", "dispatch"] },
     { id: "ws-drift", kind: "workspace", title: "Drift Guardian", subtitle: "Studio · Operating regime drift & evidence gaps", href: "/studio?workspace=drift", tags: ["studio", "drift", "regime"] },
     { id: "ws-research", kind: "workspace", title: "First Principles & Reliability Memory", subtitle: "Studio · Site Case Vault, audit trail & MML catalog", href: "/studio?workspace=research", tags: ["studio", "vault", "memory"] },
+    { id: "pub-whitepaper", kind: "workspace", title: "First-Principles SOTA Technical Whitepaper", subtitle: "Print-ready synthesis · 6 limits, 16 labs, 2.5D inspector & Control OS", href: "/whitepaper", tags: ["whitepaper", "sota", "pdf", "architecture"] },
+    { id: "pub-deck", kind: "workspace", title: "14-Slide Conference Keynote Deck", subtitle: "Interactive widescreen presentation · keyboard nav, 2.5D visuals & speaker notes", href: "/deck", tags: ["slides", "deck", "conference", "keynote"] },
   ];
 
   for (const u of manifest.units) {

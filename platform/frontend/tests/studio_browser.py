@@ -280,5 +280,11 @@ with ExitStack() as cleanup:
     expect(tab.get_by_role("heading",name="Sixteen executable control projects")).to_be_visible(timeout=15000)
     tab.goto(web_origin+"/atlas.html",wait_until="domcontentloaded")
     expect(tab.get_by_role("heading",name="Every control problem bottoms out")).to_be_visible(timeout=15000)
+    tab.goto(web_origin+"/whitepaper.html",wait_until="domcontentloaded")
+    expect(tab.get_by_role("heading",name="Why Industrial Control Systems Fail — And How First Principles Fix Them")).to_be_visible(timeout=15000)
+    tab.goto(web_origin+"/deck.html",wait_until="domcontentloaded")
+    expect(tab.get_by_text("Slide 1 / 14",exact=False)).to_be_visible(timeout=15000)
+    tab.get_by_role("button",name="Next →").click()
+    expect(tab.get_by_text("Slide 2 / 14",exact=False)).to_be_visible(timeout=10000)
     assert not errors,errors
     print("Live simulation, contingency and confidence gate passed",flush=True)

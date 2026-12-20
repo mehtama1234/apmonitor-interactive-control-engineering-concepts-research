@@ -8,7 +8,7 @@ export function SiteChrome({
   searchItems = [],
   children,
 }: {
-  active: "home" | "learn" | "projects" | "atlas" | "platform" | "workspaces" | "studio" | "trust";
+  active: "home" | "learn" | "projects" | "atlas" | "whitepaper" | "deck" | "platform" | "workspaces" | "studio" | "trust";
   searchItems?: SearchItem[];
   children: React.ReactNode;
 }) {
@@ -81,6 +81,12 @@ export function SiteChrome({
           </Link>
           <Link href="/atlas" aria-current={active === "atlas" ? "page" : undefined}>
             SOTA Atlas
+          </Link>
+          <Link href="/whitepaper" aria-current={active === "whitepaper" ? "page" : undefined}>
+            Whitepaper
+          </Link>
+          <Link href="/deck" aria-current={active === "deck" ? "page" : undefined}>
+            Keynote Deck
           </Link>
           <Link href="/trust" aria-current={active === "trust" ? "page" : undefined}>
             Trust

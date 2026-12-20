@@ -2,7 +2,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BoundaryNote, OpeningBand, StatStrip, StatusTag } from "@mehtama1234/signal-desk-ui";
+import { LabBenchmarkChart } from "./LabBenchmarkChart";
 import { UnitIllustration } from "./UnitIllustration";
+import { UnitIsometricIllustration } from "./UnitIsometricIllustration";
 import type { CourseUnit } from "../lib/courseManifest";
 
 type MasteryState = {
@@ -54,6 +56,7 @@ export function UnitReaderClient({
   nextUnit: { slug: string; title: string } | null;
 }) {
   const [layer, setLayer] = useState<1 | 2 | 3>(1);
+  const [visualMode, setVisualMode] = useState<"iso" | "2d">("iso");
   const [selectedWord, setSelectedWord] = useState<string>(unit.concepts[0]?.word ?? "");
   const [showChallenge, setShowChallenge] = useState(false);
   const [userPrediction, setUserPrediction] = useState("");
@@ -129,10 +132,35 @@ export function UnitReaderClient({
         }
       />
 
-      <UnitIllustration
-        limit={unit.whyLadder.fundamental_limit}
-        title={unit.lab?.topic ?? unit.title}
-      />
+      <div style={{ display: "flex", gap: "0.5rem", justifyContent: "flex-end", marginBottom: "0.45rem" }}>
+        <button
+          type="button"
+          className={`sd-btn sd-btn--sm ${visualMode === "iso" ? "sd-btn--primary" : "sd-btn--secondary"}`}
+          onClick={() => setVisualMode("iso")}
+        >
+          2.5D Isometric Plant
+        </button>
+        <button
+          type="button"
+          className={`sd-btn sd-btn--sm ${visualMode === "2d" ? "sd-btn--primary" : "sd-btn--secondary"}`}
+          onClick={() => setVisualMode("2d")}
+        >
+          2D Limit Mechanism
+        </button>
+      </div>
+
+      {visualMode === "iso" ? (
+        <UnitIsometricIllustration
+          slug={unit.slug}
+          limit={unit.whyLadder.fundamental_limit}
+          title={unit.lab?.topic ?? unit.title}
+        />
+      ) : (
+        <UnitIllustration
+          limit={unit.whyLadder.fundamental_limit}
+          title={unit.lab?.topic ?? unit.title}
+        />
+      )}
 
       <div className="sd-layer-bar" role="tablist" aria-label="Explanation depth layers">
         <button
@@ -329,6 +357,13 @@ export function UnitReaderClient({
               <h3>{unit.lab.topic}</h3>
               <p>{unit.lab.takeaway}</p>
               {labStats.length > 0 && <StatStrip items={labStats} label="Verified lab metrics" />}
+              <div style={{ marginTop: "0.85rem" }}>
+                <LabBenchmarkChart
+                  title={unit.lab.topic}
+                  metrics={unit.lab.metrics}
+                  takeaway={unit.lab.takeaway}
+                />
+              </div>
             </div>
           )}
 
