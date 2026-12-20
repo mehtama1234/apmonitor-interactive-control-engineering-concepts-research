@@ -39,10 +39,16 @@ export default function Home() {
           Read 16 Illustrated Course Units →
         </Link>
         <Link className="sd-btn sd-btn--secondary" href="/projects">
-          Inspect 16 Zero-GPU Labs
+          Live Playground &amp; 16 Labs
         </Link>
-        <Link className="sd-btn sd-btn--quiet" href="/atlas">
-          Explore 6-Limit Atlas
+        <Link className="sd-btn sd-btn--quiet" href="/whitepaper">
+          SOTA Whitepaper
+        </Link>
+        <Link className="sd-btn sd-btn--quiet" href="/deck">
+          14-Slide Keynote Deck
+        </Link>
+        <Link className="sd-btn sd-btn--quiet" href="/assessment">
+          Mastery Exam
         </Link>
       </div>
 

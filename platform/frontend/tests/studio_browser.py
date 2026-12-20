@@ -286,5 +286,9 @@ with ExitStack() as cleanup:
     expect(tab.get_by_text("Slide 1 / 14",exact=False)).to_be_visible(timeout=15000)
     tab.get_by_role("button",name="Next →").click()
     expect(tab.get_by_text("Slide 2 / 14",exact=False)).to_be_visible(timeout=10000)
+    tab.goto(web_origin+"/assessment.html",wait_until="domcontentloaded")
+    expect(tab.get_by_role("heading",name="Can you diagnose unseen plant failures down to the physical limit?")).to_be_visible(timeout=15000)
+    tab.get_by_role("button",name="sample_support — closed-loop feedback hid the plant",exact=False).click()
+    expect(tab.get_by_text("Correct physical limit",exact=True)).to_be_visible(timeout=10000)
     assert not errors,errors
     print("Live simulation, contingency and confidence gate passed",flush=True)

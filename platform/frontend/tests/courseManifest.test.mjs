@@ -59,3 +59,18 @@ test("Layer 1 plain answers and Why-Ladder have zero clichés or circular result
     }
   }
 });
+
+test("whitepaper and conference keynote deck exist and contain zero marketing clichés", () => {
+  const repoRoot = path.resolve(import.meta.dirname, "../../..");
+  const files = [
+    path.join(repoRoot, "docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md"),
+    path.join(repoRoot, "docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md"),
+  ];
+  for (const fp of files) {
+    assert.ok(fs.existsSync(fp), `Missing conference publication file: ${fp}`);
+    const text = fs.readFileSync(fp, "utf-8").toLowerCase();
+    for (const bad of CLICHES) {
+      assert.equal(text.includes(bad), false, `${path.basename(fp)} contains cliché '${bad}'`);
+    }
+  }
+});

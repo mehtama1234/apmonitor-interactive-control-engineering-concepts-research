@@ -306,6 +306,7 @@ export function buildSearchIndex(manifest: CourseManifest): SearchItem[] {
     { id: "ws-research", kind: "workspace", title: "First Principles & Reliability Memory", subtitle: "Studio · Site Case Vault, audit trail & MML catalog", href: "/studio?workspace=research", tags: ["studio", "vault", "memory"] },
     { id: "pub-whitepaper", kind: "workspace", title: "First-Principles SOTA Technical Whitepaper", subtitle: "Print-ready synthesis · 6 limits, 16 labs, 2.5D inspector & Control OS", href: "/whitepaper", tags: ["whitepaper", "sota", "pdf", "architecture"] },
     { id: "pub-deck", kind: "workspace", title: "14-Slide Conference Keynote Deck", subtitle: "Interactive widescreen presentation · keyboard nav, 2.5D visuals & speaker notes", href: "/deck", tags: ["slides", "deck", "conference", "keynote"] },
+    { id: "pub-assessment", kind: "workspace", title: "Diagnostic Mastery Workbench & Exam", subtitle: "8 real-world plant failure cases · 16-unit mastery matrix & SHA-256 record", href: "/assessment", tags: ["exam", "mastery", "assessment", "diagnostic"] },
   ];
 
   for (const u of manifest.units) {

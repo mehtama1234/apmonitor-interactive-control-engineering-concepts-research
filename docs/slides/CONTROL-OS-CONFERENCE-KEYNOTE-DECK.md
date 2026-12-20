@@ -32,7 +32,7 @@
 - **Lab 02:** Anti-windup clamping cuts PID overshoot `78.7%` (`22.24 → 4.75`).
 - **Lab 04:** External reset cuts safety override handoff `12.5s → 0.3s` (`0.0s` pressure violation).
 - **Lab 09:** Exothermic CSTR runaway (`+50.8°C`) whenever gain is too low or delay exceeds stability window.
-- **Lab 10:** Fired-heater TMT pass balancing cuts tube spread `52.8°C → 14.5°C` and unlocks `+35.0%` throughput.
+- **Lab 10:** Fired-heater TMT pass balancing cuts tube spread `52.8°C → 14.5°C` and recovers `+35.0%` throughput.
 
 ## Slide 7 — Limit 4: `feedback_or_delay`
 - **Lab 03:** Feedforward + inner cascade cuts disturbance IAE by `95.0%` (`10.76 → 0.53`).

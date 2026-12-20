@@ -67,7 +67,7 @@ Every quantitative claim below comes directly from executing `python3 labs/run_a
 | 07 | Nonlinear Stability & Batch Run-to-Run | `feedback_or_delay` | Tuned EWMA (`λ=0.3`) cuts open-loop RMSE `3.855 → 0.545` while keeping average recipe move `4×` calmer than `λ=1.0` (`0.129` vs `0.509`). |
 | 08 | MPC & Economic Optimization Frontier | `incentive_or_proxy_gap` | Economic MPC pre-cools during off-peak tariffs, cutting daily cost `\$7.752 → \$6.966` (`10.13%`) while holding `-20.5°C` to `-16.1°C`. |
 | 09 | Exothermic Runaway & Nonlinear Stabilization | `boundary_constraint` | Unstable pole `p=0.5` runs away (`+50.2°C`) when gain is too low (`Kc=0.35`) or delay too long (`1.4s`); fast cooling (`Kc=1.5, θ=0.1s`) holds `0.0°C`. |
-| 10 | Oil, Gas & Petrochemical Fired Heaters | `boundary_constraint` | Balancing tube metal temperature (`1050°C` ceiling) cuts pass spread `52.8°C → 14.5°C` and unlocks `+35.04%` safe feed throughput. |
+| 10 | Oil, Gas & Petrochemical Fired Heaters | `boundary_constraint` | Balancing tube metal temperature (`1050°C` ceiling) cuts pass spread `52.8°C → 14.5°C` and recovers `+35.04%` safe feed throughput. |
 | 11 | Mining & Metals Sparse Assay Control | `waiting_or_movement` | Mid-ranging fast coal with slow coke cuts saturation `36.5h → 5.75h`, final error `8.0°C → 0.336°C`, and second-upset IAE `137.0 → 12.07`. |
 | 12 | Semiconductor Virtual Metrology & R2R | `information` | Double-EWMA eliminates linear ramp lag (`+0.2623 → -0.0011` bias) and lowers RMSE `0.370 → 0.276` when gated by physical metrology. |
 | 13 | Grid Energy Storage Dispatch Control | `incentive_or_proxy_gap` | Arbitrage-only trips under-frequency relay (`58.98 Hz`, `2.0 MWh` shortfall); buffered SoC reserve holds `59.88 Hz` (`0.0 MWh` shortfall). |
