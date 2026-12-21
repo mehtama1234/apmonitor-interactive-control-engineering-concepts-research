@@ -12,7 +12,7 @@ const LIMIT_SUMMARIES: Array<{ id: string; title: string; plain: string }> = [
   {
     id: "sample_support",
     title: "Missing Test Movement",
-    plain: "While an automatic controller is running, it pushes opposite to upsets. Quiet records hide how the machine really responds until you make planned valve steps.",
+    plain: "While an automatic controller is running, it pushes opposite to upsets. Quiet records hide how the machine responds on its own until you make planned valve steps.",
   },
   {
     id: "information",

@@ -70,17 +70,21 @@
 ## Slide 11 — All Sixteen Tests Run in Under Three Seconds
 - Every number in this talk reproduces cleanly with `python3 labs/run_all_labs.py --no-write`.
 - Zero invented numbers. Zero black-box claims.
+- **Presenter Note:** Pause here so attendees can inspect the measured error reductions across all sixteen computer tests.
 
 ## Slide 12 — How Control OS Works Safely
 - **Read-Only Plant Connections:** Reads plant files and live readings with zero ability to change targets or move valves.
 - **Same Checks Everywhere:** Runs the exact same physics checks on the server and directly inside the browser.
 - **Permanent Review Trail:** Every case and shift-handover note is saved with a digital fingerprint for human review.
+- **Presenter Note:** Trace left to right showing that human engineers stay in charge of every real valve decision.
 
 ## Slide 13 — Verified Like Real Plant Software
 - **514** server tests + an automated check proving zero plant-write routes exist.
 - **165** frontend tests + automated checks banning buzzwords, jargon, and analogies.
 - **4** full browser test suites + container startup verification.
+- **Presenter Note:** Read-only safety and plain language are enforced by automated checks on every change, not just promised on slides.
 
 ## Slide 14 — Test Every Claim Yourself
 - Every lesson names the exact observation that would prove its explanation wrong.
 - Try the live sliders on `/projects`, read the plain-language paper on `/whitepaper`, or test yourself on `/assessment`.
+- **Presenter Note:** Open the floor for questions and invite attendees to run the live sliders and disproof tests themselves.

@@ -31,7 +31,7 @@ const SLIDES: SlideSpec[] = [
       "Yet real controllers in factories, grids, vehicles, and medical pumps still swing wildly, hit stops, drift off target, or get switched off.",
       "This talk explains every root cause in simple everyday words — no jargon, no buzzwords, and no analogies.",
     ],
-    presenterNote: "Open with the core puzzle: machines do not fail because people lack math. They fail when people adjust controller numbers before finding which physical limit is actually blocking the machine.",
+    presenterNote: "Open with the core puzzle: machines do not fail because people lack math. They fail when people adjust controller numbers before finding which physical limit is blocking the machine.",
   },
   {
     id: 2,
@@ -75,7 +75,7 @@ const SLIDES: SlideSpec[] = [
     id: 5,
     kicker: "SLIDE 05 · LIMIT 1: MISSING TEST MOVEMENT",
     title: "Why Quiet Plant Records Show the Wrong Direction",
-    subtitle: "Test 01: An active controller hides how the tank actually moves",
+    subtitle: "Test 01: An active controller hides how the tank moves on its own",
     bullets: [
       "While an automatic controller is running, it pushes opposite to outside upsets. Fitting a model to quiet records gave the wrong direction (-0.40).",
       "Making planned, independent valve steps broke that tie and recovered the real response (+2.10 at low level → +4.10 at high level).",

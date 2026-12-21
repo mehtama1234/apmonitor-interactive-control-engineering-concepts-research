@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Customized Editorial & First-Principles Review Gate for Whitepapers & Conference Decks.
+r"""Customized Editorial & First-Principles Review Gate for Decks, Whitepapers, Handbooks & Product Briefs.
 
-Checks every whitepaper and slide deck for:
+Applies tailored per-document review rubrics across every publication:
 1. Plain everyday language (zero banned jargon, acronyms, clichés, circular result-words, or analogies).
-2. Zero vague filler words ('things', 'really', 'actually', 'very', 'various', 'several', 'basically').
+2. Zero vague filler words ('things', 'really', 'actually', 'very', 'various', 'several', 'basically', 'optimal', 'leverage', 'utilize').
 3. Sentence clarity (average <= 22 words/sentence, max single sentence <= 32 words).
-4. Slide deck structure (every slide has a headline, <= 6 bullets, and a presenter note).
+4. Customized per-document structural rubrics:
+   - deck: >= 14 slides, every slide has 1-7 bullets AND a non-empty Presenter Note.
+   - whitepaper: all 16 verified test rows (01..16), explicit scope limits ("What This Paper Does Not Claim"), zero escaped `\$` inside code spans.
+   - handbook: all 16 units (Unit 01..Unit 16), each with Core Limit, Plain Principle, and Lab result.
+   - product_brief: explicit Disproof Test (briefs 02-04) or Export/Scoring/Safety boundaries (brief 01).
+   - web_component: zero vague fillers or banned jargon in user-facing JSX prose strings.
 """
 from __future__ import annotations
 
@@ -26,6 +31,11 @@ PUBLICATIONS = [
     ("product_brief", REPO_ROOT / "vision/north-star-products/04-fab-batch-drift-guardian.md"),
     ("runbook", REPO_ROOT / "platform/docs/PRODUCTION-DEPLOYMENT.md"),
     ("readme", REPO_ROOT / "platform/frontend/README.md"),
+]
+
+WEB_COMPONENTS = [
+    ("web_deck", REPO_ROOT / "platform/frontend/src/components/ConferenceDeckClient.tsx"),
+    ("web_whitepaper", REPO_ROOT / "platform/frontend/src/components/WhitepaperClient.tsx"),
 ]
 
 BANNED_TERMS = [
@@ -78,6 +88,7 @@ def review_document(kind: str, path: Path) -> dict[str, object]:
     prose_only = strip_code(text)
     lowered = prose_only.lower()
     errors: list[str] = []
+    rubric_checks: list[str] = []
 
     for term in BANNED_TERMS:
         if term in lowered:
@@ -102,14 +113,47 @@ def review_document(kind: str, path: Path) -> dict[str, object]:
     if kind == "deck":
         slides = re.split(r"^##\s+Slide\s+", text, flags=re.MULTILINE)[1:]
         slide_count = len(slides)
-        if slide_count < 10:
-            errors.append(f"Expected >= 10 slides, found {slide_count}")
+        rubric_checks.append(f"slides={slide_count}")
+        if slide_count < 14:
+            errors.append(f"Expected >= 14 slides, found {slide_count}")
         for idx, body in enumerate(slides, start=1):
             bullets = [l for l in body.splitlines() if l.strip().startswith("- ")]
             if not bullets:
                 errors.append(f"Slide {idx} has no bullet points")
             if len(bullets) > 7:
                 errors.append(f"Slide {idx} has too many bullets ({len(bullets)} > 7)")
+            if "**Presenter Note:**" not in body:
+                errors.append(f"Slide {idx} is missing a '**Presenter Note:**'")
+
+    elif kind == "whitepaper":
+        missing_rows = [f"{i:02d}" for i in range(1, 17) if f"| {i:02d} |" not in text]
+        rubric_checks.append(f"verified_test_rows={16 - len(missing_rows)}/16")
+        if missing_rows:
+            errors.append(f"Whitepaper missing evidence table rows: {', '.join(missing_rows)}")
+        if "What This Paper Does Not Claim" not in text:
+            errors.append("Whitepaper missing explicit scope-limits section ('What This Paper Does Not Claim')")
+        if re.search(r"`[^`]*\\\$[^`]*`", text):
+            errors.append("Whitepaper contains escaped '\\$' inside inline code backticks")
+
+    elif kind == "handbook":
+        missing_units = [f"Unit {i:02d}" for i in range(1, 17) if f"### Unit {i:02d}:" not in text]
+        rubric_checks.append(f"course_units={16 - len(missing_units)}/16")
+        if missing_units:
+            errors.append(f"Handbook missing units: {', '.join(missing_units)}")
+        if text.count("**Core Limit:**") < 16 or text.count("**Plain Principle:**") < 16:
+            errors.append("Handbook units must each state '**Core Limit:**' and '**Plain Principle:**'")
+
+    elif kind == "product_brief":
+        if path.name.startswith("01-"):
+            for req in ("## Export File Rules", "## Follow-Up Scoring Rules", "## Limits of Observational Evidence", "## Storage and Safety Boundary"):
+                if req not in text:
+                    errors.append(f"Product 01 brief missing required section: {req}")
+            rubric_checks.append("product_01_contract_sections=4/4")
+        else:
+            for req in ("**Core Goal:**", "**Physical Limits Covered:**", "## 3. Disproof Test"):
+                if req not in text:
+                    errors.append(f"{path.name} missing required anchor: {req}")
+            rubric_checks.append("product_first_principles_anchors=3/3")
 
     return {
         "file": str(path.relative_to(REPO_ROOT)),
@@ -118,6 +162,33 @@ def review_document(kind: str, path: Path) -> dict[str, object]:
         "avg_words_per_sentence": avg_len,
         "max_words_per_sentence": max_len,
         "slide_count": slide_count if kind == "deck" else None,
+        "rubric_checks": rubric_checks,
+        "passed": len(errors) == 0,
+        "errors": errors,
+    }
+
+
+def review_web_component(kind: str, path: Path) -> dict[str, object]:
+    if not path.is_file():
+        return {"file": str(path), "kind": kind, "passed": False, "errors": ["File does not exist"]}
+    text = path.read_text(encoding="utf-8")
+    # Extract quoted prose strings (length >= 20 chars) from the TSX component
+    prose_strings = [m.group(1) for m in re.finditer(r'"([^"\n]{20,})"', text)]
+    joined = "\n".join(prose_strings)
+    lowered = joined.lower()
+    errors: list[str] = []
+
+    for term in BANNED_TERMS:
+        if term in lowered:
+            errors.append(f"Banned term in UI copy: '{term}'")
+    for filler in VAGUE_FILLERS:
+        if re.search(rf"\b{re.escape(filler)}\b", joined, re.IGNORECASE):
+            errors.append(f"Vague/filler word in UI copy: '{filler}'")
+
+    return {
+        "file": str(path.relative_to(REPO_ROOT)),
+        "kind": kind,
+        "checked_strings": len(prose_strings),
         "passed": len(errors) == 0,
         "errors": errors,
     }
@@ -125,6 +196,7 @@ def review_document(kind: str, path: Path) -> dict[str, object]:
 
 def main() -> int:
     reports = [review_document(kind, path) for kind, path in PUBLICATIONS]
+    reports.extend(review_web_component(kind, path) for kind, path in WEB_COMPONENTS)
     all_passed = all(bool(r["passed"]) for r in reports)
     print(json.dumps({"passed": all_passed, "reports": reports}, indent=2))
     return 0 if all_passed else 1
