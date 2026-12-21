@@ -7,25 +7,25 @@
 
 ## 1. What an Automatic Controller Does — And Why It Often Fails
 
-In almost every modern machine — a water tank, a refinery heater, a cold-storage room, a power grid, a chip-making chamber, a self-driving car, or an insulin pump — an automatic controller does three simple things over and over:
+Water tanks, refinery heaters, cold rooms, power grids, chip chambers, cars, and insulin pumps all rely on automatic controllers. Every automatic controller repeats three simple steps:
 
 1. **Read** a measurement (such as temperature, pressure, water level, speed, or blood sugar).
 2. **Compare** that reading to a chosen target.
 3. **Move** a physical part (a valve, heater, cooler, steering wheel, or pump) to bring the reading back to the target.
 
-That sounds simple. Yet in real factories and machines, automatic controllers often swing wildly back and forth, push against stops until equipment gets stressed, drift quietly off target, or get turned off by human operators who no longer trust them.
+That sounds simple. Yet in real factories, automatic controllers often swing wildly back and forth. They push against stops, drift quietly off target, or get turned off by human operators who no longer trust them.
 
 **Why does this keep happening?**
 
-Not because people lack math. It happens because people adjust controller settings **before finding which physical limit is actually blocking the machine**.
+Not because people lack math. It happens because people adjust controller settings **before finding which physical limit is blocking the machine**.
 
-When you keep asking *"why is this happening physically?"* until you cannot go any deeper, every failure across all sixteen lessons of this course hits one of **six physical limits**:
+When you keep asking *"why is this happening physically?"* until you hit bedrock, every failure across all sixteen lessons hits one of **six physical limits**:
 
-1. **Missing test movement:** While an automatic controller is running, it pushes opposite to outside upsets. Looking only at quiet everyday records hides how the machine actually responds when you move a valve on your own.
+1. **Missing test movement:** While an automatic controller is running, it pushes opposite to outside upsets. Quiet everyday records hide how the machine responds when you move a valve on your own.
 2. **Missing or late readings:** If a sensor is slow, rare, or drifting, the controller acts on old or wrong information while the real machine keeps moving.
-3. **Hard physical stops:** A valve cannot open past 100%, a cooler has a maximum cooling rate, and a metal pipe has a maximum safe temperature. If the controller's memory keeps growing after the part hits its stop, that stored memory causes a large surge later.
+3. **Hard physical stops:** A valve cannot open past 100%, a cooler has a maximum cooling rate, and a metal pipe has a maximum safe temperature. If controller memory keeps growing at a stop, it causes a large surge later.
 4. **Waiting and travel time:** Hot liquid, chemical flow, or a sensor reading takes real seconds or minutes to travel down a pipe. Waiting until the error reaches the far end is already too late to catch it cleanly.
-5. **Two moves pulling on the same machine:** When two valves affect the same tank or heater, or when a return pipe loops material back to the inlet, two controllers can pull against each other and turn a small change into a big surge.
+5. **Two moves pulling on the same machine:** Two valves often affect the same tank or heater, or a return pipe loops flow back to the inlet. In both cases, controllers can pull against each other and turn a small change into a large surge.
 6. **Wrong goal:** If a controller is scored only on short-term money or the wrong measurement, it will happily empty the safety margin needed to survive a sudden breakdown.
 
 ---

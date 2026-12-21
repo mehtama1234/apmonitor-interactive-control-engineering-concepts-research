@@ -87,11 +87,15 @@ test("whitepaper and conference keynote deck exist and use plain everyday langua
     "like a battery",
     "as a battery",
   ];
+  const VAGUE_FILLERS = ["things", "really", "actually", "very", "various", "several", "basically", "optimal", "leverage", "utilize"];
   for (const fp of files) {
     assert.ok(fs.existsSync(fp), `Missing conference publication file: ${fp}`);
     const text = fs.readFileSync(fp, "utf-8").toLowerCase();
     for (const bad of [...CLICHES, ...CIRCULAR_WHY, ...BANNED_JARGON_AND_ANALOGIES]) {
       assert.equal(text.includes(bad), false, `${path.basename(fp)} contains banned term '${bad}'`);
+    }
+    for (const filler of VAGUE_FILLERS) {
+      assert.equal(new RegExp(`\\b${filler}\\b`, "i").test(text), false, `${path.basename(fp)} contains vague filler '${filler}'`);
     }
   }
 });

@@ -8,7 +8,7 @@
 ## Slide 1 — The Core Question
 - **Headline:** Why Automatic Control Systems Fail — And How Physical Limits Fix Them
 - **Subhead:** 6 Physical Limits · 16 Repeatable Computer Tests · Read-Only Decision Support
-- **Presenter Note:** Ask the room: why do automatic controllers in real factories still swing wildly, push against stops, and get switched off by operators? Because people adjust controller numbers before finding which physical limit is actually blocking the machine.
+- **Presenter Note:** Ask the room: why do automatic controllers in real factories still swing wildly, push against stops, and get switched off by operators? Because people adjust controller numbers before finding which physical limit is blocking the machine.
 
 ## Slide 2 — Why Classroom Math, Software Models, and Plant Floors Disagree
 - **Classroom Math:** Proves exact rules, but often assumes clean test moves and valves that never stick.
@@ -17,7 +17,7 @@
 - **Presenter Note:** The fix is never handing real valves to a program nobody can inspect. Check the six physical limits on read-only plant records first, then let human engineers decide.
 
 ## Slide 3 — The Six Physical Limits
-- 1. **Missing test movement** — quiet records hide how the machine really moves.
+- 1. **Missing test movement** — quiet records hide how the machine moves on its own.
 - 2. **Missing or late readings** — slow, rare, or drifting sensors hide what is happening right now.
 - 3. **Hard physical stops** — a valve, cooler, or wall cannot move past 100%.
 - 4. **Waiting and travel time** — heat, fluid, or signals arrive too late for pure reaction.
