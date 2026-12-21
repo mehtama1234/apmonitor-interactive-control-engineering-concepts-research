@@ -26,7 +26,7 @@ export function ProjectsShowcaseClient({
   return (
     <>
       <OpeningBand
-        kicker="DETERMINISTIC ZERO-GPU LABS · VERIFIED SIMULATIONS"
+        kicker="REPEATABLE LAPTOP LABS · VERIFIED SIMULATIONS"
         title={
           <>
             Sixteen executable control projects, paired with <em>disproof tests</em>.
@@ -77,7 +77,7 @@ export function ProjectsShowcaseClient({
                   </small>
                   <h2>{lab.topic}</h2>
                 </div>
-                <StatusTag kind="illustrative">Deterministic simulation</StatusTag>
+                <StatusTag kind="illustrative">Repeatable simulation</StatusTag>
               </header>
 
               <p>{lab.takeaway}</p>
@@ -104,7 +104,7 @@ export function ProjectsShowcaseClient({
       </div>
 
       <BoundaryNote id="projects-boundary" variant="limit" title="Simulation scope">
-        Zero-GPU labs establish deterministic mathematical behavior under documented plant models. They do not substitute for site-specific commissioning, prospective shadow-study evidence, or safety instrumented system (SIS) certification.
+        These computer labs prove repeatable physical cause and effect under documented plant models. They do not replace site-specific commissioning, side-by-side live-plant trials, or certified emergency shutdown systems.
       </BoundaryNote>
     </>
   );

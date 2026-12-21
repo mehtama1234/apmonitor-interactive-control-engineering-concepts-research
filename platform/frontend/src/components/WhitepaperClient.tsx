@@ -93,7 +93,7 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
         <small>SECTION 01 · THE BIG PICTURE</small>
         <h2>Six physical limits explain why automatic controllers fail</h2>
         <p className="sd-lead-copy">
-          In almost every modern machine — a water tank, a heater, a cold room, a power grid, a chip chamber, a car, or an insulin pump — an automatic controller reads a measurement, compares it to a target, and moves a valve, heater, or pump. Yet real controllers still swing wildly, hit stops, drift off target, or get turned off. The problem is rarely missing math. It happens when people adjust controller numbers before finding which physical limit is actually blocking the machine.
+          In almost every modern machine — a water tank, a heater, a cold room, a power grid, a chip chamber, a car, or an insulin pump — an automatic controller reads a measurement, compares it to a target, and moves a valve, heater, or pump. Yet real controllers still swing wildly, hit stops, drift off target, or get turned off. The problem is rarely missing math. It happens when people adjust controller numbers before finding which physical limit is blocking the machine.
         </p>
 
         <div style={{ margin: "1rem 0 1.25rem" }}>

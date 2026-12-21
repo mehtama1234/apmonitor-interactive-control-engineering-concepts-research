@@ -4,12 +4,12 @@ import { buildSearchIndex, loadCourseManifest } from "../lib/courseManifest";
 import { SiteChrome } from "../components/SiteChrome";
 
 const surfaces = [
-  ["/workspaces#fleet", "Plant & Fleet Pulse", "Triage simulated fleet states, inspect read-only telemetry paths, and review prioritized alarms."],
-  ["/workspaces#loop-doctor", "Loop Doctor", "Review historian evidence, competing explanations, excitation support, and cross-loop schematics."],
-  ["/workspaces#safety", "Safety Shield", "Explore constraint-aware recommendations, CBF-QP intervention bands, and falsifier gauges in simulation."],
-  ["/workspaces#economics", "Economic Twin", "Compare bounded dispatch choices against time-of-use prices and physical reserve floors."],
-  ["/workspaces#drift", "Drift Guardian", "Compare operating regimes, detect unmodeled drift, and flag sample-support gaps."],
-  ["/workspaces#research", "First Principles & Vault", "Browse the research catalog, inspect Site Case Vault audit logs, and run reliability memory queries."],
+  ["/workspaces#fleet", "Plant & Fleet Pulse", "Scan simulated plant units, trace read-only data paths, and review prioritized alerts."],
+  ["/workspaces#loop-doctor", "Loop Doctor", "Check recorded plant data, compare rival causes, verify independent valve moves, and trace connected units."],
+  ["/workspaces#safety", "Safety Shield", "Test hard safety walls, idle-backup handoffs, and safety margin gauges inside a safe simulation."],
+  ["/workspaces#economics", "Economic Twin", "Compare hourly electricity price savings against locked physical emergency reserves."],
+  ["/workspaces#drift", "Drift Guardian", "Compare past and present operating windows to spot slow drift and missing measurements."],
+  ["/workspaces#research", "First Principles & Vault", "Browse the plain-language course, inspect saved case audit logs, and search past plant cases."],
 ];
 
 export default function Home() {
@@ -20,13 +20,13 @@ export default function Home() {
   return (
     <SiteChrome active="home" searchItems={searchItems}>
       <OpeningBand
-        kicker="CONTROL ENGINEERING · FIRST PRINCIPLES TO DECISION SUPPORT"
+        kicker="CONTROL ENGINEERING · ZERO PRIOR KNOWLEDGE ASSUMED"
         title={
           <>
             Make the next control decision <em>easier to explain</em>.
           </>
         }
-        dek="Sixteen illustrated first-principles units, sixteen deterministic Zero-GPU labs, and a read-only operator Studio — built to ask deep 'why' questions down to six physical limits."
+        dek="Sixteen illustrated lessons in plain everyday words, sixteen repeatable computer labs, and a read-only operator Studio — built to trace every machine failure down to six physical limits."
         readFirstHref="#home-boundary"
         tag={<StatusTag kind="reading">Read-only decision support</StatusTag>}
       />
@@ -42,7 +42,7 @@ export default function Home() {
           Live Playground &amp; 16 Labs
         </Link>
         <Link className="sd-btn sd-btn--quiet" href="/whitepaper">
-          SOTA Whitepaper
+          Plain-Language Whitepaper
         </Link>
         <Link className="sd-btn sd-btn--quiet" href="/deck">
           14-Slide Keynote Deck
@@ -56,16 +56,16 @@ export default function Home() {
         <StatStrip
           label="Platform overview"
           items={[
-            { label: "Illustrated 3-Layer Units", value: String(manifest.unitCount) },
-            { label: "Deterministic Zero-GPU Labs", value: String(manifest.labCount) },
-            { label: "Physical Fundamental Limits", value: String(manifest.limits.length) },
+            { label: "Illustrated Plain-Language Units", value: String(manifest.unitCount) },
+            { label: "Repeatable Laptop Labs", value: String(manifest.labCount) },
+            { label: "Core Physical Limits", value: String(manifest.limits.length) },
             { label: "Interactive Studio Workspaces", value: "6" },
           ]}
         />
       </div>
 
       <BoundaryNote id="home-boundary" variant="read" title="Read-only decision support boundary">
-        Simulation changes demo scenarios only. Diagnosis analyzes submitted evidence. Control OS never writes setpoints or issues plant commands.
+        Simulation changes demo scenarios only. Diagnosis analyzes submitted plant records. Control OS never writes target settings or moves real plant valves.
       </BoundaryNote>
 
       <section className="section" style={{ paddingInline: 0 }}>
@@ -73,7 +73,7 @@ export default function Home() {
           <p className="eyebrow">PLAIN WORDS FIRST · DEEP WHY QUESTIONS</p>
           <h2>Start with six core control puzzles.</h2>
           <p>
-            Every unit avoids jargon and buzzwords: start in everyday words, trace the 5-Rung Why-Ladder to a hard physical limit, test yourself on a transfer puzzle, and inspect the verified lab proof.
+            No control-engineering background needed: start in everyday words, ask five plain why questions down to a hard physical limit, test yourself on a new puzzle, and check the computer lab proof.
           </p>
         </div>
         <div className="sd-unit-grid">
@@ -83,7 +83,7 @@ export default function Home() {
                 <small>
                   UNIT {String(u.order).padStart(2, "0")} · {u.whyLadder.fundamental_limit.replaceAll("_", " ").toUpperCase()}
                 </small>
-                <StatusTag kind="reading">3-Layer MML</StatusTag>
+                <StatusTag kind="reading">Plain-Language Unit</StatusTag>
               </div>
               <h3>
                 <Link href={`/learn/${u.slug}`}>{u.lab?.topic ?? u.title}</Link>
@@ -105,23 +105,23 @@ export default function Home() {
         <div className="section-heading">
           <p className="eyebrow">ONE INVESTIGATION, CONNECTED</p>
           <h2>From a signal that looks wrong to a documented next step.</h2>
-          <p>Keep the evidence, the causal mechanism, and the limits of the analysis visible together.</p>
+          <p>Keep the measured evidence, the physical cause, and the limits of the check visible together.</p>
         </div>
         <div className="path-grid">
           <article>
             <b>01 · Observe</b>
-            <h3>Bring the operating context</h3>
-            <p>Review recorded lab scenarios, fleet summaries, or locally loaded historian evidence.</p>
+            <h3>Bring the real plant record</h3>
+            <p>Review recorded lab examples, fleet summaries, or locally loaded plant data files.</p>
           </article>
           <article>
             <b>02 · Explain</b>
             <h3>Test more than one cause</h3>
-            <p>Compare loop interaction, operating regime, excitation support, and constraint behavior.</p>
+            <p>Compare connected valves, changing operating conditions, test-move support, and hard physical stops.</p>
           </article>
           <article>
             <b>03 · Decide</b>
             <h3>Leave a reviewable trail</h3>
-            <p>Capture human checks, SHA-256 evidence references, and follow-up in the Plant Case workflow.</p>
+            <p>Save human checks, SHA-256 file fingerprints, and follow-up outcomes inside a Plant Case record.</p>
           </article>
         </div>
       </section>
@@ -130,7 +130,7 @@ export default function Home() {
         <div className="section-heading">
           <p className="eyebrow">OPERATOR STUDIO WORKSPACES</p>
           <h2>One platform, six ways into the problem.</h2>
-          <p>Each workspace is backed by the FastAPI kernel and deterministic offline TypeScript fallbacks.</p>
+          <p>Each workspace runs the exact same physics checks on the server and directly offline inside your browser.</p>
         </div>
         <div className="surface-grid">
           {surfaces.map(([href, title, copy], i) => (

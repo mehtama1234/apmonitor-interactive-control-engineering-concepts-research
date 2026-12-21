@@ -25,12 +25,12 @@ const ITEMS: WorkspaceSpec[] = [
     layer: "fleet",
     layerLabel: "Fleet & Ingest",
     name: "Plant & Fleet Pulse",
-    kind: "Fleet triage",
-    body: "Triage simulated fleet diagnosis summaries, run read-only historian dropzone batch triage with SHA-256 pinning, trace telemetry health via NetworkPath, and acknowledge/shelve prioritized alarms.",
-    input: "Synthetic fleet demo, lab replay, or read-only CSV dropzone tags",
-    analysis: "Fleet LPM classification · Batch dropzone triage · Signal Desk AlarmList & NetworkPath",
-    catches: "Saturated valves, stiction hunting, manual-mode loops, and low-excitation holds across a site.",
-    limits: "Demo fleet is not a live plant connection; connector ingestion is strictly read-only.",
+    kind: "Fleet overview",
+    body: "Scan simulated plant units, run read-only batch checks on uploaded CSV files with SHA-256 fingerprints, trace data health, and review prioritized alerts.",
+    input: "Simulated plant fleet, lab replay, or read-only CSV file folders",
+    analysis: "Fleet health scan · Batch file checks · Live alert list and data path view",
+    catches: "Valves stuck at 0% or 100%, sticking-valve swings, loops switched to manual, and quiet records with no test moves.",
+    limits: "The demo fleet is simulated, not a live plant; all file and server connectors are strictly read-only.",
     learnHref: "/learn/practical-pid-anti-windup",
   },
   {
@@ -40,11 +40,11 @@ const ITEMS: WorkspaceSpec[] = [
     layerLabel: "Layer A & B · Diagnosis",
     name: "Loop Doctor",
     kind: "Evidence review",
-    body: "Review historian CSVs with SHA-256 pinning, run LPM & excitation support checks, inspect RGA pairing, trace cross-loop lead-lag via ProcessSchematic, simulate counterfactual feedforward + CBF-QP remediation, and manage Plant Cases.",
-    input: "Mapped PV, SP, OP, and multi-loop unit CSV exports",
-    analysis: "LPM · Excitation Support · RGA · Cross-Loop · Counterfactual · Plant Case Bundles",
-    catches: "Closed-loop confounding, upstream disturbance cascades, negative-RGA pairing, and unverified tuning guesses.",
-    limits: "Association and classification do not establish causal direction without physical verification.",
+    body: "Inspect plant CSV files with SHA-256 fingerprints, verify independent valve movement, check valve-to-sensor pairing, trace connected units, test safe fix ideas, and save Plant Cases.",
+    input: "Measured value, target, valve command, and multi-unit CSV exports",
+    analysis: "Fault scan · Test-move check · Valve pairing · Cross-unit timing · Safe fix preview · Plant Cases",
+    catches: "Quiet logs that hide true plant direction, upstream shocks spreading across units, backwards valve pairing, and blind retuning guesses.",
+    limits: "Patterns in past records never prove physical cause by themselves without a field inspection.",
     learnHref: "/learn/multivariable-coupling-plantwide-control",
   },
   {
@@ -53,12 +53,12 @@ const ITEMS: WorkspaceSpec[] = [
     layer: "layer-c",
     layerLabel: "Layer C · Safety Shield",
     name: "Safety Shield",
-    kind: "Constraint simulation",
-    body: "Stress-test Layer C CBF-QP safety ceilings and external-reset anti-windup against surge scenarios with synchronized crosshair trend inspection, CBF intervention bands, and FalsifierGauge margin meters.",
-    input: "Pressure/temperature surge CSV or synthetic scenario frames + safety ceiling & alpha",
-    analysis: "CBF-QP Safety Audit · External-Reset Anti-Windup · FalsifierGauge",
-    catches: "Idle override integrator windup, delayed safety handoffs, and safety ceiling violations.",
-    limits: "A bounded engineering simulation, never a certified Safety Instrumented System (SIS).",
+    kind: "Safety wall simulation",
+    body: "Test hard safety ceilings and idle-backup valve tracking against pressure or heat surges, with synced trend charts and safety-margin gauges.",
+    input: "Pressure or temperature surge CSV or simulated upset + safety ceiling",
+    analysis: "Safety ceiling check · Idle-backup valve tracking · Safety-margin gauge",
+    catches: "Hidden memory piling up inside an idle safety controller, slow emergency handoffs, and safety ceiling breaches.",
+    limits: "A read-only engineering simulation, never a certified plant emergency shutdown system.",
     learnHref: "/learn/override-constraint-safety-control",
   },
   {
@@ -67,12 +67,12 @@ const ITEMS: WorkspaceSpec[] = [
     layer: "layer-b",
     layerLabel: "Layer B · Economic Twin",
     name: "Economic Twin",
-    kind: "Scenario comparison",
-    body: "Compare profit-only arbitrage against Layer C reserve-shielded dispatch over 24-hour time-of-use tariffs with synchronized SOC crosshair trends and contingency trip markers.",
-    input: "24h tariff CSV + reserve floor, ramp bounds, and contingency draw",
-    analysis: "Economic MPC Dispatch · Reserve-Floor Survival Audit",
-    catches: "Economic objectives that silently drain emergency reserves before a sudden contingency trip.",
-    limits: "Illustrative scenarios support engineering review; they never authorize market dispatch.",
+    kind: "Price vs reserve comparison",
+    body: "Compare profit-only selling against reserve-protected planning across 24-hour electricity prices, showing battery charge and sudden generator-outage survival.",
+    input: "24-hour power price CSV + locked reserve floor, ramp limits, and outage size",
+    analysis: "Hourly price planning · Emergency reserve survival check",
+    catches: "Short-term profit rules that drain emergency energy reserves right before a sudden power outage.",
+    limits: "Illustrative scenarios support human review; they never dispatch real grid or market bids.",
     learnHref: "/learn/grid-energy-storage-dispatch-control",
   },
   {
@@ -81,12 +81,12 @@ const ITEMS: WorkspaceSpec[] = [
     layer: "layer-a",
     layerLabel: "Layer A · Drift Guardian",
     name: "Drift Guardian",
-    kind: "Regime comparison",
-    body: "Compare baseline and current operating windows to detect mean/variance regime shifts, virtual-metrology drift after wet cleans, and sample-support comparability gaps.",
-    input: "Aligned baseline and current PV/SP series",
-    analysis: "Regime-Drift Diagnosis · Sample-Support Comparability Gate",
-    catches: "Unmodeled plant drift, post-maintenance virtual-sensor bias, and non-comparable before/after claims.",
-    limits: "A detected regime shift is a prompt for investigation, not a root-cause proof.",
+    kind: "Before/after comparison",
+    body: "Compare past and present operating windows to spot slow drift, detect software-estimate errors after chamber cleaning, and flag unfair before/after comparisons.",
+    input: "Aligned baseline and current measured/target data",
+    analysis: "Operating drift check · Fair before/after comparison gate",
+    catches: "Slow equipment wear, unchecked software estimates after maintenance cleans, and mismatched before/after claims.",
+    limits: "Spotting a shift prompts a physical check; it is not proof of a single root cause.",
     learnHref: "/learn/semiconductor-virtual-metrology-r2r",
   },
   {
@@ -95,12 +95,12 @@ const ITEMS: WorkspaceSpec[] = [
     layer: "layer-d",
     layerLabel: "Layer D · Vault & Memory",
     name: "First Principles & Site Case Vault",
-    kind: "Governance & memory",
-    body: "Query local or Site Case Vault reliability memory (with counterexamples kept visible and low-support abstention), push signed Plant Cases, inspect Vault audit logs, and perform auditable case withdrawals.",
-    input: "Verified Plant Casebooks, Bearer RBAC tokens, and pinned research cards",
-    analysis: "Reliability Memory · SQLite RBAC Vault · SIEM Audit Log · Auditable Withdrawal",
-    catches: "Selection bias from hiding counterexamples, silent bundle tampering, and unreviewed claims.",
-    limits: "Research findings and historical memory do not constitute site approval.",
+    kind: "Case archive & memory",
+    body: "Search saved site cases (keeping contradicting cases visible and abstaining when evidence is thin), save signed Plant Cases, inspect audit logs, and withdraw old records cleanly.",
+    input: "Verified Plant Case files, signed site tokens, and evidence-pinned course cards",
+    analysis: "Case memory search · Signed SQLite Vault · Structured audit log · Auditable withdrawal",
+    catches: "Cherry-picking past wins by hiding counterexamples, silent file edits, and unreviewed claims.",
+    limits: "Past cases and course lessons never replace formal site engineering approval.",
     learnHref: "/atlas",
   },
 ];
@@ -115,9 +115,9 @@ export function WorkspacesDirectoryClient() {
   return (
     <>
       <OpeningBand
-        kicker="WORKSPACE DIRECTORY · SIX SPECIALIZED ENGINEERING SURFACES"
+        kicker="WORKSPACE DIRECTORY · SIX READ-ONLY INVESTIGATION TOOLS"
         title="Start with the question you need to answer."
-        dek="Each workspace opens a live route in Control OS Studio with FastAPI execution and parity-tested offline TypeScript fallbacks — plus explicit inputs, failure modes caught, and authority boundaries."
+        dek="Each workspace opens inside Control OS Studio with identical physics checks on the server and offline in your browser — with clear inputs, caught failures, and strict read-only limits."
         readFirstHref="#workspaces-boundary"
       />
 

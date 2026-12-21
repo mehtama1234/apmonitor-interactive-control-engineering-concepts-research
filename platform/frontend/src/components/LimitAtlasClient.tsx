@@ -6,12 +6,12 @@ import { EvidenceKindMatrix, type MatrixFinding } from "@mehtama1234/signal-desk
 import type { CourseUnit } from "../lib/courseManifest";
 
 const LIMIT_DESCRIPTIONS: Record<string, string> = {
-  boundary_constraint: "Hard physical actuator stops, safety ceilings, reserve floors, and irreversible trip walls.",
-  feedback_or_delay: "Dead time, transport lag, slow assays, and causal disturbance propagation before feedback can react.",
-  sample_support: "Closed-loop confounding, unexcited modes, and operating regimes with too few informative samples.",
-  waiting_or_movement: "Cross-loop coupling, recycle snowballs, and spatial/thermal propagation bottlenecks.",
-  information: "Unobserved states, sensor noise floors, and sparse metrology requiring estimation.",
-  incentive_or_proxy_gap: "Economic dispatch objectives competing against physical reliability and safety reserves.",
+  boundary_constraint: "Hard valve stops at 0% or 100%, metal heat ceilings, reserve floors, and irreversible safety walls.",
+  feedback_or_delay: "Pipe travel wait time, slow lab tests, and incoming shocks that arrive before late feedback can react.",
+  sample_support: "Quiet automatic records that hide how the machine moves on its own, or operating zones with too few test steps.",
+  waiting_or_movement: "Two valves pulling on the same machine, return-pipe surges, and slow heat or fluid movement.",
+  information: "Hidden internal states, noisy sensor readings, and rare physical checks that leave blind gaps.",
+  incentive_or_proxy_gap: "Short-term cost or profit targets that drain the safety margin needed for a sudden breakdown.",
 };
 
 export function LimitAtlasClient({
@@ -51,7 +51,7 @@ export function LimitAtlasClient({
         ? `${firstMetric[0].replaceAll("_", " ")}: ${
             typeof firstMetric[1] === "number" ? Number(firstMetric[1].toFixed(2)) : String(firstMetric[1])
           }`
-        : "MML brief",
+        : "Plain-language brief",
       note: u.everydayWords.slice(0, 4).join(" · "),
     };
   });
@@ -61,24 +61,24 @@ export function LimitAtlasClient({
   return (
     <>
       <OpeningBand
-        kicker="SOTA CONTROL ENGINEERING ATLAS · TOPICS, PROBLEMS, SOLUTIONS & 3-LENS MAP"
+        kicker="COMPLETE TOPIC MAP · ZERO PRIOR KNOWLEDGE ASSUMED"
         title={
           <>
             Every control problem bottoms out in one of <em>six physical limits</em>.
           </>
         }
-        dek="A complete state-of-the-field map across all 16 topics: subtopics, core research problems, solution approaches, and 3-Lens triangulation (Academia · Industrial Lab · Industry Reality · Gap Diagnosis)."
+        dek="A plain-language map across all 16 lessons: core problems, practical fixes, and how classroom math, research labs, and real factory floors compare."
         readFirstHref="#atlas-boundary"
       />
 
       <div style={{ margin: "1.25rem 0" }}>
         <StatStrip
-          label="SOTA taxonomy summary"
+          label="Course topic map summary"
           items={[
             { label: "Core Foundations (Units 01–08)", value: String(units.filter((u) => u.domainTrack === "core-foundations").length) },
             { label: "Industrial Frontiers (Units 09–16)", value: String(units.filter((u) => u.domainTrack === "industrial-frontiers").length) },
             { label: "Mapped Subtopics", value: String(totalSubtopics) },
-            { label: "3-Lens Triangulated Surveys", value: `${units.length}/${units.length}` },
+            { label: "Three-View Surveys", value: `${units.length}/${units.length}` },
           ]}
         />
       </div>

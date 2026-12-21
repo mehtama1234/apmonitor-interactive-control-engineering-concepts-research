@@ -53,17 +53,17 @@ function simulateAntiWindup(valveCeiling: number, ki: number) {
     clamped,
     spSeries,
     stats: [
-      { label: "Naive peak (overshoot)", value: `${naivePeak.toFixed(1)}` },
-      { label: "Anti-windup peak", value: `${clampPeak.toFixed(1)}` },
+      { label: "Unclamped peak surge", value: `${naivePeak.toFixed(1)}` },
+      { label: "Clamped peak", value: `${clampPeak.toFixed(1)}` },
       { label: "Valve ceiling", value: `${valveCeiling}%` },
       { label: "Peak reduction", value: `${Math.max(0, naivePeak - clampPeak).toFixed(1)}` },
     ],
-    legendA: "Naive PID (unclamped memory)",
-    legendB: "Anti-windup PID (clamped)",
+    legendA: "Unclamped memory (piles up at stop)",
+    legendB: "Clamped memory (stops at wall)",
     yMin: 0,
     yMax: 85,
     limitY: 50,
-    limitLabel: "Target SP = 50",
+    limitLabel: "Target = 50",
   };
 }
 
@@ -116,16 +116,16 @@ function simulateDeadTime(mismatchPct: number) {
     spSeries: new Array(steps).fill(1.0),
     stats: [
       { label: "Delay mismatch", value: `${mismatchPct}%` },
-      { label: "Smith peak response", value: smithPeak.toFixed(2) },
-      { label: "SIMC peak response", value: simcPeak.toFixed(2) },
-      { label: "Smith status", value: smithPeak > 1.35 ? "Ringing / fragile" : "Calm" },
+      { label: "Delay-predictor peak", value: smithPeak.toFixed(2) },
+      { label: "Delay-safe peak", value: simcPeak.toFixed(2) },
+      { label: "Predictor status", value: smithPeak > 1.35 ? "Swinging / fragile" : "Calm" },
     ],
-    legendA: "Smith predictor (nominal model)",
-    legendB: "Delay-safe SIMC PI",
+    legendA: "Delay predictor (breaks if flow slows)",
+    legendB: "Delay-safe rule (stays calm)",
     yMin: 0,
     yMax: 2.2,
     limitY: 1.0,
-    limitLabel: "Setpoint = 1.0",
+    limitLabel: "Target = 1.0",
   };
 }
 
@@ -259,7 +259,7 @@ export function FirstPrinciplesSandbox() {
       <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", margin: "0.9rem 0" }}>
         {[
           { id: "anti-windup", label: "01 · Anti-Windup (Valve Stop)" },
-          { id: "dead-time", label: "02 · Smith vs SIMC (Delay Mismatch)" },
+          { id: "dead-time", label: "02 · Long Pipe Delay Mismatch" },
           { id: "grid-reserve", label: "03 · Grid BESS Reserve Floor" },
           { id: "cstr-runaway", label: "04 · Exothermic CSTR Window" },
         ].map((tab) => (

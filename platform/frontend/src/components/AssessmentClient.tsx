@@ -37,7 +37,7 @@ const SCENARIOS: DiagnosticScenario[] = [
     ],
     causalWhy:
       "While the automatic controller is on, it pushes opposite to outside upsets. Quiet records therefore show the controller fighting upsets, not how the tank responds to an independent valve move.",
-    labProof: "Test 01: Quiet closed-loop records gave -0.4002; planned valve steps recovered the real gain (+2.10 at low level → +4.10 at high level).",
+    labProof: "Test 01: Quiet automatic records gave -0.4002; planned valve steps recovered the real gain (+2.10 at low level → +4.10 at high level).",
     disproofTest: "If making small, planned valve steps still produces a negative slope, check the valve wiring or reverse-acting valve setup.",
     workspace: "loop-doctor",
   },
@@ -55,7 +55,7 @@ const SCENARIOS: DiagnosticScenario[] = [
     ],
     causalWhy:
       "The valve cannot open past 100%, but the controller's running sum keeps growing while the error lasts. When supply returns, that piled-up memory holds the valve wide open until the excess error unwinds it.",
-    labProof: "Test 02: Stopping controller memory at the valve wall cut overshoot by 78.7% (22.24 → 4.75) and total error from 253.9 to 72.8.",
+    labProof: "Test 02: Stopping controller memory at the valve wall cut surges past target by 78.7% (22.24 → 4.75) and total error from 253.9 to 72.8.",
     disproofTest: "If clamping the controller's memory to the real valve position still causes the same surge, check for a sticking valve stem or a slow sensor.",
     workspace: "loop-doctor",
   },
@@ -82,7 +82,7 @@ const SCENARIOS: DiagnosticScenario[] = [
     unitSlug: "dead-time-slow-sensors-state-estimation",
     domain: "Long Pipe · Slower Flow Speed",
     prompt:
-      "A delay-canceling controller tracked well at full flow. When plant flow slowed by 35% (making fluid take 35% longer to travel the pipe), the loop broke into 83% overshoot swings.",
+      "A delay-canceling controller tracked well at full flow. When plant flow slowed by 35% (making fluid take 35% longer to travel the pipe), the loop broke into 83% swings past target.",
     correctLimit: "feedback_or_delay",
     options: [
       { id: "a", label: "Waiting and travel time — the model's travel time no longer matches the real pipe; use a slower delay-safe rule or update delay with flow", limit: "feedback_or_delay" },
@@ -91,7 +91,7 @@ const SCENARIOS: DiagnosticScenario[] = [
     ],
     causalWhy:
       "Delay cancellation only works when the model's travel time matches the real pipe. When real travel time grows by 35%, the mismatch pushes in the same direction as the swing instead of damping it.",
-    labProof: "Test 05: A 35% delay error spiked overshoot to 83.0% (total error 32.15), while a slower delay-safe rule held 5.0% overshoot (total error 21.85).",
+    labProof: "Test 05: A 35% delay error spiked swings past target to 83.0% (total error 32.15), while a slower delay-safe rule held 5.0% (total error 21.85).",
     disproofTest: "If updating the model delay directly from measured flow speed does not stop the swings, check for valve sticking or a gain shift.",
     workspace: "loop-doctor",
   },

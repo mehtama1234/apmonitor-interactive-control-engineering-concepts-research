@@ -34,6 +34,13 @@ PUBLICATIONS = [
 ]
 
 WEB_COMPONENTS = [
+    ("web_home", REPO_ROOT / "platform/frontend/src/app/page.tsx"),
+    ("web_learn", REPO_ROOT / "platform/frontend/src/components/CurriculumIndexClient.tsx"),
+    ("web_projects", REPO_ROOT / "platform/frontend/src/components/ProjectsShowcaseClient.tsx"),
+    ("web_sandbox", REPO_ROOT / "platform/frontend/src/components/FirstPrinciplesSandbox.tsx"),
+    ("web_atlas", REPO_ROOT / "platform/frontend/src/components/LimitAtlasClient.tsx"),
+    ("web_workspaces", REPO_ROOT / "platform/frontend/src/components/WorkspacesDirectoryClient.tsx"),
+    ("web_assessment", REPO_ROOT / "platform/frontend/src/components/AssessmentClient.tsx"),
     ("web_deck", REPO_ROOT / "platform/frontend/src/components/ConferenceDeckClient.tsx"),
     ("web_whitepaper", REPO_ROOT / "platform/frontend/src/components/WhitepaperClient.tsx"),
     ("web_iso_25d", REPO_ROOT / "platform/frontend/src/components/UnitIsometricIllustration.tsx"),

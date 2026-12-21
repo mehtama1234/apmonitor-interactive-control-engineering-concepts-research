@@ -42,13 +42,13 @@ export function CurriculumIndexClient({
   return (
     <>
       <OpeningBand
-        kicker="FIRST-PRINCIPLES CURRICULUM · 3-LAYER MML & DEEP SURVEYS"
+        kicker="PLAIN-LANGUAGE CURRICULUM · ZERO PRIOR KNOWLEDGE ASSUMED"
         title={
           <>
-            Sixteen control engineering units, from <em>everyday words</em> to deterministic labs.
+            Sixteen control engineering units, from <em>everyday words</em> to repeatable labs.
           </>
         }
-        dek="Every unit opens in plain language, climbs the 5-Rung Why-Ladder to one of the 6 fundamental limits, tests transfer in an unfamiliar setting, and pins a Zero-GPU Python verification lab."
+        dek="Every lesson starts in plain everyday words, asks five why questions down to one of six physical limits, tests your judgment on a fresh puzzle, and links to a repeatable laptop lab."
         readFirstHref="#curriculum-boundary"
       />
 
@@ -56,9 +56,9 @@ export function CurriculumIndexClient({
         <StatStrip
           label="Curriculum summary"
           items={[
-            { label: "Deep surveys & MML units", value: String(units.length) },
-            { label: "Deterministic Python labs", value: String(labCount) },
-            { label: "Fundamental limits covered", value: String(limits.length) },
+            { label: "Illustrated plain-language units", value: String(units.length) },
+            { label: "Repeatable Python labs", value: String(labCount) },
+            { label: "Physical limits covered", value: String(limits.length) },
             { label: "Your units explored (2+ layers)", value: `${completedCount}/${units.length}` },
           ]}
         />
@@ -125,7 +125,7 @@ export function CurriculumIndexClient({
       </div>
 
       <BoundaryNote id="curriculum-boundary" variant="limit" title="Review gate & evidence boundary">
-        All draft MML packets retain <code>draft_awaiting_meaning_review</code> and <code>claims_allowed: false</code> until human Meaning Review completes. Lab metrics are deterministic simulation checks, not field efficacy proof.
+        All draft MML packets retain <code>draft_awaiting_meaning_review</code> and <code>claims_allowed: false</code> until human Meaning Review completes. Lab metrics are repeatable computer checks, not live-plant field proof.
       </BoundaryNote>
     </>
   );
