@@ -1,21 +1,45 @@
-# North Star Product 03: Hybrid Economic Twin (EMPC + DeePC + MHE)
+# Product 03: Economic Dispatch Twin
 
-- **One-Line North Star:** *A dual-mode dynamic optimizer that replaces rigid steady-state setpoints with real-dollar, energy-aware receding-horizon planning—blending physics DAEs (GEKKO) with regularized data trajectories (DeePC) and Moving Horizon Estimation.*
-- **Fundamental Limits Addressed:** `incentive_or_proxy_gap`, `feedback_or_delay`, `waiting_or_movement`
-- **Grounded Themes:** Themes 5, 8, 13, 16 (Volumes 5, 8–9, 13, 17, 20)
-- **Key SOTA Papers:** Beal, Hill, Martin & Hedengren (2018, GEKKO), Ellis, Durand & Christofides (2014/2016, Economic MPC + rate limits), Coulson, Lygeros & Dörfler (2019, DeePC), Qin & Badgwell (2003, Industrial MPC)
+**Core Goal:** Replace fixed targets with real-dollar, energy-aware planning that blends physical balance equations with verified operating history.
+**Physical Limits Covered:** Proxy-goal gaps, delayed feedback, and movement or waiting limits.
+**Course Units:** Units 5, 8, 13, and 16 (Volumes 5, 8, 9, 13, 17, and 20).
+**Research Anchors:** Beal and Hedengren (2018, physical modeling), Ellis and Christofides (2014/2016, economic planning with move limits), Coulson and Dörfler (2019, data-driven planning), Qin and Badgwell (2003, industrial planners).
 
 ---
 
-## 1. The Industry Pain Point
-Traditional tracking MPC optimizes a proxy—holding fixed setpoints—which leaves 10%+ energy and arbitrage value unrealized under time-of-use tariffs and renewable swings. Meanwhile, pure steady-state arbitrage drains grid batteries empty before frequency trips, linear step-response MPC decays as plants foul, and Smith Predictors destabilize when flowrate shifts transport dead time.
+## 1. Why Holding a Fixed Target Wastes Energy and Money
 
-## 2. Core SOTA Capabilities
-1. **Physics + Data Hybrid Twin (`Layer A`):** Uses **GEKKO DAE + Moving Horizon Estimation (MHE)** when conservation balances are known and slow lab assays must be fused with fast sensors; falls back to **regularized DeePC** (Hankel-matrix trajectories) when first-principles models are unavailable and excitation is verified.
-2. **Adaptive-Delay & Disturbance Observers (`Layer A`):** Scales transport dead time dynamically with throughput/belt speed (`lab05`: avoiding `+35%` mismatch oscillation) and estimates urban wind/load disturbances in flight.
-3. **Rate-Constrained Economic MPC & Control Allocation (`Layer B`):**
-   - Pre-cools thermal storage and pre-charges batteries during cheap hours (`lab08`: `-10.1%` daily electricity bill) while enforcing **SOC reserve bands** so sub-second frequency droop still arrests generator trips (`lab13`: `59.88 Hz`, `0` shortfall).
-   - Enforces explicit move-suppression / rate-of-change limits (Ellis et al. 2016) to protect valves/compressors, plus **Stanley speed normalization** and **over-actuated control allocation** (`lab16`) for autonomous vehicles and drones.
+Standard plant controllers hold a fixed temperature, level, or pressure all day long.
+That fixed target ignores shifting electricity prices, solar swings, and equipment wear.
+As a result, plants leave more than 10% of daily energy savings on the table.
 
-## 3. Disproof / Success Metric
-Demonstrated >8–10% energy/cost reduction over fixed-setpoint tracking in shadow/closed-loop trials with bounded actuator travel wear and zero reserve-shortfall trips.
+Chasing price arbitrage alone creates a different failure.
+If a grid battery sells every spare kilowatt-hour for peak prices, it sits empty when a generator trips.
+Meanwhile, fixed-delay predictors fail when flow rate slows down and pipe travel time grows longer.
+Linear step-response models also drift as heat exchangers foul over time.
+
+## 2. Core First-Principles Capabilities
+
+1. **Physics and Data Hybrid Model (Layer A):**
+   Uses mass and energy balance equations whenever the physical laws are known.
+   Fuses slow laboratory tests with fast live sensors to estimate hidden states.
+   Switches to regularized operating-history planning only when the plant data carries enough deliberate movement to separate cause from noise.
+
+2. **Flow-Aware Travel-Delay Estimator (Layer A):**
+   Updates pipe and conveyor travel delay as flow rate or belt speed changes.
+   Lab 05 shows that an unmodeled 35% delay shift causes a fixed-delay predictor to oscillate and spike error from 11.71 to 32.15.
+   Adjusting delay with live flow prevents that breakdown.
+
+3. **Rate-Limited Economic Planning and Steering Allocation (Layer B):**
+   - Pre-cools cold storage during cheap power hours while staying strictly inside safe temperature limits.
+   - Lab 08 cuts daily electricity cost by 10.1% while keeping storage temperature between -20.5 C and -16.1 C.
+   - Holds a 25% battery charge reserve for sudden grid drops.
+   - Lab 13 arrests a sudden generator trip at 59.88 Hz with zero energy shortfall, compared to a 58.98 Hz blackout trip without reserves.
+   - Caps step-to-step command speed to protect valves and compressors from mechanical wear.
+   - Scales vehicle steering gain by forward speed so lane keeping stays calm from 5 m/s to 25 m/s (Lab 16).
+
+## 3. Disproof Test
+
+The planner must cut energy or operating cost by 8% to 10% compared to holding fixed targets.
+It must achieve those savings while keeping valve travel wear bounded and logging zero reserve-shortfall trips.
+If savings disappear once move limits or safety reserves are turned on, the dispatch plan fails.

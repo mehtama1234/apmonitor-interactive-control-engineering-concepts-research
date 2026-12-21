@@ -1,15 +1,61 @@
-# Loop Doctor · read-only reliability review
+# Loop Doctor: Read-Only Reliability Review
 
-Open **Loop Doctor → Loop review**. Import an export or load the labeled example. Map the columns, enter engineering units, and open the case. Inspect the evidence and rival explanations. Record the owner, operator correction or maintenance finding, action actually taken, timestamp and target reduction. Return with a later export to evaluate the outcome. The case selector reopens saved cases on this browser origin. Download the JSON record for handoff.
+Open **Loop Doctor** and select **Loop review**.
+Import a plant data file or load the labeled sample file.
+Map the columns, enter the physical units, and open the case.
 
-The bundled example is synthetic. Its baseline starts at 08:00 UTC on 1 January 2026 and the follow-up starts the next day. For a walkthrough, record a simulated positioner inspection at 12:00 UTC on 1 January and a 20% reduction target. Use actual action details for plant cases.
+Inspect the measured evidence and the rival explanations.
+Record the case owner, the operator note or maintenance finding, the action taken, the time, and the target error drop.
+Return with a later export to score the outcome.
+The case selector reopens saved cases on this browser origin.
+Download the case record file to share it with another team.
 
-## Export contract
+The bundled sample file uses simulated plant data.
+Its baseline starts at 08:00 UTC on 1 January 2026, and the follow-up starts one day later.
+For a walkthrough, record a simulated valve-positioner check at 12:00 UTC on 1 January with a 20% error-drop target.
+Use real field action details for live plant cases.
 
-Use a comma-separated UTF-8 file, one loop ID, strictly increasing ISO timestamps with timezone, PV and setpoint in the same engineering units, request in percent of span and controller mode. Map selected output and measured travel separately. Upstream pressure, production rate, grade and quality are independent optional columns. Only good AUTO intervals enter the error metric. A missing quality column permits preliminary diagnosis and prevents a conclusive follow-up. Empty numeric fields are missing observations. Non-numeric values, duplicate timestamps and mixed-loop files require correction before import. CSVs support quoted fields, escaped quotes, BOM and CRLF.
+## Export File Rules
 
-A review uses the time-weighted mean absolute setpoint error on adjacent usable samples, excluding gaps over 2.5 median intervals. Both windows need at least 12 usable AUTO samples, 80% usable time coverage, compatible cadence and duration (0.8–1.25×), the same single grade, production rate within 10% and setpoint within 2% of the baseline median. Compare the same engineering units and production-rate scale. These thresholds are pilot hypotheses. A near-zero baseline, missing regime evidence or overlapping windows produces an inconclusive result.
+Provide a UTF-8 comma-separated file for a single control loop.
+Timestamps must increase strictly and include a timezone.
+Measured value and target value must share the same physical units.
+Controller output request must be in percent of full valve span, alongside the controller mode.
 
-Positioner lag, scan timing and common disturbances can mimic friction. Same-time correlation cannot establish upstream causation. Site inspection can contradict the suggested next action. The recorded outcome measures the agreed tracking-error target; causal attribution and benefits such as reduced maintenance time need separate evidence.
+Map the selected output command and the measured valve travel as separate columns.
+Upstream supply pressure, production rate, product grade, and signal quality are optional columns.
+Only good automatic-mode intervals enter the error calculation.
+If the quality column is missing, you get a preliminary diagnosis only, not a conclusive follow-up.
 
-The case record contains summaries, source SHA-256, mappings, observed evidence, the actual decision and follow-ups. Raw samples remain in browser memory during import. Browser storage is device- and origin-specific; clearing it removes saved cases. Download the record for a durable handoff. Plant actuation, tuning deployment and work-order dispatch are outside this workflow. [Pilot roadmap](../ROADMAP.md)
+Blank numeric cells count as missing readings.
+Non-numeric text, duplicate timestamps, or mixed loop IDs must be fixed before import.
+The importer handles quoted fields, escaped quotes, UTF-8 byte-order marks, and Windows line endings.
+
+## Follow-Up Scoring Rules
+
+The review scores time-weighted average absolute target error across adjacent usable samples.
+Time gaps larger than 2.5 times the median sample interval are excluded.
+Both baseline and follow-up windows need at least 12 usable automatic-mode samples and 80% usable time coverage.
+
+Both windows must match in sample spacing and total length within 0.8 to 1.25 times.
+Both windows must share one product grade, keep production rate within 10%, and hold target value within 2% of baseline median.
+Compare identical physical units and production-rate scales.
+These thresholds are pilot hypotheses.
+A near-zero baseline error, missing operating-state evidence, or overlapping windows yields an inconclusive score.
+
+## Limits of Observational Evidence
+
+Valve-positioner lag, scan timing, and shared upstream upsets can look like valve sticking.
+Matching timing alone does not prove an upstream cause.
+A physical field inspection can contradict the suggested next check.
+The recorded follow-up measures only whether target tracking error met the agreed drop.
+Proving cause and effect or maintenance time savings needs separate field evidence.
+
+## Storage and Safety Boundary
+
+Each case record stores summaries, file SHA-256 hashes, column mappings, observed evidence, the logged decision, and follow-ups.
+Raw data rows stay in browser memory during import.
+Browser storage belongs to one device and one origin, so clearing browser data removes saved cases.
+Download the record file for durable handoff.
+Writing to plant equipment, pushing tuning changes, and dispatching work orders stay outside this tool.
+See [Pilot roadmap](../ROADMAP.md).

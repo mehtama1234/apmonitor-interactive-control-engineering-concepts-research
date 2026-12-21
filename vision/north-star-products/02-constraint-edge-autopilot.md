@@ -1,22 +1,45 @@
-# North Star Product 02: Constraint-Edge Safety Shield
+# Product 02: Safety Limit Shield
 
-- **One-Line North Star:** *A deterministic runtime safety and active-constraint layer that lets refineries, reactors, fusion coils, medical pumps, and autonomous vehicles operate right on their profitable edge without crossing physical cliffs.*
-- **Fundamental Limits Addressed:** `boundary_constraint`, `feedback_or_delay`, `sample_support`
-- **Grounded Themes:** Themes 4, 9, 10, 14, 15 (Volumes 4, 7, 10–12, 18–20)
-- **Key SOTA Papers:** Ames et al. (2019, Control Barrier Functions), Degrave et al. (2022, Tokamak RL under hard protection), Åström (2000, unstable-pole minimum bandwidth), Skogestad (2004, active-constraint backoff)
+**Core Goal:** Keep refineries, reactors, fusion coils, medical pumps, and vehicles close to profitable limits without crossing physical failure walls.
+**Physical Limits Covered:** Hard equipment boundaries, delayed feedback, and sparse measurements.
+**Course Units:** Units 4, 9, 10, 14, and 15 (Volumes 4, 7, 10 to 12, and 18 to 20).
+**Research Anchors:** Ames (2019, safety-barrier filters), Degrave (2022, fusion coil safety), Åström (2000, minimum speed for unstable plants), Skogestad (2004, active-limit margin).
 
 ---
 
-## 1. The Industry Pain Point
-Plants make money at their limits (furnace Tube Metal Temperature, compressor surge margin, MPD wellbore pressure window, tokamak plasma elongation) and suffer catastrophic trips or injury beyond them. Yet legacy plants either leave huge safety backoffs on the table (e.g., equalizing furnace outlet gas instead of TMT headroom), suffer idle-override windup during emergency handoffs, hunt wildly across asymmetric actuators, or deploy learned/MPC policies with no provable runtime safety shield.
+## 1. Why Plants Lose Money or Trip Near Physical Walls
 
-## 2. Core SOTA Capabilities
-1. **Pole-Delay & Region-of-Attraction Screener (`Layer A`):** Flags open-loop unstable regimes (exothermic CSTRs, tokamaks, balancing robots) where detuning below the unstable pole causes runaway (`lab09`) and computes the `p*theta` feasibility margin.
-2. **Active-Constraint Headroom Balancer (`Layer B`):** Replaces proxy equal-setpoint balancers with true limiting-wall balancing (`lab10`: `+35.0%` furnace feed throughput) and gain-scheduled asymmetric split-range scaling (`lab14`: `3x` fewer heater-spray reversals).
-3. **Runtime Safety Shield (`Layer C`):**
-   - **CBF-QP Minimal-Intervention Filter:** Wraps any nominal PID, MPC, or Deep RL policy (Degrave et al. 2022) to enforce forward invariance `h(x) >= 0`.
-   - **External Reset Override Gate:** Eliminates idle-loop windup (`lab04`: `12.5s` → `0.3s` handoff, `0.0s` safety violation).
-   - **Asymmetric / IOB Risk Barrier:** Counts pending absorbing doses and weights low-side clinical cliffs (`lab15`: `0 min` hypoglycemia vs `40 min`).
+Industrial plants earn the most profit right beside a hard physical wall.
+Examples include furnace tube-metal temperature, compressor surge margin, wellbore pressure, and fusion plasma shape.
+Crossing that wall causes a shutdown, equipment damage, or human harm.
 
-## 3. Disproof / Success Metric
-Zero uncommanded boundary violations during simulated and shadow-mode upsets while shrinking required steady-state constraint backoff and allowing safe deployment of high-performance optimizers underneath.
+Many older plants stay far back from the wall to feel safe.
+For example, equalizing furnace outlet gas temperatures leaves one fouled tube pass running hotter than the rest.
+Other plants suffer delayed safety takeovers when an idle backup loop builds up hidden memory.
+When heating and cooling equipment have unequal strength, symmetric rules make them fight each other.
+Finally, learned or model-based planners often lack a verified runtime wall check.
+
+## 2. Core First-Principles Capabilities
+
+1. **Unstable-Plant Speed Screener (Layer A):**
+   Flags unstable equipment where slow action causes runaway, such as heat-producing chemical reactors or balancing robots.
+   Lab 09 shows that lowering corrective gain below the plant's runaway speed triggers a 50.16 C temperature spike.
+   The screener checks the product of runaway rate and sensor delay before any rule changes.
+
+2. **True Limiting-Wall Balancer (Layer B):**
+   Replaces indirect averages with direct balancing against the hottest tube wall.
+   Lab 10 shows this raises safe furnace feed by 35.0% while cutting wall-temperature spread from 52.8 C to 14.5 C.
+   For unequal heating and cooling valves, Lab 14 scales each side to its true strength and cuts heater-spray reversals from 9 down to 3.
+
+3. **Runtime Safety Wall Filter (Layer C):**
+   - **Minimal-Intervention Safety Filter:** Wraps any planner or learned rule and bends commands only when a physical wall is approached.
+   - **Idle-Loop Tracking Gate:** Keeps the backup safety rule synced to the live valve position so it never winds up.
+   - Lab 04 shows this cuts takeover delay from 12.5 seconds to 0.3 seconds with zero seconds of limit breach.
+   - **Pending-Dose Risk Guard:** Counts medicine already injected and waiting to absorb, preventing low-side crashes.
+   - Lab 15 cuts dangerous low blood sugar from 40 minutes down to 0 minutes.
+
+## 3. Disproof Test
+
+A safe deployment must show zero uncommanded wall breaches during simulated and live-monitored upsets.
+At the same time, it must shrink wasted safety margin without causing valve chatter.
+If safety margin shrinks only by raising wall violations or wear, the shield fails the test.

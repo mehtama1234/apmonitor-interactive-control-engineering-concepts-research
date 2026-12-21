@@ -19,6 +19,13 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 PUBLICATIONS = [
     ("whitepaper", REPO_ROOT / "docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md"),
     ("deck", REPO_ROOT / "docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md"),
+    ("handbook", REPO_ROOT / "docs/guide/PLAIN-LANGUAGE-COURSE-HANDBOOK.md"),
+    ("product_brief", REPO_ROOT / "vision/north-star-products/01-loop-doctor-copilot.md"),
+    ("product_brief", REPO_ROOT / "vision/north-star-products/02-constraint-edge-autopilot.md"),
+    ("product_brief", REPO_ROOT / "vision/north-star-products/03-economic-dispatch-twin.md"),
+    ("product_brief", REPO_ROOT / "vision/north-star-products/04-fab-batch-drift-guardian.md"),
+    ("runbook", REPO_ROOT / "platform/docs/PRODUCTION-DEPLOYMENT.md"),
+    ("readme", REPO_ROOT / "platform/frontend/README.md"),
 ]
 
 BANNED_TERMS = [
@@ -41,9 +48,13 @@ VAGUE_FILLERS = [
 
 def extract_prose_sentences(text: str) -> list[str]:
     sentences: list[str] = []
+    in_code_block = False
     for raw in text.splitlines():
         line = raw.strip()
-        if not line or line.startswith(("#", "|", "---")):
+        if line.startswith("```"):
+            in_code_block = not in_code_block
+            continue
+        if in_code_block or not line or line.startswith(("#", "|", "---")):
             continue
         cleaned = re.sub(r"^[-*0-9.]+\s+", "", line)
         cleaned = re.sub(r"[*`_]", "", cleaned)
@@ -54,12 +65,18 @@ def extract_prose_sentences(text: str) -> list[str]:
     return sentences
 
 
+def strip_code(text: str) -> str:
+    no_fenced = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+    return re.sub(r"`[^`]+`", "", no_fenced)
+
+
 def review_document(kind: str, path: Path) -> dict[str, object]:
     if not path.is_file():
         return {"file": str(path), "passed": False, "errors": ["File does not exist"]}
 
     text = path.read_text(encoding="utf-8")
-    lowered = text.lower()
+    prose_only = strip_code(text)
+    lowered = prose_only.lower()
     errors: list[str] = []
 
     for term in BANNED_TERMS:
@@ -67,7 +84,7 @@ def review_document(kind: str, path: Path) -> dict[str, object]:
             errors.append(f"Banned term found: '{term}'")
 
     for filler in VAGUE_FILLERS:
-        if re.search(rf"\b{re.escape(filler)}\b", text, re.IGNORECASE):
+        if re.search(rf"\b{re.escape(filler)}\b", prose_only, re.IGNORECASE):
             errors.append(f"Vague/filler word found: '{filler}'")
 
     sents = extract_prose_sentences(text)

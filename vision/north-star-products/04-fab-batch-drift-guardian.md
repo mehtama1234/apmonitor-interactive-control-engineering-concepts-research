@@ -1,19 +1,40 @@
-# North Star Product 04: Sparse-Metrology Drift Guardian
+# Product 04: Batch and Chamber Drift Guardian
 
-- **One-Line North Star:** *An inter-run and batch safety guardian for processes that run blind between late lab checks—eliminating linear drift lag, noise over-adjustment, and hidden reagent accumulation in semiconductor fabs, bioreactors, and batch plants.*
-- **Fundamental Limits Addressed:** `information`, `sample_support`
-- **Grounded Themes:** Themes 7, 12, 15 (Volumes 8, 14, 19)
-- **Key SOTA Papers:** Moyne, Del Castillo & Hurwitz (2000/2018, Semiconductor Run-to-Run EWMA & Virtual Metrology), Beal et al. (2018, GEKKO estimation)
+**Core Goal:** Protect chip chambers, bioreactors, and batch plants that run blind between slow lab checks by removing steady drift lag, noise chasing, and hidden chemical buildup.
+**Physical Limits Covered:** Missing information and sparse measurements.
+**Course Units:** Units 7, 12, and 15 (Volumes 8, 14, and 19).
+**Research Anchors:** Moyne, Del Castillo, and Hurwitz (2000/2018, run-to-run chamber drift and virtual checks), Beal and Hedengren (2018, state estimation).
 
 ---
 
-## 1. The Industry Pain Point
-In semiconductor etch/CMP/lithography chambers, wafers are processed in seconds and measured an hour later; in specialty batch reactors, cold dosing can hold temperature flat while unreacted reagent piles up invisibly. Single-EWMA Run-to-Run controllers retain a permanent `delta / lambda` lag under linear chamber wear, aggressive `lambda=1.0` tuning doubles wafer-to-wafer noise, and un-gated Virtual Metrology (VM) models silently fail after chamber wet-cleans.
+## 1. Why Slow Lab Checks Break Batch and Chip Processes
 
-## 2. Core SOTA Capabilities
-1. **Context-Thread Isolation & Confidence-Gated VM (`Layer A`):** Partitions drift memory cleanly by `tool + chamber + recipe + product` thread, bridges multi-wafer metrology queues with Virtual Metrology inferred from live RF/gas/optical traces, and automatically gates VM off when chamber traces leave calibration bounds (e.g., post wet-clean).
-2. **Double-EWMA Predictor-Corrector (`Layer B`):** Tracks both current intercept offset and per-wafer drift slope (`lab12`: cuts linear-drift mean bias from `+0.262` to `-0.001` and lowers RMSE `0.370` → `0.276`), while tuned blending avoids `lambda=1.0` noise amplification (`lab07`: `3.9x` calmer recipe moves).
-3. **Accumulation & Recipe Clamp Guard (`Layer C`):** Tracks estimated unreacted reagent inventory in semi-batch reactors (capping dosing rate, not just temperature) and enforces hard recipe bounds on every wafer update.
+Chip etch and polishing chambers process wafers in seconds, while inspection tools measure them an hour later.
+In chemical batch reactors, cold feeding can keep temperature flat while unreacted material piles up inside the tank.
+Both processes run blind between sparse physical checks.
 
-## 3. Disproof / Success Metric
-Zero steady-state ramp lag under linear tool wear, lower wafer-to-wafer Cpk variance than single-EWMA, and automatic safe fallback to physical metrology whenever VM confidence drops post-maintenance.
+Simple single-step averaging leaves a permanent lag whenever a chamber wears down at a steady slope.
+Correcting 100% of every lab reading chases measurement noise and makes consecutive runs worse.
+Worse, software estimates built from live chamber signals fail silently right after a chamber cleaning changes the baseline.
+
+## 2. Core First-Principles Capabilities
+
+1. **Isolated Context Memory and Checked Virtual Estimates (Layer A):**
+   Separates drift memory by tool, chamber, recipe, and product so unrelated runs never pollute one another.
+   Bridges long inspection queues using software estimates built from live power, gas, and light readings.
+   Automatically turns those software estimates off whenever live readings step outside known calibration bounds, such as after a chamber clean.
+
+2. **Two-State Drift and Slope Tracker (Layer B):**
+   Tracks both the current offset and the per-wafer wear slope at the same time.
+   Lab 12 shows this cuts steady-wear mean bias from +0.262 down to -0.001 and lowers root-mean-square error from 0.370 to 0.276.
+   Blended updates avoid 100% single-run noise chasing, making recipe adjustments 3.9 times calmer in Lab 07.
+
+3. **Hidden Buildup and Recipe Clamp Guard (Layer C):**
+   Estimates unreacted chemical inventory inside batch tanks and caps feed rate rather than watching temperature alone.
+   Enforces hard minimum and maximum recipe limits on every wafer or batch update.
+
+## 3. Disproof Test
+
+Under steady linear tool wear, average drift bias must stay near zero without raising run-to-run noise.
+After any chamber clean or maintenance reset, the guardian must detect out-of-range signals and fall back to physical measurements.
+If bias returns or noise grows above single-step averaging, the tracker fails the test.
