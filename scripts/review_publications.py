@@ -36,6 +36,8 @@ PUBLICATIONS = [
 WEB_COMPONENTS = [
     ("web_deck", REPO_ROOT / "platform/frontend/src/components/ConferenceDeckClient.tsx"),
     ("web_whitepaper", REPO_ROOT / "platform/frontend/src/components/WhitepaperClient.tsx"),
+    ("web_iso_25d", REPO_ROOT / "platform/frontend/src/components/UnitIsometricIllustration.tsx"),
+    ("web_diagram_2d", REPO_ROOT / "platform/frontend/src/components/UnitIllustration.tsx"),
 ]
 
 BANNED_TERMS = [
