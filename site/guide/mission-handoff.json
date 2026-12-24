@@ -1,7 +1,7 @@
 {
   "handoff": {
     "schema_version": "mission-spec-handoff.v1",
-    "mission_id": "mission-apmonitor-interactive-control-engineering-concepts-research-s2s",
+    "mission_id": "mission-apmonitor-interactive-control-engineering-concepts-research-guide",
     "source_repo": "apmonitor-interactive-control-engineering-concepts-research",
     "source_path": "signal-desk.json",
     "source_sha256": "ca132d5e4e3479c4a3a8f978eba4c5e9dce648bfa49b38f8f04ea49d40e6f7f1",
