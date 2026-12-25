@@ -5,7 +5,7 @@
 
 ---
 
-## 1. What an Automatic Controller Does — And Why It Often Fails
+## Automatic Controllers Fail When People Tune Numbers Before Finding the Blocking Physical Limit
 
 Water tanks, refinery heaters, cold rooms, power grids, chip chambers, cars, and insulin pumps all rely on automatic controllers. Every automatic controller repeats three simple steps:
 
@@ -30,7 +30,7 @@ When you keep asking *"why is this happening physically?"* until you hit bedrock
 
 ---
 
-## 2. Five Plain "Why" Questions That Keep You Honest
+## Five Plain "Why" Questions Separate Real Physical Cause From Empty Result Words
 
 Most technical writing hides behind empty words like *"improves results"* or *"is steadier."* Those words only repeat the outcome. They never explain **why** it happened physically.
 
@@ -44,7 +44,7 @@ Every lesson in this course must answer five plain questions in everyday words:
 
 ---
 
-## 3. Why Classroom Math, Software Models, and Real Plant Floors Disagree
+## Classroom Math, Software Models, and Real Plant Floors Break Apart on Real Hardware
 
 - **Classroom math** proves exact rules for stability, but often assumes clean test moves, known travel times, and valves that never stick.
 - **Software and learning models** are often trained on quiet stored plant records where the automatic controller was already fighting outside upsets, hiding the machine's true direction.
@@ -54,7 +54,7 @@ Fixing this gap does **not** mean handing valve control to a program nobody can 
 
 ---
 
-## 4. Sixteen Physical Lessons Backed by Repeatable Computer Tests
+## Sixteen Measured Physical Simulations Prove Each Limit Directly
 
 Every number below comes directly from running `python3 labs/run_all_labs.py --no-write` — sixteen repeatable computer tests that run in under three seconds on any standard laptop:
 
@@ -79,7 +79,7 @@ Every number below comes directly from running `python3 labs/run_all_labs.py --n
 
 ---
 
-## 5. How Control OS Puts These Rules Into Practice Safely
+## Control OS Screens Plant Records Read-Only Without Ever Touching a Valve
 
 1. **Read-Only Plant Connections:** Reads plant history files and live readings with zero ability to change targets or move real valves.
 2. **Same Physics Checks Everywhere:** Every check runs identically on the server and directly inside the browser without needing a cloud connection.
@@ -88,7 +88,7 @@ Every number below comes directly from running `python3 labs/run_all_labs.py --n
 
 ---
 
-## 6. What This Paper Does Not Claim
+## What This Paper Does Not Claim
 
 - These sixteen computer tests prove direct physical causes in repeatable simulations. They do **not** claim live-plant results on any specific factory before running a side-by-side trial without moving real valves.
 - Control OS never replaces a certified safety shutdown system.
