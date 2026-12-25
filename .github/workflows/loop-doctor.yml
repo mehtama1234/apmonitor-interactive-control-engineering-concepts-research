@@ -2,9 +2,9 @@ name: Control OS full verification
 on:
   push:
     branches: [main, master]
-    paths: ['platform/**', 'labs/**', 'docs/**', 'vision/north-star-products/**', 'scripts/**', 'data/exports/lab-verification-results.json', '.github/workflows/loop-doctor.yml']
+    paths: ['platform/**', 'labs/**', 'docs/**', 'site/**', 'vision/north-star-products/**', 'scripts/**', 'data/exports/lab-verification-results.json', '.github/workflows/loop-doctor.yml']
   pull_request:
-    paths: ['platform/**', 'labs/**', 'docs/**', 'vision/north-star-products/**', 'scripts/**', 'data/exports/lab-verification-results.json', '.github/workflows/loop-doctor.yml']
+    paths: ['platform/**', 'labs/**', 'docs/**', 'site/**', 'vision/north-star-products/**', 'scripts/**', 'data/exports/lab-verification-results.json', '.github/workflows/loop-doctor.yml']
   workflow_dispatch:
 permissions:
   contents: read

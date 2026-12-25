@@ -203,9 +203,58 @@ def review_web_component(kind: str, path: Path) -> dict[str, object]:
     }
 
 
+def review_static_guide() -> dict[str, object]:
+    guide_dir = REPO_ROOT / "site/guide"
+    errors: list[str] = []
+    checked_html = 0
+    if not guide_dir.is_dir():
+        return {"file": "site/guide/", "kind": "static_guide", "passed": False, "errors": ["site/guide/ directory missing"]}
+
+    if (REPO_ROOT / "site/s2s").exists():
+        errors.append("Legacy site/s2s directory still exists")
+
+    html_files = sorted(guide_dir.glob("*.html"))
+    studio_html = REPO_ROOT / "site/studio.html"
+    if studio_html.is_file():
+        html_files.append(studio_html)
+
+    for html_path in html_files:
+        checked_html += 1
+        raw = html_path.read_text(encoding="utf-8")
+        # 1. Verify zero broken relative href/src links
+        for ref in re.findall(r'(?:href|src)="([^"]+)"', raw):
+            if ref.startswith(("http://", "https://", "#", "mailto:", "data:")):
+                continue
+            clean = ref.split("#")[0].split("?")[0]
+            if clean and not (html_path.parent / clean).resolve().exists():
+                errors.append(f"Broken link in {html_path.relative_to(REPO_ROOT)}: {ref}")
+        # 2. Verify zero leftover legacy s2s path references
+        if re.search(r"s2s-platform|s2s-tokens|site/s2s|\"s2s/", raw, re.IGNORECASE):
+            errors.append(f"Legacy s2s reference found in {html_path.relative_to(REPO_ROOT)}")
+        # 3. Verify plain-language copy on authored guide pages (index, deck, whitepaper, how, test)
+        if html_path.name in {"index.html", "deck.html", "whitepaper.html", "how.html", "test.html"}:
+            visible = re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", raw, flags=re.DOTALL)
+            lowered = visible.lower()
+            for term in BANNED_TERMS:
+                if term in lowered:
+                    errors.append(f"Banned term '{term}' in {html_path.relative_to(REPO_ROOT)}")
+            for filler in VAGUE_FILLERS:
+                if re.search(rf"\b{re.escape(filler)}\b", visible, re.IGNORECASE):
+                    errors.append(f"Vague/filler word '{filler}' in {html_path.relative_to(REPO_ROOT)}")
+
+    return {
+        "file": "site/guide/",
+        "kind": "static_guide",
+        "checked_html": checked_html,
+        "passed": len(errors) == 0,
+        "errors": errors,
+    }
+
+
 def main() -> int:
     reports = [review_document(kind, path) for kind, path in PUBLICATIONS]
     reports.extend(review_web_component(kind, path) for kind, path in WEB_COMPONENTS)
+    reports.append(review_static_guide())
     all_passed = all(bool(r["passed"]) for r in reports)
     print(json.dumps({"passed": all_passed, "reports": reports}, indent=2))
     return 0 if all_passed else 1
