@@ -5,6 +5,7 @@ import { BoundaryNote, OpeningBand, StatStrip, StatusTag } from "@mehtama1234/si
 import { NetworkPath } from "@mehtama1234/signal-desk-ui/industrial";
 import { LabBenchmarkChart } from "./LabBenchmarkChart";
 import { LimitIcon, SixLimitsMapDiagram } from "./LimitIcons";
+import { FiveWhyChainDiagram, ReadOnlyBoundaryDiagram, ThreeStepLoopDiagram } from "./ConceptGraphics";
 import { UnitIsometricIllustration } from "./UnitIsometricIllustration";
 import type { CourseUnit } from "../lib/courseManifest";
 
@@ -96,8 +97,11 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
           In almost every modern machine — a water tank, a heater, a cold room, a power grid, a chip chamber, a car, or an insulin pump — an automatic controller reads a measurement, compares it to a target, and moves a valve, heater, or pump. Yet real controllers still swing wildly, hit stops, drift off target, or get turned off. The problem is rarely missing math. It happens when people adjust controller numbers before finding which physical limit is blocking the machine.
         </p>
 
-        <div style={{ margin: "1rem 0 1.25rem" }}>
+        <div style={{ margin: "1rem 0 1.25rem", display: "grid", gap: "1rem" }}>
+          <ThreeStepLoopDiagram />
           <SixLimitsMapDiagram />
+          <FiveWhyChainDiagram />
+          <ReadOnlyBoundaryDiagram />
         </div>
 
         <div className="sd-unit-grid">

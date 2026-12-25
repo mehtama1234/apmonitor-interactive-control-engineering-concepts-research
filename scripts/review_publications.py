@@ -48,6 +48,8 @@ WEB_COMPONENTS = [
     ("web_whitepaper", REPO_ROOT / "platform/frontend/src/components/WhitepaperClient.tsx"),
     ("web_iso_25d", REPO_ROOT / "platform/frontend/src/components/UnitIsometricIllustration.tsx"),
     ("web_diagram_2d", REPO_ROOT / "platform/frontend/src/components/UnitIllustration.tsx"),
+    ("web_concept_graphics", REPO_ROOT / "platform/frontend/src/components/ConceptGraphics.tsx"),
+    ("web_benchmark_chart", REPO_ROOT / "platform/frontend/src/components/LabBenchmarkChart.tsx"),
 ]
 
 BANNED_TERMS = [

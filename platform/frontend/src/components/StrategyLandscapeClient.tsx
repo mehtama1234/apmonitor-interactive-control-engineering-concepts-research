@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { BoundaryNote, OpeningBand, StatStrip, StatusTag } from "@mehtama1234/signal-desk-ui";
+import { ReadOnlyBoundaryDiagram, StartupDomainIcon } from "./ConceptGraphics";
 
 type AreaId = "all" | "plant" | "safety" | "grid" | "fab";
 
@@ -277,17 +278,17 @@ export function StrategyLandscapeClient() {
           <svg viewBox="0 0 760 230" role="img" aria-label="Verified lab impact comparison bars" style={{ width: "100%", height: "auto", display: "block" }}>
             <rect x="0" y="0" width="760" height="230" rx="8" fill="var(--paper)" stroke="var(--line-strong)" />
             {[
-              { y: 38, label: "01 · Loop Doctor (Lab 02 & 03)", pct: 95, metric: "95.0% less vessel error · 78.7% less post-stop surge" },
-              { y: 86, label: "02 · Safety Limit Shield (Lab 04 & 10)", pct: 97, metric: "97.6% faster takeover (12.5s → 0.3s) · +35.0% safe feed" },
-              { y: 134, label: "03 · Economic Dispatch Twin (Lab 08 & 13)", pct: 82, metric: "10.1% lower power cost · 59.88 Hz outage survival (0 short)" },
-              { y: 182, label: "04 · Batch Drift Guardian (Lab 12 & 07)", pct: 99, metric: "99.6% steady lag cut (+0.262 → -0.001) · 3.9× calmer moves" },
+              { y: 38, label: "01 · Loop Doctor (Lab 02 & 03)", pct: 95, metric: "95.0% less vessel error · 78.7% less post-stop surge", accent: false },
+              { y: 86, label: "02 · Safety Limit Shield (Lab 04 & 10)", pct: 97, metric: "97.6% faster takeover (12.5s → 0.3s) · +35.0% safe feed", accent: false },
+              { y: 134, label: "03 · Economic Dispatch Twin (Lab 08 & 13)", pct: 82, metric: "10.1% lower power cost · 59.88 Hz outage survival (0 short)", accent: false },
+              { y: 182, label: "04 · Batch Drift Guardian (Lab 12 & 07)", pct: 99, metric: "99.6% steady lag cut (+0.262 → -0.001) · 3.9× calmer moves", accent: true },
             ].map((row) => (
               <g key={row.label}>
                 <text x="24" y={row.y} fill="var(--ink)" fontSize="11" fontWeight="700" fontFamily="var(--font-label)">
                   {row.label}
                 </text>
-                <rect x="24" y={row.y + 8} width="380" height="16" rx="4" fill="var(--sand)" />
-                <rect x="24" y={row.y + 8} width={(380 * row.pct) / 100} height="16" rx="4" fill="var(--rust)" />
+                <rect x="24" y={row.y + 8} width="380" height="16" rx="4" fill="var(--page)" stroke="var(--line-strong)" />
+                <rect x="24" y={row.y + 8} width={(380 * row.pct) / 100} height="16" rx="4" fill={row.accent ? "var(--rust)" : "var(--espresso, var(--ink))"} />
                 <text x="418" y={row.y + 20} fill="var(--ink)" fontSize="10.5" fontFamily="var(--font-body)">
                   {row.metric}
                 </text>
@@ -295,6 +296,13 @@ export function StrategyLandscapeClient() {
             ))}
           </svg>
         </figure>
+      </section>
+
+      {/* VISUAL 4: STRICTLY READ-ONLY PLANT BOUNDARY */}
+      <section className="panel" style={{ marginTop: "1.25rem" }}>
+        <small>VISUAL 04 · READ-ONLY DEPLOYMENT ARCHITECTURE</small>
+        <h2>Why sites can test Control OS on day one without risking live valves</h2>
+        <ReadOnlyBoundaryDiagram />
       </section>
 
       {/* INTERACTIVE 4-AREA STARTUP & PATENT EXPLORER */}
@@ -324,7 +332,10 @@ export function StrategyLandscapeClient() {
           {visibleAreas.map((area) => (
             <article key={area.id} className="sd-unit-card">
               <div className="sd-unit-card__head">
-                <small>{area.badge}</small>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.55rem" }}>
+                  <StartupDomainIcon area={area.id} size={28} />
+                  <small>{area.badge}</small>
+                </div>
                 <StatusTag kind="reading">Verified 2025–2026</StatusTag>
               </div>
               <h3>{area.title}</h3>

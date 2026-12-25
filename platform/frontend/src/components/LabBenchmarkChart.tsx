@@ -89,7 +89,14 @@ export function LabBenchmarkChart({
             key.includes("fixed_") ||
             key.includes("negative_") ||
             val < 0;
-          const fill = isBaseline ? "var(--espresso, var(--ink))" : "var(--rust)";
+          const isFocalHighlight = !isBaseline && idx === numericEntries.length - 1;
+          const fill = isFocalHighlight
+            ? "var(--rust)"
+            : isBaseline
+              ? "var(--sand)"
+              : "var(--espresso, var(--ink))";
+          const stroke = isBaseline ? "var(--ink)" : "none";
+          const textFill = isFocalHighlight ? "var(--rust-dark, var(--rust))" : "var(--ink)";
           const label = humanizeMetricKey(key);
           const displayVal = Number.isInteger(val) ? String(val) : val.toFixed(2);
 
@@ -98,9 +105,9 @@ export function LabBenchmarkChart({
               <text x="16" y={y + 17} fill="var(--ink)" fontSize="11.2" fontWeight="600" fontFamily="var(--font-label)">
                 {label.length > 36 ? `${label.slice(0, 35)}…` : label}
               </text>
-              <rect x="285" y={y + 5} width={barMaxW} height="16" rx="5" fill="var(--sand)" fillOpacity="0.65" />
-              <rect x="285" y={y + 5} width={barW} height="16" rx="5" fill={fill} />
-              <text x={293 + barW} y={y + 17} fill={fill} fontSize="11.5" fontWeight="700" fontFamily="var(--font-mono)">
+              <rect x="285" y={y + 5} width={barMaxW} height="16" rx="5" fill="var(--page)" stroke="var(--line)" />
+              <rect x="285" y={y + 5} width={barW} height="16" rx="5" fill={fill} stroke={stroke} strokeWidth={isBaseline ? "1.2" : "0"} />
+              <text x={293 + barW} y={y + 17} fill={textFill} fontSize="11.5" fontWeight="700" fontFamily="var(--font-mono)">
                 {displayVal}
               </text>
             </g>
@@ -108,7 +115,7 @@ export function LabBenchmarkChart({
         })}
 
         <text x="16" y={chartH - 8} fill="var(--muted)" fontSize="10.2" fontFamily="var(--font-label)">
-          Dark espresso bars: unguarded baseline · Warm rust bars: result after respecting the physical limit
+          Cream bars: unguarded baseline · Espresso bars: improved physical result · Rust accent: final focal metric
         </text>
       </svg>
       {takeaway && (

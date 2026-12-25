@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BoundaryNote, OpeningBand, StatStrip, StatusTag } from "@mehtama1234/signal-desk-ui";
 import { buildSearchIndex, loadCourseManifest } from "../lib/courseManifest";
 import { SiteChrome } from "../components/SiteChrome";
+import { ThreeStepLoopDiagram } from "../components/ConceptGraphics";
 
 const surfaces = [
   ["/workspaces#fleet", "Plant & Fleet Pulse", "Scan simulated plant units, trace read-only data paths, and review prioritized alerts."],
@@ -78,6 +79,9 @@ export default function Home() {
           <p>
             No control-engineering background needed: start in everyday words, ask five plain why questions down to a hard physical limit, test yourself on a new puzzle, and check the computer lab proof.
           </p>
+        </div>
+        <div style={{ margin: "0 0 1.25rem" }}>
+          <ThreeStepLoopDiagram />
         </div>
         <div className="sd-unit-grid">
           {featured.map((u) => (
