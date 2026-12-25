@@ -25,7 +25,8 @@ services:
       start_period: 15s
   frontend:
     build:
-      context: frontend
+      context: ..
+      dockerfile: platform/frontend/Dockerfile
       args:
         CONTROL_OS_BUILD_REVISION: ${CONTROL_OS_BUILD_REVISION:-unreleased}
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}

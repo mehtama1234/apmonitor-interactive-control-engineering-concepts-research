@@ -391,7 +391,7 @@ dd {
 .marketing-nav { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:18px clamp(20px,6vw,96px); border-bottom:1px solid var(--line); background:var(--paper); }
 .marketing-nav nav { display:flex; align-items:center; justify-content:flex-end; gap:24px; padding:0; border:0; background:transparent; }
 .marketing-nav nav a { color:var(--ink); text-decoration:none; font:600 var(--text-body-16)/1.2 var(--font-label); }
-.marketing-nav nav a.sd-btn--primary { color:var(--on-rust); }
+a.sd-btn--primary, .marketing-nav nav a.sd-btn--primary { color: var(--on-rust, #fbf8f2); }
 .marketing-brand { color:var(--ink)!important; text-decoration:none!important; font:600 18px/1 var(--font-label); letter-spacing:.05em; }
 .hero,.subhero { padding:clamp(58px,9vw,132px) clamp(20px,12vw,180px); background:var(--sand); }
 .hero { min-height:560px; }
