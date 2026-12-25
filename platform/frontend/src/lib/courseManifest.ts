@@ -30,6 +30,23 @@ export type ThreeLensData = {
   gapDiagnosis: string;
 };
 
+export type CanonicalLessonData = {
+  order: number;
+  slug: string;
+  source_path: string;
+  source_sha256: string;
+  word_count: number;
+  headline: string;
+  physical_limit: string;
+  real_machine: string;
+  lab_proof: string;
+  start_from_scratch: string;
+  why_chain: Array<{ question: string; answer: string }>;
+  measured_proof: string;
+  proof_summary: string;
+  disproof_test: string;
+};
+
 export type CourseUnit = {
   slug: string;
   order: number;
@@ -72,6 +89,7 @@ export type CourseUnit = {
   lab: LabVerificationItem | null;
   studioWorkspace: string;
   surveySections: SurveySection[];
+  canonicalLesson: CanonicalLessonData | null;
 };
 
 export type CourseManifest = {
@@ -191,6 +209,17 @@ export function loadCourseManifest(): CourseManifest {
     labBySlug.set(slug, { item, order: idx + 1 });
   });
 
+  const lessonsPath = path.join(root, "data/exports/plain-language-lessons.json");
+  const lessonsData = fs.existsSync(lessonsPath)
+    ? (JSON.parse(fs.readFileSync(lessonsPath, "utf-8")) as {
+        lessons?: CanonicalLessonData[];
+      })
+    : { lessons: [] };
+  const lessonByOrder = new Map<number, CanonicalLessonData>();
+  for (const lesson of lessonsData.lessons ?? []) {
+    lessonByOrder.set(lesson.order, lesson);
+  }
+
   const mmlFiles = fs.existsSync(mmlDir)
     ? fs.readdirSync(mmlDir).filter((f) => f.endsWith(".json")).sort()
     : [];
@@ -277,6 +306,7 @@ export function loadCourseManifest(): CourseManifest {
       lab: labEntry?.item ?? null,
       studioWorkspace: workspaceForLimit(limit, slug),
       surveySections: parseSurveyMarkdown(surveyMd),
+      canonicalLesson: lessonByOrder.get(order) ?? null,
     };
   });
 

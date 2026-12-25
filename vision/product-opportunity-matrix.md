@@ -1,33 +1,35 @@
-# Research Capability Matrix: Themes × Limits × 3-Lens Gaps → Case Workspaces
+# Sixteen Physical Limits Mapped Into Four Read-Only Plant Workspaces
 
-This matrix maps 16 research themes and 6 fundamental limits into four candidate workspace roles for the shared Plant Case. The methods are research directions, and lab outcomes are deterministic simulations of declared models; they do not establish plant performance, safety, field effectiveness, or savings. The [platform north star](PLATFORM-NORTH-STAR.md) governs product scope: the workspaces contribute traceable evidence and options to one read-only case rather than acting as separate authorities.
+This table connects all sixteen handcrafted first-principles essays (`docs/lessons/`) and the six physical limits into four read-only workspaces inside one shared Plant Case.
+All sixteen computer tests are repeatable simulations of declared physical models. They do not claim live-plant performance, safety approval, or dollar savings before a site-approved trial.
+The [platform north star](PLATFORM-NORTH-STAR.md) defines the safety rule: every workspace feeds evidence into one read-only Plant Case, and no workspace can move a real valve.
 
-| Theme # | Theme Slug | Fundamental Limit | Industry Gap (3-Lens Diagnosis) | Research Method Family | Case Workspace |
+| # | Handcrafted Essay (`docs/lessons/`) | Physical Limit | What Goes Wrong on Real Plants | Plain-Language Physical Fix | Case Workspace |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | `process-dynamics-system-identification` | `sample_support` | Passive closed-loop logs confound causal gain | Multi-level PRBS + GEKKO DAE balances + half-rule | **01 Loop Doctor** |
-| 2 | `practical-pid-anti-windup` | `boundary_constraint` | Saturated valves wind up integrators & overshoot | Velocity-form / back-calc anti-windup + SIMC | **01 Loop Doctor** |
-| 3 | `feedforward-cascade-disturbance-structure` | `feedback_or_delay` | Single loops react too late to upstream swings | Disturbance-entry mapping + FF + fast inner cascade | **01 Loop Doctor** |
-| 4 | `override-constraint-safety-control` | `boundary_constraint` | Idle override loops wind up; learned policies lack safety | Min/max override + external reset + CBF-QP shield | **02 Constraint-Edge Shield** |
-| 5 | `dead-time-slow-sensors-state-estimation` | `feedback_or_delay` | Smith Predictors destabilize when flow shifts dead time | Adaptive-delay Smith Predictor + MHE soft sensors | **03 Hybrid Economic Twin** |
-| 6 | `multivariable-coupling-plantwide-control` | `waiting_or_movement` | Negative-RGA loops fight; uncontrolled recycles snowball | RGA screening + Skogestad TPM/inventory + MPC | **01 Loop Doctor** |
-| 7 | `nonlinear-stability-batch-run-to-run` | `information` | Unreacted semi-batch reagent builds up invisibly | Accumulation-bounded dosing + EWMA R2R | **04 Drift Guardian** |
-| 8 | `mpc-economic-optimization-frontier` | `incentive_or_proxy_gap` | Rigid setpoints waste energy; unconstrained EMPC wears valves | Rate-constrained EMPC + GEKKO NMPC + DeePC | **03 Hybrid Economic Twin** |
-| 9 | `exothermic-runaway-nonlinear-stabilization` | `feedback_or_delay` | Detuning noisy unstable reactors drops below pole floor | Pole-delay feasibility screen + inner jacket cascade | **02 Constraint-Edge Shield** |
-| 10 | `oil-gas-refining-petrochemical-control` | `boundary_constraint` | Equal-COT balancers trip early on fouled furnace tubes | Active-constraint TMT-headroom balancing + backoff | **02 Constraint-Edge Shield** |
-| 11 | `mining-metals-sparse-assay-control` | `sample_support` | Fast coal saturates while slow 5h coke sits idle | Slow-fast mid-ranging + speed-adapted belt delays | **01 Loop Doctor** |
-| 12 | `semiconductor-virtual-metrology-r2r` | `information` | Single-EWMA trails linear chamber wear; late checks ring | Double-EWMA (PCC) + confidence-gated VM | **04 Drift Guardian** |
-| 13 | `grid-energy-storage-dispatch-control` | `incentive_or_proxy_gap` | Peak arbitrage drains batteries before grid trips | SOC-reserve co-optimized EMPC + primary droop | **03 Hybrid Economic Twin** |
-| 14 | `nuclear-fusion-protection-plasma-control` | `boundary_constraint` | Symmetric PID hunts on 9x asymmetric spray/heater | Gain-scheduled split-range + deterministic interlocks | **02 Constraint-Edge Shield** |
-| 15 | `biological-human-sparse-safety-control` | `sample_support` | Symmetric insulin loops stack doses & cause hypo | IOB-aware asymmetric cost + patient adaptation | **02 Constraint-Edge Shield** |
-| 16 | `motion-robotics-contact-allocation` | `waiting_or_movement` | Fixed steering gain weaves at highway speed | Stanley speed-normalized law + control allocation | **03 Hybrid Economic Twin** |
+| 01 | [Quiet Operating Records](../docs/lessons/01-quiet-records-hide-how-machines-move.md) | Missing test movement | Quiet daily logs show the backwards valve direction | Planned independent valve steps at two heights | **01 Loop Doctor** |
+| 02 | [Valve-Wall Memory](../docs/lessons/02-stopping-hidden-memory-at-valve-walls.md) | Hard physical stops | Hidden controller memory piles up past 100% open | Pin controller memory to the live valve stop | **01 Loop Doctor** |
+| 03 | [Early Shock Blocking](../docs/lessons/03-blocking-shocks-before-they-arrive.md) | Waiting and travel time | One main-tank loop reacts after the shock arrives | Measure demand early plus fast inner flow valve | **01 Loop Doctor** |
+| 04 | [Emergency Takeovers](../docs/lessons/04-safe-emergency-takeovers-without-delay.md) | Hard physical stops | Waiting safety controller drifts and wakes 12.5s late | Pin waiting safety memory to the live valve | **02 Safety Shield** |
+| 05 | [Pipe Flow Slowdown](../docs/lessons/05-why-delay-predictors-break-when-flow-slows.md) | Waiting and travel time | Fast delay predictor swings wildly when flow slows 35% | Track live flow speed or use a delay-safe speed | **03 Economic Twin** |
+| 06 | [Valve Pairing & Return Loops](../docs/lessons/06-matched-valve-pairing-and-recycle-waves.md) | Two moves pulling together | Mismatched loops fight and return pipes triple bumps | Pair valves on positive sign and hold total flow | **01 Loop Doctor** |
+| 07 | [Noisy Batch Readings](../docs/lessons/07-calm-weighted-steps-beat-noise-chasing.md) | Missing or late readings | Full single-batch updates chase random gauge jitter | Blend 30% of each new reading to average noise | **04 Drift Guardian** |
+| 08 | [Cold-Room Power Pricing](../docs/lessons/08-pre-cooling-during-cheap-power-hours.md) | Wrong short-term goal | Holding one rigid temperature buys peak-price power | Pre-cool in cheap hours inside safe temperature walls | **03 Economic Twin** |
+| 09 | [Self-Heating Reactors](../docs/lessons/09-why-self-heating-reactors-cannot-run-slowly.md) | Waiting and travel time | Slowing the cooler or adding 1.4s lag causes runaway | Keep cooling above self-heating rate with fast sensors | **02 Safety Shield** |
+| 10 | [Fired-Heater Pipe Walls](../docs/lessons/10-balancing-true-wall-heat-in-fired-heaters.md) | Hard physical stops | Equal exit oil rules overheat crusted steel pipes early | Balance outside pipe-wall heat directly across passes | **02 Safety Shield** |
+| 11 | [Fast & Slow Furnace Fuels](../docs/lessons/11-keeping-fast-fuels-centered-with-slow-base-load.md) | Hard stops & multi-hour wait | Fast coal stays pinned at 100% for hours against shocks | Hand steady heat to slow coke so fast coal stays centered | **01 Loop Doctor** |
+| 12 | [Chip-Chamber Wear Slope](../docs/lessons/12-tracking-both-offset-and-wear-slope-in-chip-fabs.md) | Missing or late readings | Position-only averages trail steadily behind wall wear | Track both current offset and per-wafer wear speed | **04 Drift Guardian** |
+| 13 | [Grid Battery Reserves](../docs/lessons/13-holding-emergency-battery-reserves-during-price-chasing.md) | Wrong short-term goal | Selling every megawatt at peak empties outage backup | Lock a hard 25% emergency reserve floor off the market | **03 Economic Twin** |
+| 14 | [Heaters vs Cold Spray](../docs/lessons/14-matching-unequal-heating-and-cooling-power.md) | Hard stops & 9:1 mismatch | One shared gain makes 9x cold spray fight heaters | Scale controller strength down 9x on the spray side | **02 Safety Shield** |
+| 15 | [Pending Insulin Doses](../docs/lessons/15-counting-pending-insulin-before-adding-more.md) | Missing state & one-sided risk | Stacking doses during meal spikes crashes blood sugar | Count active pending insulin before adding a new dose | **02 Safety Shield** |
+| 16 | [Highway Steering Speed](../docs/lessons/16-scaling-steering-strength-with-forward-speed.md) | Two moves pulling together | Fixed parking-lot steering whipsaws at highway speed | Divide steering strength directly by forward speed | **03 Economic Twin** |
 
-## Evidence pins
+## Pinned Source Files
 
-This matrix is a research mapping. `inspection_scope: selected_sections_read` for each local source; SHA-256 values pin the exact files used for the scope boundary, simulation evidence, theme mapping, and limit names.
+Each row above traces back to our verified local files (`inspection_scope: selected_sections_read`).
 
 | source | source_sha256 | inspection_scope | Use |
 | --- | --- | --- | --- |
-| `vision/PLATFORM-NORTH-STAR.md` | `2b345cb8f8131ce492903bff8ef209e0466579135b2c19d6cb9a0a9095a352a8` | `selected_sections_read` | Read-only scope, one Plant Case, and evidence boundary. |
-| `data/exports/lab-verification-results.json` | `a286eb133eda85950c5bff26571bbf1c70930cb8abf86a47d0fa72ad994f04b4` | `selected_sections_read` | Deterministic lab result summaries. |
-| `analysis/findings/by-taxonomy/theme-subtheme-matrix.md` | `bf29d7cc0ec17ee6cfe1655cd9c4d2011657e9dd0117c2ac668c3c570f006679` | `selected_sections_read` | Research theme and topic mapping. |
-| `analysis/findings/by-taxonomy/fundamental-limits-map.md` | `abf8c3392cd31ef65088c03182b9461f6d376c3c39d7fb9d49a7d62676b7c040` | `selected_sections_read` | Fundamental limit names and groupings. |
+| `vision/PLATFORM-NORTH-STAR.md` | `2b345cb8f8131ce492903bff8ef209e0466579135b2c19d6cb9a0a9095a352a8` | `selected_sections_read` | Read-only scope, shared Plant Case, and safety boundary. |
+| `data/exports/lab-verification-results.json` | `a286eb133eda85950c5bff26571bbf1c70930cb8abf86a47d0fa72ad994f04b4` | `selected_sections_read` | Verified simulation outcomes across all sixteen lessons. |
+| `analysis/findings/by-taxonomy/theme-subtheme-matrix.md` | `bf29d7cc0ec17ee6cfe1655cd9c4d2011657e9dd0117c2ac668c3c570f006679` | `selected_sections_read` | Research theme and topic grouping. |
+| `analysis/findings/by-taxonomy/fundamental-limits-map.md` | `abf8c3392cd31ef65088c03182b9461f6d376c3c39d7fb9d49a7d62676b7c040` | `selected_sections_read` | Six fundamental physical limit groupings. |

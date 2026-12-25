@@ -31,6 +31,8 @@ PUBLICATIONS = [
     ("product_brief", REPO_ROOT / "vision/north-star-products/02-constraint-edge-autopilot.md"),
     ("product_brief", REPO_ROOT / "vision/north-star-products/03-economic-dispatch-twin.md"),
     ("product_brief", REPO_ROOT / "vision/north-star-products/04-fab-batch-drift-guardian.md"),
+    ("vision_doc", REPO_ROOT / "vision/product-opportunity-matrix.md"),
+    ("vision_doc", REPO_ROOT / "vision/PARTNER-PILOT-BRIEF.md"),
     ("runbook", REPO_ROOT / "platform/docs/PRODUCTION-DEPLOYMENT.md"),
     ("readme", REPO_ROOT / "platform/frontend/README.md"),
 ]
@@ -39,6 +41,7 @@ WEB_COMPONENTS = [
     ("web_home", REPO_ROOT / "platform/frontend/src/app/page.tsx"),
     ("web_strategy", REPO_ROOT / "platform/frontend/src/components/StrategyLandscapeClient.tsx"),
     ("web_learn", REPO_ROOT / "platform/frontend/src/components/CurriculumIndexClient.tsx"),
+    ("web_unit_reader", REPO_ROOT / "platform/frontend/src/components/UnitReaderClient.tsx"),
     ("web_projects", REPO_ROOT / "platform/frontend/src/components/ProjectsShowcaseClient.tsx"),
     ("web_sandbox", REPO_ROOT / "platform/frontend/src/components/FirstPrinciplesSandbox.tsx"),
     ("web_atlas", REPO_ROOT / "platform/frontend/src/components/LimitAtlasClient.tsx"),

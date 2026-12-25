@@ -1,61 +1,62 @@
-# APMonitor Interactive Control Engineering — Signal-Desk OS Research Repository
+# Control Engineering From First Principles — Course, Labs & Read-Only Control OS
 
-Full-depth **Signal-Desk OS** synthesis of John D. Hedengren's 20-volume series [*Interactive Control Engineering: Principles and Applications*](https://apmonitor.com/apps/books/) (237 interactive browser-simulator chapters, **7,422 extracted PDF pages**, 24.4M characters across all 9 Control Technology volumes and all 11 Industry Applications volumes), triangulated with an external **3-Lens Frontier Scan** (`Academia · Industrial Lab · Industry · Gap Diagnosis`), **16 schema-validated MML research drafts** using the 5-Rung Why-Ladder + 3-Layer contract, **16 deterministic simulation labs**, and **48 NotebookLM podcast kit files**.
+A plain-language, first-principles course and read-only engineering platform built from John D. Hedengren's 20-volume series [*Interactive Control Engineering: Principles and Applications*](https://apmonitor.com/apps/books/) (237 chapters, **7,422 extracted pages**) and verified with **16 repeatable Python physics simulations** (`labs/`).
 
-> **Review Gate Status:** All 16 MML packets are currently `draft_awaiting_meaning_review` (`claims_allowed: false`) pending human Meaning Review (`Accept / Revise / Reject`).
+> **No prior knowledge assumed:** Start with the **16 individually handcrafted deep-why essays** in [`docs/lessons/`](docs/lessons/). Every downstream handbook, whitepaper table, and web lesson page pulls directly from those 16 canonical `.md` files.
 >
-> **Evidence boundary:** The 16 deterministic labs are simulations with declared model inputs. `16/16 PASS` means the expected simulated behaviors reproduced; it is not evidence of plant performance, safety validation, clinical advice, field effectiveness, or savings.
+> **Evidence & review boundary:** The 16 Python labs reproduce declared physical models on a laptop; they do not claim live-plant performance or field savings before a site-approved trial. All 16 draft `mml/*.json` packets remain `draft_awaiting_meaning_review` (`claims_allowed: false`).
 
-## Product North Star
+## Start Reading Here (Plain Everyday Language)
 
-The Control OS is a **read-only industrial evidence-to-action platform**. Its durable unit is one Plant Case that carries bounded source evidence and data limits through competing explanations, falsifiable checks, feasible options, human decisions and actions, comparable follow-up, and a cross-shift handoff. Loop Doctor, cross-loop attribution, drift, safety, and economic workspaces contribute to that same case; none owns a separate authority to operate equipment.
+- **16 Handcrafted Deep-Why Essays (Single Source of Truth):** [`docs/lessons/`](docs/lessons/) — 16 standalone `.md` essays (~600–744 words each), each starting from scratch with 5 unique machine-specific "Why?" questions, measured before-and-after proof, and a disproof test.
+- **Course Handbook (Synced from `docs/lessons/`):** [`docs/guide/PLAIN-LANGUAGE-COURSE-HANDBOOK.md`](docs/guide/PLAIN-LANGUAGE-COURSE-HANDBOOK.md)
+- **First-Principles Whitepaper:** [`docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md`](docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md)
+- **14-Slide Conference Keynote Deck:** [`docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md`](docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md)
+- **12-Slide Market, SOTA & Investor Deck:** [`docs/slides/CONTROL-OS-MARKET-SOTA-INVESTOR-DECK.md`](docs/slides/CONTROL-OS-MARKET-SOTA-INVESTOR-DECK.md) & [`docs/strategy/SOTA-STARTUP-PATENT-LANDSCAPE.md`](docs/strategy/SOTA-STARTUP-PATENT-LANDSCAPE.md)
+- **Read-Only Platform & Deployment Runbook:** [`platform/docs/PRODUCTION-DEPLOYMENT.md`](platform/docs/PRODUCTION-DEPLOYMENT.md)
 
-The current repository is a local-first research platform for offline exports, simulations, and bounded public replays. It has no plant write path, and its checks do not establish field value or safety. Loop Doctor historian review stays in the browser. Cross-loop, drift, safety, economic, and RGA analysis use the local API by default; a non-local API host is disabled for diagnosis until the user explicitly enables parsed-input sharing for that host. Remote diagnosis additionally requires HTTPS; local loopback may use HTTP. This preference is stored in the browser for that API origin. Before enabling it, the studio lists the request fields for each analysis. Uploaded CSV files stay in the browser; diagnosis requests contain parsed inputs. If remote diagnosis is disabled, the remote endpoint is insecure, or the API is unavailable, the verified TypeScript kernel runs in the browser; Plant Case records the API host class, request-attempt state, and offline fallback reason. A browser opt-in does not replace site approval: remote diagnosis should use only a site-approved endpoint and data-handling plan. The configured API origin also serves catalog and synthetic simulation/demo routes; these routes have a separate per-origin opt-in and require HTTPS for remote use. Review their exact source-level payloads in the [browser-to-API data-flow inventory](vision/architecture/REMOTE-DATA-FLOW.md) before a site deployment. See the [full platform north star](vision/PLATFORM-NORTH-STAR.md), the [maturity roadmap](vision/ROADMAP.md), and the [partner pathway to prospective site evidence](vision/PARTNER-PATHWAYS.md). The [governed reliability-memory requirements](vision/architecture/RELIABILITY-MEMORY-GOVERNANCE.md) describe a future phase, not current product capability.
+---
+
+## Read-Only Platform Boundary
+
+Control OS is a **read-only industrial review platform**. Its core record is one shared **Plant Case** that carries bounded CSV evidence, competing physical causes, disproof checks, human decisions, and comparable follow-up checks across shifts.
+
+Uploaded CSV files stay inside the browser. Loop review runs locally in the browser, and all workspaces have **zero ability to write targets or move real valves**. Remote API use requires explicit per-origin opt-in and HTTPS; if offline or disabled, the verified browser engine runs the exact same physics checks locally. See the [platform north star](vision/PLATFORM-NORTH-STAR.md), [roadmap](vision/ROADMAP.md), [pilot brief](vision/PARTNER-PILOT-BRIEF.md), and [browser-to-API data-flow inventory](vision/architecture/REMOTE-DATA-FLOW.md).
+
+---
+
+## All 16 Handcrafted First-Principles Lessons (`16/16 Labs Verified`)
+
+| # | Handcrafted Essay (`docs/lessons/`) | Physical Limit | Measured Before-and-After Result |
+| :-: | :--- | :--- | :--- |
+| 01 | [Quiet Operating Records Show the Backwards Direction](docs/lessons/01-quiet-records-hide-how-machines-move.md) | Missing test movement | Quiet daily logs gave backwards `-0.4002` (true `+2.00`); planned steps recovered `+2.10` at low level and `+4.0969` (`1.95×`) at high level. |
+| 02 | [Stopping Hidden Controller Memory at a 100% Valve Wall](docs/lessons/02-stopping-hidden-memory-at-valve-walls.md) | Hard physical stops | Pinning memory at the 100% valve wall cut post-recovery surge `78.7%` (`22.24` → `4.746`) and total error `253.91` → `72.81`. |
+| 03 | [Measuring Incoming Shocks Early Beats Waiting](docs/lessons/03-blocking-shocks-before-they-arrive.md) | Waiting and travel time | Early demand sensing plus a fast inner flow valve cut peak error `0.349` → `0.0248` and total error `95.0%` (`10.761` → `0.5335`). |
+| 04 | [Keeping a Waiting Safety Controller Pinned to the Live Valve](docs/lessons/04-safe-emergency-takeovers-without-delay.md) | Hard physical stops | Pinning idle safety memory to the live valve cut takeover delay `12.5s` → `0.3s` and time over the `80.0` ceiling `17.3s` → `0.0s`. |
+| 05 | [Exact Delay Cancellation Breaks When Pipe Flow Slows](docs/lessons/05-why-delay-predictors-break-when-flow-slows.md) | Waiting and travel time | Exact predictor cut error `21.85` → `11.71`, but a `35%` slowdown spiked swings to `83.0%`; a calm delay-safe rule held `5.0%`. |
+| 06 | [Wrong Valve Pairing and Return-Pipe Surges](docs/lessons/06-matched-valve-pairing-and-recycle-waves.md) | Two moves pulling together | Wrong pairing drifted to `20.99` error vs `0.001` for matched pairing; a `+15%` feed bump grew into a `+40.37%` return-loop surge. |
+| 07 | [Chasing Every Noisy End-of-Batch Reading Doubles Swings](docs/lessons/07-calm-weighted-steps-beat-noise-chasing.md) | Missing or late readings | Blending `30%` per batch held lowest error (`0.5454`) vs frozen (`3.8548`) and `100%` jumps (`0.6441`, `3.9×` rougher moves). |
+| 08 | [Holding One Fixed Temperature Wastes Money](docs/lessons/08-pre-cooling-during-cheap-power-hours.md) | Wrong short-term goal | Pre-cooling in cheap hours cut daily power cost `10.13%` (`$7.752` → `$6.966`) while staying safely inside `-20.5°C` to `-16.1°C`. |
+| 09 | [Turning Down a Self-Heating Reactor Causes Runaway](docs/lessons/09-why-self-heating-reactors-cannot-run-slowly.md) | Waiting and travel time | Weak cooling (`0.35`) ran away (`+50.16°C`); strong fast cooling (`1.5`, `0.1s` lag) held `0.0°C`; `1.4s` lag ran away (`+50.80°C`). |
+| 10 | [Balancing True Pipe-Wall Heat Recovers 35% Safe Feed](docs/lessons/10-balancing-true-wall-heat-in-fired-heaters.md) | Hard physical stops | Balancing outside steel walls cut wall spread `52.82°C` → `14.48°C` and raised safe furnace feed `+35.04%` (`158.17` → `213.6`). |
+| 11 | [Letting Slow Base Fuel Carry Steady Load](docs/lessons/11-keeping-fast-fuels-centered-with-slow-base-load.md) | Hard stops & multi-hour wait | Slow coke handoff cut fast-coal wall time `36.5h` → `5.75h`, final error `8.0°C` → `0.336°C`, and second-upset error `137.0` → `12.07`. |
+| 12 | [Tracking Only Current Position Trails Chamber Wear](docs/lessons/12-tracking-both-offset-and-wear-slope-in-chip-fabs.md) | Missing or late readings | Tracking both offset and wear speed cut steady lag `+0.2623` → `-0.0011` and lowered average wafer error `0.3699` → `0.2764`. |
+| 13 | [Selling Every Last Megawatt Empties Outage Backup](docs/lessons/13-holding-emergency-battery-reserves-during-price-chasing.md) | Wrong short-term goal | Profit-only dispatch hit `58.98 Hz` (`2.0 MWh` short, blackout trip); locking a `25%` reserve held `59.88 Hz` (`0.0 MWh` short). |
+| 14 | [One Fixed Strength Makes 9x Cold Spray Fight Heaters](docs/lessons/14-matching-unequal-heating-and-cooling-power.md) | Hard stops & 9:1 mismatch | Scaling controller strength down `9×` on the cold-spray side cut violent heater-spray reversals from `9` down to `3`. |
+| 15 | [Stacking Fresh Insulin Crashes Blood Sugar](docs/lessons/15-counting-pending-insulin-before-adding-more.md) | Missing state & one-sided risk | Counting pending active insulin cut dangerous low-sugar time (`< 70 mg/dL`) from `40.0` minutes down to `0.0` minutes (`96.35` min). |
+| 16 | [Fixed Parking-Lot Steering Whipsaws at Highway Speed](docs/lessons/16-scaling-steering-strength-with-forward-speed.md) | Two moves pulling together | Fixed steering swung `10.054 m` off path at `25 m/s`; dividing steering by forward speed held `0.00 m` error at highway speed. |
 
 ---
 
 ## Repository Map
 
-- [`raw-material/extracted-volumes/`](raw-material/extracted-volumes/index.json) — Full text extracted from all **20 volume PDFs** (`v01`–`v20`, **7,422 pages**, 24,402,509 chars) with SHA-256 hashes of both original PDFs and extracted text.
-- [`raw-material/auto-ingested/`](raw-material/auto-ingested/series-source-index.json) — 22 SHA-256 pinned syllabus & series index files (`series-topics-index.md` + `v01`–`v20`).
-- [`raw-material/frontier-sources/`](raw-material/frontier-sources/index.json) — 10 SHA-256 pinned primary papers & industry surveys (Åström 2000, Skogestad 2003 & 2004, Qin & Badgwell 2003, Ellis/Durand/Christofides 2014–2016, Beal/Hedengren 2018 GEKKO, Coulson et al. 2019 DeePC, Ames et al. 2019 CBFs, Degrave et al. 2022 Tokamak RL, Desborough/Miller & ABB/Bauer LPM + Moyne/Del Castillo R2R).
-- [`analysis/survey/themes-and-3-lens-survey.md`](analysis/survey/themes-and-3-lens-survey.md) — Unified 3-lens survey & gap diagnosis.
-- [`analysis/findings/`](analysis/findings/INDEX.md) — Structured per-paper finding cards (`by-paper/`), Theme × Subtheme × Literature matrix, and 6-Fundamental-Limits map (`by-taxonomy/`).
-- [`vision/`](vision/PLATFORM-NORTH-STAR.md) — **Platform Visionary:** Unified 3-Layer Control OS architecture, Product Opportunity Matrix, and 4 North Star Product Blueprints (`vision/north-star-products/`).
-- [`research/deep-surveys/`](research/deep-surveys/) — 16 evidence-pinned deep surveys (Waves 1–4 covering all 20 volumes).
-- [`mml/`](mml/) — 16 schema-validated draft 5-Rung Why-Ladder + 3-Layer MML packets pending Meaning Review (`.json` + `.md`).
-- [`labs/`](labs/) — 16 deterministic pure-Python Zero-GPU verification labs (`python3 labs/run_all_labs.py` → [`data/exports/lab-verification-results.json`](data/exports/lab-verification-results.json)).
-- [`data/exports/notebooklm/`](data/exports/notebooklm/INDEX.md) — **48 NotebookLM podcast kit files** (16 source docs, 16 clean 3-min writeups, 16 host prompts) synced as native Google Docs to [Google Drive (`Signal-Desk-NotebookLM/apmonitor-interactive-control-engineering-concepts-research`)](https://drive.google.com/drive/folders/1eR4s7ffwXGOBvWKzU7ykJxFprQNP90of).
-- [`site/learn.html`](site/learn.html) & [`site/vision.html`](site/vision.html) — Standalone Active Learning Workbench and Interactive Platform Visionary & Findings Explorer.
-- [`.github/workflows/signal-desk.yml`](.github/workflows/signal-desk.yml) — Thin reusable Signal-Desk CI + weekly Monday ingestion workflow.
+- [`docs/lessons/`](docs/lessons/) — 16 individually handcrafted deep-why essays (`01`–`16`).
+- [`docs/whitepaper/`](docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md), [`docs/slides/`](docs/slides/), [`docs/strategy/`](docs/strategy/), [`docs/guide/`](docs/guide/) — Whitepaper, keynote deck, investor/SOTA deck, strategy brief, and compiled handbook.
+- [`labs/`](labs/) — 16 repeatable pure-Python simulations (`python3 labs/run_all_labs.py --no-write` → [`data/exports/lab-verification-results.json`](data/exports/lab-verification-results.json)).
+- [`platform/`](platform/) — Read-only Next.js frontend + FastAPI backend + offline verification CLI tools.
+- [`research/deep-surveys/`](research/deep-surveys/), [`mml/`](mml/), [`raw-material/`](raw-material/) — SHA-256 pinned primary course archives, frontier papers, and draft research packets.
+- [`data/exports/notebooklm/`](data/exports/notebooklm/INDEX.md) — 48 NotebookLM study kit files synced to Google Drive.
 
----
-
-## Research Themes & Deterministic Simulation Checks (`16/16 PASS`)
-
-### Waves 1–2: Control Technology Spine (Volumes 1–9)
-| # | Theme Slug | Volumes | Fundamental Limit | Illustrative Simulation Result |
-| :-: | :--- | :--- | :--- | :--- |
-| 1 | [`process-dynamics-system-identification`](mml/process-dynamics-system-identification.md) | Vol 1, 10–13, 17 | `sample_support` | Passive closed-loop log gives confounded gain `-0.40` (true `+2.00`); planned steps recover `+2.10` and `1.95x` shift across 4x tank height. |
-| 2 | [`practical-pid-anti-windup`](mml/practical-pid-anti-windup.md) | Vol 2, 11–13, 19 | `boundary_constraint` | Back-calculation anti-windup cuts post-saturation overshoot by **78.7%** (`22.24` → `4.75`) and post-load IAE `253.9` → `72.8`. |
-| 3 | [`feedforward-cascade-disturbance-structure`](mml/feedforward-cascade-disturbance-structure.md) | Vol 3, 10–13, 16 | `feedback_or_delay` | Fast inner flow cascade + measured demand feedforward cuts tank level IAE by **95.0%** (`10.761` → `0.534`). |
-| 4 | [`override-constraint-safety-control`](mml/override-constraint-safety-control.md) | Vol 4, 11, 18, 20 | `boundary_constraint` | External reset feedback cuts override handoff delay `12.5 s` → `0.3 s` and safety-limit violations `17.3 s` (`95.19`) → **`0.0 s`** (`75.99` ≤ `80.0`). |
-| 5 | [`dead-time-slow-sensors-state-estimation`](mml/dead-time-slow-sensors-state-estimation.md) | Vol 5, 14–16, 19 | `feedback_or_delay` | Exact-model Smith Predictor cuts IAE (`21.85` → `11.71`), while +35% unmodeled delay shift spikes overshoot to `0.830` (IAE `32.15`). |
-| 6 | [`multivariable-coupling-plantwide-control`](mml/multivariable-coupling-plantwide-control.md) | Vol 6, 10–13, 17 | `waiting_or_movement` | Negative RGA (`-0.33`) pairing diverges (`20.99` error) vs. positive RGA (`+1.33`) convergence (`0.001`); +15% fresh feed triggers +40.4% recycle snowball. |
-| 7 | [`nonlinear-stability-batch-run-to-run`](mml/nonlinear-stability-batch-run-to-run.md) | Vol 7, 8, 12, 14 | `information` | Tuned EWMA (`λ=0.3`) achieves lowest wafer RMSE (`0.545`) vs. open-loop (`3.855`) and 100% single-run over-adjustment (`0.644`, `3.9x` larger moves). |
-| 8 | [`mpc-economic-optimization-frontier`](mml/mpc-economic-optimization-frontier.md) | Vol 9, 11, 17–20 | `incentive_or_proxy_gap` | Economic MPC pre-cools before peak tariffs (`2.73` vs `1.74 kW` peak) inside `[-20.5, -16.1] °C`, cutting daily electricity bill by **10.1%** (`$7.75` → `$6.97`). |
-
-### Waves 3–4: Dedicated Nonlinear Runaway & All 11 Industry Volumes (Volumes 7, 10–20)
-| # | Theme Slug | Volumes | Fundamental Limit | Illustrative Simulation Result |
-| :-: | :--- | :--- | :--- | :--- |
-| 9 | [`exothermic-runaway-nonlinear-stabilization`](mml/exothermic-runaway-nonlinear-stabilization.md) | Vol 7, 12–13 | `feedback_or_delay` | Detuning below unstable pole (`Kc=0.35 < 0.5`) runs away (`50.2 °C`); fast loop (`Kc=1.5, θ=0.1s`) stabilizes to `0.0 °C`; `θ=1.4s` hits pole-delay wall and runs away. |
-| 10 | [`oil-gas-refining-petrochemical-control`](mml/oil-gas-refining-petrochemical-control.md) | Vol 10–13 | `boundary_constraint` | TMT-headroom furnace balancing collapses tube-metal spread (`52.8 °C` → `14.5 °C`) and raises safe feed throughput by **+35.0%** (`158.2` → `213.6`). |
-| 11 | [`mining-metals-sparse-assay-control`](mml/mining-metals-sparse-assay-control.md) | Vol 15–16 | `sample_support` | Blast furnace slow-coke mid-ranging restores fast coal near center (`-0.33`), cutting saturation `36.5 h` → `5.75 h` and second-upset IAE `137.0` → **`12.1`** (`11x`). |
-| 12 | [`semiconductor-virtual-metrology-r2r`](mml/semiconductor-virtual-metrology-r2r.md) | Vol 14 | `information` | Under `+0.08/wafer` linear chamber drift, single-EWMA retains `+0.262` mean bias (`RMSE 0.370`); Double-EWMA eliminates bias (`-0.001`) and cuts RMSE to `0.276`. |
-| 13 | [`grid-energy-storage-dispatch-control`](mml/grid-energy-storage-dispatch-control.md) | Vol 17 | `incentive_or_proxy_gap` | Arbitrage-only drains SOC and trips under-frequency (`58.98 Hz`, `2.0 MWh` shortfall); 25% SOC reserve arrests generator trip cleanly (`59.88 Hz`, `0` shortfall). |
-| 14 | [`nuclear-fusion-protection-plasma-control`](mml/nuclear-fusion-protection-plasma-control.md) | Vol 18 | `boundary_constraint` | On a 9x asymmetric PWR pressurizer spray/heater pair, gain-scheduled split-range control cuts heater-spray reversals **3x** (`9` → `3`). |
-| 15 | [`biological-human-sparse-safety-control`](mml/biological-human-sparse-safety-control.md) | Vol 19 | `sample_support` | On a 3.2x insulin-sensitive patient, naive insulin stacking crashes glucose to `68.8 mg/dL` (`40 min` hypoglycemia); IOB-aware asymmetric control stays at `96.4 mg/dL` (`0 min` hypo). |
-| 16 | [`motion-robotics-contact-allocation`](mml/motion-robotics-contact-allocation.md) | Vol 20 | `waiting_or_movement` | Fixed-gain steering tracks at `5 m/s` (`0.0025 m`) but diverges violently at `25 m/s` (`>10 m`); speed-normalized Stanley law converges cleanly at both speeds (`0.0000 m`). |
 
 
 ## Loop Doctor historian review

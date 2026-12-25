@@ -1,52 +1,72 @@
-# Read-only Plant Case pilot brief
+# How a Plant Team Can Test Read-Only Case Reviews Without Touching a Single Valve
 
-**Status:** Draft for site-side scoping; not an approved protocol or a claim of field benefit.
-**Purpose:** Give a controls or reliability team a concrete basis to decide whether to scope a prospective workflow study.
+**Status:** Draft for site-side scoping — not an approved site protocol or a claim of field benefit.
+**Purpose:** Give a plant controls or reliability team a plain, honest basis to decide whether to run a read-only workflow trial.
 
-## The question
+---
 
-Can a case-based, read-only workflow help engineers identify a useful next observation for recurring control problems while preserving uncertainty, human judgment, and the complete case denominator?
+## Why Run a Read-Only Trial Before Making Any Claims?
 
-This is an evaluation question, not a claim that the platform improves plant performance. Existing repository evidence comes from deterministic simulations, browser fixtures, and retrospective public records. It does not establish prospective usefulness, time saved, safety, or field efficacy.
+Can a case-based, read-only tool help plant engineers pick a sound next check for recurring control problems while keeping human judgment and every unresolved case visible?
 
-## Proposed workflow
+That is an open question to test, not a claim that the software improves plant results.
+Current repository evidence comes from repeatable computer simulations, browser tests, and past public records.
+Those tests prove how the software behaves; they do not prove field savings, time saved, or live-plant safety.
 
-1. A site reviewer selects an eligible case and a bounded historian export under the site's existing data-handling rules. Each reviewer opens the blinded Plant Case and the exact original baseline CSV on a site-controlled device; `/study` verifies the registered source fingerprint and sample bounds before showing the trend and mapped source rows. The source CSV remains in browser memory and is not part of the session download.
-2. A sealed assignment gives each case to two different reviewers, each seeing it once. In the unaided arm, the reviewer records an independent first check before any recommendation is shown. In the assisted arm, the reviewer sees the saved recommendation before recording a first check; this check is advice-exposed, not independent of the tool. Counterbalance reviewer order under the site-approved assignment plan.
-3. The team retains the competing explanations, missing evidence, unaided independent check, assisted advice-exposed check, recommendation, decision, action owner, actual disposition, and any declared follow-up. The site team decides whether to investigate, act, defer, or leave the case unresolved.
-4. A later window is compared only under preregistered source, operating-regime, and measurement criteria. A failed comparability gate remains inconclusive even if a metric moves favorably.
-5. The complete screened and enrolled ledger is scored offline. Withdrawals, abstentions, disputes, import failures, missing exposures, and missing follow-ups remain visible in their applicable denominators.
+---
 
-The repository now supports this paired capture path through `/study`: the coordinator creates a blinded case and sealed two-reviewer roster, issues one reviewer-specific envelope to each reviewer, then merges their separate submissions. The offline bridge renders exposure rows for independent adjudication, and the portable audit package can bind the paired envelopes and blinded reviewer copies to the outcome case and source evidence. The sealed `/pilot` route remains a single-review workflow and cannot produce a paired comparison. See the [paired study contract](architecture/PAIRED-SHADOW-STUDY.md) for commands and integrity limits. This is implementation readiness only; it does not authorize enrollment or collection of site data.
+## How the Five-Step Read-Only Review Workflow Works
 
-## Operating boundary
+1. **Select one bounded CSV export:** A site reviewer chooses an eligible recurring case under the plant's own data rules. The reviewer opens the blinded Plant Case and original CSV on a site-controlled computer. The CSV stays in browser memory and is never uploaded.
+2. **Pair two independent reviewers:** Each case goes to two different reviewers, each seeing it once. One reviewer records an independent first check *before* seeing any software suggestion. The second reviewer records a check *after* seeing the suggestion, clearly marked as advice-exposed.
+3. **Keep every competing cause visible:** The case saves competing physical explanations, missing readings, both reviewer checks, the human decision, the action owner, and any later follow-up. Plant staff always decide whether to inspect, act, wait, or leave the case open.
+4. **Compare follow-up windows honestly:** A later time window is compared only when it passes pre-agreed operating-mode and sensor checks. Any failed check marks the follow-up inconclusive, even if a chart looks nicer.
+5. **Score the complete list offline:** Every screened case stays in the final count — including withdrawals, disagreements, missing follow-ups, and failed imports.
 
-- The pilot uses site-authorized exports and runs as local read-only decision support. It has no plant write path, setpoint change, work-order dispatch, or autonomous action.
-- Plant personnel retain authority over diagnosis, investigation, intervention, and closure.
-- Source files stay on the site-controlled device unless a separate written data-handling agreement explicitly authorizes another route. The Plant Case can carry fingerprints and bounded summaries; source bytes are included in an audit package only when a reviewer explicitly maps them.
-- Browser and audit hashes support integrity checks. They do not authenticate a person, prove historian origin, establish site approval, or prove an action occurred.
+The `/study` page supports this paired capture path locally.
+A coordinator creates a blinded case and sealed two-reviewer list, hands one envelope to each reviewer, and merges both submissions offline.
+See the [paired study contract](architecture/PAIRED-SHADOW-STUDY.md) for commands and limits.
 
-## Measures to agree before screening
+---
 
-The site and study reviewers must set and approve the eligibility rules, sample size, assignment method, primary usefulness measure, misdirection definition and margin, uncertainty rule, adverse-event handling, data retention and withdrawal rules, and minimum case coverage by unit and event shift plus reviewer coverage by shift. The protocol must state how disagreements, abstentions, ineligible cases, withdrawals, and inconclusive follow-ups are handled before any cases are screened.
+## Strict Safety and Data Boundary
 
-The platform can report case and exposure denominators, independent first-check judgments, misdirected and unscorable checks, follow-up comparability, disputes, adverse-event review states, and paired active first-check review time. First-check time is not total engineering time to a defensible disposition. Any claim about engineering time, outcome, or operational value requires a separately defined site measure and approved comparison.
+- **Zero valve commands:** The software runs locally as read-only decision support. It cannot change targets, move valves, dispatch work orders, or run automatic actions.
+- **People stay in charge:** Plant engineers and operators keep full authority over every diagnosis, field check, and equipment change.
+- **Files stay on site hardware:** Source CSVs stay on the site computer unless a written data agreement authorizes another host.
+- **Honest meaning of file hashes:** File fingerprints check whether bytes changed. They do not verify a person's identity, prove plant approval, or prove a field repair happened.
 
-## What the site would need to provide
+---
 
-- A site owner from controls, reliability, or operations, plus a data-governance contact and an independent adjudicator.
-- A recurring review process and a candidate case population with bounded pre-action exports and enough context to identify actual first checks and dispositions.
-- Site-approved eligibility, data handling, reviewer roles, escalation, retention, withdrawal, and study procedures.
-- A decision on whether the organization wants a workflow rehearsal only or is prepared to consider a prospective production-site study. A lab or testbed rehearsal is useful for workflow fit but cannot stand in for production-site evidence.
+## What the Plant Team Agrees on Before Screening Begins
 
-## First scoping conversation
+Before reviewing a single case, the site team sets clear written rules:
+- Which recurring plant loops qualify and how many cases will be screened.
+- How reviewers are assigned across shifts and units.
+- What counts as a helpful first check, a misleading check, or an inconclusive follow-up.
+- How disagreements, skipped cases, safety events, and data retention are handled.
 
-No data is needed for an initial fit discussion. The conversation should decide whether a named site-side owner exists, whether recurring cases and suitable exports are available, which existing review process could host a shadow comparison, and who can approve a study protocol. If those conditions are absent, stop at workflow rehearsal or defer the study.
+First-check review time is only one narrow timing signal.
+It is not total engineering time to solve a plant issue.
 
-If a site wants to proceed, the next artifact is the [site preregistration template](../platform/frontend/tests/benchmarks/shadow-review-preregistration-template.md). It must be completed, reviewed, and approved by the site before screening. The [study protocol](../platform/frontend/tests/benchmarks/shadow-review-study-protocol.md) explains the ledger, exposure, freeze, scoring, and portable audit requirements. A local freeze records hashes and chronology only; it does not authenticate the site's approval.
+---
 
-## Evidence available now
+## What a Plant Needs to Start a First Conversation
 
-The repository has a reproducible browser path from bounded CSV import through independent first check, advice reveal, human action record, comparable or inconclusive follow-up, portable Plant Case export, and offline source/history audit. Cross-loop, drift, safety, and economic analyses can be linked to the same case. Deterministic public replays and synthetic controls are repeatable, but remain retrospective or simulated. Current public replay audits disclose four timezone-ambiguous source-window changes in B015 and B023; these remain visible limitations, not prospective evidence.
+No plant data is needed for an initial fit discussion.
+The first conversation answers four plain questions:
+1. Does a named controls or reliability owner want to test this workflow?
+2. Are recurring loop or valve cases and clean CSV exports available?
+3. Which existing shift or reliability review could host a side-by-side comparison?
+4. Who at the site can review and approve a written study plan?
 
-No operating site approval, partner agreement, prospective case cohort, independent first-check adjudication, or field-benefit result is recorded in the repository.
+If any of those four pieces is missing, stop at a lab rehearsal or wait.
+If the site wants to proceed, the next step is completing the [site preregistration template](../platform/frontend/tests/benchmarks/shadow-review-preregistration-template.md) and reviewing the [study protocol](../platform/frontend/tests/benchmarks/shadow-review-study-protocol.md).
+
+---
+
+## What Is Proven Today — And What Is Not
+
+Today, the repository provides a working browser path from bounded CSV import through independent first check, advice reveal, human action record, follow-up comparison, and offline file verification.
+Public replay audits still disclose four timezone-ambiguous source windows in cases `B015` and `B023`.
+No operating-plant approval, partner contract, live-plant cohort, or field-benefit result is claimed anywhere in this repository.

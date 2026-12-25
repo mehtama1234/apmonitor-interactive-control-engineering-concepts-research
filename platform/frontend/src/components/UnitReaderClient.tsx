@@ -197,9 +197,121 @@ export function UnitReaderClient({
 
       {layer === 1 && (
         <section className="panel">
-          <small>LAYER 1 · EVERYDAY WORDS FIRST — ZERO JARGON</small>
-          <h2>Plain-language core answer</h2>
-          <p className="sd-lead-copy">{unit.layer1PlainAnswer}</p>
+          <small>FIRST-PRINCIPLES ESSAY · EVERYDAY WORDS FIRST</small>
+          {unit.canonicalLesson ? (
+            <>
+              <h2>{unit.canonicalLesson.headline}</h2>
+              <p style={{ marginTop: 0, color: "var(--muted)", fontSize: "0.92rem" }}>
+                <strong>Real Machine:</strong> {unit.canonicalLesson.real_machine} ·{" "}
+                <strong>Physical Limit:</strong> {unit.canonicalLesson.physical_limit} ·{" "}
+                <strong>Canonical Source:</strong> <code>{unit.canonicalLesson.source_path}</code>
+              </p>
+
+              <div
+                style={{
+                  background: "var(--paper)",
+                  border: "1px solid var(--rule)",
+                  borderLeft: "4px solid var(--espresso)",
+                  borderRadius: "8px",
+                  padding: "1rem 1.15rem",
+                  marginBottom: "1.25rem",
+                }}
+              >
+                <small style={{ color: "var(--espresso)", fontWeight: 700 }}>
+                  START FROM SCRATCH · WHAT IS PHYSICALLY INSIDE THIS MACHINE
+                </small>
+                {unit.canonicalLesson.start_from_scratch.split(/\n\n+/).map((para, i) => (
+                  <p key={i} style={{ marginTop: i === 0 ? "0.45rem" : "0.65rem", marginBottom: 0 }}>
+                    {renderInlineMarkdown(para)}
+                  </p>
+                ))}
+              </div>
+
+              <h3>Five Deep &ldquo;Why?&rdquo; Questions From Physical First Principles</h3>
+              <ol className="sd-why-spine">
+                {unit.canonicalLesson.why_chain.map((step, idx) => (
+                  <li key={step.question} className="sd-why-rung">
+                    <span className="sd-why-rung__num">{String(idx + 1).padStart(2, "0")}</span>
+                    <div>
+                      <strong>{step.question}</strong>
+                      {step.answer.split(/\n\n+/).map((para, pIdx) => (
+                        <p key={pIdx} style={{ marginTop: pIdx === 0 ? "0.35rem" : "0.55rem", marginBottom: 0 }}>
+                          {renderInlineMarkdown(para)}
+                        </p>
+                      ))}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+                  gap: "0.9rem",
+                  marginTop: "1.1rem",
+                  marginBottom: "1.25rem",
+                }}
+              >
+                <div
+                  style={{
+                    background: "var(--paper)",
+                    border: "1px solid var(--rule)",
+                    borderTop: "3px solid var(--rust)",
+                    borderRadius: "8px",
+                    padding: "0.95rem 1.1rem",
+                  }}
+                >
+                  <small style={{ color: "var(--rust)", fontWeight: 700 }}>MEASURED BEFORE-AND-AFTER PROOF</small>
+                  <ul style={{ margin: "0.5rem 0 0 1.1rem", padding: 0 }}>
+                    {unit.canonicalLesson.measured_proof
+                      .split("\n")
+                      .map((l) => l.trim())
+                      .filter((l) => l.startsWith("- "))
+                      .map((bullet, bIdx) => (
+                        <li key={bIdx} style={{ marginBottom: "0.4rem" }}>
+                          {renderInlineMarkdown(bullet.slice(2))}
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+
+                <div
+                  style={{
+                    background: "var(--paper)",
+                    border: "1px solid var(--rule)",
+                    borderTop: "3px solid var(--espresso)",
+                    borderRadius: "8px",
+                    padding: "0.95rem 1.1rem",
+                  }}
+                >
+                  <small style={{ color: "var(--espresso)", fontWeight: 700 }}>
+                    WHAT EXACT OBSERVATION WOULD PROVE THIS WRONG?
+                  </small>
+                  <p style={{ marginTop: "0.5rem", marginBottom: 0 }}>
+                    {renderInlineMarkdown(unit.canonicalLesson.disproof_test)}
+                  </p>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <h2>Plain-language core answer</h2>
+              <p className="sd-lead-copy">{unit.layer1PlainAnswer}</p>
+              <h3>5-Rung Why-Ladder (keep asking &ldquo;why&rdquo; until you hit a physical limit)</h3>
+              <ol className="sd-why-spine">
+                {ladderSteps.map((s) => (
+                  <li key={s.num} className="sd-why-rung">
+                    <span className="sd-why-rung__num">{s.num}</span>
+                    <div>
+                      <strong>{s.label}</strong>
+                      <p>{s.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
 
           <h3>Declared everyday words (click to inspect)</h3>
           <div className="sd-word-chips">
@@ -220,19 +332,6 @@ export function UnitReaderClient({
               {unit.concepts.find((c) => c.word === selectedWord)?.meaning}
             </p>
           )}
-
-          <h3>5-Rung Why-Ladder (keep asking &ldquo;why&rdquo; until you hit a physical limit)</h3>
-          <ol className="sd-why-spine">
-            {ladderSteps.map((s) => (
-              <li key={s.num} className="sd-why-rung">
-                <span className="sd-why-rung__num">{s.num}</span>
-                <div>
-                  <strong>{s.label}</strong>
-                  <p>{s.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
 
           <div className="sd-challenge-box" style={{ marginTop: "1rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
