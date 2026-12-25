@@ -78,10 +78,10 @@
 - **Permanent Review Trail:** Every case and shift-handover note is saved with a digital fingerprint for human review.
 - **Presenter Note:** Trace left to right showing that human engineers stay in charge of every real valve decision.
 
-## Slide 13 — Verified Like Real Plant Software
-- **514** server tests + an automated check proving zero plant-write routes exist.
-- **165** frontend tests + automated checks banning buzzwords, jargon, and analogies.
-- **4** full browser test suites + container startup verification.
+## Slide 13 — Safety Boundaries Checked Before Every Release
+- Automated checks prove zero plant-write or valve-command routes exist anywhere in the system.
+- Every browser check matches the server physics engine identically so offline reviews stay trustworthy.
+- Every writeup and slide is screened automatically to keep jargon, buzzwords, and empty claims out.
 - **Presenter Note:** Read-only safety and plain language are enforced by automated checks on every change, not just promised on slides.
 
 ## Slide 14 — Test Every Claim Yourself

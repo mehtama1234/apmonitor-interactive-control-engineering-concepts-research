@@ -21,13 +21,13 @@ export default function Home() {
   return (
     <SiteChrome active="home" searchItems={searchItems}>
       <OpeningBand
-        kicker="CONTROL ENGINEERING · ZERO PRIOR KNOWLEDGE ASSUMED"
+        kicker="CONTROL ENGINEERING"
         title={
           <>
             Make the next control decision <em>easier to explain</em>.
           </>
         }
-        dek="Sixteen illustrated lessons in plain everyday words, sixteen repeatable computer labs, and a read-only operator Studio — built to trace every machine failure down to six physical limits."
+        dek="Illustrated lessons in plain everyday words, live physics experiments, and a read-only operator Studio — tracing real machine failures down to six physical limits."
         readFirstHref="#home-boundary"
         tag={<StatusTag kind="reading">Read-only decision support</StatusTag>}
       />
@@ -37,22 +37,22 @@ export default function Home() {
           Open Operator Studio ↗
         </Link>
         <Link className="sd-btn sd-btn--secondary" href="/learn">
-          Read 16 Illustrated Course Units →
+          Explore the Course →
         </Link>
         <Link className="sd-btn sd-btn--secondary" href="/projects">
-          Live Playground &amp; 16 Labs
+          Live Physics Playground
         </Link>
         <Link className="sd-btn sd-btn--quiet" href="/whitepaper">
-          Plain-Language Whitepaper
+          Whitepaper
         </Link>
         <Link className="sd-btn sd-btn--quiet" href="/deck">
-          14-Slide Keynote Deck
+          Keynote Deck
         </Link>
         <Link className="sd-btn sd-btn--quiet" href="/strategy">
-          Market, Startup &amp; Patent Deck
+          Market &amp; Patents
         </Link>
         <Link className="sd-btn sd-btn--quiet" href="/assessment">
-          Mastery Exam
+          Diagnostic Exam
         </Link>
       </div>
 
@@ -60,10 +60,10 @@ export default function Home() {
         <StatStrip
           label="Platform overview"
           items={[
-            { label: "Illustrated Plain-Language Units", value: String(manifest.unitCount) },
-            { label: "Repeatable Laptop Labs", value: String(manifest.labCount) },
-            { label: "Core Physical Limits", value: String(manifest.limits.length) },
-            { label: "Interactive Studio Workspaces", value: "6" },
+            { label: "Illustrated Lessons", value: String(manifest.unitCount) },
+            { label: "Runnable Simulations", value: String(manifest.labCount) },
+            { label: "Physical Limits", value: String(manifest.limits.length) },
+            { label: "Studio Workspaces", value: "6" },
           ]}
         />
       </div>
@@ -74,10 +74,10 @@ export default function Home() {
 
       <section className="section" style={{ paddingInline: 0 }}>
         <div className="section-heading">
-          <p className="eyebrow">PLAIN WORDS FIRST · DEEP WHY QUESTIONS</p>
+          <p className="eyebrow">HOW MACHINES BEHAVE</p>
           <h2>Start with six core control puzzles.</h2>
           <p>
-            No control-engineering background needed: start in everyday words, ask five plain why questions down to a hard physical limit, test yourself on a new puzzle, and check the computer lab proof.
+            Start in everyday words, trace why a machine fails down to a hard physical limit, test yourself on a fresh puzzle, and inspect the measured simulation proof.
           </p>
         </div>
         <div style={{ margin: "0 0 1.25rem" }}>
@@ -88,9 +88,9 @@ export default function Home() {
             <article key={u.slug} className="sd-unit-card">
               <div className="sd-unit-card__head">
                 <small>
-                  UNIT {String(u.order).padStart(2, "0")} · {u.whyLadder.fundamental_limit.replaceAll("_", " ").toUpperCase()}
+                  {u.whyLadder.fundamental_limit.replaceAll("_", " ").toUpperCase()}
                 </small>
-                <StatusTag kind="reading">Plain-Language Unit</StatusTag>
+                <StatusTag kind="reading">Lesson</StatusTag>
               </div>
               <h3>
                 <Link href={`/learn/${u.slug}`}>{u.lab?.topic ?? u.title}</Link>
@@ -104,38 +104,38 @@ export default function Home() {
           ))}
         </div>
         <p className="section-link">
-          <Link href="/learn">Browse all {manifest.unitCount} illustrated course units →</Link>
+          <Link href="/learn">Browse all {manifest.unitCount} illustrated lessons →</Link>
         </p>
       </section>
 
       <section className="section" style={{ paddingInline: 0 }}>
         <div className="section-heading">
-          <p className="eyebrow">ONE INVESTIGATION, CONNECTED</p>
+          <p className="eyebrow">HOW AN INVESTIGATION WORKS</p>
           <h2>From a signal that looks wrong to a documented next step.</h2>
           <p>Keep the measured evidence, the physical cause, and the limits of the check visible together.</p>
         </div>
         <div className="path-grid">
           <article>
-            <b>01 · Observe</b>
+            <b>Observe</b>
             <h3>Bring the real plant record</h3>
-            <p>Review recorded lab examples, fleet summaries, or locally loaded plant data files.</p>
+            <p>Review recorded examples, fleet summaries, or locally loaded plant data files.</p>
           </article>
           <article>
-            <b>02 · Explain</b>
+            <b>Explain</b>
             <h3>Test more than one cause</h3>
             <p>Compare connected valves, changing operating conditions, test-move support, and hard physical stops.</p>
           </article>
           <article>
-            <b>03 · Decide</b>
+            <b>Decide</b>
             <h3>Leave a reviewable trail</h3>
-            <p>Save human checks, SHA-256 file fingerprints, and follow-up outcomes inside a Plant Case record.</p>
+            <p>Save human checks, file fingerprints, and follow-up outcomes inside a Plant Case record.</p>
           </article>
         </div>
       </section>
 
       <section className="section" style={{ paddingInline: 0 }}>
         <div className="section-heading">
-          <p className="eyebrow">OPERATOR STUDIO WORKSPACES</p>
+          <p className="eyebrow">OPERATOR STUDIO</p>
           <h2>One platform, six ways into the problem.</h2>
           <p>Each workspace runs the exact same physics checks on the server and directly offline inside your browser.</p>
         </div>

@@ -58,7 +58,7 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
   return (
     <article className="sd-unit-reader">
       <OpeningBand
-        kicker="PLAIN-LANGUAGE PAPER · ZERO PRIOR KNOWLEDGE ASSUMED"
+        kicker="CONTROL ENGINEERING PAPER"
         title="Why Control Systems Fail — And How Physical Limits Explain Every Fix"
         dek="Written in simple everyday words — no jargon, no buzzwords, and no analogies. Every automatic control failure across sixteen repeatable tests comes down to six real physical limits."
         tag={<StatusTag kind="reading">Plain Language · Print-Ready</StatusTag>}
@@ -91,7 +91,7 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
       />
 
       <section className="panel" id="wp-big-picture" style={{ marginTop: "1.25rem" }}>
-        <small>SECTION 01 · THE BIG PICTURE</small>
+        <small>THE BIG PICTURE</small>
         <h2>Six physical limits explain why automatic controllers fail</h2>
         <p className="sd-lead-copy">
           In almost every modern machine — a water tank, a heater, a cold room, a power grid, a chip chamber, a car, or an insulin pump — an automatic controller reads a measurement, compares it to a target, and moves a valve, heater, or pump. Yet real controllers still swing wildly, hit stops, drift off target, or get turned off. The problem is rarely missing math. It happens when people adjust controller numbers before finding which physical limit is blocking the machine.
@@ -124,7 +124,7 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
       </section>
 
       <section className="panel" id="wp-isometric">
-        <small>SECTION 02 · 2.5D PHYSICAL MACHINE INSPECTOR</small>
+        <small>INSIDE REAL MACHINES</small>
         <h2>See what physically moves, waits, or hits a stop in all 16 lessons</h2>
         <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap", marginBottom: "0.85rem" }}>
           <label>
@@ -170,7 +170,7 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
       </section>
 
       <section className="panel" id="wp-benchmarks">
-        <small>SECTION 03 · MEASURED RESULTS FROM 16 REPEATABLE COMPUTER TESTS</small>
+        <small>MEASURED RESULTS</small>
         <h2>Every number below reproduces in under 3 seconds on a standard laptop</h2>
         <LabBenchmarkChart
           title="Headline Measured Results Across All 16 Tests"
@@ -206,7 +206,7 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
       </section>
 
       <section className="panel" id="wp-architecture">
-        <small>SECTION 04 · HOW CONTROL OS KEEPS PLANT DATA READ-ONLY</small>
+        <small>SAFE PLANT DEPLOYMENT</small>
         <h2>Read plant records, check physical causes, and let human engineers decide</h2>
         <NetworkPath
           title="Read-only path from plant readings to human engineering sign-off"

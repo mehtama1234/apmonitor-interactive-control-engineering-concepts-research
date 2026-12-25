@@ -63,6 +63,11 @@ BANNED_TERMS = [
     "telemetry", "deterministic", "shadow study", "append-only", "overshoot",
     # Analogies
     "like a battery", "as a battery", "like a car", "like driving",
+    # Internal-cliché numbered headers & raw internal test counts
+    "section 01", "section 02", "section 03", "section 04",
+    "visual 01", "visual 02", "visual 03", "visual 04",
+    "area 01", "area 02", "area 03", "area 04",
+    "514 server tests", "165 frontend tests",
 ]
 
 VAGUE_FILLERS = [
