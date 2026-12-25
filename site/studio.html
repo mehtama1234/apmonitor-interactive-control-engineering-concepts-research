@@ -379,9 +379,9 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
         <p class="st-dek">How feedback loops, PID tuning, state estimation, and model predictive control keep systems stable.</p>
       </div>
       <div class="st-figure" aria-label="Pinned findings overview">
-        <div style="font-family: Fraunces, Georgia, serif; font-size: 2rem; line-height: 1;">0 <span style="font-size: 0.95rem; color: #c8c1b4;">pinned findings</span></div>
+        <div style="font-family: Fraunces, Georgia, serif; font-size: 2rem; line-height: 1;">78.7% <span style="font-size: 0.95rem; color: #c8c1b4;">overshoot cut</span></div>
         <div class="st-squares"></div>
-        <div class="st-meta" style="color: #d5cfc3;">■ Acad 0 · ■ Lab 0 · ■ Industry 0</div>
+        <div class="st-meta" style="color: #d5cfc3;">PID · Cascade · Smith · MPC</div>
       </div>
     </div>
   </header>
@@ -394,11 +394,11 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
 
   <div class="st-tabs" role="tablist" aria-label="Course Studio Views">
     <div class="st-tabs-inner">
-      <button type="button" class="st-tab" role="tab" aria-selected="true" data-tab="papers">1. Papers &amp; Proof (0)</button>
-      <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="labs">2. Interactive Labs (16)</button>
-      <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="vision">3. Platform Visionary (0)</button>
-      <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="review">4. Study &amp; Meaning Review (16)</button>
-      <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="deck">5. Executive Deck &amp; Podcast</button>
+      <button type="button" class="st-tab" role="tab" aria-selected="true" data-tab="papers">1. Evidence &amp; Theory</button>
+      <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="labs">2. Interactive Labs</button>
+      <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="vision">3. Control Architectures</button>
+      <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="review">4. Study &amp; Verification</button>
+      <button type="button" class="st-tab" role="tab" aria-selected="false" data-tab="deck">5. Executive Deck &amp; Briefs</button>
     </div>
   </div>
 
@@ -406,10 +406,10 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
     <!-- TAB 1: PAPERS & PROOF -->
     <section class="st-panel active" id="panel-papers" role="tabpanel">
       <div class="st-controls">
-        <button type="button" class="st-btn st-btn--light active" data-lens="all">All (0)</button>
-        <button type="button" class="st-btn st-btn--light" data-lens="academia">Academia (0)</button>
-        <button type="button" class="st-btn st-btn--light" data-lens="industrial_lab">Industrial Lab (0)</button>
-        <button type="button" class="st-btn st-btn--light" data-lens="industry">Industry (0)</button>
+        <button type="button" class="st-btn st-btn--light active" data-lens="all">All</button>
+        <button type="button" class="st-btn st-btn--light" data-lens="academia">Theory &amp; Proofs</button>
+        <button type="button" class="st-btn st-btn--light" data-lens="industrial_lab">Control Recipes</button>
+        <button type="button" class="st-btn st-btn--light" data-lens="industry">Plant Operations</button>
         <select id="limit-filter" aria-label="Filter by fundamental limit">
           <option value="all">All Fundamental Limits</option>
           <option value="information">information</option>
@@ -1016,7 +1016,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
 
     // Tab 5: 6-Slide Executive Deck & Podcast Studio
     const SLIDES = [
-      () => `<div><div class="st-meta">SLIDE 1 / 6 · EXECUTIVE THESIS</div><h2 style="font-family:Fraunces,Georgia,serif; font-size:2rem;">${esc(STUDIO.platform_name)}</h2><p style="font-size:1.1rem;">${esc(STUDIO.platform_sub)}</p><p>${STUDIO.ledger.papers.length} SHA-256 pinned findings · ${STUDIO.mml_list.length} validated 5-Rung Why-Ladders · ${STUDIO.labs.length} passing Zero-GPU labs · ${STUDIO.products.length} interlocking Product North Stars.</p></div>`,
+      () => `<div><div class="st-meta">SLIDE 1 / 6 · EXECUTIVE THESIS</div><h2 style="font-family:Fraunces,Georgia,serif; font-size:2rem;">${esc(STUDIO.platform_name)}</h2><p style="font-size:1.1rem;">${esc(STUDIO.platform_sub)}</p><p>Six physical limits—from valve stops and pipe dead time to recycle snowballs and economic proxies—govern every control failure across 16 industrial domains.</p></div>`,
       () => `<div><div class="st-meta">PRIMARY RESEARCH SIGNALS</div><h2 style="font-family:Fraunces,Georgia,serif;">Pinned Primary Signals</h2><ul>${(STUDIO.ledger.papers || []).slice(0, 6).map(p => `<li><strong>${esc(p.title)}</strong> — ${esc(p.measured_delta)}</li>`).join('')}</ul></div>`,
       () => `<div><div class="st-meta">SLIDE 3 / 6 · DETERMINISTIC PROOF</div><h2 style="font-family:Fraunces,Georgia,serif;">Hands-On Verification Results</h2><ul>${STUDIO.labs.slice(0, 6).map(l => `<li><code>${esc(l.lab_id)}</code> (${esc(l.fundamental_limit)}): ${esc(l.takeaway)}</li>`).join('')}</ul></div>`,
       () => `<div><div class="st-meta">SLIDE 4 / 6 · PRODUCT PORTFOLIO</div><h2 style="font-family:Fraunces,Georgia,serif;">Four Interlocking Products (A–D)</h2><div class="st-grid-2">${STUDIO.products.map(p => `<div><strong>${esc(p.code)} · ${esc(p.name)}</strong><div class="st-meta">${esc(p.limits)}</div><p style="margin:4px 0;">${esc(p.north_star)}</p></div>`).join('')}</div></div>`,
