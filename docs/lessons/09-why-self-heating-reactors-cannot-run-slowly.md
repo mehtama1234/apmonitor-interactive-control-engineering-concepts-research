@@ -22,17 +22,17 @@ Left on its own without strong, fast cooling, a tiny `1°C` warm bump feeds itse
 On ordinary stable machines — like a home thermostat or a simple water tank — slowing a controller down makes the machine calmer and safer.
 Operators carry that habit straight onto a self-heating chemical reactor and turn the cooling controller down to a gentle setting (`0.35` strength).
 
-That habit backfires catastrophically.
+That habit triggers a thermal runaway.
 Inside this reactor, heat multiplies on its own at a rate of `0.5` per second.
 When the cooling controller pushes back at only `0.35` strength, heat is being born faster than the cooling jacket removes it.
 Every second, the temperature climbs higher, the reaction burns faster, and the tank rockets `+50.16°C` past target into runaway.
 
-## Why Does Adding Just 1.4 Seconds of Sensor Wait Break Even a Strong Cooler?
+## Why Does Adding 1.4 Seconds of Sensor Wait Break Even a Strong Cooler?
 
 Suppose an engineer installs a strong cooling controller (`1.5` strength — three times stronger than the reaction's self-heating rate).
 With a fast sensor (`0.1` seconds wait), the cooler catches every tiny warm bump instantly and holds temperature rock-steady at `0.0°C` error.
 
-Now add just `1.4` seconds of sensor lag — perhaps from a thick protective sleeve around the thermometer or a slow pipe sample line.
+Now add `1.4` seconds of sensor lag — perhaps from a thick protective sleeve around the thermometer or a slow pipe sample line.
 During those `1.4` blind seconds, the self-heating reaction keeps doubling its heat output unchecked.
 When the late thermometer finally screams for cold water, the heat wave has already outrun the cooling jacket. Temperature rockets `+50.80°C` into runaway all over again.
 
@@ -50,10 +50,10 @@ The bottleneck is **waiting and travel time** racing against self-amplifying hea
 When a physical system grows faster on its own every second, time itself is the enemy.
 Any sensor sleeve, slow valve, or sluggish rule that adds delay shrinks the narrow window where cooling can still win the race.
 
-## Why Do Fast Sensors and Strong, Immediate Cooling Hold the Reactor Calmly on Target?
+## Why Do Fast Sensors and Strong, Immediate Cooling Hold the Reactor Steady on Target?
 
-Place the temperature sensor directly inside the reacting liquid with minimal sleeve lag (`0.1s`), and keep cooling controller strength strictly above the reactor's self-heating rate (`1.5 > 0.5`).
-Then every tiny warm bump is met with immediate cold water *before* the reaction speeds up, holding temperature cleanly at `0.0°C` deviation.
+Place the temperature sensor directly inside the reacting liquid with minimal sleeve lag (`0.1s`), and keep cooling controller strength above the reactor's self-heating rate (`1.5 > 0.5`).
+Then every tiny warm bump is met with immediate cold water *before* the reaction speeds up, holding temperature right at `0.0°C` deviation.
 
 ---
 

@@ -8,7 +8,7 @@
 
 ## Start From Scratch: What Is Physically Inside This Machine?
 
-Picture a thick steel pressurizer vessel in a power plant, half full of boiling water and half full of steam.
+Picture a thick steel steam-water pressure tank in a power plant, half full of boiling water and half full of steam.
 To hold vessel pressure steady, the controller uses two completely different tools depending on which way pressure drifts:
 - When pressure is **too low**, electric immersion heaters at the bottom boil water gently to build pressure up slowly.
 - When pressure is **too high**, a top spray nozzle shoots cold water directly into the steam dome. Steam collapses into liquid, dropping pressure **nine times faster** than heaters raise it.
@@ -21,12 +21,12 @@ A standard single-gain controller uses the exact same correction strength whethe
 Suppose you tune that controller strong enough so the gentle electric heaters can raise pressure at a reasonable speed.
 
 Now pressure bumps slightly above target, and the controller switches over to the cold-water spray nozzle.
-Because the cold spray is `9×` more powerful per unit of valve opening than the heaters, that same controller strength delivers a massive blast of cold water.
+Because the cold spray is `9×` more powerful per unit of valve opening than the heaters, that same controller strength delivers an oversized blast of cold water.
 Pressure slams straight down *below* target (`0.597` bar undershoot) and wakes the heaters back up. The vessel ping-pongs through `9` heater-to-spray reversals, hammering the spray nozzle with thermal shock.
 
 ## Why Does Turning Down One Shared Gain for Both Sides Fail to Fix the Mismatch?
 
-If you turn the single shared controller down by `9×` so the cold spray behaves politely, the gentle electric heaters become nine times too sluggish.
+If you turn the single shared controller down by `9×` so the cold spray stops slamming pressure down, the gentle electric heaters become nine times too sluggish.
 Whenever pressure dips low, the heaters barely crawl back toward target, leaving the vessel under-pressurized for minutes.
 No single number can simultaneously match two physical tools whose strengths differ by a factor of nine.
 
@@ -38,8 +38,8 @@ The asymmetry is built directly into the physics of steam and water — no softw
 
 ## Why Is Hardware Asymmetry and Physical Limits the True Physical Limit Here?
 
-The bottleneck is **asymmetric hardware strength paired with hard split-range boundaries** (heaters turn off at `0%` while spray turns on past `0%`).
-Treating two radically unequal physical mechanisms as if they were symmetric twins guarantees either violent cold-spray slams or sluggish heating.
+The bottleneck is **unequal hardware strength paired with a hard handoff boundary** (heaters turn off at `0%` while spray turns on past `0%`).
+Treating two radically unequal physical mechanisms as if they had equal power guarantees either violent cold-spray slams or sluggish heating.
 
 ## Why Does Scaling Controller Strength Down by 9x Only on the Cold-Spray Side Cut Reversals by Two-Thirds?
 

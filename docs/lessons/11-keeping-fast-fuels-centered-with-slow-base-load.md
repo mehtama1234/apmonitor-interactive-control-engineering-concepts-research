@@ -52,7 +52,7 @@ Its job is to stay near the middle (`0`) so it always has spare stroke both upwa
 
 Keep fast coal controlling live hearth temperature for quick shocks, while adding a gentle second loop that watches *where the fast coal lance is sitting*.
 Whenever fast coal stays above center (`0`), the slow loop steadily increases top coke (`+18.23`).
-Hours later, that extra coke descends into the hearth and raises base heat. Fast coal backs off to center (`-0.33`), ready to catch the next sudden cold shock cleanly.
+Hours later, that extra coke descends into the hearth and raises base heat. Fast coal backs off to center (`-0.33`), ready to catch the next sudden cold shock.
 
 ---
 

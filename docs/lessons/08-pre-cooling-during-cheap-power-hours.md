@@ -21,9 +21,9 @@ Electricity is cheap in the morning and expensive during afternoon peak hours wh
 
 A traditional controller is given one rigid instruction: hold the room at `-18°C` every single minute of the day.
 It obeys that rule faithfully.
-When afternoon peak electricity prices hit and warm air leaks through the walls, the controller fires up the compressors at full expensive rates just to keep the thermometer pinned at `-18°C`.
+When afternoon peak electricity prices hit and warm air leaks through the walls, the controller fires up the compressors at full expensive rates to keep the thermometer pinned at `-18°C`.
 
-Look at the real product safety rule, however: the frozen food is just as safe at `-20.5°C` or `-16.1°C` as it is at `-18°C`.
+Look at the real product safety rule, however: the frozen food stays equally safe at `-20.5°C` or `-16.1°C` as it is at `-18°C`.
 By pinning temperature to one rigid line in the middle, the controller throws away the room's entire safe temperature band during the cheapest hours of the day.
 
 ## Why Can Tuning the Temperature Loop Tighter Never Save a Single Dollar?
@@ -46,7 +46,7 @@ Once the substitute goal took over, the software had zero reason to care about h
 
 ## Why Does Replacing One Fixed Target With Safe Temperature Walls and Live Prices Cut Cost Immediately?
 
-Give the planner the real rule directly: look ahead across the next day's electricity tariff schedule, keep room temperature strictly between `-22°C` and `-16°C`, and minimize total dollars spent on compressor power.
+Give the planner the real rule directly: look ahead across the next day's hourly electricity price schedule, keep room temperature between `-22°C` and `-16°C`, and minimize total dollars spent on compressor power.
 The planner automatically shifts heavy cooling into cheap hours and coasts safely through expensive peak hours without ever risking the stored goods.
 
 ---
@@ -58,5 +58,5 @@ The planner automatically shifts heavy cooling into cheap hours and coasts safel
 
 ## What Exact Observation Would Prove This Explanation Wrong?
 
-Run the same price-aware planner on a flat-tariff day where electricity costs the exact same price every hour.
+Run the same price-aware planner on a flat-price day where electricity costs the exact same price every hour.
 If the planner still swings compressor power wildly up and down when prices never change, the cost rule or heat-leak model is broken.

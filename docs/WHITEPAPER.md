@@ -9,7 +9,7 @@
 
 ## Real Machines Break When Control Rules Ignore Physical Bedrock
 
-Real machines — from water tanks and refinery furnaces to blast furnaces, grid batteries, steam pressurizers, insulin pumps, and highway cars — never obey idealized classroom assumptions.
+Real machines — from water tanks and refinery furnaces to blast furnaces, grid batteries, steam pressure tanks, insulin pumps, and highway cars — never obey idealized classroom assumptions.
 Every recurring failure across these machines bottoms out in a real physical limit:
 - **Missing test movement:** Quiet daily logs hide how a machine moves on its own because the active controller cancels outside upsets.
 - **Missing or late readings:** Slow lab checks, noisy gauges, and lingering doses leave blind gaps while the real machine keeps moving.
@@ -40,4 +40,4 @@ Every recurring failure across these machines bottoms out in a real physical lim
 ## What This Paper Does Not Claim
 
 - These sixteen Python tests prove direct physical causes inside repeatable computer models. They do **not** claim live-plant savings on any specific factory before running a read-only site trial.
-- Read any full essay in `docs/lessons/` to inspect its five deep "Why?" questions and observable disproof test.
+- Read any full essay in `docs/lessons/` to inspect its five deep "Why?" questions and observable check that proves this wrong.

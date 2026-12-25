@@ -135,7 +135,7 @@ function simulateGridReserve(reservePct: number) {
   const bufFreq: number[] = [];
   const tripAt = 40;
 
-  // Arbitrage-only has 0% reserve left at trip; buffered holds reservePct
+  // Price trading-only has 0% reserve left at trip; buffered holds reservePct
   const arbHeadroom = 0;
   const bufHeadroom = reservePct / 25; // normalized to full trip mitigation at >=25%
 
@@ -162,11 +162,11 @@ function simulateGridReserve(reservePct: number) {
     spSeries: new Array(steps).fill(59.5),
     stats: [
       { label: "Reserved SoC floor", value: `${reservePct}%` },
-      { label: "Arbitrage-only nadir", value: `${arbNadir.toFixed(2)} Hz` },
+      { label: "Price trading-only nadir", value: `${arbNadir.toFixed(2)} Hz` },
       { label: "Buffered BESS nadir", value: `${bufNadir.toFixed(2)} Hz` },
       { label: "Under-freq relay (59.5 Hz)", value: bufNadir >= 59.5 ? "HELD SAFE" : "TRIPPED" },
     ],
-    legendA: "Profit-only arbitrage BESS",
+    legendA: "Profit-only price trading BESS",
     legendB: `Buffered BESS (${reservePct}% reserve)`,
     yMin: 58.8,
     yMax: 60.2,

@@ -22,7 +22,7 @@ A low-selector switch sits between them and sends whichever controller asks for 
 
 During normal operation, vessel pressure stays safely below the `80.0` limit.
 Because pressure is below its limit, the waiting safety controller sees a negative error every single second.
-Its internal running memory slowly climbs higher and higher — asking for `100%`, `140%`, even `200%` valve opening while the normal flow controller calmly holds the real valve at `60%`.
+Its internal running memory slowly climbs higher and higher — asking for `100%`, `140%`, even `200%` valve opening while the normal flow controller holds the real valve at `60%`.
 
 Because the low-selector ignores the higher number, nobody notices that the waiting safety controller has drifted far off into outer space.
 Then a downstream valve slams shut and vessel pressure rockets upward.

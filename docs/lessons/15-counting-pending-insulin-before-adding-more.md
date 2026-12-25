@@ -25,7 +25,7 @@ Fifteen minutes later, the sensor still reads high because that first insulin do
 
 The naive pump forgets about the insulin already sitting under the skin. Seeing the still-high reading, it pushes a *second* large dose — and a *third* dose fifteen minutes later.
 Two hours later, all three stacked doses hit peak strength together at the exact moment meal digestion finishes.
-On a person `3.2×` more insulin-sensitive than average, that stacked wave (`40.47` units) crashes blood sugar to `68.76 mg/dL`. The person stays in dangerous hypoglycemia for `40` minutes.
+On a person `3.2×` more insulin-sensitive than average, that stacked wave (`40.47` units) crashes blood sugar to `68.76 mg/dL`. The person stays in dangerously low blood sugar for `40` minutes.
 
 ## Why Can Waiting for Low Blood Sugar Before Stopping Insulin Never Prevent the Crash?
 
@@ -54,8 +54,8 @@ Total insulin delivered drops from `40.47` to `22.07` units, keeping minimum blo
 
 ## Measured Before-and-After Proof
 
-- **Naive pump ignoring pending insulin (`3.2×` sensitive person):** Pushed `40.47` total insulin units, crashed blood sugar to `68.76 mg/dL`, and spent `40.0` minutes in dangerous hypoglycemia (`< 70 mg/dL`).
-- **Pending-insulin-aware asymmetric pump:** Pushed `22.07` total insulin units, held minimum blood sugar at `96.35 mg/dL`, and achieved `0.0` minutes of hypoglycemia.
+- **Naive pump ignoring pending insulin (`3.2×` sensitive person):** Pushed `40.47` total insulin units, crashed blood sugar to `68.76 mg/dL`, and spent `40.0` minutes below the safe `70 mg/dL` blood-sugar floor.
+- **Pending-insulin-aware one-sided pump:** Pushed `22.07` total insulin units, held minimum blood sugar at `96.35 mg/dL`, and achieved `0.0` minutes below `70 mg/dL`.
 
 ## What Exact Observation Would Prove This Explanation Wrong?
 

@@ -30,7 +30,7 @@ Controller 1 sees error growing, so it pushes harder in the wrong direction, for
 ## Why Does Slowing Down Both Controllers Fail to Stop a Wrong-Pairing Tug-of-War?
 
 Slowing down a controller that is pushing in the flipped direction does not reverse the sign.
-It merely makes the unit drift away more slowly.
+It only makes the unit drift away more slowly.
 As long as each valve is paired with the reading where the *other* loop reverses its sign, no tuning adjustment can ever make both loops agree.
 
 ## Why Does a Small 15% Fresh-Feed Bump Grow Into a 40% Surge Inside a Return Pipe?
@@ -58,8 +58,8 @@ Second, on any unit with a return pipe, hold total reactor inlet flow steady. Ad
 
 ## Measured Before-and-After Proof
 
-- **Wrong valve pairing (`-0.3333` interaction factor):** Turning both controllers on caused steady divergence, ending at `20.9948` error.
-- **Matched valve pairing (`+1.3333` interaction factor):** Both outputs settled cleanly to target with `0.001` final error.
+- **Wrong valve pairing (`-0.3333` interaction factor):** Turning both controllers on made both readings run away, ending at `20.9948` error.
+- **Matched valve pairing (`+1.3333` interaction factor):** Both outputs settled right on target with `0.001` final error.
 - **Return-pipe surge:** A `+15%` fresh-feed step multiplied through the return loop into a `+40.37%` circulating flow surge.
 
 ## What Exact Observation Would Prove This Explanation Wrong?

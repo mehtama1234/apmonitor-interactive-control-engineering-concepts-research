@@ -25,15 +25,15 @@ Reliable control measures physical travel time directly, stops hidden controller
 *Five steps from everyday swings down to travel time, hard stops, and coupled pipes.*
 
 1. **Why does turning up controller strength on a slow machine cause wild swings?**
-   By the time a strong push reaches a distant sensor, the machine has already built up momentum and flies far past the target.
+ By the time a strong push reaches a distant sensor, the machine has already built up momentum and flies far past the target.
 2. **Why does holding a valve pinned at 100% open during a shortage cause a huge surge later?**
-   Hidden controller memory keeps piling up while the physical valve sits stuck at its metal stop, keeping the valve wide open long after recovery starts.
+ Hidden controller memory keeps piling up while the physical valve sits stuck at its metal stop, keeping the valve wide open long after recovery starts.
 3. **Why does measuring a simple lag model beat guessing controller numbers blindly?**
-   Measuring real sensitivity, settling speed, and pipe travel time tells you how fast the machine can move safely without swinging out of control.
+ Measuring real sensitivity, settling speed, and pipe travel time tells you how fast the machine can move safely without swinging out of control.
 4. **Why do two separate controllers often fight each other on one shared tank or heater?**
-   When two valves share the same liquid or pipe, moving one valve shifts both readings at once, turning mismatched loops into a tug-of-war.
+ When two valves share the same liquid or pipe, moving one valve shifts both readings at once, turning mismatched loops into a tug-of-war.
 5. **What hard physical limit sits at the bottom?**
-   Real travel delay, hard `0%`–`100%` hardware stops, missing test movement, late readings, coupled pipes, and wrong short-term goals bound every automatic machine.
+ Real travel delay, hard `0%`–`100%` hardware stops, missing test movement, late readings, coupled pipes, and wrong short-term goals bound every automatic machine.
 
 ## Where These Rules Work — And Where They Stop
 <!-- section:boundary -->

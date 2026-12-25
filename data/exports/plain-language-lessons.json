@@ -7,8 +7,8 @@
       "order": 1,
       "slug": "01-quiet-records-hide-how-machines-move",
       "source_path": "docs/lessons/01-quiet-records-hide-how-machines-move.md",
-      "source_sha256": "85f22dd46a38b98f00a93fe2f45c1b31aa244328b9d1bc7eb9cd578de89b2022",
-      "word_count": 751,
+      "source_sha256": "19a41d31bffeedaedf4665c780c4cfa67cea3c7a3da0ef40c3427d3eba9c901e",
+      "word_count": 750,
       "headline": "Quiet Operating Records Show the Backwards Direction Until You Make Planned Valve Steps",
       "physical_limit": "Missing test movement",
       "real_machine": "Water tank with an inlet valve at the top and a gravity drain at the bottom",
@@ -17,11 +17,11 @@
       "why_chain": [
         {
           "question": "Why Do Quiet Daily Tank Records Give the Exact Backwards Answer?",
-          "answer": "Look at what happens during normal automatic operation.\nSuppose an outside leak or extra downstream demand suddenly pulls water out of the tank.\nThe water level starts to drop.\n\nThe automatic controller immediately reacts by opening the inlet valve wider to save the level.\nNow look at the saved numbers in the historian spreadsheet.\nEvery time the water level dipped down, the inlet valve went up.\n\nA standard curve fit sees those two columns moving in opposite directions.\nIt concludes that opening the inlet valve makes the water level go down.\nThat answer is physically backwards, yet the math did nothing wrong on the numbers it was given."
+          "answer": "Look at what happens during normal automatic operation.\nSuppose an outside leak or extra downstream demand suddenly pulls water out of the tank.\nThe water level starts to drop.\n\nThe automatic controller immediately reacts by opening the inlet valve wider to save the level.\nNow look at the saved numbers in the saved plant log.\nEvery time the water level dipped down, the inlet valve went up.\n\nA standard curve fit sees those two columns moving in opposite directions.\nIt concludes that opening the inlet valve makes the water level go down.\nThat answer is physically backwards, yet the math did nothing wrong on the numbers it was given."
         },
         {
           "question": "Why Does Collecting Months of Extra Daily Records Fail to Fix the Backwards Slope?",
-          "answer": "People often assume a backwards model means they need more history or a smarter learning algorithm.\nAdding a full year of quiet operating logs only adds millions more examples of the controller canceling outside upsets.\nNo software can separate two causes when they always move together in opposite directions.\n\nWhile the controller is active and nobody moves the valve on purpose, the valve position is merely a mirror of the unseen leak.\nMore quiet data simply locks in the wrong direction with higher false confidence."
+          "answer": "People often assume a backwards model means they need more history or a smarter learning algorithm.\nAdding a full year of quiet operating logs only adds millions more examples of the controller canceling outside upsets.\nNo software can separate two causes when they always move together in opposite directions.\n\nWhile the controller is active and nobody moves the valve on purpose, the valve position is a mirror of the unseen leak.\nMore quiet data locks in the wrong direction with higher false confidence."
         },
         {
           "question": "Why Does the Tank's Own Physical Response Double When the Water Stands Higher?",
@@ -81,8 +81,8 @@
       "order": 3,
       "slug": "03-blocking-shocks-before-they-arrive",
       "source_path": "docs/lessons/03-blocking-shocks-before-they-arrive.md",
-      "source_sha256": "b452e938194ae58f7d1cb3ced30d5296b5494746b1598c73ed71ce7b07eaab98",
-      "word_count": 672,
+      "source_sha256": "3ac391e97264f6bf085129a01f5a8a0b151e9772c6dce6c8c2615b3ce8fdad23",
+      "word_count": 671,
       "headline": "Measuring Incoming Shocks Early Beats Waiting for Error to Reach the Main Tank",
       "physical_limit": "Waiting and travel time",
       "real_machine": "Large storage tank fed by an inlet pipe whose supply pressure and outlet demand shift suddenly",
@@ -95,7 +95,7 @@
         },
         {
           "question": "Why Does Turning Up Controller Strength Make the Tank Swing Worse?",
-          "answer": "When people see a large tank dip, their first instinct is to crank up the controller's aggressiveness.\nCranking up strength makes the valve slam harder *after* the error has already arrived.\nIt cannot go back in time and erase the seconds lost while the shock traveled through the tank.\n\nStronger late pushes simply drive the tank past target in the opposite direction, turning one clean shock into minutes of sloshing waves."
+          "answer": "When people see a large tank dip, their first instinct is to crank up the controller's aggressiveness.\nCranking up strength makes the valve slam harder *after* the error has already arrived.\nIt cannot go back in time and erase the seconds lost while the shock traveled through the tank.\n\nStronger late pushes drive the tank past target in the opposite direction, turning one clean shock into minutes of sloshing waves."
         },
         {
           "question": "Why Do Upstream Pressure Swings and Outlet Demand Changes Enter at Different Physical Places?",
@@ -118,8 +118,8 @@
       "order": 4,
       "slug": "04-safe-emergency-takeovers-without-delay",
       "source_path": "docs/lessons/04-safe-emergency-takeovers-without-delay.md",
-      "source_sha256": "0397e73a6f2ea8eb5e61184e7d0598a899c42c4e7e85c7d39939897b48cf786a",
-      "word_count": 650,
+      "source_sha256": "a3f1e6b890964011469c5ee0da33b3734214f940c1b3186eb3c428d972afcf75",
+      "word_count": 649,
       "headline": "Keeping a Waiting Safety Controller Pinned to the Live Valve Cuts Takeover Delay From 12.5s to 0.3s",
       "physical_limit": "Hard physical stops",
       "real_machine": "Pressurized gas vessel where one shared valve serves both a normal flow controller and a backup pressure-safety controller",
@@ -128,7 +128,7 @@
       "why_chain": [
         {
           "question": "Why Does the Backup Safety Controller Sit Frozen for Over Twelve Seconds During a Pressure Spike?",
-          "answer": "During normal operation, vessel pressure stays safely below the `80.0` limit.\nBecause pressure is below its limit, the waiting safety controller sees a negative error every single second.\nIts internal running memory slowly climbs higher and higher — asking for `100%`, `140%`, even `200%` valve opening while the normal flow controller calmly holds the real valve at `60%`.\n\nBecause the low-selector ignores the higher number, nobody notices that the waiting safety controller has drifted far off into outer space.\nThen a downstream valve slams shut and vessel pressure rockets upward.\nThe safety controller finally wakes up and tries to close the valve. Yet its command must climb all the way down from `200%` to `60%` before the low-selector hands it control."
+          "answer": "During normal operation, vessel pressure stays safely below the `80.0` limit.\nBecause pressure is below its limit, the waiting safety controller sees a negative error every single second.\nIts internal running memory slowly climbs higher and higher — asking for `100%`, `140%`, even `200%` valve opening while the normal flow controller holds the real valve at `60%`.\n\nBecause the low-selector ignores the higher number, nobody notices that the waiting safety controller has drifted far off into outer space.\nThen a downstream valve slams shut and vessel pressure rockets upward.\nThe safety controller finally wakes up and tries to close the valve. Yet its command must climb all the way down from `200%` to `60%` before the low-selector hands it control."
         },
         {
           "question": "Why Does Lowering the Safety Alarm Number Fail to Fix the Slow Takeover?",
@@ -155,8 +155,8 @@
       "order": 5,
       "slug": "05-why-delay-predictors-break-when-flow-slows",
       "source_path": "docs/lessons/05-why-delay-predictors-break-when-flow-slows.md",
-      "source_sha256": "399adf26d40b95a411989586405984940a45f0dd53a8682b5ac38aafa30dd5e8",
-      "word_count": 694,
+      "source_sha256": "42834c68b43659ec857f4cea2614fb72ca3423b522be165b970cecd3b1d32965",
+      "word_count": 691,
       "headline": "Exact Delay Cancellation Breaks Into Violent Swings the Moment Pipe Flow Slows Down",
       "physical_limit": "Waiting and travel time",
       "real_machine": "Long hot-water pipe with a mixer valve at the entrance and a temperature sensor far downstream",
@@ -164,8 +164,8 @@
       "start_from_scratch": "Picture a long insulated pipe carrying hot water from a mixer valve to a process unit downstream.\nThe temperature sensor sits far down the pipe, not at the mixer valve.\nWhen you turn the hot-water valve wider, that newly warmed slug of water must travel down the full pipe length. Until it arrives, the downstream sensor feels zero change.\n\nThat empty waiting gap between moving the valve and seeing the temperature move is pure travel delay.\nDuring that wait, the controller is flying blind to the effect of its own latest move.\n\n---",
       "why_chain": [
         {
-          "question": "Why Does a Fast Delay Predictor Suddenly Swing Wildly When Plant Throughput Slows Down?",
-          "answer": "To beat the long waiting gap, engineers often build an internal software copy of the pipe.\nThat software copy predicts how hot the water will be when it arrives, subtracting the pipe's travel delay so the controller can push much faster than a cautious standard controller.\n\nWhen pipe flow speed matches the number typed into the software, this predictor works cleanly and cuts total error nearly in half.\nNow suppose the plant cuts production flow speed by `35%`.\nWater moves more slowly down the same fixed pipe length, so the real travel time stretches by `35%`.\n\nThe software copy still expects hot water to arrive early.\nWhen the real sensor stays cold past the expected arrival second, the predictor assumes its first push was too small and commands an extra surge of hot water.\nSeconds later, *both* hot slugs arrive together, blasting temperature far past target and setting off violent back-and-forth swings."
+          "question": "Why Does a Fast Delay Predictor Suddenly Swing Wildly When Plant Flow Speed Slows Down?",
+          "answer": "To beat the long waiting gap, engineers often build an internal software copy of the pipe.\nThat software copy predicts how hot the water will be when it arrives, subtracting the pipe's travel delay so the controller can push much faster than a cautious standard controller.\n\nWhen pipe flow speed matches the number typed into the software, this predictor cuts total error nearly in half.\nNow suppose the plant cuts production flow speed by `35%`.\nWater moves more slowly down the same fixed pipe length, so the real travel time stretches by `35%`.\n\nThe software copy still expects hot water to arrive early.\nWhen the real sensor stays cold past the expected arrival second, the predictor assumes its first push was too small and commands an extra surge of hot water.\nSeconds later, *both* hot slugs arrive together, blasting temperature far past target and setting off violent back-and-forth swings."
         },
         {
           "question": "Why Can Pushing Harder After a Missed Arrival Never Erase Real Pipe Travel Time?",
@@ -186,14 +186,14 @@
       ],
       "measured_proof": "- **Calm delay-safe controller:** Total accumulated error was `21.849` with a tiny `5.04%` swing past target (`0.0504`).\n- **Delay predictor with exact flow clock:** Cut total error nearly in half (`11.714`) with `5.25%` swing (`0.0525`).\n- **Same delay predictor after a `35%` flow slowdown:** Swings exploded to `83.02%` past target (`0.8302`) and total error jumped to `32.151` — far worse than the calm delay-safe controller.",
       "proof_summary": "**Calm delay-safe controller:** Total accumulated error was `21.849` with a tiny `5.04%` swing past target (`0.0504`). **Delay predictor with exact flow clock:** Cut total error nearly in half (`11.714`) with `5.25%` swing (`0.0525`). **Same delay predictor after a `35%` flow slowdown:** Swings exploded to `83.02%` past target (`0.8302`) and total error jumped to `32.151` — far worse than the calm delay-safe controller.",
-      "disproof_test": "Slow the pipe flow rate by `35%` without updating the predictor's stored delay time.\nIf temperature still settles calmly with under `10%` swing past target, then pipe travel time was not dominating the loop's stability."
+      "disproof_test": "Slow the pipe flow rate by `35%` without updating the predictor's stored delay time.\nIf temperature still settles with under `10%` swing past target, then pipe travel time was not dominating the loop's stability."
     },
     {
       "order": 6,
       "slug": "06-matched-valve-pairing-and-recycle-waves",
       "source_path": "docs/lessons/06-matched-valve-pairing-and-recycle-waves.md",
-      "source_sha256": "6cf0337407f6a414ca836d6c14502dcea742e1d04dc3eb8b76128ecf4a6ce72c",
-      "word_count": 730,
+      "source_sha256": "c5033d16a2e88a8fd6e422f0f7c605ebaf52836dbbb4a9ee2ba4c707fd8c1fc0",
+      "word_count": 732,
       "headline": "Wrong Valve Pairing Turns Two Calm Controllers Into a Tug-of-War and Return Pipes Multiply Surges",
       "physical_limit": "Two moves pulling on the same machine",
       "real_machine": "Two-valve mixing unit paired with a downstream chemical reactor that sends unreacted material back through a return pipe",
@@ -206,7 +206,7 @@
         },
         {
           "question": "Why Does Slowing Down Both Controllers Fail to Stop a Wrong-Pairing Tug-of-War?",
-          "answer": "Slowing down a controller that is pushing in the flipped direction does not reverse the sign.\nIt merely makes the unit drift away more slowly.\nAs long as each valve is paired with the reading where the *other* loop reverses its sign, no tuning adjustment can ever make both loops agree."
+          "answer": "Slowing down a controller that is pushing in the flipped direction does not reverse the sign.\nIt only makes the unit drift away more slowly.\nAs long as each valve is paired with the reading where the *other* loop reverses its sign, no tuning adjustment can ever make both loops agree."
         },
         {
           "question": "Why Does a Small 15% Fresh-Feed Bump Grow Into a 40% Surge Inside a Return Pipe?",
@@ -221,15 +221,15 @@
           "answer": "First, measure how strongly each valve moves each output alone and while the other loop runs. Pair each valve only with the output where its direction never flips (`+1.33` instead of `-0.33`).\nSecond, on any unit with a return pipe, hold total reactor inlet flow steady. Adjust fresh makeup flow to fill the gap instead of forcing the return loop to absorb every feed bump.\n\n---"
         }
       ],
-      "measured_proof": "- **Wrong valve pairing (`-0.3333` interaction factor):** Turning both controllers on caused steady divergence, ending at `20.9948` error.\n- **Matched valve pairing (`+1.3333` interaction factor):** Both outputs settled cleanly to target with `0.001` final error.\n- **Return-pipe surge:** A `+15%` fresh-feed step multiplied through the return loop into a `+40.37%` circulating flow surge.",
-      "proof_summary": "**Wrong valve pairing (`-0.3333` interaction factor):** Turning both controllers on caused steady divergence, ending at `20.9948` error. **Matched valve pairing (`+1.3333` interaction factor):** Both outputs settled cleanly to target with `0.001` final error. **Return-pipe surge:** A `+15%` fresh-feed step multiplied through the return loop into a `+40.37%` circulating flow surge.",
+      "measured_proof": "- **Wrong valve pairing (`-0.3333` interaction factor):** Turning both controllers on made both readings run away, ending at `20.9948` error.\n- **Matched valve pairing (`+1.3333` interaction factor):** Both outputs settled right on target with `0.001` final error.\n- **Return-pipe surge:** A `+15%` fresh-feed step multiplied through the return loop into a `+40.37%` circulating flow surge.",
+      "proof_summary": "**Wrong valve pairing (`-0.3333` interaction factor):** Turning both controllers on made both readings run away, ending at `20.9948` error. **Matched valve pairing (`+1.3333` interaction factor):** Both outputs settled right on target with `0.001` final error. **Return-pipe surge:** A `+15%` fresh-feed step multiplied through the return loop into a `+40.37%` circulating flow surge.",
       "disproof_test": "Flip the two valve assignments so each controller drives its matched positive-sign output while keeping the same controller speeds.\nIf both outputs still diverge to `20` error after swapping the wiring, look for a broken valve or miswired sensor rather than valve-pairing conflict."
     },
     {
       "order": 7,
       "slug": "07-calm-weighted-steps-beat-noise-chasing",
       "source_path": "docs/lessons/07-calm-weighted-steps-beat-noise-chasing.md",
-      "source_sha256": "3f955445c82ed8f8aafde536c3316c898159e6b7451447330b43909aa1ca617c",
+      "source_sha256": "6a97ef563324799b8c50375461345ec48f172dad5116f8a9628e83f72ad8b7d6",
       "word_count": 673,
       "headline": "Chasing Every Noisy End-of-Batch Reading Doubles Recipe Swings Instead of Holding Quality Steady",
       "physical_limit": "Missing or late readings",
@@ -255,7 +255,7 @@
         },
         {
           "question": "Why Does Taking Small Weighted Steps (30% Per Run) Beat Both Doing Nothing and Full Correction?",
-          "answer": "Instead of jumping `100%` of the latest reading, blend only `30%` of the newest error into your running estimate of chamber wear while keeping `70%` of your previous estimate.\nRandom up-and-down gauge jitter cancels itself out across runs because positive and negative bounces average near zero.\nMeanwhile, real steady wear pushes in the same direction every run, so the `30%` weighted steps track the real wear smoothly while keeping recipe changes nearly four times calmer.\n\n---"
+          "answer": "Instead of jumping `100%` of the latest reading, blend only `30%` of the newest error into your running estimate of chamber wear while keeping `70%` of your previous estimate.\nRandom up-and-down gauge jitter cancels itself out across runs because positive and negative bounces average near zero.\nMeanwhile, real steady wear pushes in the same direction every run, so the `30%` weighted steps track the real wear steadily while keeping recipe changes nearly four times calmer.\n\n---"
         }
       ],
       "measured_proof": "- **Leaving the recipe frozen (`0%` update):** Chamber wear dragged average error all the way out to `3.8548`.\n- **Correcting `100%` after every run:** Chased gauge jitter, leaving higher error (`0.6441`) and violent average recipe swings of `0.5094` per batch.\n- **Small `30%` weighted steps:** Achieved the lowest error (`0.5454`) with `3.9×` calmer recipe moves (`0.129` average move per batch).",
@@ -266,8 +266,8 @@
       "order": 8,
       "slug": "08-pre-cooling-during-cheap-power-hours",
       "source_path": "docs/lessons/08-pre-cooling-during-cheap-power-hours.md",
-      "source_sha256": "8d6d442a23a419aafaf0446df9069e727f3fd4ee8cae1c32c216fd0148498844",
-      "word_count": 616,
+      "source_sha256": "044d968ab26da002219e9c5813a867a7d63b78f3e4cf413fba63747e8b7a8edd",
+      "word_count": 614,
       "headline": "Holding One Fixed Temperature Wastes Money When Electricity Prices Change Every Hour",
       "physical_limit": "Wrong short-term goal",
       "real_machine": "Insulated cold-storage warehouse whose cooling compressors face cheap off-peak and expensive peak electricity hours",
@@ -276,7 +276,7 @@
       "why_chain": [
         {
           "question": "Why Does a Perfectly Tuned Temperature Controller Still Waste Over 10% on Daily Power Bills?",
-          "answer": "A traditional controller is given one rigid instruction: hold the room at `-18°C` every single minute of the day.\nIt obeys that rule faithfully.\nWhen afternoon peak electricity prices hit and warm air leaks through the walls, the controller fires up the compressors at full expensive rates just to keep the thermometer pinned at `-18°C`.\n\nLook at the real product safety rule, however: the frozen food is just as safe at `-20.5°C` or `-16.1°C` as it is at `-18°C`.\nBy pinning temperature to one rigid line in the middle, the controller throws away the room's entire safe temperature band during the cheapest hours of the day."
+          "answer": "A traditional controller is given one rigid instruction: hold the room at `-18°C` every single minute of the day.\nIt obeys that rule faithfully.\nWhen afternoon peak electricity prices hit and warm air leaks through the walls, the controller fires up the compressors at full expensive rates to keep the thermometer pinned at `-18°C`.\n\nLook at the real product safety rule, however: the frozen food stays equally safe at `-20.5°C` or `-16.1°C` as it is at `-18°C`.\nBy pinning temperature to one rigid line in the middle, the controller throws away the room's entire safe temperature band during the cheapest hours of the day."
         },
         {
           "question": "Why Can Tuning the Temperature Loop Tighter Never Save a Single Dollar?",
@@ -292,19 +292,19 @@
         },
         {
           "question": "Why Does Replacing One Fixed Target With Safe Temperature Walls and Live Prices Cut Cost Immediately?",
-          "answer": "Give the planner the real rule directly: look ahead across the next day's electricity tariff schedule, keep room temperature strictly between `-22°C` and `-16°C`, and minimize total dollars spent on compressor power.\nThe planner automatically shifts heavy cooling into cheap hours and coasts safely through expensive peak hours without ever risking the stored goods.\n\n---"
+          "answer": "Give the planner the real rule directly: look ahead across the next day's hourly electricity price schedule, keep room temperature between `-22°C` and `-16°C`, and minimize total dollars spent on compressor power.\nThe planner automatically shifts heavy cooling into cheap hours and coasts safely through expensive peak hours without ever risking the stored goods.\n\n---"
         }
       ],
       "measured_proof": "- **Fixed-target temperature controller:** Daily electricity bill was `$7.752`.\n- **Price-aware planner inside safe walls:** Pre-cooled at `2.733 kW` and cut peak draw to `1.738 kW`. Daily power cost fell `10.13%` (`$7.752` to `$6.966`), staying inside `-20.5°C` to `-16.1°C`.",
       "proof_summary": "**Fixed-target temperature controller:** Daily electricity bill was `$7.752`. **Price-aware planner inside safe walls:** Pre-cooled at `2.733 kW` and cut peak draw to `1.738 kW`. Daily power cost fell `10.13%` (`$7.752` to `$6.966`), staying inside `-20.5°C` to `-16.1°C`.",
-      "disproof_test": "Run the same price-aware planner on a flat-tariff day where electricity costs the exact same price every hour.\nIf the planner still swings compressor power wildly up and down when prices never change, the cost rule or heat-leak model is broken."
+      "disproof_test": "Run the same price-aware planner on a flat-price day where electricity costs the exact same price every hour.\nIf the planner still swings compressor power wildly up and down when prices never change, the cost rule or heat-leak model is broken."
     },
     {
       "order": 9,
       "slug": "09-why-self-heating-reactors-cannot-run-slowly",
       "source_path": "docs/lessons/09-why-self-heating-reactors-cannot-run-slowly.md",
-      "source_sha256": "26da76cb0260fa0f3b643ca4cf53d1da57fd5421c1194f10579b1d0c06680b90",
-      "word_count": 700,
+      "source_sha256": "566154619b6e6bc66387cb48bbdb981ef6a406ccaacb1b5370c43befeec36bd6",
+      "word_count": 699,
       "headline": "Turning Down a Controller on a Self-Heating Reactor Causes Thermal Runaway Instead of Calm",
       "physical_limit": "Waiting and travel time",
       "real_machine": "Chemical reactor whose reaction generates more heat the hotter it gets, surrounded by a cooling jacket",
@@ -313,11 +313,11 @@
       "why_chain": [
         {
           "question": "Why Does \"Playing It Safe\" by Slowing Down the Cooling Controller Trigger a Runaway?",
-          "answer": "On ordinary stable machines — like a home thermostat or a simple water tank — slowing a controller down makes the machine calmer and safer.\nOperators carry that habit straight onto a self-heating chemical reactor and turn the cooling controller down to a gentle setting (`0.35` strength).\n\nThat habit backfires catastrophically.\nInside this reactor, heat multiplies on its own at a rate of `0.5` per second.\nWhen the cooling controller pushes back at only `0.35` strength, heat is being born faster than the cooling jacket removes it.\nEvery second, the temperature climbs higher, the reaction burns faster, and the tank rockets `+50.16°C` past target into runaway."
+          "answer": "On ordinary stable machines — like a home thermostat or a simple water tank — slowing a controller down makes the machine calmer and safer.\nOperators carry that habit straight onto a self-heating chemical reactor and turn the cooling controller down to a gentle setting (`0.35` strength).\n\nThat habit triggers a thermal runaway.\nInside this reactor, heat multiplies on its own at a rate of `0.5` per second.\nWhen the cooling controller pushes back at only `0.35` strength, heat is being born faster than the cooling jacket removes it.\nEvery second, the temperature climbs higher, the reaction burns faster, and the tank rockets `+50.16°C` past target into runaway."
         },
         {
-          "question": "Why Does Adding Just 1.4 Seconds of Sensor Wait Break Even a Strong Cooler?",
-          "answer": "Suppose an engineer installs a strong cooling controller (`1.5` strength — three times stronger than the reaction's self-heating rate).\nWith a fast sensor (`0.1` seconds wait), the cooler catches every tiny warm bump instantly and holds temperature rock-steady at `0.0°C` error.\n\nNow add just `1.4` seconds of sensor lag — perhaps from a thick protective sleeve around the thermometer or a slow pipe sample line.\nDuring those `1.4` blind seconds, the self-heating reaction keeps doubling its heat output unchecked.\nWhen the late thermometer finally screams for cold water, the heat wave has already outrun the cooling jacket. Temperature rockets `+50.80°C` into runaway all over again."
+          "question": "Why Does Adding 1.4 Seconds of Sensor Wait Break Even a Strong Cooler?",
+          "answer": "Suppose an engineer installs a strong cooling controller (`1.5` strength — three times stronger than the reaction's self-heating rate).\nWith a fast sensor (`0.1` seconds wait), the cooler catches every tiny warm bump instantly and holds temperature rock-steady at `0.0°C` error.\n\nNow add `1.4` seconds of sensor lag — perhaps from a thick protective sleeve around the thermometer or a slow pipe sample line.\nDuring those `1.4` blind seconds, the self-heating reaction keeps doubling its heat output unchecked.\nWhen the late thermometer finally screams for cold water, the heat wave has already outrun the cooling jacket. Temperature rockets `+50.80°C` into runaway all over again."
         },
         {
           "question": "Why Is There Both a Floor on Controller Strength and a Ceiling on Wait Time?",
@@ -328,8 +328,8 @@
           "answer": "The bottleneck is **waiting and travel time** racing against self-amplifying heat generation.\nWhen a physical system grows faster on its own every second, time itself is the enemy.\nAny sensor sleeve, slow valve, or sluggish rule that adds delay shrinks the narrow window where cooling can still win the race."
         },
         {
-          "question": "Why Do Fast Sensors and Strong, Immediate Cooling Hold the Reactor Calmly on Target?",
-          "answer": "Place the temperature sensor directly inside the reacting liquid with minimal sleeve lag (`0.1s`), and keep cooling controller strength strictly above the reactor's self-heating rate (`1.5 > 0.5`).\nThen every tiny warm bump is met with immediate cold water *before* the reaction speeds up, holding temperature cleanly at `0.0°C` deviation.\n\n---"
+          "question": "Why Do Fast Sensors and Strong, Immediate Cooling Hold the Reactor Steady on Target?",
+          "answer": "Place the temperature sensor directly inside the reacting liquid with minimal sleeve lag (`0.1s`), and keep cooling controller strength above the reactor's self-heating rate (`1.5 > 0.5`).\nThen every tiny warm bump is met with immediate cold water *before* the reaction speeds up, holding temperature right at `0.0°C` deviation.\n\n---"
         }
       ],
       "measured_proof": "- **Too gentle (`0.35` strength, below `0.5` self-heating rate):** Triggered thermal runaway with `+50.16°C` peak deviation.\n- **Strong cooling (`1.5` strength) with fast `0.1s` sensor:** Held stable with `0.0°C` final deviation and zero runaway.\n- **Same strong cooling (`1.5` strength) with `1.4s` sensor delay:** Broke back into thermal runaway with `+50.80°C` peak deviation.",
@@ -340,21 +340,21 @@
       "order": 10,
       "slug": "10-balancing-true-wall-heat-in-fired-heaters",
       "source_path": "docs/lessons/10-balancing-true-wall-heat-in-fired-heaters.md",
-      "source_sha256": "61c2c995243b6094d6f7638b4aaf39a0b8936ffb6529418def198253437a3a6d",
-      "word_count": 723,
+      "source_sha256": "be8d8c7a2146810ae4c16c1cf4428dc4c5774f875b790c641f5ac188c5547821",
+      "word_count": 729,
       "headline": "Balancing True Pipe-Wall Heat Instead of Equal Outlet Temperatures Recovers 35% More Safe Furnace Feed",
       "physical_limit": "Hard physical stops",
       "real_machine": "Four-pass fired refinery furnace where one heating tube has thick carbon crust built up inside its steel wall",
       "lab_proof": "labs/lab10_oil_gas_refining_petrochemical_control.py",
-      "start_from_scratch": "Picture a giant industrial fired furnace in a refinery.\nCold crude oil splits into four parallel steel pipes — called passes — that snake through a roaring firebox before recombining at the exit.\nEach steel pipe has a hard metallurgical safety ceiling: its outside metal wall must never cross `1050°C`, or the steel weakens and ruptures.\n\nOver months of running, hard carbon crust slowly bakes onto the *inside* wall of one of the four pipes.\nThat crust acts like a thick blanket of insulation between the hot outside steel wall and the cooler oil flowing inside.\n\n---",
+      "start_from_scratch": "Picture a giant industrial fired furnace in a refinery.\nCold crude oil splits into four parallel steel pipes — called passes — that snake through a roaring firebox before recombining at the exit.\nEach steel pipe has a hard steel safety ceiling: its outside metal wall must never cross `1050°C`, or the steel weakens and ruptures.\n\nOver months of running, hard carbon crust slowly bakes onto the *inside* wall of one of the four pipes.\nThat crust acts like a thick blanket of insulation between the hot outside steel wall and the cooler oil flowing inside.\n\n---",
       "why_chain": [
         {
           "question": "Why Does Forcing All Four Pipe Exits to the Exact Same Oil Temperature Overheat One Steel Wall?",
-          "answer": "Most refinery furnaces start with a neat-sounding rule: adjust the four pass valves until oil leaving all four pipes has the exact same exit temperature.\nNow trace what happens when Pipe 1 builds up thick carbon crust inside.\n\nBecause the crust blocks heat from reaching the oil, oil leaving Pipe 1 starts coming out slightly cooler than Pipes 2, 3, and 4.\nTo bring Pipe 1's exit oil temperature back up to match the others, the equal-outlet controller **cuts oil flow** through Pipe 1 so the oil lingers longer in the fire.\n\nCutting oil flow through the crusted pipe makes its outside metal wall even *hotter* — because less flowing oil is carrying heat away from that steel tube.\nSoon Pipe 1's outside steel wall slams right into the `1050°C` metal ceiling while Pipes 2, 3, and 4 are still sitting `52.8°C` cooler with massive unused capacity.\nTo keep Pipe 1 from rupturing, operators must throttle down the entire furnace, capping total plant feed at `158.17`."
+          "answer": "Most refinery furnaces start with a neat-sounding rule: adjust the four pass valves until oil leaving all four pipes has the exact same exit temperature.\nNow trace what happens when Pipe 1 builds up thick carbon crust inside.\n\nBecause the crust blocks heat from reaching the oil, oil leaving Pipe 1 starts coming out slightly cooler than Pipes 2, 3, and 4.\nTo bring Pipe 1's exit oil temperature back up to match the others, the equal-outlet controller **cuts oil flow** through Pipe 1 so the oil lingers longer in the fire.\n\nCutting oil flow through the crusted pipe makes its outside metal wall even *hotter* — because less flowing oil is carrying heat away from that steel tube.\nSoon Pipe 1's outside steel wall slams right into the `1050°C` metal ceiling while Pipes 2, 3, and 4 are still sitting `52.8°C` cooler with wide unused safety margin.\nTo keep Pipe 1 from rupturing, operators must throttle down the entire furnace, capping total plant feed at `158.17`."
         },
         {
           "question": "Why Does Turning Up Furnace Burners Make the Bottleneck Worse Instead of Raising Output?",
-          "answer": "Firing the burners harder pushes even more heat onto all four steel pipes at once.\nBecause Pipe 1 is already touching `1050°C`, any extra flame pushes Pipe 1 over its hard rupture wall immediately.\nNo burner adjustment can raise throughput while one crusted tube is starved of cooling oil."
+          "answer": "Firing the burners harder pushes even more heat onto all four steel pipes at once.\nBecause Pipe 1 is already touching `1050°C`, any extra flame pushes Pipe 1 over its hard rupture wall immediately.\nNo burner adjustment can raise total oil flow while one crusted tube is starved of cooling oil."
         },
         {
           "question": "Why Does Sending More Oil Through the Crusted Pipe Cool Its Steel Wall?",
@@ -362,11 +362,11 @@
         },
         {
           "question": "Why Is a Hard Physical Stop the True Physical Limit Here?",
-          "answer": "The bottleneck is **hard physical stops**: the `1050°C` steel-wall metallurgical limit.\nThe furnace is never truly limited by equal exit oil temperatures; it is physically limited by whichever single steel wall hits `1050°C` first."
+          "answer": "The bottleneck is **hard physical stops**: the `1050°C` steel-wall heat limit.\nThe furnace is never truly limited by equal exit oil temperatures; it is physically limited by whichever single steel wall hits `1050°C` first."
         },
         {
-          "question": "Why Does Balancing All Four Pipe Walls Equalize Safety Margin and Recover 35% Safe Throughput?",
-          "answer": "Stop chasing identical exit oil temperatures and balance the four **pipe-wall temperatures** directly instead.\nBy giving the crusted tube slightly more cooling oil flow and trimming the clean tubes slightly, all four steel walls rise together smoothly toward the `1050°C` ceiling with only a `14.5°C` spread.\nBecause no single tube hits the ceiling early, the furnace safely heats `213.6` total feed instead of `158.17` — a `+35.04%` real throughput gain with zero increase in peak metal temperature.\n\n---"
+          "question": "Why Does Balancing All Four Pipe Walls Equalize Safety Margin and Recover 35% More Safe Oil Flow?",
+          "answer": "Stop chasing identical exit oil temperatures and balance the four **pipe-wall temperatures** directly instead.\nBy giving the crusted tube slightly more cooling oil flow and trimming the clean tubes slightly, all four steel walls rise together evenly toward the `1050°C` ceiling with only a `14.5°C` spread.\nBecause no single tube hits the ceiling early, the furnace safely heats `213.6` total feed instead of `158.17` — a `+35.04%` real safe flow gain with zero increase in peak metal temperature.\n\n---"
         }
       ],
       "measured_proof": "- **Equal exit-oil temperature rule:** Left a `52.82°C` spread across the four steel walls and capped total safe feed at `158.17` when the crusted tube hit `1050°C`.\n- **Wall-temperature balancing rule:** Shifted `27.65%` feed to the crusted pipe and cut wall spread to `14.48°C`. Safe furnace feed rose from `158.17` to `213.6` (`+35.04%`).",
@@ -377,8 +377,8 @@
       "order": 11,
       "slug": "11-keeping-fast-fuels-centered-with-slow-base-load",
       "source_path": "docs/lessons/11-keeping-fast-fuels-centered-with-slow-base-load.md",
-      "source_sha256": "4d1ea0e20b0897f24d44e801c8ee473710ebdb7ddba01595ad24393af485da9d",
-      "word_count": 695,
+      "source_sha256": "fcc7cc320cb1493cc4c492432a393c48df93f5ff9ed03bc47dc2dfb8f772924e",
+      "word_count": 694,
       "headline": "Letting Slow Base Fuel Carry Steady Load Keeps Fast Fuel Off Its Stops for Sudden Shocks",
       "physical_limit": "Hard physical stops and multi-hour wait time",
       "real_machine": "Iron blast furnace fed by fast powdered coal injection at the bottom and slow solid coke loaded at the top",
@@ -403,7 +403,7 @@
         },
         {
           "question": "Why Does Gradually Handing Steady Load From Fast Coal to Slow Coke Protect Both Upset and Economy?",
-          "answer": "Keep fast coal controlling live hearth temperature for quick shocks, while adding a gentle second loop that watches *where the fast coal lance is sitting*.\nWhenever fast coal stays above center (`0`), the slow loop steadily increases top coke (`+18.23`).\nHours later, that extra coke descends into the hearth and raises base heat. Fast coal backs off to center (`-0.33`), ready to catch the next sudden cold shock cleanly.\n\n---"
+          "answer": "Keep fast coal controlling live hearth temperature for quick shocks, while adding a gentle second loop that watches *where the fast coal lance is sitting*.\nWhenever fast coal stays above center (`0`), the slow loop steadily increases top coke (`+18.23`).\nHours later, that extra coke descends into the hearth and raises base heat. Fast coal backs off to center (`-0.33`), ready to catch the next sudden cold shock.\n\n---"
         }
       ],
       "measured_proof": "- **Fast coal alone:** Pinned at its `+10` maximum stop for `36.5` hours, left `8.0°C` permanent hearth error, and suffered `137.0` error on the second cold shock.\n- **Fast coal centered by slow coke:** Cut pinned time to `5.75` hours and centered coal at `-0.328`. Final error dropped to `0.336°C`, and second-upset error fell from `137.0` to `12.07`.",
@@ -414,8 +414,8 @@
       "order": 12,
       "slug": "12-tracking-both-offset-and-wear-slope-in-chip-fabs",
       "source_path": "docs/lessons/12-tracking-both-offset-and-wear-slope-in-chip-fabs.md",
-      "source_sha256": "a3597523c2560a744b1fb2af5509bb690e8717497560b66502e8559552a1e8d0",
-      "word_count": 671,
+      "source_sha256": "a039f28d6c1771170ad85d2ea7ee6ca82a19cbf3f6b1410c0031d520f78de4e0",
+      "word_count": 667,
       "headline": "Tracking Only Current Position Leaves a Permanent Lag Behind Steady Chip-Chamber Wear",
       "physical_limit": "Missing or late readings",
       "real_machine": "Semiconductor wafer etch chamber whose etch rate drifts steadily by `+0.08` every wafer between rare lab inspections",
@@ -424,7 +424,7 @@
       "why_chain": [
         {
           "question": "Why Does a Standard Running-Average Filter Always Trail Permanently Behind Steady Chamber Wear?",
-          "answer": "In Lesson 07, blending `30%` of each new wafer reading into a running average beat random gauge noise cleanly.\nNow watch what happens when the chamber is not merely jittering around one spot, but sliding steadily downhill by `+0.08` on every single wafer.\n\nA single running average only estimates *where the chamber was on recent wafers*.\nIt has zero memory of *how fast the chamber is moving*.\nBecause it averages today's wafer with older wafers from three, five, and ten runs ago, its estimate always lags permanently behind the real moving chamber.\n\nEven after a thousand wafers, the single average never catches up — leaving a permanent systematic bias of `+0.2623` on every single wafer (matching the exact math limit of `+0.2667`)."
+          "answer": "In Lesson 07, blending `30%` of each new wafer reading into a running average beat random gauge noise.\nNow watch what happens when the chamber is not only jittering around one spot, but sliding steadily downhill by `+0.08` on every single wafer.\n\nA single running average only estimates *where the chamber was on recent wafers*.\nIt has zero memory of *how fast the chamber is moving*.\nBecause it averages today's wafer with older wafers from three, five, and ten runs ago, its estimate always lags permanently behind the real moving chamber.\n\nEven after a thousand wafers, the single average never catches up — leaving a permanent systematic bias of `+0.2623` on every single wafer (matching the exact math limit of `+0.2667`)."
         },
         {
           "question": "Why Does Raising the Blending Weight Higher Fail to Solve Both Lag and Noise?",
@@ -432,7 +432,7 @@
         },
         {
           "question": "Why Do Direct Physical Checks Still Matter Right After a Chamber Cleaning?",
-          "answer": "Every few hundred wafers, technicians open the chamber and scrub all the residue off the walls.\nIn one single maintenance event, the chamber's true offset jumps abruptly back to its clean starting state.\nAny slow mathematical filter — no matter how clever — takes many wafers to realize the walls were just scrubbed.\nOnly a direct physical inspection wafer right after cleaning resets the estimate cleanly before production resumes."
+          "answer": "Every few hundred wafers, technicians open the chamber and scrub all the residue off the walls.\nIn one single maintenance event, the chamber's true offset jumps abruptly back to its clean starting state.\nAny slow mathematical filter — no matter how clever — takes many wafers to realize the walls were scrubbed.\nOnly a direct physical inspection wafer right after cleaning resets the estimate before production resumes."
         },
         {
           "question": "Why Is Missing or Late Readings the True Physical Limit Here?",
@@ -443,16 +443,16 @@
           "answer": "Keep two simple running numbers instead of one:\n1. A smoothed estimate of the chamber's **current offset** today.\n2. A smoothed estimate of the chamber's **wear speed per wafer** (how much the offset shifts each run).\n\nBefore etching the next wafer, add one step of wear speed onto the current offset.\nNow the recipe aims ahead to where the chamber sits on the next wafer — cutting permanent lag from `+0.2623` straight down to `-0.0011` while keeping noise rejection calm.\n\n---"
         }
       ],
-      "measured_proof": "- **Single running average (position only):** Left a permanent bias of `+0.2623` (theoretical lag `+0.2667`) and average wafer error (`RMSE`) of `0.3699`.\n- **Two-part tracker (position plus wear speed):** Cut permanent bias from `+0.2623` down to `-0.0011` and lowered average wafer error from `0.3699` to `0.2764`.",
-      "proof_summary": "**Single running average (position only):** Left a permanent bias of `+0.2623` (theoretical lag `+0.2667`) and average wafer error (`RMSE`) of `0.3699`. **Two-part tracker (position plus wear speed):** Cut permanent bias from `+0.2623` down to `-0.0011` and lowered average wafer error from `0.3699` to `0.2764`.",
+      "measured_proof": "- **Single running average (position only):** Left a permanent bias of `+0.2623` (theoretical lag `+0.2667`) and average wafer error of `0.3699`.\n- **Two-part tracker (position plus wear speed):** Cut permanent bias from `+0.2623` down to `-0.0011` and lowered average wafer error from `0.3699` to `0.2764`.",
+      "proof_summary": "**Single running average (position only):** Left a permanent bias of `+0.2623` (theoretical lag `+0.2667`) and average wafer error of `0.3699`. **Two-part tracker (position plus wear speed):** Cut permanent bias from `+0.2623` down to `-0.0011` and lowered average wafer error from `0.3699` to `0.2764`.",
       "disproof_test": "Compare the average error across `100` consecutive wafers under steady wear using position-only tracking versus position-plus-speed tracking.\nIf the average error stays near `0.0` even with position-only tracking, then the chamber is not experiencing a steady directional wear slope."
     },
     {
       "order": 13,
       "slug": "13-holding-emergency-battery-reserves-during-price-chasing",
       "source_path": "docs/lessons/13-holding-emergency-battery-reserves-during-price-chasing.md",
-      "source_sha256": "b8c06bbb6a374d81475f4473b4de746bf0f47a2ff83b837bbf243a65977891ed",
-      "word_count": 663,
+      "source_sha256": "760908e05c7b9a25f8215bc6e03fae3164da537614e0687bb93872be8fcfb48b",
+      "word_count": 664,
       "headline": "Selling Every Last Megawatt During Peak Prices Empties the Battery Right Before a Grid Outage",
       "physical_limit": "Wrong short-term goal",
       "real_machine": "Utility-scale grid battery earning revenue from hourly electricity prices while backing up a 60-cycle-per-second power grid",
@@ -461,11 +461,11 @@
       "why_chain": [
         {
           "question": "Why Does a Profit-Maximizing Battery Dispatch Algorithm Leave the Grid Exposed to a Blackout?",
-          "answer": "Suppose an energy trading optimizer is given one clean financial objective: buy cheap electricity overnight, and sell every stored megawatt during expensive evening peak hours to maximize daily dollar revenue.\n\nThe optimizer obeys that rule ruthlessly.\nDuring the expensive evening peak, it drains the battery straight down to empty to collect `$1,027.50` in daily arbitrage revenue.\nThen at hour `19`, a large power plant trips offline.\n\nThe grid screams for `2.0 MWh` of instant emergency backup power.\nBecause the profit-only optimizer already sold the last watt five minutes earlier, the battery delivers `0.0`, leaving a `2.0 MWh` shortfall.\nGrid frequency plunges from `60.0 Hz` down to `58.98 Hz` — tripping under-frequency blackout switches."
+          "answer": "Suppose an energy trading optimizer is given one clean financial objective: buy cheap electricity overnight, and sell every stored megawatt during expensive evening peak hours to maximize daily dollar revenue.\n\nThe optimizer obeys that single rule with zero exceptions.\nDuring the expensive evening peak, it drains the battery straight down to empty to collect `$1,027.50` in daily price-trading revenue.\nThen at hour `19`, a large power plant trips offline.\n\nThe grid screams for `2.0 MWh` of instant emergency backup power.\nBecause the profit-only optimizer already sold the last watt five minutes earlier, the battery delivers `0.0`, leaving a `2.0 MWh` shortfall.\nGrid frequency plunges from `60.0 Hz` down to `58.98 Hz` — tripping automatic blackout switches."
         },
         {
           "question": "Why Does Training a Smarter Price Forecaster Never Prevent the Outage?",
-          "answer": "Better price forecasts only help the optimizer drain the battery *more cleanly* during the highest-priced hours.\nNo price forecast can make a profit-only program keep emergency energy sitting idle unless the program is explicitly forbidden from selling that emergency reserve."
+          "answer": "Better price forecasts only help the optimizer drain the battery faster during the highest-priced hours.\nNo price forecast can make a profit-only program keep emergency energy sitting idle unless the program is explicitly forbidden from selling that emergency reserve."
         },
         {
           "question": "Why Does a Power Grid Need Physical Stored Energy Waiting Before an Outage Happens?",
@@ -477,7 +477,7 @@
         },
         {
           "question": "Why Does Locking a Hard 25% Emergency Reserve Band Hold Grid Speed Safe During a Generator Trip?",
-          "answer": "Build a hard physical reserve floor (`25%` state of charge) directly into the dispatch rules so the energy trader can only buy and sell the top `75%` of the battery.\nDaily arbitrage revenue steps down modestly from `$1,027.50` to `$727.50` — the honest insurance cost of keeping emergency power ready.\nWhen the generator trips at hour `19`, the reserved `25%` injects immediately, delivers `0.0 MWh` shortfall, and arrests grid frequency calmly at `59.88 Hz` with zero blackout trips.\n\n---"
+          "answer": "Build a hard physical reserve floor (`25%` stored energy) directly into the dispatch rules so the energy trader can only buy and sell the top `75%` of the battery.\nDaily price-trading revenue steps down modestly from `$1,027.50` to `$727.50` — the honest insurance cost of keeping emergency power ready.\nWhen the generator trips at hour `19`, the reserved `25%` injects immediately, delivers `0.0 MWh` shortfall, and holds grid speed steady at `59.88 Hz` with zero blackout trips.\n\n---"
         }
       ],
       "measured_proof": "- **Profit-only dispatch (zero reserve floor):** Earned `$1,027.50`, but suffered a `2.0 MWh` shortfall during the hour-19 outage, dropping grid speed to `58.98 Hz` and tripping blackout relays.\n- **Hard `25%` emergency reserve band:** Earned `$727.50`, delivered `0.0 MWh` shortfall, and held grid speed safely at `59.88 Hz` with zero blackout trips.",
@@ -488,21 +488,21 @@
       "order": 14,
       "slug": "14-matching-unequal-heating-and-cooling-power",
       "source_path": "docs/lessons/14-matching-unequal-heating-and-cooling-power.md",
-      "source_sha256": "8fe96d98d19babbaf090968daa303de3f1d8ebf127d07c4630dde46393cc19b9",
-      "word_count": 697,
+      "source_sha256": "219145843ff0bec2d79deb619d7f9b1f372a0ab9a18fd5fb3d5514ff816b9fa1",
+      "word_count": 701,
       "headline": "One Fixed Controller Strength Makes a 9x Stronger Cold Spray Fight Electric Heaters Back and Forth",
       "physical_limit": "Hard physical stops and mismatched hardware strength",
       "real_machine": "Pressurized steam-water tank using gentle electric heaters to raise pressure and a powerful cold-water spray to drop pressure",
       "lab_proof": "labs/lab14_nuclear_fusion_protection_plasma_control.py",
-      "start_from_scratch": "Picture a thick steel pressurizer vessel in a power plant, half full of boiling water and half full of steam.\nTo hold vessel pressure steady, the controller uses two completely different tools depending on which way pressure drifts:\n- When pressure is **too low**, electric immersion heaters at the bottom boil water gently to build pressure up slowly.\n- When pressure is **too high**, a top spray nozzle shoots cold water directly into the steam dome. Steam collapses into liquid, dropping pressure **nine times faster** than heaters raise it.\n\n---",
+      "start_from_scratch": "Picture a thick steel steam-water pressure tank in a power plant, half full of boiling water and half full of steam.\nTo hold vessel pressure steady, the controller uses two completely different tools depending on which way pressure drifts:\n- When pressure is **too low**, electric immersion heaters at the bottom boil water gently to build pressure up slowly.\n- When pressure is **too high**, a top spray nozzle shoots cold water directly into the steam dome. Steam collapses into liquid, dropping pressure **nine times faster** than heaters raise it.\n\n---",
       "why_chain": [
         {
           "question": "Why Does One Standard Controller Make Heaters and Cold Spray Ping-Pong Back and Forth Nine Times?",
-          "answer": "A standard single-gain controller uses the exact same correction strength whether pressure is too high or too low.\nSuppose you tune that controller strong enough so the gentle electric heaters can raise pressure at a reasonable speed.\n\nNow pressure bumps slightly above target, and the controller switches over to the cold-water spray nozzle.\nBecause the cold spray is `9×` more powerful per unit of valve opening than the heaters, that same controller strength delivers a massive blast of cold water.\nPressure slams straight down *below* target (`0.597` bar undershoot) and wakes the heaters back up. The vessel ping-pongs through `9` heater-to-spray reversals, hammering the spray nozzle with thermal shock."
+          "answer": "A standard single-gain controller uses the exact same correction strength whether pressure is too high or too low.\nSuppose you tune that controller strong enough so the gentle electric heaters can raise pressure at a reasonable speed.\n\nNow pressure bumps slightly above target, and the controller switches over to the cold-water spray nozzle.\nBecause the cold spray is `9×` more powerful per unit of valve opening than the heaters, that same controller strength delivers an oversized blast of cold water.\nPressure slams straight down *below* target (`0.597` bar undershoot) and wakes the heaters back up. The vessel ping-pongs through `9` heater-to-spray reversals, hammering the spray nozzle with thermal shock."
         },
         {
           "question": "Why Does Turning Down One Shared Gain for Both Sides Fail to Fix the Mismatch?",
-          "answer": "If you turn the single shared controller down by `9×` so the cold spray behaves politely, the gentle electric heaters become nine times too sluggish.\nWhenever pressure dips low, the heaters barely crawl back toward target, leaving the vessel under-pressurized for minutes.\nNo single number can simultaneously match two physical tools whose strengths differ by a factor of nine."
+          "answer": "If you turn the single shared controller down by `9×` so the cold spray stops slamming pressure down, the gentle electric heaters become nine times too sluggish.\nWhenever pressure dips low, the heaters barely crawl back toward target, leaving the vessel under-pressurized for minutes.\nNo single number can simultaneously match two physical tools whose strengths differ by a factor of nine."
         },
         {
           "question": "Why Does Collapsing Steam With Cold Water Move Pressure Nine Times Faster Than Boiling Water?",
@@ -510,7 +510,7 @@
         },
         {
           "question": "Why Is Hardware Asymmetry and Physical Limits the True Physical Limit Here?",
-          "answer": "The bottleneck is **asymmetric hardware strength paired with hard split-range boundaries** (heaters turn off at `0%` while spray turns on past `0%`).\nTreating two radically unequal physical mechanisms as if they were symmetric twins guarantees either violent cold-spray slams or sluggish heating."
+          "answer": "The bottleneck is **unequal hardware strength paired with a hard handoff boundary** (heaters turn off at `0%` while spray turns on past `0%`).\nTreating two radically unequal physical mechanisms as if they had equal power guarantees either violent cold-spray slams or sluggish heating."
         },
         {
           "question": "Why Does Scaling Controller Strength Down by 9x Only on the Cold-Spray Side Cut Reversals by Two-Thirds?",
@@ -525,8 +525,8 @@
       "order": 15,
       "slug": "15-counting-pending-insulin-before-adding-more",
       "source_path": "docs/lessons/15-counting-pending-insulin-before-adding-more.md",
-      "source_sha256": "6984cfffe499b4ca7451570d04d69a163379e9642c6164b06bafb5f6d8d64bbf",
-      "word_count": 721,
+      "source_sha256": "95340d081926776f731b52f5b5ea4570773bbd0c76ad6a55f254f1fc1236afec",
+      "word_count": 725,
       "headline": "Stacking Fresh Insulin While Earlier Doses Are Still Active Crashes Blood Sugar Into Danger",
       "physical_limit": "Missing or late readings paired with one-sided safety risk",
       "real_machine": "Automated insulin pump dosing a person after a meal whose body absorbs insulin over hours and responds `3.2×` more strongly than average",
@@ -535,7 +535,7 @@
       "why_chain": [
         {
           "question": "Why Does a Naive Automatic Pump Crash Blood Sugar After a Normal Meal?",
-          "answer": "Right after a meal, food digests quickly and blood sugar rises.\nA naive pump sees high blood sugar and pushes a dose of insulin.\nFifteen minutes later, the sensor still reads high because that first insulin dose has barely begun absorbing into the bloodstream.\n\nThe naive pump forgets about the insulin already sitting under the skin. Seeing the still-high reading, it pushes a *second* large dose — and a *third* dose fifteen minutes later.\nTwo hours later, all three stacked doses hit peak strength together at the exact moment meal digestion finishes.\nOn a person `3.2×` more insulin-sensitive than average, that stacked wave (`40.47` units) crashes blood sugar to `68.76 mg/dL`. The person stays in dangerous hypoglycemia for `40` minutes."
+          "answer": "Right after a meal, food digests quickly and blood sugar rises.\nA naive pump sees high blood sugar and pushes a dose of insulin.\nFifteen minutes later, the sensor still reads high because that first insulin dose has barely begun absorbing into the bloodstream.\n\nThe naive pump forgets about the insulin already sitting under the skin. Seeing the still-high reading, it pushes a *second* large dose — and a *third* dose fifteen minutes later.\nTwo hours later, all three stacked doses hit peak strength together at the exact moment meal digestion finishes.\nOn a person `3.2×` more insulin-sensitive than average, that stacked wave (`40.47` units) crashes blood sugar to `68.76 mg/dL`. The person stays in dangerously low blood sugar for `40` minutes."
         },
         {
           "question": "Why Can Waiting for Low Blood Sugar Before Stopping Insulin Never Prevent the Crash?",
@@ -554,28 +554,28 @@
           "answer": "Keep a running physical count of every recent dose still decaying inside the body — called **insulin on board**.\nBefore computing any new dose, subtract the blood-sugar drop already promised by that pending insulin, and cap dosing conservatively because downward crashes are far more dangerous than brief highs.\nTotal insulin delivered drops from `40.47` to `22.07` units, keeping minimum blood sugar safely at `96.35 mg/dL` with `0.0` minutes below `70 mg/dL`.\n\n---"
         }
       ],
-      "measured_proof": "- **Naive pump ignoring pending insulin (`3.2×` sensitive person):** Pushed `40.47` total insulin units, crashed blood sugar to `68.76 mg/dL`, and spent `40.0` minutes in dangerous hypoglycemia (`< 70 mg/dL`).\n- **Pending-insulin-aware asymmetric pump:** Pushed `22.07` total insulin units, held minimum blood sugar at `96.35 mg/dL`, and achieved `0.0` minutes of hypoglycemia.",
-      "proof_summary": "**Naive pump ignoring pending insulin (`3.2×` sensitive person):** Pushed `40.47` total insulin units, crashed blood sugar to `68.76 mg/dL`, and spent `40.0` minutes in dangerous hypoglycemia (`< 70 mg/dL`). **Pending-insulin-aware asymmetric pump:** Pushed `22.07` total insulin units, held minimum blood sugar at `96.35 mg/dL`, and achieved `0.0` minutes of hypoglycemia.",
+      "measured_proof": "- **Naive pump ignoring pending insulin (`3.2×` sensitive person):** Pushed `40.47` total insulin units, crashed blood sugar to `68.76 mg/dL`, and spent `40.0` minutes below the safe `70 mg/dL` blood-sugar floor.\n- **Pending-insulin-aware one-sided pump:** Pushed `22.07` total insulin units, held minimum blood sugar at `96.35 mg/dL`, and achieved `0.0` minutes below `70 mg/dL`.",
+      "proof_summary": "**Naive pump ignoring pending insulin (`3.2×` sensitive person):** Pushed `40.47` total insulin units, crashed blood sugar to `68.76 mg/dL`, and spent `40.0` minutes below the safe `70 mg/dL` blood-sugar floor. **Pending-insulin-aware one-sided pump:** Pushed `22.07` total insulin units, held minimum blood sugar at `96.35 mg/dL`, and achieved `0.0` minutes below `70 mg/dL`.",
       "disproof_test": "Enable pending-insulin accounting on the `3.2×` insulin-sensitive meal test.\nIf blood sugar still crashes below `70 mg/dL` for `20+` minutes, then the assumed insulin absorption duration is set too short for that person's body."
     },
     {
       "order": 16,
       "slug": "16-scaling-steering-strength-with-forward-speed",
       "source_path": "docs/lessons/16-scaling-steering-strength-with-forward-speed.md",
-      "source_sha256": "73d4c79fd5b53d58c8d42d746c5216cebd2735112c4b696d51e847509e22f3a7",
-      "word_count": 710,
-      "headline": "Fixed Steering That Feels Smooth in a Parking Lot Whipsaws Violently at Highway Speed",
+      "source_sha256": "5a2ba747021bafa984a58245039b114492ce9cd9cbbe91bd09673375230f9775",
+      "word_count": 708,
+      "headline": "Fixed Steering That Feels Smooth in a Parking Lot Whipsaws Off the Road at Highway Speed",
       "physical_limit": "Two moves pulling together (forward speed multiplying steering force)",
       "real_machine": "Self-driving vehicle tracking a lane center from slow parking speed (`5 m/s`) up to highway speed (`25 m/s`)",
       "lab_proof": "labs/lab16_motion_robotics_contact_allocation.py",
-      "start_from_scratch": "Picture a car steering itself down the center of a straight road lane.\nA camera measures two simple physical errors: how far sideways the front wheels sit from the lane center, and how many degrees the car's nose is angled away from the road direction.\nA steering motor turns the front tires left or right to pull the car smoothly back onto the lane center.\n\nNow watch what happens when the car drives at `5` meters per second (slow parking-lot speed) versus `25` meters per second (highway speed, roughly `56 mph`).\n\n---",
+      "start_from_scratch": "Picture a car steering itself down the center of a straight road lane.\nA camera measures two simple physical errors: how far sideways the front wheels sit from the lane center, and how many degrees the car's nose is angled away from the road direction.\nA steering motor turns the front tires left or right to pull the car back onto the lane center.\n\nNow watch what happens when the car drives at `5` meters per second (slow parking-lot speed) versus `25` meters per second (highway speed, roughly `56 mph`).\n\n---",
       "why_chain": [
         {
-          "question": "Why Does a Steering Rule That Tracks Smoothly at 5 m/s Swing 10 Meters Off the Road at 25 m/s?",
+          "question": "Why Does a Steering Rule That Tracks Well at 5 m/s Swing 10 Meters Off the Road at 25 m/s?",
           "answer": "Suppose an engineer writes one simple fixed rule: for every meter the car drifts right of center, turn the front wheels left by a fixed angle.\nAt `5 m/s`, that fixed steering angle pulls the car gently back to the lane center and holds `0.0025` meters of final error — completely smooth.\n\nNow accelerate the exact same car to `25 m/s` (`5×` faster) without changing the steering rule.\nAt `25 m/s`, turning the front wheels by that exact same angle throws the car sideways five times faster every single second.\nBefore the car finishes straightening out, it blasts right across the lane center into the opposite shoulder, triggers an equally violent turn back, and whipsaws `10.05` meters off the road."
         },
         {
-          "question": "Why Does Just Making the Fixed Steering Weak Enough for Highway Speed Break Parking-Lot Driving?",
+          "question": "Why Does Making the Fixed Steering Weak Enough for Highway Speed Break Parking-Lot Driving?",
           "answer": "If highway speed makes fixed steering five times too aggressive, why not turn the fixed steering strength down by `5×` everywhere?\nTurn it down for `25 m/s`, and now at `5 m/s` in a tight parking lot the car turns far too sluggishly to hold a curve or park inside a narrow lane.\nOne constant steering number cannot match a physical vehicle whose sideways turning rate multiplies directly with forward speed."
         },
         {
@@ -588,11 +588,11 @@
         },
         {
           "question": "Why Does Dividing Steering Strength by Forward Speed Keep the Car Calm at Every Speed?",
-          "answer": "Divide the sideways-error steering term directly by current forward speed (plus a small floor so it never divides by zero at a standstill), and add the heading-angle alignment directly.\nAt `5 m/s`, the front wheels turn generously to center the car cleanly (`0.0002` meters final error).\nAt `25 m/s`, the rule automatically trims steering angles down by `5×`, keeping sideways recovery calm and holding `0.00` meters final path error with zero whipsaw.\n\n---"
+          "answer": "Divide the sideways-error steering term directly by current forward speed (plus a small floor so it never divides by zero at a standstill), and add the heading-angle alignment directly.\nAt `5 m/s`, the front wheels turn generously to center the car (`0.0002` meters final error).\nAt `25 m/s`, the rule automatically trims steering angles down by `5×`, keeping sideways recovery calm and holding `0.00` meters final path error with zero whipsaw.\n\n---"
         }
       ],
-      "measured_proof": "- **Fixed steering rule:** Tracked smoothly at `5 m/s` (`0.0025` meters final error), yet diverged violently at `25 m/s`, swinging `10.054` meters off path.\n- **Speed-scaled steering rule:** Converged cleanly at both `5 m/s` (`0.0002` meters final error) and `25 m/s` (`0.00` meters final error, `0.729` total path error).",
-      "proof_summary": "**Fixed steering rule:** Tracked smoothly at `5 m/s` (`0.0025` meters final error), yet diverged violently at `25 m/s`, swinging `10.054` meters off path. **Speed-scaled steering rule:** Converged cleanly at both `5 m/s` (`0.0002` meters final error) and `25 m/s` (`0.00` meters final error, `0.729` total path error).",
+      "measured_proof": "- **Fixed steering rule:** Held `0.0025` meters final error at `5 m/s`, yet lost control at `25 m/s`, swinging `10.054` meters off path.\n- **Speed-scaled steering rule:** Held steady at both `5 m/s` (`0.0002` meters final error) and `25 m/s` (`0.00` meters final error, `0.729` total path error).",
+      "proof_summary": "**Fixed steering rule:** Held `0.0025` meters final error at `5 m/s`, yet lost control at `25 m/s`, swinging `10.054` meters off path. **Speed-scaled steering rule:** Held steady at both `5 m/s` (`0.0002` meters final error) and `25 m/s` (`0.00` meters final error, `0.729` total path error).",
       "disproof_test": "Keep the speed-scaled steering rule active and test the vehicle at both `5 m/s` and `25 m/s` from the same `1`-meter sideways offset.\nIf the vehicle still whipsaws off the lane at `25 m/s` while staying calm at `5 m/s`, inspect tire slip or steering-motor lag rather than missing speed scaling."
     }
   ]

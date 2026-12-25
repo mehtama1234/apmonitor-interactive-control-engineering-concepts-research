@@ -102,24 +102,24 @@ def render_handbook(lessons: list[dict[str, object]]) -> str:
     lines = [
         "# Control Engineering from First Principles: Plain-Language Course Handbook",
         "",
-        "**Source of Truth:** Pulled directly from the sixteen handcrafted first-principles essays in `docs/lessons/`.",
+        "**Source of Truth:** Pulled directly from the standalone first-principles essays in `docs/lessons/`.",
         "**Prior Knowledge Assumed:** None. Every lesson starts from scratch in plain everyday words before any specialized name appears.",
-        "**Evidence Basis:** Every measured result matches the local Python simulations in `labs/` (`data/exports/lab-verification-results.json`).",
+        "**Evidence Basis:** Every measured result matches the repeatable laptop physics simulations in `labs/` (`data/exports/lab-verification-results.json`).",
         "",
         "---",
         "",
-        "## Every Automatic Machine Repeats Three Steps — And Fails When a Physical Limit Blocks Them",
+        "## Every Automatic Machine Repeats Three Steps — And Breaks When a Physical Limit Blocks Them",
         "",
         "Every physical machine changes over time.",
         "A heater warms a tank, a valve feeds a pipe, a battery supports a grid, and a steering wheel turns a car.",
         "Control engineering asks one practical question: **how do we steer a moving physical system safely to a goal when the outside world keeps pushing it off course?**",
         "",
         "Whenever a machine swings wildly, wastes energy, or crosses a safety limit, the cause is rarely mysterious.",
-        "Across twenty industrial domains, every failure traces back to **six basic physical limits**.",
+        "Every recurring failure across real industrial, energy, medical, and motion machines traces back to a concrete physical bottleneck.",
         "",
         "---",
         "",
-        "## Six Physical Limits Explain Every Control Failure Across Twenty Industrial Domains",
+        "## The Core Physical Bottlenecks Behind Automatic Control Failures",
         "",
         "1. **Missing Test Movement:** Quiet everyday logs hide how a machine responds when you move a valve on your own.",
         "2. **Missing or Late Readings:** Slow lab checks, noisy gauges, or drifting estimates leave blind gaps while the machine keeps moving.",
@@ -144,7 +144,7 @@ def render_handbook(lessons: list[dict[str, object]]) -> str:
         ]
         lines.extend([
             f"### {item['headline']}",
-            f"- **Core Limit:** {item['physical_limit']}.",
+            f"- **Blocking Limit:** {item['physical_limit']}.",
             f"- **Real Machine:** {item['real_machine']}.",
             f"- **Plain Principle:** {first_sentence(str(first_why['answer']))}",
             f"- **Deep Why Questions Answered:** " + " · ".join(f"*{q['question']}*" for q in why_chain),
@@ -152,7 +152,7 @@ def render_handbook(lessons: list[dict[str, object]]) -> str:
         for pb in proof_bullets:
             lines.append(f"- **Measured Result:** {pb}")
         lines.extend([
-            f"- **Disproof Test:** {first_sentence(str(item['disproof_test']))}",
+            f"- **How to Prove This Wrong:** {first_sentence(str(item['disproof_test']))}",
             f"- **Full Essay:** `{item['source_path']}`",
             "",
         ])

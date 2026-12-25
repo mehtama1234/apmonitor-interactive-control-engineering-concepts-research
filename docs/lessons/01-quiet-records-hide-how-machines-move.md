@@ -25,7 +25,7 @@ Suppose an outside leak or extra downstream demand suddenly pulls water out of t
 The water level starts to drop.
 
 The automatic controller immediately reacts by opening the inlet valve wider to save the level.
-Now look at the saved numbers in the historian spreadsheet.
+Now look at the saved numbers in the saved plant log.
 Every time the water level dipped down, the inlet valve went up.
 
 A standard curve fit sees those two columns moving in opposite directions.
@@ -38,8 +38,8 @@ People often assume a backwards model means they need more history or a smarter 
 Adding a full year of quiet operating logs only adds millions more examples of the controller canceling outside upsets.
 No software can separate two causes when they always move together in opposite directions.
 
-While the controller is active and nobody moves the valve on purpose, the valve position is merely a mirror of the unseen leak.
-More quiet data simply locks in the wrong direction with higher false confidence.
+While the controller is active and nobody moves the valve on purpose, the valve position is a mirror of the unseen leak.
+More quiet data locks in the wrong direction with higher false confidence.
 
 ## Why Does the Tank's Own Physical Response Double When the Water Stands Higher?
 

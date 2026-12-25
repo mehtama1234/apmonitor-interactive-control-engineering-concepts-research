@@ -7,7 +7,7 @@
 
 ## Every Control Failure Across Sixteen Domains Bottoms Out in Six Physical Limits
 
-- **Why do automatic controllers swing wildly or get turned off?** People adjust controller settings before finding which physical limit is blocking the machine.
+- **Why do automatic controllers swing wildly or get turned off?** People adcontroller settings before finding which physical limit is blocking the machine.
 - **Six physical limits govern every case:** missing test movement, missing or late readings, hard physical stops, waiting and travel time, two moves pulling together, and wrong short-term goals.
 - **Grounded in sixteen handcrafted essays:** Every claim traces to `docs/lessons/01-*.md` … `16-*.md` and `data/exports/lab-verification-results.json`.
 - **Presenter Note:** Start by emphasizing that every failure across tanks, furnaces, grids, chip chambers, insulin pumps, and vehicles bottoms out in one of six plain physical limits.
@@ -50,4 +50,4 @@
 - **Heaters vs `9×` cold spray (`14`):** Scaling controller strength down `9×` on the cold-spray side cut violent heater-spray reversals from `9` down to `3`.
 - **Pending insulin doses (`15`):** Counting insulin already active in the body cut dangerous low-sugar time (`< 70 mg/dL`) from `40.0` minutes down to `0.0` minutes (`96.35` min).
 - **Highway steering speed (`16`):** Fixed steering swung `10.054 m` off path at `25 m/s`; dividing steering strength by forward speed held `0.00 m` error at highway speed.
-- **Presenter Note:** Close by inviting the audience to read any of the sixteen full deep-why essays in `docs/lessons/` and run the disproof tests themselves.
+- **Presenter Note:** Close by inviting the audience to read any of the sixteen full deep-why essays in `docs/lessons/` and run the checks that would prove this wrong themselves.

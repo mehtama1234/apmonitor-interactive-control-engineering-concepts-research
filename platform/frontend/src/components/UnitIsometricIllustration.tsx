@@ -108,7 +108,7 @@ const SCENE_BY_SLUG: Record<string, SceneMeta> = {
   },
   "nuclear-fusion-protection-plasma-control": {
     badge: "SLOW HEATERS VS FAST SPRAY",
-    machineTag: "PRESSURIZER: 1× HEATERS VS 9× SPRAY",
+    machineTag: "STEAM TANK: 1× HEATERS VS 9× SPRAY",
     flowLabel: "Lowers controller strength whenever switching from slow heaters to 9× stronger spray",
     guardLabel: "One fixed gain bangs back and forth (9 reversals); matching the 9:1 ratio cuts it to 3",
     caption: "Matching the 9:1 physical power difference stops back-and-forth valve hammering and metal stress.",
@@ -426,7 +426,7 @@ function renderBespokeMachine(slug: string) {
     case "nuclear-fusion-protection-plasma-control":
       return (
         <g>
-          {/* Vertical Nuclear Pressurizer Vessel */}
+          {/* Vertical Nuclear Steam Pressure Tank Vessel */}
           {isoCylinder(360, 194, 58, 18, 114, "var(--sand)", "var(--paper)", 0.45)}
           {/* Top 9x cold spray nozzle */}
           <path d="M 360 80 L 342 110 M 360 80 L 360 112 M 360 80 L 378 110" stroke="var(--rust)" strokeWidth="2.6" />

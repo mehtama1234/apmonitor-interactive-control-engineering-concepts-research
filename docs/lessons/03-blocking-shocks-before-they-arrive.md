@@ -32,7 +32,7 @@ When people see a large tank dip, their first instinct is to crank up the contro
 Cranking up strength makes the valve slam harder *after* the error has already arrived.
 It cannot go back in time and erase the seconds lost while the shock traveled through the tank.
 
-Stronger late pushes simply drive the tank past target in the opposite direction, turning one clean shock into minutes of sloshing waves.
+Stronger late pushes drive the tank past target in the opposite direction, turning one clean shock into minutes of sloshing waves.
 
 ## Why Do Upstream Pressure Swings and Outlet Demand Changes Enter at Different Physical Places?
 

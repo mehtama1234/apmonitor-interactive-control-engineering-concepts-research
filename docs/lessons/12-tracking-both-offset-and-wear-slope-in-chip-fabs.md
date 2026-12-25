@@ -16,8 +16,8 @@ Because measuring every finished wafer under a microscope is slow and expensive,
 
 ## Why Does a Standard Running-Average Filter Always Trail Permanently Behind Steady Chamber Wear?
 
-In Lesson 07, blending `30%` of each new wafer reading into a running average beat random gauge noise cleanly.
-Now watch what happens when the chamber is not merely jittering around one spot, but sliding steadily downhill by `+0.08` on every single wafer.
+In Lesson 07, blending `30%` of each new wafer reading into a running average beat random gauge noise.
+Now watch what happens when the chamber is not only jittering around one spot, but sliding steadily downhill by `+0.08` on every single wafer.
 
 A single running average only estimates *where the chamber was on recent wafers*.
 It has zero memory of *how fast the chamber is moving*.
@@ -35,8 +35,8 @@ One single number cannot simultaneously reject random noise *and* stay ahead of 
 
 Every few hundred wafers, technicians open the chamber and scrub all the residue off the walls.
 In one single maintenance event, the chamber's true offset jumps abruptly back to its clean starting state.
-Any slow mathematical filter — no matter how clever — takes many wafers to realize the walls were just scrubbed.
-Only a direct physical inspection wafer right after cleaning resets the estimate cleanly before production resumes.
+Any slow mathematical filter — no matter how clever — takes many wafers to realize the walls were scrubbed.
+Only a direct physical inspection wafer right after cleaning resets the estimate before production resumes.
 
 ## Why Is Missing or Late Readings the True Physical Limit Here?
 
@@ -56,7 +56,7 @@ Now the recipe aims ahead to where the chamber sits on the next wafer — cuttin
 
 ## Measured Before-and-After Proof
 
-- **Single running average (position only):** Left a permanent bias of `+0.2623` (theoretical lag `+0.2667`) and average wafer error (`RMSE`) of `0.3699`.
+- **Single running average (position only):** Left a permanent bias of `+0.2623` (theoretical lag `+0.2667`) and average wafer error of `0.3699`.
 - **Two-part tracker (position plus wear speed):** Cut permanent bias from `+0.2623` down to `-0.0011` and lowered average wafer error from `0.3699` to `0.2764`.
 
 ## What Exact Observation Would Prove This Explanation Wrong?

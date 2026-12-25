@@ -10,7 +10,7 @@
 
 Picture a giant industrial fired furnace in a refinery.
 Cold crude oil splits into four parallel steel pipes — called passes — that snake through a roaring firebox before recombining at the exit.
-Each steel pipe has a hard metallurgical safety ceiling: its outside metal wall must never cross `1050°C`, or the steel weakens and ruptures.
+Each steel pipe has a hard steel safety ceiling: its outside metal wall must never cross `1050°C`, or the steel weakens and ruptures.
 
 Over months of running, hard carbon crust slowly bakes onto the *inside* wall of one of the four pipes.
 That crust acts like a thick blanket of insulation between the hot outside steel wall and the cooler oil flowing inside.
@@ -26,14 +26,14 @@ Because the crust blocks heat from reaching the oil, oil leaving Pipe 1 starts c
 To bring Pipe 1's exit oil temperature back up to match the others, the equal-outlet controller **cuts oil flow** through Pipe 1 so the oil lingers longer in the fire.
 
 Cutting oil flow through the crusted pipe makes its outside metal wall even *hotter* — because less flowing oil is carrying heat away from that steel tube.
-Soon Pipe 1's outside steel wall slams right into the `1050°C` metal ceiling while Pipes 2, 3, and 4 are still sitting `52.8°C` cooler with massive unused capacity.
+Soon Pipe 1's outside steel wall slams right into the `1050°C` metal ceiling while Pipes 2, 3, and 4 are still sitting `52.8°C` cooler with wide unused safety margin.
 To keep Pipe 1 from rupturing, operators must throttle down the entire furnace, capping total plant feed at `158.17`.
 
 ## Why Does Turning Up Furnace Burners Make the Bottleneck Worse Instead of Raising Output?
 
 Firing the burners harder pushes even more heat onto all four steel pipes at once.
 Because Pipe 1 is already touching `1050°C`, any extra flame pushes Pipe 1 over its hard rupture wall immediately.
-No burner adjustment can raise throughput while one crusted tube is starved of cooling oil.
+No burner adjustment can raise total oil flow while one crusted tube is starved of cooling oil.
 
 ## Why Does Sending More Oil Through the Crusted Pipe Cool Its Steel Wall?
 
@@ -43,14 +43,14 @@ Shifting `27.65%` of total furnace feed into the crusted pass cools its exit oil
 
 ## Why Is a Hard Physical Stop the True Physical Limit Here?
 
-The bottleneck is **hard physical stops**: the `1050°C` steel-wall metallurgical limit.
+The bottleneck is **hard physical stops**: the `1050°C` steel-wall heat limit.
 The furnace is never truly limited by equal exit oil temperatures; it is physically limited by whichever single steel wall hits `1050°C` first.
 
-## Why Does Balancing All Four Pipe Walls Equalize Safety Margin and Recover 35% Safe Throughput?
+## Why Does Balancing All Four Pipe Walls Equalize Safety Margin and Recover 35% More Safe Oil Flow?
 
 Stop chasing identical exit oil temperatures and balance the four **pipe-wall temperatures** directly instead.
-By giving the crusted tube slightly more cooling oil flow and trimming the clean tubes slightly, all four steel walls rise together smoothly toward the `1050°C` ceiling with only a `14.5°C` spread.
-Because no single tube hits the ceiling early, the furnace safely heats `213.6` total feed instead of `158.17` — a `+35.04%` real throughput gain with zero increase in peak metal temperature.
+By giving the crusted tube slightly more cooling oil flow and trimming the clean tubes slightly, all four steel walls rise together evenly toward the `1050°C` ceiling with only a `14.5°C` spread.
+Because no single tube hits the ceiling early, the furnace safely heats `213.6` total feed instead of `158.17` — a `+35.04%` real safe flow gain with zero increase in peak metal temperature.
 
 ---
 

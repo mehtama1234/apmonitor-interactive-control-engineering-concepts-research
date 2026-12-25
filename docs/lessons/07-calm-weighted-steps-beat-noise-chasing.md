@@ -48,7 +48,7 @@ Because each reading is both late (arriving only after the batch ends) and noisy
 
 Instead of jumping `100%` of the latest reading, blend only `30%` of the newest error into your running estimate of chamber wear while keeping `70%` of your previous estimate.
 Random up-and-down gauge jitter cancels itself out across runs because positive and negative bounces average near zero.
-Meanwhile, real steady wear pushes in the same direction every run, so the `30%` weighted steps track the real wear smoothly while keeping recipe changes nearly four times calmer.
+Meanwhile, real steady wear pushes in the same direction every run, so the `30%` weighted steps track the real wear steadily while keeping recipe changes nearly four times calmer.
 
 ---
 

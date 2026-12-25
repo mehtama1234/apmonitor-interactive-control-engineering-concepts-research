@@ -22,17 +22,17 @@ A grid battery can inject instant emergency power in milliseconds — *if* it st
 
 Suppose an energy trading optimizer is given one clean financial objective: buy cheap electricity overnight, and sell every stored megawatt during expensive evening peak hours to maximize daily dollar revenue.
 
-The optimizer obeys that rule ruthlessly.
-During the expensive evening peak, it drains the battery straight down to empty to collect `$1,027.50` in daily arbitrage revenue.
+The optimizer obeys that single rule with zero exceptions.
+During the expensive evening peak, it drains the battery straight down to empty to collect `$1,027.50` in daily price-trading revenue.
 Then at hour `19`, a large power plant trips offline.
 
 The grid screams for `2.0 MWh` of instant emergency backup power.
 Because the profit-only optimizer already sold the last watt five minutes earlier, the battery delivers `0.0`, leaving a `2.0 MWh` shortfall.
-Grid frequency plunges from `60.0 Hz` down to `58.98 Hz` — tripping under-frequency blackout switches.
+Grid frequency plunges from `60.0 Hz` down to `58.98 Hz` — tripping automatic blackout switches.
 
 ## Why Does Training a Smarter Price Forecaster Never Prevent the Outage?
 
-Better price forecasts only help the optimizer drain the battery *more cleanly* during the highest-priced hours.
+Better price forecasts only help the optimizer drain the battery faster during the highest-priced hours.
 No price forecast can make a profit-only program keep emergency energy sitting idle unless the program is explicitly forbidden from selling that emergency reserve.
 
 ## Why Does a Power Grid Need Physical Stored Energy Waiting Before an Outage Happens?
@@ -49,9 +49,9 @@ The optimizer treats emergency reserve as "wasted unsold inventory" until the mo
 
 ## Why Does Locking a Hard 25% Emergency Reserve Band Hold Grid Speed Safe During a Generator Trip?
 
-Build a hard physical reserve floor (`25%` state of charge) directly into the dispatch rules so the energy trader can only buy and sell the top `75%` of the battery.
-Daily arbitrage revenue steps down modestly from `$1,027.50` to `$727.50` — the honest insurance cost of keeping emergency power ready.
-When the generator trips at hour `19`, the reserved `25%` injects immediately, delivers `0.0 MWh` shortfall, and arrests grid frequency calmly at `59.88 Hz` with zero blackout trips.
+Build a hard physical reserve floor (`25%` stored energy) directly into the dispatch rules so the energy trader can only buy and sell the top `75%` of the battery.
+Daily price-trading revenue steps down modestly from `$1,027.50` to `$727.50` — the honest insurance cost of keeping emergency power ready.
+When the generator trips at hour `19`, the reserved `25%` injects immediately, delivers `0.0 MWh` shortfall, and holds grid speed steady at `59.88 Hz` with zero blackout trips.
 
 ---
 

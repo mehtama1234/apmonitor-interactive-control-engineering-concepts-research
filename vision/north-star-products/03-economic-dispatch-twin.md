@@ -13,7 +13,7 @@ Standard plant controllers hold a fixed temperature, level, or pressure all day 
 That fixed target ignores shifting electricity prices, solar swings, and equipment wear.
 As a result, plants leave more than 10% of daily energy savings on the table.
 
-Chasing price arbitrage alone creates a different failure.
+Chasing price price trading alone creates a different failure.
 If a grid battery sells every spare kilowatt-hour for peak prices, it sits empty when a generator trips.
 Meanwhile, fixed-delay predictors fail when flow rate slows down and pipe travel time grows longer.
 Linear step-response models also drift as heat exchangers foul over time.

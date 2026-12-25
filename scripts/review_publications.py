@@ -67,6 +67,8 @@ BANNED_TERMS = [
     "cbf-qp", "rga", "ewma", "simc", "hmac", "siem", "identifiability",
     "bifurcation", "triangulation", "closed-loop", "setpoint", "actuator",
     "telemetry", "deterministic", "shadow study", "append-only", "overshoot",
+    "hypoglycemia", "arbitrage", "metallurgical", "barrier-function",
+    "co-optimizes", "co-optimization", "under-frequency", "pressurizer",
     # Analogies
     "like a battery", "as a battery", "like a car", "like driving",
     # Internal-cliché numbered headers, weak labels & raw internal inventory counts
@@ -81,7 +83,8 @@ BANNED_TERMS = [
 ]
 
 VAGUE_FILLERS = [
-    "things", "really", "actually", "very", "various", "several", "basically", "optimal", "leverage", "utilize",
+    "things", "really", "actually", "very", "various", "several", "basically",
+    "optimal", "leverage", "utilize", "merely", "ruthlessly", "catastrophically",
 ]
 
 
@@ -171,8 +174,8 @@ def review_document(kind: str, path: Path) -> dict[str, object]:
         rubric_checks.append(f"handbook_essays={h3_count}/16")
         if h3_count < 16:
             errors.append(f"Handbook expected 16 standalone insight headings, found {h3_count}")
-        if text.count("**Core Limit:**") < 16 or text.count("**Plain Principle:**") < 16:
-            errors.append("Handbook entries must each state '**Core Limit:**' and '**Plain Principle:**'")
+        if text.count("**Blocking Limit:**") < 16 or text.count("**Plain Principle:**") < 16:
+            errors.append("Handbook entries must each state '**Blocking Limit:**' and '**Plain Principle:**'")
 
     elif kind == "lesson":
         word_count = len(prose_only.split())

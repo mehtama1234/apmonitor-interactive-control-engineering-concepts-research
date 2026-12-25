@@ -17,12 +17,12 @@ During that wait, the controller is flying blind to the effect of its own latest
 
 ---
 
-## Why Does a Fast Delay Predictor Suddenly Swing Wildly When Plant Throughput Slows Down?
+## Why Does a Fast Delay Predictor Suddenly Swing Wildly When Plant Flow Speed Slows Down?
 
 To beat the long waiting gap, engineers often build an internal software copy of the pipe.
 That software copy predicts how hot the water will be when it arrives, subtracting the pipe's travel delay so the controller can push much faster than a cautious standard controller.
 
-When pipe flow speed matches the number typed into the software, this predictor works cleanly and cuts total error nearly in half.
+When pipe flow speed matches the number typed into the software, this predictor cuts total error nearly in half.
 Now suppose the plant cuts production flow speed by `35%`.
 Water moves more slowly down the same fixed pipe length, so the real travel time stretches by `35%`.
 
@@ -67,4 +67,4 @@ A calm delay-safe rule gives up a little peak speed on ideal days, yet stays roc
 ## What Exact Observation Would Prove This Explanation Wrong?
 
 Slow the pipe flow rate by `35%` without updating the predictor's stored delay time.
-If temperature still settles calmly with under `10%` swing past target, then pipe travel time was not dominating the loop's stability.
+If temperature still settles with under `10%` swing past target, then pipe travel time was not dominating the loop's stability.

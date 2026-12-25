@@ -82,9 +82,9 @@
 - Automated contract checks prove zero plant-write or valve-command routes exist anywhere in the system.
 - Every browser check matches the server physics engine identically so offline reviews stay trustworthy.
 - Every writeup and slide is screened automatically to keep jargon, buzzwords, and empty claims out.
-- **Presenter Note:** Read-only safety and plain language are enforced by automated checks on every change, not just promised on slides.
+- **Presenter Note:** Read-only safety and plain language are enforced by automated checks on every change, not only promised on slides.
 
-## Do Not Take Our Word for It — Run Every Disproof Test Yourself
+## Do Not Take Our Word for It — Run Every Check That Proves This Wrong Yourself
 - Every lesson states the exact observation that would prove its physical explanation wrong.
 - Try the live sliders on `/projects`, read the paper on `/whitepaper`, or test your judgment on `/assessment`.
-- **Presenter Note:** Open the floor for questions and invite attendees to run the live sliders and disproof tests themselves.
+- **Presenter Note:** Open the floor for questions and invite attendees to run the live sliders and checks that would prove this wrong themselves.
