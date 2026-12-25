@@ -165,18 +165,28 @@ def review_document(kind: str, path: Path) -> dict[str, object]:
             errors.append("Handbook units must each state '**Core Limit:**' and '**Plain Principle:**'")
 
     elif kind == "lesson":
-        required_headings = (
-            "## Why Does This Machine Fail?",
-            "## Why Does Pushing Harder or Retuning Not Fix It?",
-            "## Which Physical Limit Is Blocking the Machine?",
-            "## What Is Physically Moving or Waiting Inside the Machine?",
-            "## Measured Before-and-After Proof",
-            "## What Exact Test Would Prove This Explanation Wrong?",
-        )
-        missing_headings = [h for h in required_headings if h not in text]
-        rubric_checks.append(f"lesson_why_sections={len(required_headings) - len(missing_headings)}/{len(required_headings)}")
-        if missing_headings:
-            errors.append(f"Lesson missing required deep-why headings: {', '.join(missing_headings)}")
+        word_count = len(prose_only.split())
+        why_headings = [
+            m.group(1).strip()
+            for m in re.finditer(r"^##\s+(Why\s+.+\?)$", text, flags=re.MULTILINE)
+        ]
+        has_start = bool(re.search(r"^##\s+Start From Scratch", text, flags=re.MULTILINE))
+        has_proof = "## Measured Before-and-After Proof" in text
+        has_disproof = bool(re.search(r"^##\s+What Exact .+ Would Prove This .+ Wrong\?$", text, flags=re.MULTILINE))
+        rubric_checks.append(f"bespoke_why_questions={len(why_headings)}")
+        rubric_checks.append(f"words={word_count}")
+        if word_count < 350:
+            errors.append(f"Lesson too short ({word_count} words < 350 minimum for deep first-principles explanation)")
+        if len(why_headings) < 5:
+            errors.append(f"Lesson must include >= 5 bespoke '## Why ...?' headings (found {len(why_headings)})")
+        if len(set(why_headings)) != len(why_headings):
+            errors.append("Lesson has duplicate '## Why ...?' headings")
+        if not has_start:
+            errors.append("Lesson missing '## Start From Scratch...' zero-background opening")
+        if not has_proof:
+            errors.append("Lesson missing '## Measured Before-and-After Proof' section")
+        if not has_disproof:
+            errors.append("Lesson missing disproof test section")
 
     elif kind == "product_brief":
         if path.name.startswith("01-"):
