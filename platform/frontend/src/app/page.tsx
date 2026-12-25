@@ -47,6 +47,9 @@ export default function Home() {
         <Link className="sd-btn sd-btn--quiet" href="/deck">
           14-Slide Keynote Deck
         </Link>
+        <Link className="sd-btn sd-btn--quiet" href="/strategy">
+          Market, Startup &amp; Patent Deck
+        </Link>
         <Link className="sd-btn sd-btn--quiet" href="/assessment">
           Mastery Exam
         </Link>

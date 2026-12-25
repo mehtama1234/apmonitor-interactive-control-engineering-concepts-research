@@ -19,6 +19,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 KIT_FILES = [
     ("whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md", "docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md"),
     ("slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md", "docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md"),
+    ("slides/CONTROL-OS-MARKET-SOTA-INVESTOR-DECK.md", "docs/slides/CONTROL-OS-MARKET-SOTA-INVESTOR-DECK.md"),
+    ("strategy/SOTA-STARTUP-PATENT-LANDSCAPE.md", "docs/strategy/SOTA-STARTUP-PATENT-LANDSCAPE.md"),
     ("guide/PLAIN-LANGUAGE-COURSE-HANDBOOK.md", "docs/guide/PLAIN-LANGUAGE-COURSE-HANDBOOK.md"),
     ("evidence/lab-verification-results.json", "data/exports/lab-verification-results.json"),
     ("deployment/PRODUCTION-DEPLOYMENT.md", "platform/docs/PRODUCTION-DEPLOYMENT.md"),

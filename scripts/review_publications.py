@@ -24,6 +24,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 PUBLICATIONS = [
     ("whitepaper", REPO_ROOT / "docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md"),
     ("deck", REPO_ROOT / "docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md"),
+    ("strategy_deck", REPO_ROOT / "docs/slides/CONTROL-OS-MARKET-SOTA-INVESTOR-DECK.md"),
+    ("strategy_brief", REPO_ROOT / "docs/strategy/SOTA-STARTUP-PATENT-LANDSCAPE.md"),
     ("handbook", REPO_ROOT / "docs/guide/PLAIN-LANGUAGE-COURSE-HANDBOOK.md"),
     ("product_brief", REPO_ROOT / "vision/north-star-products/01-loop-doctor-copilot.md"),
     ("product_brief", REPO_ROOT / "vision/north-star-products/02-constraint-edge-autopilot.md"),
@@ -35,6 +37,7 @@ PUBLICATIONS = [
 
 WEB_COMPONENTS = [
     ("web_home", REPO_ROOT / "platform/frontend/src/app/page.tsx"),
+    ("web_strategy", REPO_ROOT / "platform/frontend/src/components/StrategyLandscapeClient.tsx"),
     ("web_learn", REPO_ROOT / "platform/frontend/src/components/CurriculumIndexClient.tsx"),
     ("web_projects", REPO_ROOT / "platform/frontend/src/components/ProjectsShowcaseClient.tsx"),
     ("web_sandbox", REPO_ROOT / "platform/frontend/src/components/FirstPrinciplesSandbox.tsx"),
@@ -119,12 +122,13 @@ def review_document(kind: str, path: Path) -> dict[str, object]:
         errors.append(f"Sentence exceeds 32 words ({len(ls.split())}w): {ls[:90]}…")
 
     slide_count = 0
-    if kind == "deck":
+    if kind in {"deck", "strategy_deck"}:
+        min_slides = 14 if kind == "deck" else 12
         slides = re.split(r"^##\s+Slide\s+", text, flags=re.MULTILINE)[1:]
         slide_count = len(slides)
         rubric_checks.append(f"slides={slide_count}")
-        if slide_count < 14:
-            errors.append(f"Expected >= 14 slides, found {slide_count}")
+        if slide_count < min_slides:
+            errors.append(f"Expected >= {min_slides} slides, found {slide_count}")
         for idx, body in enumerate(slides, start=1):
             bullets = [l for l in body.splitlines() if l.strip().startswith("- ")]
             if not bullets:
