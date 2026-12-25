@@ -1,8 +1,10 @@
-# Deep Survey: Model Predictive Control, Economic Optimization & Learning Frontier
+# Economic Model Predictive Control Cuts Energy Cost by Replacing Fixed Setpoint Proxies With Direct Cost Objectives
 
 - **Slug:** `mpc-economic-optimization-frontier`
 - **Wave:** Wave 2 (Theme 8 of 8)
 - **Fundamental Limit:** `incentive_or_proxy_gap`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v09-mpc-optimization.md` (Volume 9: Model Predictive Control and Economic Optimization — Hot-Air Balloon behind dead time, planning moves ahead, choosing where to operate)
   - `raw-material/auto-ingested/v11-refining.md` (Volume 11: Petroleum Refining — throughput, quality, limits)
@@ -16,6 +18,8 @@
   - `raw-material/frontier-sources/degrave-2022-tokamak-plasma-rl.md` (Degrave et al. 2022 Tokamak Deep RL)
 
 ---
+
+**Why does holding a fixed setpoint waste money when prices and tariffs vary, and how does Economic MPC pre-cool or pre-load safely inside hard physical bounds?**
 
 ## 1. Receding-Horizon Planning & Closing the Proxy Gap
 

@@ -1,8 +1,10 @@
-# Deep Survey: Motion Control, Robotics & Autonomous Systems — Tracking, Disturbance Rejection & Control Allocation
+# Speed-Normalized Steering and Prioritized Actuator Allocation Keep Motion Loops Stable Across Speeds
 
 - **Slug:** `motion-robotics-contact-allocation`
 - **Wave:** Wave 4 (Theme 16 of 16)
 - **Fundamental Limit:** `waiting_or_movement`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v20-motion-robotics.md` (Volume 20: Motion Control, Robotics, and Autonomous Systems — Autonomous Vehicle Stanley speed-dependent lane keeping, Drone Taxi payload feedforward & urban wind estimation, robot arm contact & control allocation)
 - **Pinned Frontier Sources:**
@@ -12,11 +14,13 @@
 
 ---
 
+**Why does a fixed steering gain that tracks smoothly at low speed diverge violently at high speed, and how do speed-normalized geometry and control allocation keep moving vehicles stable?**
+
 ## 1. Speed-Dependent Kinematics, Wind Observers & Over-Actuated Allocation
 
 Volume 20 (`raw-material/auto-ingested/v20-motion-robotics.md`) moves from fluid tanks to rigid bodies moving through physical space—where **`waiting_or_movement`** limits (inertia, momentum, steering rate, rotor thrust saturation, and contact forces) govern every millisecond:
 
-1. **Autonomous Vehicle Lane Keeping (Stanley Path-Following Law):** On a kinematic bicycle, steering angle $\delta$ creates yaw rate $\dot{\psi} = (v/L)\tan\delta$ proportional to road speed $v$. A fixed cross-track gain that tracks smoothly at parking-lot speeds violently oscillates on the highway. The **Stanley law** divides cross-track error $e$ by forward speed $v$ inside an $\arctan$ term:
+1. **Autonomous Vehicle Lane Keeping (Stanley Path-Following Law):** On a kinematic bicycle, steering angle $\delta$ creates yaw rate $\dot{\psi} = (v/L)\tan\delta$ proportional to road speed $v$. A fixed cross-track gain that tracks smoothly at parking-lot speeds violently oscillates on the open road. The **Stanley law** divides cross-track error $e$ by forward speed $v$ inside an $\arctan$ term:
    $$\delta(t) = \psi_e(t) + \arctan\!\left(\frac{k\, e(t)}{v(t) + v_0}\right)$$
    canceling speed dependence by construction while saturating smoothly for large lateral offsets.
 2. **Drone Taxi Urban Wind & Payload Control:** A passenger multirotor picks up a new payload mass at every rooftop and hits sudden crosswind gusts emerging from between skyscrapers. Measuring or estimating payload mass for **thrust feedforward** immediately re-centers hover trim, while a **disturbance observer (wind estimator)** cancels sustained gusts far faster than pure integral windup.
@@ -30,5 +34,5 @@ Decoupling motion control into (a) an outer trajectory/wrench controller (Stanle
 
 - **Academia:** Establishes nonlinear path-following stability (Stanley), disturbance observers, CBF obstacle/contact invariance (Ames et al. 2019), and data-driven quadcopter predictive control (DeePC; Coulson et al. 2019).
 - **Industrial Lab:** Autonomous vehicles, eVTOL/multirotor flight stacks, and spacecraft GNC separate trajectory planning, disturbance estimation, and constrained control allocation into modular real-time loops.
-- **Industry Production Reality:** Fixed-gain steering or hover controllers tuned at nominal speed/weight destabilize at highway speed or under heavy urban payload/wind shifts; unallocated actuator saturation causes yaw/roll cross-coupling and loss of control.
+- **Industry Production Reality:** Fixed-gain steering or hover controllers tuned at nominal speed/weight destabilize at fast-road speed or under heavy urban payload/wind shifts; unallocated actuator saturation causes yaw/roll cross-coupling and loss of control.
 - **Gap Diagnosis:** Physical motion cannot teleport—speed-normalized geometry (Stanley), payload/wind feedforward-observers, and prioritized control allocation are required so inertia and actuator limits never turn a tracking error into an unstable crash.

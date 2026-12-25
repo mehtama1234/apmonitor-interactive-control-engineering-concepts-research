@@ -1,8 +1,10 @@
-# Deep Survey: Mining, Mineral Processing & Metals Under Variable Ore and Sparse Assays
+# Mid-Ranging Fast and Slow Actuators Preserves Headroom Under Multi-Hour Lags and Sparse Assays
 
 - **Slug:** `mining-metals-sparse-assay-control`
 - **Wave:** Wave 3 (Theme 11 of 16)
 - **Fundamental Limit:** `sample_support`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v15-mining-minerals.md` (Volume 15: Mining & Mineral Processing — Three Feeders & One Belt Scale with speed-dependent delays; SAG Mill Impact-Zone Control)
   - `raw-material/auto-ingested/v16-iron-steel-metals.md` (Volume 16: Iron, Steel, and Metals Production — Iron Blast Furnace mid-ranging coal vs. 5-hour coke on a sampled hearth; Hydrogen Direct Reduction Shaft Furnace 6-hour lag)
@@ -12,6 +14,8 @@
   - `raw-material/frontier-sources/desborough-miller-starr-bauer-industrial-loop-health.md` (ABB LPM on industrial mineral/metals loops)
 
 ---
+
+**Why does using a fast coal actuator alone leave a blast furnace defenseless once it hits its stop, and how does mid-ranging with slow coke restore control range under sparse assays?**
 
 ## 1. Variable Feed, Multi-Hour Lags & Single-Point Measurements
 

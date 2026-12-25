@@ -1,8 +1,10 @@
-# Deep Survey: Biological Systems & Human Performance — Variable Subjects, Asymmetric Risk & One-Sided Actuation
+# Asymmetric Risk and Pending-Dose Accounting Prevent Overdosing in Variable Biological Systems
 
 - **Slug:** `biological-human-sparse-safety-control`
 - **Wave:** Wave 4 (Theme 15 of 16)
 - **Fundamental Limit:** `sample_support`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v19-biological-human.md` (Volume 19: Control of Biological Systems and Human Performance — Artificial Pancreas one-sided insulin actuation & asymmetric risk; Closed-Loop Anesthesia population-model inversion with feedback; bioreactors)
 - **Pinned Frontier Sources:**
@@ -11,6 +13,8 @@
   - `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md` (Beal et al. 2018 nonlinear estimation & MPC)
 
 ---
+
+**Why does a symmetric tracking controller dangerously overdose a patient with high insulin sensitivity, and how do pending-dose accounting and asymmetric safety bounds prevent low-glucose crashes?**
 
 ## 1. One-Sided Actuation & Asymmetric Clinical Risk
 

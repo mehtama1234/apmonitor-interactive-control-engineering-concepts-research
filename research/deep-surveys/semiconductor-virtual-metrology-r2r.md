@@ -1,8 +1,10 @@
-# Deep Survey: Semiconductor Manufacturing — Virtual Metrology, Mid-Ranging & Run-to-Run Control
+# Double-EWMA Slope Tracking and Gated Virtual Metrology Eliminate Ramp Bias in Semiconductor Chambers
 
 - **Slug:** `semiconductor-virtual-metrology-r2r`
 - **Wave:** Wave 3 (Theme 12 of 16)
 - **Fundamental Limit:** `information`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v14-semiconductor.md` (Volume 14: Control in Semiconductor Manufacturing — Siemens Polysilicon Reactor gain scheduling, Czochralski Crystal Puller mid-ranging, wafer R2R control)
 - **Pinned Frontier Sources:**
@@ -10,6 +12,8 @@
   - `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md` (Beal et al. 2018 dynamic optimization & state estimation)
 
 ---
+
+**Why does single-EWMA control retain a permanent steady-state offset under linear chamber drift, and how do Double-EWMA and gated virtual metrology close the delay gap?**
 
 ## 1. Processed in Seconds, Measured an Hour Later
 
@@ -24,11 +28,11 @@ Across the semiconductor flow from silicon ingot to patterned wafer, three disti
 
 ## 2. High-Mix Threading & Virtual Metrology Risk
 
-In high-mix fabs running dozens of products and recipes across multiple chambers, R2R controllers partition state estimates by **context thread** (`tool + chamber + recipe + product`). When metrology is delayed by $d$ wafers, naive R2R double-counts the same unmeasured offset across $d$ in-flight wafers and oscillates unless **virtual metrology (VM)**—predicting wafer thickness from live chamber RF power, gas flow, and optical emission traces—bridges the metrology delay gap.
+In high-mix fabs running dozens of products and operating settings across multiple chambers, R2R controllers partition state estimates by **context thread** (`tool + chamber + setting + product`). When metrology is delayed by $d$ wafers, naive R2R double-counts the same unmeasured offset across $d$ in-flight wafers and oscillates unless **virtual metrology (VM)**—predicting wafer thickness from live chamber RF power, gas flow, and optical emission traces—bridges the metrology delay gap.
 
 ## 3. Three-Lens Synthesis & Gap Diagnosis
 
 - **Academia:** Derives exact stability bounds and bias-variance formulas for single-EWMA, double-EWMA (PCC), and Kalman-filter R2R controllers under metrology delay and drift.
-- **Industrial Lab:** Fab APC frameworks (Moyne, Del Castillo & Hurwitz 2000/2018) combine double-EWMA with recipe clamps, context-thread partitioning, and VM confidence gating (only trusting VM predictions when chamber trace inputs lie inside the validated calibration domain).
+- **Industrial Lab:** Fab APC frameworks (Moyne, Del Castillo & Hurwitz 2000/2018) combine double-EWMA with operating-setting clamps, context-thread partitioning, and VM confidence gating (only trusting VM predictions when chamber trace inputs lie inside the validated calibration domain).
 - **Industry Production Reality:** After chamber wet-cleans, virtual metrology models lose validity immediately until fresh physical metrology arrives; meanwhile, metrology queues of 5–20 wafers cause uncompensated R2R loops to over-correct and create sawtooth wafer-to-wafer oscillations.
 - **Gap Diagnosis:** Double-EWMA eliminates steady ramp bias under drift, and VM bridges metrology delay—but both fail silently unless paired with delay-aware state updates and out-of-distribution confidence gates after chamber maintenance.

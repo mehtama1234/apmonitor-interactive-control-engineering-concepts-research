@@ -1,8 +1,10 @@
-# Deep Survey: Oil, Gas, Refining & Petrochemical Constraint Control
+# Balancing Active Physical Constraints Directly Beats Equal-Outlet Proxies in Hydrocarbon Plants
 
 - **Slug:** `oil-gas-refining-petrochemical-control`
 - **Wave:** Wave 3 (Theme 10 of 16)
 - **Fundamental Limit:** `boundary_constraint`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v10-oil-gas.md` (Volume 10: Managed Pressure Drilling — optimization on a constraint boundary)
   - `raw-material/auto-ingested/v11-refining.md` (Volume 11: Petroleum Refining — Crude Desalter mixing optimum & misread rag layer, crude tower, FCC)
@@ -14,6 +16,8 @@
   - `raw-material/frontier-sources/desborough-miller-starr-bauer-industrial-loop-health.md` (Industrial loop health across chemical/refining plants)
 
 ---
+
+**Why does equalizing furnace coil outlet temperatures cap throughput early when one tube fouls, and how does balancing true tube-metal headroom raise safe feed?**
 
 ## 1. Why Hydrocarbon & Chemical Plants Live on Hard Boundaries
 

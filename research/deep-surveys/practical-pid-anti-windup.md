@@ -1,8 +1,10 @@
-# Deep Survey: Practical PID Control, Anti-Windup & Implementation
+# Anti-Windup Clamping and Derivative Filtering Keep Real PID Loops Stable Against Actuator Stops
 
 - **Slug:** `practical-pid-anti-windup`
 - **Wave:** Wave 1 (Theme 2 of 8)
 - **Fundamental Limit:** `boundary_constraint`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v02-practical-pid.md` (Volume 2: Practical PID Control — Automobile Cruise Control under quadratic drag, Heat Exchanger, pH Neutralization, Cooling Tower, Blending)
   - `raw-material/auto-ingested/series-topics-index.md`
@@ -13,6 +15,8 @@
 
 ---
 
+**Why does a textbook PID loop suffer massive overshoot after an actuator hits its 100% stop, and how do back-calculation anti-windup and gain scheduling prevent it?**
+
 ## 1. Why Real PID Fails Where Textbook PID Succeeds
 
 Proportional-Integral-Derivative (PID) control accounts for roughly **98% of regulatory loops in a median chemical plant** (Desborough & Miller 2002, `raw-material/frontier-sources/desborough-miller-starr-bauer-industrial-loop-health.md`). Yet as Volume 2 (`raw-material/auto-ingested/v02-practical-pid.md`) emphasizes, most real-world difficulty lies not in the three-term equation itself, but in physical **boundary constraints** and implementation details:
@@ -20,7 +24,7 @@ Proportional-Integral-Derivative (PID) control accounts for roughly **98% of reg
 1. **Actuator Saturation & Integral Windup:** Every real valve, throttle, or heater sits between a hard floor and ceiling ($u_{\min} \le u \le u_{\max}$). During a large setpoint change or heavy load disturbance (such as a car climbing a steep hill in the Volume 2 Cruise Control chapter), the actuator pins at 100%. A naive position-form PID continues integrating the unreduced error, building a huge hidden integral state. Even after the car crests the hill and speed reaches setpoint, the actuator stays pinned at 100% until negative error unwinds the bloated integrator—producing massive overshoot and sluggish recovery.
 2. **Velocity Form & Back-Calculation Anti-Windup:** Clamping the integrator, using back-calculation tracking ($u_{\text{actual}} - u_{\text{cmd}}$ fed back to the integrator), or writing PID in incremental **velocity form** ($\Delta u_k$ added to the clamped $u_{k-1}$) prevents the controller's internal state from ever diverging beyond the physical actuator stop.
 3. **Derivative Kick & Measurement Noise:** Taking the derivative of error $e = r - y$ creates a violent actuator spike whenever an operator steps the setpoint $r$. Practical PID differentiates the *filtered measurement* ($-d y_f / dt$) instead.
-4. **Nonlinear Gain Shifts:** In Volume 2's Automobile Cruise Control, aerodynamic drag scales with speed squared ($v^2$), so both process gain and time constant shrink at highway speeds; in pH neutralization, titration curves change gain by orders of magnitude near pH 7. Fixed tuning that is calm at one operating point oscillates at another unless gain-scheduled.
+4. **Nonlinear Gain Shifts:** In Volume 2's Automobile Cruise Control, aerodynamic drag scales with speed squared ($v^2$), so both process gain and time constant shrink at open-road speeds; in pH neutralization, titration curves change gain by orders of magnitude near pH 7. Fixed tuning that is calm at one operating point oscillates at another unless gain-scheduled.
 
 ## 2. Analytic Tuning Under Fundamental Limits
 

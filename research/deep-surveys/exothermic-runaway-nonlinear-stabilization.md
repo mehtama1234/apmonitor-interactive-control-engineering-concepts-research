@@ -1,8 +1,10 @@
-# Deep Survey: Exothermic Runaway, Limit Cycles, and Nonlinear Stabilization
+# Open-Loop Unstable Reactors Require Minimum Feedback Bandwidth Above the Runaway Pole
 
 - **Slug:** `exothermic-runaway-nonlinear-stabilization`
 - **Wave:** Wave 3 (Theme 9 of 16)
 - **Fundamental Limit:** `feedback_or_delay`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v07-nonlinear-stabilization.md` (Volume 7: Nonlinear Dynamics, Oscillations, and Stabilization — Exothermic Reactor ignition boundary, Inverted Pendulum, limit cycles)
   - `raw-material/extracted-volumes/v07-nonlinear-stabilization.txt` (Full 405-page Volume 7 PDF extraction)
@@ -12,6 +14,8 @@
   - `raw-material/frontier-sources/ames-2019-control-barrier-functions.md` (Ames et al. 2019 safety-set invariance)
 
 ---
+
+**Why does slowing down controller gain stabilize a normal tank yet trigger thermal runaway on an exothermic reactor, and why does dead time create an uncontrollable cliff?**
 
 ## 1. Exponential Heat Generation vs. Linear Cooling (Ignition & Extinction)
 

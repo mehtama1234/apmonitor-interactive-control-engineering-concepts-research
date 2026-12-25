@@ -1,8 +1,10 @@
-# Deep Survey: Feedforward, Cascade, and Ratio Disturbance Structures
+# Matching Feedforward and Fast Inner Cascade Loops to Disturbance Entry Beats Single-Loop Tuning
 
 - **Slug:** `feedforward-cascade-disturbance-structure`
 - **Wave:** Wave 1 (Theme 3 of 8)
 - **Fundamental Limit:** `feedback_or_delay`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v03-feedforward-cascade.md` (Volume 3: Feedforward, Cascade, and Ratio Control — Matching Loop Structure to Disturbance Entry in a Tank Level Simulator)
   - `raw-material/auto-ingested/series-topics-index.md`
@@ -12,6 +14,8 @@
   - `raw-material/frontier-sources/desborough-miller-starr-bauer-industrial-loop-health.md` (Industrial loop diagnostic categories)
 
 ---
+
+**Why must a single feedback loop wait until an upset already corrupts the output, and how do feedforward and fast inner cascades intercept disturbances before they propagate?**
 
 ## 1. Why Structure Beats Tuning When Disturbances Enter Upstream
 

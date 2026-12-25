@@ -1,8 +1,10 @@
-# Deep Survey: Energy Conversion, Grid Regulation & Storage Dispatch Control
+# Co-Optimizing Sub-Second Frequency Reserves With Daily Battery Arbitrage Prevents Grid Trips
 
 - **Slug:** `grid-energy-storage-dispatch-control`
 - **Wave:** Wave 4 (Theme 13 of 16)
 - **Fundamental Limit:** `incentive_or_proxy_gap`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v17-energy.md` (Volume 17: Control of Energy Conversion and Storage — Gas Engine CHP seconds-vs-minutes coupling, Solid Oxide Fuel Cell current-vs-fuel starvation, wind/solar/storage dispatch)
   - `raw-material/auto-ingested/v01-dynamics-modeling.md` (Grid Frequency & Hydro Governor dynamics)
@@ -12,6 +14,8 @@
   - `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md` (Beal et al. 2018 GEKKO dynamic optimization for energy dispatch)
 
 ---
+
+**Why does chasing peak electricity arbitrage drain the exact battery headroom needed to survive a sudden grid frequency drop, and how do reserve bands align profit with reliability?**
 
 ## 1. Two Clocks on One Grid: Sub-Second Balance vs. Daily Economics
 

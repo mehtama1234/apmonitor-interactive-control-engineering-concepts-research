@@ -1,8 +1,10 @@
-# Deep Survey: Dead Time, Slow Measurements, and State Estimation
+# Transport Dead Time Forces Reactive Loops to Slow Down While Delay Predictors Trade Lag for Model Sensitivity
 
 - **Slug:** `dead-time-slow-sensors-state-estimation`
 - **Wave:** Wave 2 (Theme 5 of 8)
 - **Fundamental Limit:** `feedback_or_delay`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v05-delays-estimation.md` (Volume 5: Delays, Slow Measurements, and State Estimation — Wood Pellet Grill fuel transport delay, Conveyor/Assay delays)
   - `raw-material/auto-ingested/v15-mining-minerals.md` (Volume 15: Mining & Mineral Processing — late assays)
@@ -14,6 +16,8 @@
   - `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md` (Beal et al. 2018 Moving Horizon Estimation in GEKKO)
 
 ---
+
+**Why does pure transport delay cause a fast reactive PID loop to pile up excess fuel and oscillate, and why does a Smith Predictor become fragile when the true delay shifts?**
 
 ## 1. Why Dead Time Breaks Reactive Feedback
 

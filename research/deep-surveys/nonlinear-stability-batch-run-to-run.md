@@ -1,8 +1,10 @@
-# Deep Survey: Nonlinear Stabilization, Batch, and Run-to-Run Control
+# Accumulation-Aware Dosing and Blended EWMA Updates Prevent Batch Runaway and Run-to-Run Over-Adjustment
 
 - **Slug:** `nonlinear-stability-batch-run-to-run`
 - **Wave:** Wave 2 (Theme 7 of 8)
 - **Fundamental Limit:** `information`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v07-nonlinear-stabilization.md` (Volume 7: Nonlinear Dynamics, Oscillations, and Stabilization — Exothermic Reactor ignition boundary, Inverted Pendulum)
   - `raw-material/auto-ingested/v08-batch-hybrid.md` (Volume 8: Batch, Run-to-Run, and Hybrid Control — Semi-Batch Exothermic Reactor dosing safety, repeated runs)
@@ -13,6 +15,8 @@
   - `raw-material/frontier-sources/desborough-miller-starr-bauer-industrial-loop-health.md` (Moyne, Del Castillo & Hurwitz 2000/2018 Semiconductor Run-to-Run EWMA control & virtual metrology)
 
 ---
+
+**Why can holding a semi-batch reactor at a calm, cold temperature still lead to delayed thermal runaway, and why does 100% single-run correction amplify noise across wafer runs?**
 
 ## 1. Open-Loop Instability & Hidden Accumulation in Reactors
 
@@ -36,6 +40,6 @@ The discount weight $\lambda \in (0, 1]$ governs an inescapable bias-variance tr
 ## 3. Three-Lens Synthesis & Gap Diagnosis
 
 - **Academia:** Proves unstable-pole bandwidth lower bounds (Åström 2000) and stability/variance regions for single- and double-EWMA R2R controllers under drift plus white noise.
-- **Industrial Lab:** Semiconductor fabs combine EWMA R2R with **virtual metrology** (predicting wafer quality from chamber sensor traces between sparse physical metrology steps) and recipe bounds to protect yield.
+- **Industrial Lab:** Semiconductor fabs combine EWMA R2R with **virtual metrology** (predicting wafer quality from chamber sensor traces between sparse physical metrology steps) and operating-setting bounds to protect yield.
 - **Industry Production Reality:** In batch chemical plants (Vol 8, 12, 13), relying on temperature alone without tracking reagent accumulation causes delayed runaway; in semiconductor fabs (Vol 14), high-mix product threads with sparse metrology cause mis-threaded EWMA states to over-correct healthy tools.
 - **Gap Diagnosis:** When key internal states (unreacted reagent, chamber wall buildup) are unmeasured during a run, tight tracking of the *visible* variable can create a false sense of safety—requiring accumulation-aware dosing and noise-bounded inter-run updates.
