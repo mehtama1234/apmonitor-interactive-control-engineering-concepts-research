@@ -258,10 +258,10 @@ export function FirstPrinciplesSandbox() {
 
       <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", margin: "0.9rem 0" }}>
         {[
-          { id: "anti-windup", label: "01 · Anti-Windup (Valve Stop)" },
-          { id: "dead-time", label: "02 · Long Pipe Delay Mismatch" },
-          { id: "grid-reserve", label: "03 · Grid BESS Reserve Floor" },
-          { id: "cstr-runaway", label: "04 · Exothermic CSTR Window" },
+          { id: "anti-windup", label: "Valve-Wall Memory Surge" },
+          { id: "dead-time", label: "Pipe Flow Slowdown Delay" },
+          { id: "grid-reserve", label: "Grid Battery Outage Reserve" },
+          { id: "cstr-runaway", label: "Self-Heating Reactor Runaway" },
         ].map((tab) => (
           <button
             type="button"

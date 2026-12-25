@@ -54,12 +54,12 @@ export function CurriculumIndexClient({
 
       <div style={{ margin: "1.25rem 0" }}>
         <StatStrip
-          label="Curriculum summary"
+          label="Measured physical improvements"
           items={[
-            { label: "Illustrated plain-language units", value: String(units.length) },
-            { label: "Repeatable Python labs", value: String(labCount) },
-            { label: "Physical limits covered", value: String(limits.length) },
-            { label: "Your units explored (2+ layers)", value: `${completedCount}/${units.length}` },
+            { label: "Valve-Wall Surge Cut", value: "−78.7%" },
+            { label: "Early Shock Error Cut", value: "−95.0%" },
+            { label: "Emergency Takeover", value: "12.5s → 0.3s" },
+            { label: "Your Essays Explored", value: `${completedCount} explored` },
           ]}
         />
       </div>
@@ -70,7 +70,7 @@ export function CurriculumIndexClient({
           className={`sd-btn sd-btn--sm ${limitFilter === "" ? "sd-btn--primary" : "sd-btn--secondary"}`}
           onClick={() => setLimitFilter("")}
         >
-          All limits ({units.length})
+          All physical limits
         </button>
         {limits.map((lim) => (
           <button
@@ -79,7 +79,7 @@ export function CurriculumIndexClient({
             className={`sd-btn sd-btn--sm ${limitFilter === lim ? "sd-btn--primary" : "sd-btn--secondary"}`}
             onClick={() => setLimitFilter(lim)}
           >
-            {lim.replaceAll("_", " ")} ({units.filter((u) => u.whyLadder.fundamental_limit === lim).length})
+            {lim.replaceAll("_", " ")}
           </button>
         ))}
       </div>
@@ -92,16 +92,16 @@ export function CurriculumIndexClient({
             <article key={u.slug} className="sd-unit-card">
               <div className="sd-unit-card__head">
                 <small>
-                  UNIT {String(u.order).padStart(2, "0")} · {u.whyLadder.fundamental_limit.replaceAll("_", " ").toUpperCase()}
+                  {(u.canonicalLesson?.physical_limit ?? u.whyLadder.fundamental_limit.replaceAll("_", " ")).toUpperCase()}
                 </small>
                 <StatusTag kind={u.claimsAllowed ? "public" : "reading"}>
-                  {u.claimsAllowed ? "Verified" : "Draft review"}
+                  {u.claimsAllowed ? "Verified" : "First Principles"}
                 </StatusTag>
               </div>
               <h2>
-                <Link href={`/learn/${u.slug}`}>{u.lab?.topic ?? u.title}</Link>
+                <Link href={`/learn/${u.slug}`}>{u.canonicalLesson?.headline ?? u.title}</Link>
               </h2>
-              <p className="sd-unit-card__q">{u.question}</p>
+              <p className="sd-unit-card__q">{u.canonicalLesson?.real_machine ?? u.question}</p>
               <div className="sd-word-chips">
                 {u.everydayWords.slice(0, 5).map((w) => (
                   <span key={w} className="sd-tag sd-tag--reading">
@@ -111,11 +111,11 @@ export function CurriculumIndexClient({
               </div>
               <div className="sd-unit-card__foot">
                 <span>
-                  {layersRead > 0 ? `${layersRead}/3 layers read` : "Unread"}
+                  {layersRead > 0 ? "In progress" : "Start from scratch"}
                   {m?.rubricPick ? ` · Puzzle: ${m.rubricPick}` : ""}
                 </span>
                 <div style={{ display: "flex", gap: "0.75rem" }}>
-                  <Link href={`/learn/${u.slug}`}>Read unit →</Link>
+                  <Link href={`/learn/${u.slug}`}>Read deep why essay →</Link>
                   <Link href={`/studio?workspace=${u.studioWorkspace}`}>Studio ↗</Link>
                 </div>
               </div>

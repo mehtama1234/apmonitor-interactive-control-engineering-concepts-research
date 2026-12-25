@@ -32,7 +32,7 @@ export function ProjectsShowcaseClient({
             Sixteen executable control projects, paired with <em>disproof tests</em>.
           </>
         }
-        dek={`Every project runs deterministically with zero GPU requirements (data/exports/lab-verification-results.json${generatedAt ? ` · generated ${generatedAt.slice(0, 10)}` : ""}). Inspect exact numerical outcomes alongside the first-principles writeup and live Studio workspace.`}
+        dek={`Every simulation reproduces cleanly on a standard laptop with zero special hardware${generatedAt ? ` (verified ${generatedAt.slice(0, 10)})` : ""}. Inspect the exact before-and-after measurements alongside the deep-why essay and live Studio workspace.`}
         readFirstHref="#projects-boundary"
       />
 
@@ -44,7 +44,7 @@ export function ProjectsShowcaseClient({
           className={`sd-btn sd-btn--sm ${limitFilter === "" ? "sd-btn--primary" : "sd-btn--secondary"}`}
           onClick={() => setLimitFilter("")}
         >
-          All labs ({units.filter((u) => u.lab).length})
+          All physical limits
         </button>
         {limits.map((lim) => (
           <button
@@ -72,19 +72,18 @@ export function ProjectsShowcaseClient({
               <header style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.75rem", flexWrap: "wrap" }}>
                 <div>
                   <small>
-                    LAB {String(u.order).padStart(2, "0")} · <code>{lab.lab_id}</code> ·{" "}
-                    {lab.fundamental_limit.replaceAll("_", " ").toUpperCase()}
+                    {(u.canonicalLesson?.physical_limit ?? lab.fundamental_limit.replaceAll("_", " ")).toUpperCase()}
                   </small>
-                  <h2>{lab.topic}</h2>
+                  <h2>{u.canonicalLesson?.headline ?? lab.topic}</h2>
                 </div>
                 <StatusTag kind="illustrative">Repeatable simulation</StatusTag>
               </header>
 
-              <p>{lab.takeaway}</p>
+              <p>{u.canonicalLesson?.proof_summary ?? lab.takeaway}</p>
               {metricItems.length > 0 && <StatStrip items={metricItems} label={`${lab.lab_id} metrics`} />}
 
               <p style={{ marginTop: "0.85rem", fontSize: "0.92rem" }}>
-                <strong>Disproof test:</strong> {u.whyLadder.disproof_test}
+                <strong>What would prove this wrong:</strong> {u.canonicalLesson?.disproof_test ?? u.whyLadder.disproof_test}
               </p>
 
               <div className="sd-project-actions">
@@ -92,11 +91,8 @@ export function ProjectsShowcaseClient({
                   Launch in Studio ↗
                 </Link>
                 <Link className="sd-btn sd-btn--secondary sd-btn--sm" href={`/learn/${u.slug}`}>
-                  Read 3-Layer Unit &amp; Survey →
+                  Read Deep Why Essay →
                 </Link>
-                <span className="sd-prov">
-                  Source SHA-256: <code>{u.evidence.source_sha256.slice(0, 12)}</code>
-                </span>
               </div>
             </section>
           );
