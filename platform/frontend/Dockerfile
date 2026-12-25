@@ -22,7 +22,7 @@ COPY platform/frontend/next.config.mjs platform/frontend/next-env.d.ts platform/
 COPY platform/frontend/public ./public
 COPY platform/frontend/src ./src
 RUN npm run build
-FROM nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+FROM nginx:alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
 COPY --from=builder /repo/platform/frontend/out /usr/share/nginx/html
 COPY platform/frontend/nginx.conf /etc/nginx/nginx.conf
 RUN chmod -R a+rX /usr/share/nginx/html && chmod 0644 /etc/nginx/nginx.conf
