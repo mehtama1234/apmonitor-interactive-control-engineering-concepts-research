@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatic Controllers Fail When People Tune Numbers Before Finding the Blocking Physical Limit — First-Principles Whitepaper</title>
+  <style>
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/fraunces-latin-400-italic.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter Tight';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/inter-tight-latin-500-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('guide/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  }
+
+    :root {
+      --bg: #f4ede1;
+      --surface: #fbf8f2;
+      --surface-alt: #ece4d5;
+      --line: #dccfba;
+      --ink: #211a16;
+      --muted: #54493f;
+      --line-strong: #8f7d69;
+      --espresso: #3a2e26;
+      --sand: #e3b98f;
+      --accent: #9b4019;
+      --rust: #9b4019;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter Tight', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --bg-paper: var(--bg);
+      --bg-surface: var(--surface-alt);
+      --bg-card: var(--surface);
+      --ink-primary: var(--ink);
+      --ink-heading: var(--espresso);
+      --ink-muted: var(--muted);
+      --accent-copper: var(--accent);
+      --accent-teal: var(--line-strong);
+      --border-warm: var(--line);
+      --border-strong: var(--line-strong);
+      --font-serif: var(--font-display);
+      --font-sans: var(--font-body);
+    }
+    h1 em, h2 em, h3 em { font-style: italic; color: #9b4019; }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(244, 237, 225, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .topbar-brand {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-print {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #f4ede1;
+      background-color: var(--ink-heading);
+      border: 1px solid var(--ink-heading);
+      padding: 0.42rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-print:hover { background-color: var(--accent-copper); border-color: var(--accent-copper); }
+
+    .btn-link {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-heading);
+      text-decoration: none;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg-surface);
+    }
+    .btn-link:hover { border-color: var(--accent-copper); color: var(--accent-copper); }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.75rem 5rem;
+    }
+
+    .hero {
+      border-bottom: 2px solid var(--ink-heading);
+      padding-bottom: 2rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-copper);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.05rem, 3.8vw, 2.9rem);
+      line-height: 1.12;
+      font-weight: 400;
+      color: var(--ink-heading);
+      margin: 0 0 1rem 0;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.48;
+      color: var(--ink-muted);
+      margin: 0 0 1.4rem 0;
+      max-width: 780px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-warm);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+    }
+    .meta-strip strong { color: var(--ink-heading); }
+
+    .abstract-box {
+      background: var(--bg-surface);
+      border-left: 4px solid var(--accent-copper);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 2.25rem;
+    }
+    .abstract-box h2 {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-copper);
+      margin: 0 0 0.5rem 0;
+      border: none;
+      padding: 0;
+    }
+    .abstract-box p, .abstract-box li { font-size: 0.95rem; color: var(--ink-primary); }
+    .abstract-box p:last-child { margin-bottom: 0; }
+
+    .toc {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.75rem;
+    }
+    .toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin: 0 0 0.75rem 0;
+      font-weight: 600;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.45rem 1.5rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+    }
+    .toc-grid a {
+      color: var(--ink-heading);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+    .toc-grid a:hover { color: var(--accent-copper); border-bottom-color: var(--accent-copper); }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.72rem;
+      line-height: 1.22;
+      font-weight: 400;
+      color: var(--ink-heading);
+      margin: 3rem 0 1rem 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    h3 {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      line-height: 1.28;
+      font-weight: 400;
+      color: var(--ink-heading);
+      margin: 1.8rem 0 0.6rem 0;
+    }
+
+    p { margin: 0 0 1rem 0; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      background: var(--bg-surface);
+      padding: 0.12em 0.36em;
+      border-radius: 4px;
+      color: var(--ink-heading);
+      border: 1px solid var(--border-warm);
+    }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.85rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-top: 3px solid var(--accent-copper);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+    .metric-card.teal { border-top-color: var(--accent-teal); }
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--ink-heading);
+      line-height: 1.2;
+    }
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+
+    figure.visual-block {
+      margin: 2rem 0 2.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(44, 34, 30, 0.04);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .visual-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .visual-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-copper);
+    }
+    .visual-tag.teal { color: var(--ink-muted); }
+
+    .visual-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 400;
+      color: var(--ink-heading);
+      margin: 0;
+    }
+
+    .visual-media {
+      padding: 1rem 1.25rem 0.75rem;
+      background: #fbf8f2;
+      text-align: center;
+    }
+
+    .visual-media svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    figcaption.callout-panel {
+      padding: 1rem 1.25rem 1.25rem;
+      background: var(--bg-paper);
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .callout-lead {
+      font-size: 0.92rem;
+      color: var(--ink-heading);
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+    }
+
+    .callout-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.6rem 1.15rem;
+    }
+
+    .callout-list li {
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: var(--ink-primary);
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+    }
+
+    .num-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      background: var(--accent-copper);
+      color: #f4ede1;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-top: 0.1rem;
+    }
+    .num-pill.teal { background: var(--ink-heading); }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .proof-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-copper);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .proof-card.teal { border-left-color: var(--accent-teal); }
+    .proof-card h3 {
+      margin: 0 0 0.45rem 0;
+      font-size: 1.08rem;
+      color: var(--ink-heading);
+    }
+    .proof-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media print {
+      @page { size: letter; margin: 0.6in 0.65in; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html { font-size: 10.5pt; background: #fbf8f2; }
+      body { background: #fbf8f2; }
+      .topbar { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      figure.visual-block, .metric-row, .abstract-box, .toc, .proof-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      h2, h3 { break-after: avoid; page-break-after: avoid; }
+      .visual-block { box-shadow: none; border-color: #8f7d69; }
+      a { color: var(--ink-heading); text-decoration: none; }
+    }
+
+    .sd-ico { flex-shrink: 0; vertical-align: middle; }
+    h2.with-ico { display: inline-flex; align-items: center; gap: 9px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-brand">Research Monograph &middot; APMonitor Interactive Control Engineering</div>
+    <div class="topbar-actions">
+      <a class="btn-link" href="index.html">Course Portal</a>
+      <a class="btn-link" href="deck.html">5-Slide Deck</a>
+      <a class="btn-link" href="learn.html">Study Workbench</a>
+      <button type="button" class="btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="kicker">First-Principles Control Whitepaper &middot; 16 Verified Physical Models</div>
+      <h1>Automatic Controllers Fail When People Tune Numbers Before Finding the <em>Blocking Physical Limit</em></h1>
+      <p class="subtitle">
+        Why do automatic controllers swing wildly, hit safety walls, or get switched off on real plants—and which physical limits govern every fix across tanks, furnaces, grids, chip chambers, insulin pumps, and highway vehicles?
+      </p>
+      <div class="meta-strip">
+        <span><strong>Canonical Essays:</strong> <code>docs/lessons/01-*.md</code> &hellip; <code>16-*.md</code></span>
+        <span><strong>Full Edition:</strong> <code>CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md</code></span>
+        <span><strong>Verification:</strong> 16/16 Deterministic Python Labs</span>
+      </div>
+    </section>
+
+    <section class="abstract-box">
+      <h2 class="with-ico"><svg class="sd-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9b4019" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke="#3a2e26"/></svg><span>Real Machines Break When Control Rules Ignore Physical Bedrock</span></h2>
+      <p>
+        Real machines—from water tanks and refinery furnaces to blast furnaces, grid batteries, steam pressure tanks, insulin pumps, and highway cars—never obey idealized classroom assumptions. Every recurring failure across these sixteen systems bottoms out in one of six real physical limits:
+      </p>
+      <ul style="margin: 0.6rem 0 0 1.25rem; padding: 0;">
+        <li><strong>Missing test movement:</strong> Quiet daily logs hide how a machine moves on its own because the active controller cancels outside upsets.</li>
+        <li><strong>Missing or late readings:</strong> Slow lab checks, noisy gauges, and lingering doses leave blind gaps while the real machine keeps moving.</li>
+        <li><strong>Hard physical stops:</strong> Valves stop at <code>0%</code> and <code>100%</code>, steel walls have heat ceilings, and emergency takeovers cannot wait for drifted memory.</li>
+        <li><strong>Waiting and travel time:</strong> Liquid, heat, and sensor signals take real seconds or minutes to travel down a pipe before reaction starts.</li>
+        <li><strong>Two moves pulling together:</strong> Shared pipes, return loops, and rising vehicle speed couple independent actions into one growing wave.</li>
+        <li><strong>Wrong short-term goal:</strong> Holding one rigid target wastes energy, while chasing peak prices empties the emergency backup needed during an outage.</li>
+      </ul>
+    </section>
+
+    <nav class="toc" aria-label="Document sections">
+      <div class="toc-title">Sixteen Verified Mechanisms</div>
+      <ol class="toc-grid">
+        <li><a href="#sec-single">1. Single-Unit Loops: Quiet Logs, Valve Walls, Early Shocks, Takeovers</a></li>
+        <li><a href="#sec-multi">2. Multi-Step Plants: Flow Slowdown, Coupled Pipes, Batches, Pricing</a></li>
+        <li><a href="#sec-heavy">3. Heavy Plants: Runaway Reactors, Wall Heat, Slow Fuels, Wear Slope</a></li>
+        <li><a href="#sec-safety">4. Grids, Spray, Insulin &amp; Motion: Reserves, Scaling, Speed</a></li>
+        <li><a href="#sec-scope">5. Evidence Boundaries &amp; What This Paper Does Not Claim</a></li>
+      </ol>
+    </nav>
+
+    <div class="metric-row">
+      <div class="metric-card">
+        <div class="metric-val">-78.7% Surge</div>
+        <div class="metric-label">Anti-windup cuts post-wall overshoot from 22.24 to 4.746</div>
+      </div>
+      <div class="metric-card teal">
+        <div class="metric-val">-95.0% Error</div>
+        <div class="metric-label">Early shock blocking cuts total error from 10.761 to 0.5335</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">+35.04% Feed</div>
+        <div class="metric-label">Balancing fired-heater walls raises safe feed 158.17 to 213.6</div>
+      </div>
+      <div class="metric-card teal">
+        <div class="metric-val">40.0 &rarr; 0.0 min</div>
+        <div class="metric-label">Pending-insulin tracking eliminates dangerous low blood sugar</div>
+      </div>
+    </div>
+
+    <!-- SECTION 1 -->
+    <section id="sec-single">
+      <h2>1. Single-Unit Loops: Quiet Logs, Valve Walls, Early Shocks, and Takeover Delay</h2>
+      <div class="proof-grid">
+        <article class="proof-card">
+          <h3>01. Quiet Operating Records</h3>
+          <p>Quiet automatic tank logs gave a backwards slope (<code>-0.4002</code> vs true <code>+2.00</code>). Planned valve steps recovered <code>+2.10</code> at low height and <code>+4.0969</code> (<code>1.95&times;</code>) at high height.</p>
+        </article>
+        <article class="proof-card">
+          <h3>02. Valve-Wall Memory</h3>
+          <p>Pinning controller memory at the <code>100%</code> valve wall cut post-recovery surge <code>78.7%</code> (<code>22.24</code> down to <code>4.746</code>) and total error from <code>253.91</code> to <code>72.81</code>.</p>
+        </article>
+        <article class="proof-card teal">
+          <h3>03. Early Shock Blocking</h3>
+          <p>Measuring incoming demand early with a fast inner flow valve cut peak error <code>0.349</code> to <code>0.0248</code> and total error <code>95.0%</code> (<code>10.761</code> to <code>0.5335</code>).</p>
+        </article>
+        <article class="proof-card teal">
+          <h3>04. Emergency Takeover Delay</h3>
+          <p>Pinning a waiting safety controller to the live valve cut takeover time from <code>12.5s</code> to <code>0.3s</code> and time over the <code>80.0</code> ceiling from <code>17.3s</code> to <code>0.0s</code>.</p>
+        </article>
+      </div>
+
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">2.5D Isometric Valve-Wall Memory &amp; Measured Reductions</span>
+          <h3 class="visual-title">A Stuck Valve Keeps Feeding Controller Memory Until Back-Calculation Pins It</h3>
+        </div>
+        <div class="visual-media">
+          <svg viewBox="0 0 920 310" role="img" aria-label="Left: 2.5D isometric plate showing controller, overflowing rust memory tank, and a valve pinned at its 100% stop. Right: comparison bars showing overshoot dropping 78.7% (22.24 to 4.746) and early shock blocking cutting error 95.0% (10.761 to 0.5335).">
+            <defs>
+              <pattern id="ap-hatch-1" width="6" height="6" patternUnits="userSpaceOnUse" transform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#dccfba" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <!-- Left Isometric Plate -->
+            <polygon points="270,260 35,142 270,25 505,142" fill="url(#ap-hatch-1)"/>
+            <polygon points="485,147 270,254 270,247 485,140" fill="#ddd3c4" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="55,147 270,254 270,247 55,140" fill="#ebe3d6" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="270,32 485,140 270,247 55,140" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/>
+            <!-- Pipe -->
+            <line x1="95" y1="138" x2="435" y2="210" stroke="#8f7d69" stroke-width="6" stroke-linecap="round"/>
+            <!-- Controller Cube -->
+            <polygon points="180,136 140,156 140,118 180,98" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="100,136 140,156 140,118 100,98" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="140,78 180,98 140,118 100,98" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+            <text x="140" y="176" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">Controller</text>
+            <!-- Memory Cylinder (Rust Overflow) -->
+            <path d="M235,88 V168 A32,16 0 0 0 299,168 V88 Z" fill="#9b4019" stroke="#211a16" stroke-width="1.3"/>
+            <ellipse cx="267" cy="88" rx="32" ry="16" fill="#e3b98f" stroke="#211a16" stroke-width="1.3"/>
+            <circle cx="250" cy="64" r="3" fill="#9b4019"/>
+            <circle cx="268" cy="54" r="3" fill="#9b4019"/>
+            <circle cx="284" cy="67" r="3" fill="#9b4019"/>
+            <text x="267" y="42" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="14" fill="#9b4019">Memory overflows at wall</text>
+            <!-- Valve at 100% Stop -->
+            <polygon points="410,202 375,219 375,190 410,173" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="340,202 375,219 375,190 340,173" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="375,156 410,173 375,190 340,173" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+            <text x="375" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">Valve (100% Stop)</text>
+            <!-- Wires -->
+            <path d="M180,108 L235,120" stroke="#211a16" stroke-width="1.6" fill="none"/>
+            <path d="M299,138 L365,165" stroke="#9b4019" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+
+            <!-- Right Chart: Lab 02 & Lab 03 -->
+            <rect x="530" y="28" width="370" height="252" rx="8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+            <text x="715" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#3a2e26">LABS 02 &amp; 03: MEASURED ERROR DROPS</text>
+            <!-- Overshoot pair -->
+            <text x="550" y="95" font-family="Inter Tight, sans-serif" font-size="12" fill="#211a16">Lab 02 Overshoot (Plain PID)</text>
+            <rect x="550" y="102" width="240" height="18" fill="#9b4019" stroke="#211a16" stroke-width="1"/>
+            <text x="798" y="116" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#9b4019">22.24</text>
+
+            <text x="550" y="140" font-family="Inter Tight, sans-serif" font-size="12" fill="#211a16">Lab 02 Anti-Windup (-78.7%)</text>
+            <rect x="550" y="147" width="51" height="18" fill="#8f7d69" stroke="#211a16" stroke-width="1"/>
+            <text x="610" y="161" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#211a16">4.746</text>
+
+            <!-- IAE pair -->
+            <text x="550" y="198" font-family="Inter Tight, sans-serif" font-size="12" fill="#211a16">Lab 03 Feedback-Only Error</text>
+            <rect x="550" y="205" width="240" height="18" fill="#9b4019" stroke="#211a16" stroke-width="1"/>
+            <text x="798" y="219" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#9b4019">10.761</text>
+
+            <text x="550" y="243" font-family="Inter Tight, sans-serif" font-size="12" fill="#211a16">Lab 03 Early Shock Block (-95.0%)</text>
+            <rect x="550" y="250" width="12" height="18" fill="#8f7d69" stroke="#211a16" stroke-width="1"/>
+            <text x="570" y="264" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#211a16">0.5335</text>
+          </svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Removing the physical bottleneck beats blind number tuning:</div>
+          <ul class="callout-list">
+            <li><span class="num-pill">1</span><span><strong>Valve Wall (Lab 02):</strong> Pinning memory at <code>100%</code> stops integrator windup and cuts surge <code>78.7%</code>.</span></li>
+            <li><span class="num-pill teal">2</span><span><strong>Early Shock (Lab 03):</strong> Measuring demand early cuts total error <code>95.0%</code> before the level drifts.</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="sec-multi">
+      <h2>2. Multi-Step Plants: Flow Slowdowns, Coupled Pipes, Noisy Batches, and Power Pricing</h2>
+      <div class="proof-grid">
+        <article class="proof-card">
+          <h3>05. Pipe Flow Slowdown</h3>
+          <p>Exact delay cancellation cut error <code>21.85</code> to <code>11.71</code>, yet a <code>35%</code> flow slowdown spiked swings to <code>83.0%</code>; a calm delay-safe rule held <code>5.0%</code>.</p>
+        </article>
+        <article class="proof-card">
+          <h3>06. Valve Pairing &amp; Return Loops</h3>
+          <p>Wrong valve pairing drifted to <code>20.99</code> error vs <code>0.001</code> for matched pairing. A <code>+15%</code> feed bump grew into a <code>+40.37%</code> return-loop surge.</p>
+        </article>
+        <article class="proof-card teal">
+          <h3>07. Noisy Batch Readings</h3>
+          <p>Blending <code>30%</code> of each new reading held lowest error (<code>0.5454</code>) vs frozen (<code>3.8548</code>) and <code>100%</code> jumps (<code>0.6441</code>, <code>3.9&times;</code> rougher moves).</p>
+        </article>
+        <article class="proof-card teal">
+          <h3>08. Cold-Room Power Pricing</h3>
+          <p>Pre-cooling during cheap hours cut daily electricity cost <code>10.13%</code> (<code>$7.752</code> down to <code>$6.966</code>) while staying safely inside <code>-20.5&deg;C</code> to <code>-16.1&deg;C</code>.</p>
+        </article>
+      </div>
+
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag teal">2.5D Isometric Travel Delay &amp; Recycle Snowball</span>
+          <h3 class="visual-title">Moves Already in the Pipe Arrive Late; Return Loops Multiply Small Bumps</h3>
+        </div>
+        <div class="visual-media">
+          <svg viewBox="0 0 920 290" role="img" aria-label="Left: 2.5D isometric heater, long pipe with three rust parcels in transit, and slow sensor at the far end. Right: Smith predictor 83.0% overshoot on 35% flow slowdown vs 5.0% calm delay-safe rule, plus recycle +15% to +40.37% surge.">
+            <!-- Left Isometric Plate: Dead Time Pipe -->
+            <polygon points="240,248 25,140 240,32 455,140" fill="#ece4d5"/>
+            <polygon points="435,144 240,241 240,234 435,137" fill="#ddd3c4" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="45,144 240,241 240,234 45,137" fill="#ebe3d6" stroke="#211a16" stroke-width="1.3"/>
+            <polygon points="240,39 435,137 240,234 45,137" fill="#fbf8f2" stroke="#211a16" stroke-width="1.3"/>
+            <!-- Heater -->
+            <polygon points="150,115 120,130 120,98 150,83" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="90,115 120,130 120,98 90,83" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="120,68 150,83 120,98 90,83" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+            <text x="120" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">Heater</text>
+            <!-- Pipe -->
+            <line x1="150" y1="115" x2="345" y2="195" stroke="#8f7d69" stroke-width="7" stroke-linecap="round"/>
+            <!-- Rust parcels in pipe -->
+            <rect x="188" y="122" width="16" height="12" fill="#9b4019" stroke="#211a16" stroke-width="1.1"/>
+            <rect x="235" y="141" width="16" height="12" fill="#9b4019" stroke="#211a16" stroke-width="1.1"/>
+            <rect x="282" y="160" width="16" height="12" fill="#9b4019" stroke="#211a16" stroke-width="1.1"/>
+            <text x="240" y="88" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="14" fill="#9b4019">Moves already in the pipe</text>
+            <!-- Sensor -->
+            <polygon points="390,202 360,217 360,185 390,170" fill="#ddd3c4" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="330,202 360,217 360,185 330,170" fill="#ebe3d6" stroke="#211a16" stroke-width="1.2"/>
+            <polygon points="360,155 390,170 360,185 330,170" fill="#fbf8f2" stroke="#211a16" stroke-width="1.2"/>
+            <text x="360" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#211a16">Sensor (Late)</text>
+
+            <!-- Right Chart: Labs 05 & 06 -->
+            <rect x="490" y="26" width="410" height="236" rx="8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+            <text x="695" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#3a2e26">LABS 05 &amp; 06: DELAY MISMATCH &amp; RECYCLE SURGE</text>
+            <text x="512" y="90" font-family="Inter Tight, sans-serif" font-size="12" fill="#211a16">Lab 05 Smith Predictor (35% Slowdown)</text>
+            <rect x="512" y="98" width="260" height="18" fill="#9b4019" stroke="#211a16" stroke-width="1"/>
+            <text x="780" y="112" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#9b4019">83.0% swing</text>
+
+            <text x="512" y="138" font-family="Inter Tight, sans-serif" font-size="12" fill="#211a16">Lab 05 Calm Delay-Safe Rule</text>
+            <rect x="512" y="146" width="16" height="18" fill="#8f7d69" stroke="#211a16" stroke-width="1"/>
+            <text x="536" y="160" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#211a16">5.0% swing</text>
+
+            <text x="512" y="196" font-family="Inter Tight, sans-serif" font-size="12" fill="#211a16">Lab 06 Recycle Snowball (+15% Feed Bump)</text>
+            <rect x="512" y="204" width="60" height="18" fill="#e3b98f" stroke="#211a16" stroke-width="1"/>
+            <rect x="572" y="204" width="102" height="18" fill="#9b4019" stroke="#211a16" stroke-width="1"/>
+            <text x="682" y="218" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#9b4019">+40.37% surge</text>
+          </svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Why brittle predictors and uncoordinated return loops amplify upsets:</div>
+          <ul class="callout-list">
+            <li><span class="num-pill">1</span><span><strong>Travel Time (Lab 05):</strong> Exact delay cancellation breaks when flow slows <code>35%</code> (<code>83.0%</code> swing); a calm rule holds <code>5.0%</code>.</span></li>
+            <li><span class="num-pill teal">2</span><span><strong>Return Loops (Lab 06):</strong> Matched pairing holds <code>0.001</code> error vs <code>20.99</code> wrong pairing, while recycle turns <code>+15%</code> into <code>+40.37%</code>.</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="sec-heavy">
+      <h2>3. Heavy Plants: Self-Heating Reactors, Fired-Heater Walls, Slow Fuels, and Wear Slope</h2>
+      <div class="proof-grid">
+        <article class="proof-card">
+          <h3>09. Self-Heating Chemical Reactors</h3>
+          <p>Weak cooling (<code>0.35</code>) ran away (<code>+50.16&deg;C</code>). Fast strong cooling (<code>1.5</code>, <code>0.1s</code> lag) held <code>0.0&deg;C</code>, while <code>1.4s</code> lag ran away (<code>+50.80&deg;C</code>).</p>
+        </article>
+        <article class="proof-card">
+          <h3>10. Fired-Heater Pipe Walls</h3>
+          <p>Balancing outside steel walls (<code>1050&deg;C</code> limit) cut wall spread <code>52.82&deg;C</code> to <code>14.48&deg;C</code> and raised safe furnace feed <code>+35.04%</code> (<code>158.17</code> to <code>213.6</code>).</p>
+        </article>
+        <article class="proof-card teal">
+          <h3>11. Fast &amp; Slow Furnace Fuels</h3>
+          <p>Slow coke handoff cut fast-coal pinned hours <code>36.5h</code> to <code>5.75h</code>, final error <code>8.0&deg;C</code> to <code>0.336&deg;C</code>, and second-upset error <code>137.0</code> to <code>12.07</code>.</p>
+        </article>
+        <article class="proof-card teal">
+          <h3>12. Chip-Chamber Wear Slope</h3>
+          <p>Tracking both current offset and wear speed cut steady lag <code>+0.2623</code> to <code>-0.0011</code> and average wafer error <code>0.3699</code> to <code>0.2764</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="sec-safety">
+      <h2>4. Grids, Cold Spray, Insulin, and Motion: Reserves, Scaling, and Speed</h2>
+      <div class="proof-grid">
+        <article class="proof-card">
+          <h3>13. Grid Battery Reserves</h3>
+          <p>Profit-only trading dropped grid speed to <code>58.98 Hz</code> (<code>2.0 MWh</code> short, blackout trip). Locking a <code>25%</code> reserve held <code>59.88 Hz</code> (<code>0.0</code> short).</p>
+        </article>
+        <article class="proof-card">
+          <h3>14. Heaters vs Cold Spray</h3>
+          <p>Scaling controller strength down <code>9&times;</code> on the powerful cold-spray side cut violent heater-spray reversals from <code>9</code> down to <code>3</code>.</p>
+        </article>
+        <article class="proof-card teal">
+          <h3>15. Pending Insulin Doses</h3>
+          <p>Counting insulin already active in the body cut dangerous low blood-sugar time (<code>&lt; 70 mg/dL</code>) from <code>40.0</code> minutes down to <code>0.0</code> minutes (<code>96.35</code> min).</p>
+        </article>
+        <article class="proof-card teal">
+          <h3>16. Highway Steering Speed</h3>
+          <p>Fixed parking-lot steering swung <code>10.054 m</code> off path at <code>25 m/s</code>. Dividing steering strength by forward speed held <code>0.00 m</code> error at highway speed.</p>
+        </article>
+      </div>
+
+      <figure class="visual-block">
+        <div class="visual-header">
+          <span class="visual-tag">Safety-Critical Boundaries (Labs 09, 13, 15, 16)</span>
+          <h3 class="visual-title">Fast Cooling, Battery Reserves, Pending-Dose Counts, and Speed Scaling Prevent Failures</h3>
+        </div>
+        <div class="visual-media">
+          <svg viewBox="0 0 920 260" role="img" aria-label="Four-panel metric comparison chart showing Reactor Runaway (+50.80°C vs 0.0°C), Grid Frequency (58.98 Hz trip vs 59.88 Hz safe), Low Blood Sugar (40.0 min vs 0.0 min), and Highway Steering Offset (10.054 m vs 0.00 m).">
+            <rect x="20" y="20" width="205" height="220" rx="8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+            <text x="122" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#3a2e26">LAB 09: REACTOR LAG</text>
+            <rect x="58" y="82" width="42" height="115" fill="#9b4019" stroke="#211a16" stroke-width="1"/>
+            <text x="79" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#9b4019">+50.8°C</text>
+            <rect x="142" y="193" width="42" height="4" fill="#8f7d69" stroke="#211a16" stroke-width="1"/>
+            <text x="163" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#211a16">0.0°C</text>
+            <text x="79" y="216" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#54493f">1.4s lag</text>
+            <text x="163" y="216" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#211a16">0.1s lag</text>
+
+            <rect x="245" y="20" width="205" height="220" rx="8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+            <text x="347" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#3a2e26">LAB 13: GRID RESERVE</text>
+            <text x="347" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" fill="#9b4019">58.98 Hz</text>
+            <text x="347" y="122" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#9b4019">Profit-only blackout trip</text>
+            <line x1="275" y1="142" x2="420" y2="142" stroke="#dccfba" stroke-width="1.2"/>
+            <text x="347" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" fill="#211a16">59.88 Hz</text>
+            <text x="347" y="192" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="11" fill="#54493f">25% reserve held</text>
+
+            <rect x="470" y="20" width="205" height="220" rx="8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+            <text x="572" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#3a2e26">LAB 15: INSULIN ON BOARD</text>
+            <rect x="508" y="88" width="42" height="109" fill="#9b4019" stroke="#211a16" stroke-width="1"/>
+            <text x="529" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#9b4019">40.0 min</text>
+            <rect x="592" y="193" width="42" height="4" fill="#8f7d69" stroke="#211a16" stroke-width="1"/>
+            <text x="613" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#211a16">0.0 min</text>
+            <text x="529" y="216" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#54493f">Naive</text>
+            <text x="613" y="216" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#211a16">IOB-Safe</text>
+
+            <rect x="695" y="20" width="205" height="220" rx="8" fill="#ece4d5" stroke="#8f7d69" stroke-width="1.2"/>
+            <text x="797" y="46" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#3a2e26">LAB 16: HIGHWAY 25 m/s</text>
+            <rect x="733" y="88" width="42" height="109" fill="#9b4019" stroke="#211a16" stroke-width="1"/>
+            <text x="754" y="80" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#9b4019">10.05 m</text>
+            <rect x="817" y="193" width="42" height="4" fill="#8f7d69" stroke="#211a16" stroke-width="1"/>
+            <text x="838" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#211a16">0.00 m</text>
+            <text x="754" y="216" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#54493f">Fixed</text>
+            <text x="838" y="216" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10.5" fill="#211a16">Speed-scaled</text>
+          </svg>
+        </div>
+        <figcaption class="callout-panel">
+          <div class="callout-lead">Every safety margin collapses when the active physical constraint is ignored:</div>
+          <ul class="callout-list">
+            <li><span class="num-pill">1</span><span><strong>Fast Instability (Lab 09):</strong> Slowing control or delaying sensors lets self-heating reactors run away (<code>+50.80&deg;C</code>).</span></li>
+            <li><span class="num-pill teal">2</span><span><strong>Protected Reserves (Labs 13, 15, 16):</strong> Hard reserves, active-dose tracking, and speed scaling prevent trips and crashes.</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="sec-scope">
+      <h2>5. Evidence Boundaries &amp; What This Paper Does Not Claim</h2>
+      <p>
+        These sixteen Python tests prove direct physical causes inside repeatable computer models. They do <strong>not</strong> claim live-plant savings on any specific factory before running a read-only site trial.
+      </p>
+      <p>
+        Read any full essay in <code>docs/lessons/</code> to inspect its five deep "Why?" questions and the observable check that proves each explanation wrong.
+      </p>
+    </section>
+
+    <footer>
+      <span>APMonitor Interactive Control Engineering &middot; Coffee &amp; Cream Edition &middot; Provenance: draft_awaiting_meaning_review (claims_allowed: false)</span>
+      <span>Print-Ready Editorial Whitepaper</span>
+    </footer>
+  </main>
+</body>
+</html>
