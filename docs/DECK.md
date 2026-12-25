@@ -7,7 +7,7 @@
 
 ## Every Control Failure Across Sixteen Domains Bottoms Out in Six Physical Limits
 
-- **Why do automatic controllers swing wildly or get turned off?** People adcontroller settings before finding which physical limit is blocking the machine.
+- **Why do automatic controllers swing wildly or get turned off?** People adjust controller settings before finding which physical limit is blocking the machine.
 - **Six physical limits govern every case:** missing test movement, missing or late readings, hard physical stops, waiting and travel time, two moves pulling together, and wrong short-term goals.
 - **Grounded in sixteen handcrafted essays:** Every claim traces to `docs/lessons/01-*.md` … `16-*.md` and `data/exports/lab-verification-results.json`.
 - **Presenter Note:** Start by emphasizing that every failure across tanks, furnaces, grids, chip chambers, insulin pumps, and vehicles bottoms out in one of six plain physical limits.

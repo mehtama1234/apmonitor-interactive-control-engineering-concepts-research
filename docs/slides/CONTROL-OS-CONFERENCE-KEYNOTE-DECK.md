@@ -16,7 +16,7 @@
 - **Real Plant Floors:** Hundreds of loops per operator, sticking valves, rare lab tests, and hard safety walls.
 - **Presenter Note:** The fix is never handing live valves to an opaque program. Check the six physical limits on read-only plant records first, then let human engineers decide.
 
-## Every Control Failure Across Sixteen Domains Bottoms Out in Six Physical Limits
+## Every Automatic Control Failure Bottoms Out in One of Six Real Physical Limits
 - **Missing test movement:** Quiet records hide how the machine moves on its own.
 - **Missing or late readings:** Slow, rare, or drifting sensors hide what is happening right now.
 - **Hard physical stops:** A valve, cooler, or metal wall cannot move past 100%.

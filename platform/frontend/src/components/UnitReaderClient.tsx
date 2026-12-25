@@ -111,12 +111,12 @@ export function UnitReaderClient({
       <div className="sd-unit-breadcrumb">
         <Link href="/learn">← All First-Principles Essays</Link>
         <span>
-          Unit {String(unit.order).padStart(2, "0")} · {unit.whyLadder.fundamental_limit.replaceAll("_", " ")}
+          {unit.canonicalLesson?.physical_limit ?? unit.whyLadder.fundamental_limit.replaceAll("_", " ")}
         </span>
       </div>
 
       <OpeningBand
-        kicker={`UNIT ${String(unit.order).padStart(2, "0")} · ${unit.whyLadder.fundamental_limit.replaceAll("_", " ").toUpperCase()}`}
+        kicker={(unit.canonicalLesson?.physical_limit ?? unit.whyLadder.fundamental_limit.replaceAll("_", " ")).toUpperCase()}
         title={unit.title}
         dek={unit.question}
         tag={

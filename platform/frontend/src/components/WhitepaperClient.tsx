@@ -42,60 +42,68 @@ const LIMIT_SUMMARIES: Array<{ id: string; title: string; plain: string }> = [
  },
 ];
 
-export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
- const [selectedSlug, setSelectedSlug] = useState(units[0]?.slug ?? "process-dynamics-system-identification");
- const featured = units.find((u) => u.slug === selectedSlug) ?? units[0];
+export function WhitepaperClient({
+  units,
+  whitepaper,
+}: {
+  units: CourseUnit[];
+  whitepaper: import("../lib/markdownPublications").MarkdownWhitepaperData;
+}) {
+  const [selectedSlug, setSelectedSlug] = useState(units[0]?.slug ?? "process-dynamics-system-identification");
+  const featured = units.find((u) => u.slug === selectedSlug) ?? units[0];
 
- const keyReductions: Record<string, number> = {
- "early_measurement_error_drop_pct": 95.04,
- "valve_stop_surge_drop_pct": 78.66,
- "heater_wall_balance_feed_gain_pct": 35.04,
- "cold_room_power_cost_drop_pct": 10.13,
- "pressure_ceiling_breach_seconds": 0.0,
- "low_blood_sugar_minutes": 0.0,
- };
+  const keyReductions: Record<string, number> = {
+    early_measurement_error_drop_pct: 95.04,
+    valve_stop_surge_drop_pct: 78.66,
+    heater_wall_balance_feed_gain_pct: 35.04,
+    cold_room_power_cost_drop_pct: 10.13,
+    pressure_ceiling_breach_seconds: 0.0,
+    low_blood_sugar_minutes: 0.0,
+  };
 
- return (
- <article className="sd-unit-reader">
- <OpeningBand
- kicker="CONTROL ENGINEERING PAPER"
- title="Why Control Systems Fail — And How Physical Limits Explain Every Fix"
- dek="Written in simple everyday words — no jargon, no buzzwords, and no analogies. Every automatic control failure comes down to a real physical limit you can test."
- tag={<StatusTag kind="reading">Plain Language · Print-Ready</StatusTag>}
- readFirstHref="#wp-boundaries"
- />
+  return (
+    <article className="sd-unit-reader">
+      <OpeningBand
+        kicker={`FIRST-PRINCIPLES PAPER · PULLED FROM ${whitepaper.sourcePath.toUpperCase()}`}
+        title="Why Control Systems Fail — And How Physical Limits Explain Every Fix"
+        dek={whitepaper.dek || "Written in simple everyday words — no jargon, no buzzwords, and no analogies. Every automatic control failure comes down to a real physical limit you can test."}
+        tag={<StatusTag kind="reading">Plain Language · Print-Ready</StatusTag>}
+        readFirstHref="#wp-boundaries"
+      />
 
- <div className="hero-actions" style={{ margin: "1rem 0 1.25rem" }}>
- <button type="button" className="sd-btn sd-btn--primary" onClick={() => window.print()}>
- Print / Save Paper PDF
- </button>
- <Link className="sd-btn sd-btn--secondary" href="/deck">
- Open Keynote Presentation ↗
- </Link>
- <Link className="sd-btn sd-btn--quiet" href="/learn">
- Explore Every Physical Failure Essay →
- </Link>
- <Link className="sd-btn sd-btn--quiet" href="/projects">
- Try Live Sliders →
- </Link>
- </div>
+      <div className="hero-actions" style={{ margin: "1rem 0 1.25rem" }}>
+        <button type="button" className="sd-btn sd-btn--primary" onClick={() => window.print()}>
+          Print / Save Paper PDF
+        </button>
+        <Link className="sd-btn sd-btn--secondary" href="/deck">
+          Open Keynote Presentation ↗
+        </Link>
+        <Link className="sd-btn sd-btn--quiet" href="/learn">
+          Explore Every Physical Failure Essay →
+        </Link>
+        <Link className="sd-btn sd-btn--quiet" href="/projects">
+          Try Live Sliders →
+        </Link>
+      </div>
 
- <StatStrip
- label="Measured physical proof"
- items={[
- { label: "Valve-Wall Surge Cut", value: "−78.7%" },
- { label: "Early Shock Error Cut", value: "−95.0%" },
- { label: "Emergency Takeover", value: "12.5s → 0.3s" },
- { label: "Live Plant Write Paths", value: "0" },
- ]}
- />
+      <StatStrip
+        label="Measured physical proof"
+        items={[
+          { label: "Valve-Wall Surge Cut", value: "−78.7%" },
+          { label: "Early Shock Error Cut", value: "−95.0%" },
+          { label: "Emergency Takeover", value: "12.5s → 0.3s" },
+          { label: "Live Plant Write Paths", value: "0" },
+        ]}
+      />
 
- <section className="panel" id="wp-big-picture" style={{ marginTop: "1.25rem" }}>
- <small>THE BIG PICTURE</small>
- <h2>Automatic Controllers Fail When People Tune Numbers Before Finding the Blocking Physical Limit</h2>
- <p className="sd-lead-copy">
- In almost every modern machine — a water tank, a heater, a cold room, a power grid, a chip chamber, a car, or an insulin pump — an automatic controller reads a measurement, compares it to a target, and moves a valve, heater, or pump. Yet real controllers still swing wildly, hit stops, drift off target, or get turned off. The problem is rarely missing math. It happens when people adcontroller numbers before finding which physical limit is blocking the machine.
- </p>
+      <section className="panel" id="wp-big-picture" style={{ marginTop: "1.25rem" }}>
+        <small>THE BIG PICTURE · {whitepaper.sourcePath}</small>
+        <h2>{whitepaper.sections[0]?.heading ?? "Automatic Controllers Fail When People Tune Numbers Before Finding the Blocking Physical Limit"}</h2>
+        {whitepaper.sections[0]?.paragraphs.map((para, idx) => (
+          <p key={idx} className={idx === 0 ? "sd-lead-copy" : undefined}>
+            {para.replace(/\*\*/g, "").replace(/\*/g, "")}
+          </p>
+        ))}
 
  <div style={{ margin: "1rem 0 1.25rem", display: "grid", gap: "1rem" }}>
  <ThreeStepLoopDiagram />

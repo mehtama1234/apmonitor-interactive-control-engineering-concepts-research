@@ -17,7 +17,7 @@ That sounds simple. Yet in real factories, automatic controllers often swing wil
 
 **Why does this keep happening?**
 
-Not because people lack math. It happens because people adcontroller settings **before finding which physical limit is blocking the machine**.
+Not because people lack math. It happens because people adjust controller settings **before finding which physical limit is blocking the machine**.
 
 When you keep asking *"why is this happening physically?"* until you hit bedrock, every failure across all sixteen lessons hits one of **six physical limits**:
 
