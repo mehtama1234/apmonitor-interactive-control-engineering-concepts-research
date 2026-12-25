@@ -6,7 +6,7 @@
 
 ---
 
-## 1. What Control Engineering Is
+## Every Automatic Machine Repeats Three Steps — And Fails When a Physical Limit Blocks Them
 
 Every physical machine changes over time.
 A heater warms a tank, a valve feeds a pipe, a battery charges a grid, and a steering wheel turns a car.
@@ -17,7 +17,7 @@ Across 20 industrial domains, every failure traces back to **six basic physical 
 
 ---
 
-## 2. The Six Physical Limits
+## Six Physical Limits Explain Every Control Failure Across Twenty Industrial Domains
 
 1. **Delayed Feedback:** A change takes time to travel through a pipe, heater, or sensor before you can see its effect.
    If you push harder while waiting for old news to arrive, you push past the target and start endless swings.
@@ -39,7 +39,7 @@ Across 20 industrial domains, every failure traces back to **six basic physical 
 
 ---
 
-## 3. All 16 Course Units in Plain Everyday Language
+## Sixteen Physical Mechanisms Backed by Measured Simulation Results
 
 ### Unit 01: How Machines Move and Why Quiet Logs Mislead
 - **Core Limit:** Missing information.
@@ -123,7 +123,7 @@ Across 20 industrial domains, every failure traces back to **six basic physical 
 
 ---
 
-## 4. How to Study and Verify This Material Yourself
+## Verify Every Physical Claim Live With Sliders, Diagnostic Exams, and Read-Only Tools
 
 1. **Read one unit at a time** on `/learn` and ask which of the six physical limits causes the failure.
 2. **Test the physics live** in the interactive browser sliders on `/projects` or run `python3 labs/run_all_labs.py` locally.

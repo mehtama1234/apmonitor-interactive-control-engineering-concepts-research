@@ -18,7 +18,7 @@ If a grid battery sells every spare kilowatt-hour for peak prices, it sits empty
 Meanwhile, fixed-delay predictors fail when flow rate slows down and pipe travel time grows longer.
 Linear step-response models also drift as heat exchangers foul over time.
 
-## 2. Core First-Principles Capabilities
+## Three Physical Mechanisms Capture Hourly Price Savings Without Emptying Reserves
 
 1. **Physics and Data Hybrid Model (Layer A):**
    Uses mass and energy balance equations whenever the physical laws are known.

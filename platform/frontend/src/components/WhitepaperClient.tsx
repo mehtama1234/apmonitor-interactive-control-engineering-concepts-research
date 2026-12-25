@@ -125,10 +125,10 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
 
       <section className="panel" id="wp-isometric">
         <small>INSIDE REAL MACHINES</small>
-        <h2>See what physically moves, waits, or hits a stop in all 16 lessons</h2>
+        <h2>Inspect how valves, pipes, furnaces, and batteries hit their physical limits</h2>
         <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap", marginBottom: "0.85rem" }}>
           <label>
-            Pick a lesson{" "}
+            Pick a machine{" "}
             <select
               aria-label="Whitepaper 2.5D unit selector"
               value={selectedSlug}
@@ -136,7 +136,7 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
             >
               {units.map((u) => (
                 <option key={u.slug} value={u.slug}>
-                  Lesson {String(u.order).padStart(2, "0")} — {u.title}
+                  {u.title}
                 </option>
               ))}
             </select>
@@ -157,11 +157,11 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
             />
             <div className="sd-lens-grid" style={{ marginTop: "1rem" }}>
               <div className="sd-lens-cell">
-                <small>WHY IT HELPS (DIRECT PHYSICAL CAUSE)</small>
+                <small>DIRECT PHYSICAL CAUSE</small>
                 <p>{featured.whyLadder.why_it_helps}</p>
               </div>
               <div className="sd-lens-cell">
-                <small>WHAT TEST WOULD PROVE THIS WRONG</small>
+                <small>WHAT WOULD PROVE THIS WRONG</small>
                 <p>{featured.whyLadder.disproof_test}</p>
               </div>
             </div>
@@ -171,7 +171,7 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
 
       <section className="panel" id="wp-benchmarks">
         <small>MEASURED RESULTS</small>
-        <h2>Every number below reproduces in under 3 seconds on a standard laptop</h2>
+        <h2>Measured before-and-after results prove each physical limit directly</h2>
         <LabBenchmarkChart
           title="Headline Measured Results Across All 16 Tests"
           metrics={keyReductions}

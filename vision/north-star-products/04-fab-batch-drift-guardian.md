@@ -17,7 +17,7 @@ Simple single-step averaging leaves a permanent lag whenever a chamber wears dow
 Correcting 100% of every lab reading chases measurement noise and makes consecutive runs worse.
 Worse, software estimates built from live chamber signals fail silently right after a chamber cleaning changes the baseline.
 
-## 2. Core First-Principles Capabilities
+## Three Physical Mechanisms Stop Linear Wear Lag and Post-Clean Blind Drift
 
 1. **Isolated Context Memory and Checked Virtual Estimates (Layer A):**
    Separates drift memory by tool, chamber, recipe, and product so unrelated runs never pollute one another.

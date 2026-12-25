@@ -19,7 +19,7 @@ Other plants suffer delayed safety takeovers when an idle backup loop builds up 
 When heating and cooling equipment have unequal strength, symmetric rules make them fight each other.
 Finally, learned or model-based planners often lack a verified runtime wall check.
 
-## 2. Core First-Principles Capabilities
+## Three Physical Mechanisms Keep Equipment Near Limits Without Crossing Them
 
 1. **Unstable-Plant Speed Screener (Layer A):**
    Flags unstable equipment where slow action causes runaway, such as heat-producing chemical reactors or balancing robots.
