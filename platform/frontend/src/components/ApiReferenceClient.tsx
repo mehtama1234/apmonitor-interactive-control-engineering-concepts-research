@@ -44,7 +44,7 @@ const ENDPOINTS: ApiEndpoint[] = [
     path: "/api/v1/catalog/overview",
     layer: "Observability & Health",
     auth: "Public (Read-Only)",
-    summary: "Returns the 16 course labs, MML concept cards, and verified lab snapshots for Studio.",
+    summary: "Returns the course lessons, concept cards, and verified simulation snapshots for Studio.",
     curl: "curl -s http://localhost:8000/api/v1/catalog/overview | jq '.labs | length'",
   },
   {
@@ -52,7 +52,7 @@ const ENDPOINTS: ApiEndpoint[] = [
     path: "/api/v1/sandbox/{lab_id}/run",
     layer: "Observability & Health",
     auth: "Public (Read-Only)",
-    summary: "Runs a bounded Zero-GPU simulation scenario for one of the 16 control labs (never touches a live plant).",
+    summary: "Runs a bounded laptop simulation scenario for a control case (never touches a live plant).",
     curl: "curl -s -X POST http://localhost:8000/api/v1/sandbox/lab02/run -H 'Content-Type: application/json' -d '{\"params\":{}}' | jq",
   },
 
@@ -102,7 +102,7 @@ const ENDPOINTS: ApiEndpoint[] = [
     path: "/api/v1/ingest/shift-handover",
     layer: "Read-Only Historian Ingest",
     auth: "Public (Read-Only)",
-    summary: "Synthesizes a deterministic, SHA-256 sealed Markdown + JSON shift-handover briefing mapped to fundamental limits.",
+    summary: "Creates a repeatable, signed shift-handover summary mapped to physical limits.",
     curl: "curl -s -X POST http://localhost:8000/api/v1/ingest/shift-handover -H 'Content-Type: application/json' -d '{\"shift_label\":\"Day-to-Night\",\"unit_name\":\"Unit 4\",\"loops\":[{\"tag\":\"PIC-401\",\"pv\":[50,52,55,58,61,63,65,66],\"sp\":[50,50,50,50,50,50,50,50],\"op\":[100,100,100,100,100,100,100,100]}]}' | jq",
   },
 
@@ -128,7 +128,7 @@ const ENDPOINTS: ApiEndpoint[] = [
     path: "/api/v1/diagnose/excitation",
     layer: "Diagnostic Physics Kernels",
     auth: "Public (Read-Only)",
-    summary: "Screens closed-loop sample_support before model fitting or retuning to catch passive confounding.",
+    summary: "Checks whether saved plant records include independent valve steps before fitting a model.",
     curl: "curl -s -X POST http://localhost:8000/api/v1/diagnose/excitation -H 'Content-Type: application/json' -d '{\"u\":[50,55,60,55,50,45,40,45],\"y\":[50,52,55,54,51,48,46,48]}' | jq",
   },
   {
@@ -136,7 +136,7 @@ const ENDPOINTS: ApiEndpoint[] = [
     path: "/api/v1/diagnose/rga",
     layer: "Diagnostic Physics Kernels",
     auth: "Public (Read-Only)",
-    summary: "Computes Relative Gain Array pairing stability to catch negative-RGA loop fighting before commissioning.",
+    summary: "Checks whether two valves will pull against each other when both automatic loops are turned on.",
     curl: "curl -s -X POST http://localhost:8000/api/v1/diagnose/rga -H 'Content-Type: application/json' -d '{\"gain_matrix\":[[1.0,2.0],[2.0,1.0]]}' | jq",
   },
   {
@@ -160,7 +160,7 @@ const ENDPOINTS: ApiEndpoint[] = [
     path: "/api/v1/diagnose/economic-dispatch",
     layer: "Diagnostic Physics Kernels",
     auth: "Public (Read-Only)",
-    summary: "Compares time-of-use arbitrage proposals against hard physical SoC/thermal reserve floors.",
+    summary: "Compares hourly electricity price-trading plans against locked battery and cold-room safety reserves.",
     curl: "curl -s -X POST http://localhost:8000/api/v1/diagnose/economic-dispatch -H 'Content-Type: application/json' -d '{}' | jq",
   },
   {
@@ -168,7 +168,7 @@ const ENDPOINTS: ApiEndpoint[] = [
     path: "/api/v1/diagnose/safety-shield",
     layer: "Diagnostic Physics Kernels",
     auth: "Public (Read-Only)",
-    summary: "Layer C CBF-QP safety shield audit computing intervention margins and hard physical boundary enforcement.",
+    summary: "Safety shield check measuring margin to hard physical walls and verifying backup takeover limits.",
     curl: "curl -s -X POST http://localhost:8000/api/v1/diagnose/safety-shield -H 'Content-Type: application/json' -d '{}' | jq",
   },
   {
@@ -194,7 +194,7 @@ const ENDPOINTS: ApiEndpoint[] = [
     path: "/api/v1/cases",
     layer: "RBAC Site Case Vault",
     auth: "Bearer HMAC RBAC",
-    summary: "Submits a verified Plant Case bundle into the append-only Site Case Vault (requires writer role).",
+    summary: "Saves a verified Plant Case record into the permanent Site Case Vault (requires writer role).",
     curl: "curl -s -X POST http://localhost:8000/api/v1/cases -H 'Authorization: Bearer $TOKEN' -H 'Content-Type: application/json' -d '{\"bundle\":{},\"reason\":\"Initial submission\"}' | jq",
   },
   {
@@ -226,7 +226,7 @@ const ENDPOINTS: ApiEndpoint[] = [
     path: "/api/v1/cases/{case_id}/audit-log",
     layer: "RBAC Site Case Vault",
     auth: "Bearer HMAC RBAC",
-    summary: "Returns the chronological SIEM-compatible actor/role audit trail for a specific Plant Case.",
+    summary: "Returns the chronological reviewer audit log for a specific Plant Case.",
     curl: "curl -s http://localhost:8000/api/v1/cases/CASE-001/audit-log -H 'Authorization: Bearer $TOKEN' | jq",
   },
   {
@@ -242,7 +242,7 @@ const ENDPOINTS: ApiEndpoint[] = [
     path: "/api/v1/cases/{case_id}/withdraw",
     layer: "RBAC Site Case Vault",
     auth: "Bearer HMAC RBAC",
-    summary: "Marks a Plant Case as withdrawn with mandatory reason while preserving full append-only audit history.",
+    summary: "Marks a Plant Case as withdrawn with a required reason while keeping its full permanent audit trail.",
     curl: "curl -s -X POST http://localhost:8000/api/v1/cases/CASE-001/withdraw -H 'Authorization: Bearer $TOKEN' -H 'Content-Type: application/json' -d '{\"reason\":\"Superseded by unit turnaround\"}' | jq",
   },
 ];
@@ -302,7 +302,7 @@ export function ApiReferenceClient() {
       <OpeningBand
         kicker="CONTROL OS API & OT/IT INTEGRATION REFERENCE · OPENAPI 3.1"
         title="Every endpoint is read-only toward the plant — zero actuation routes exist."
-        dek="Browse all 28 FastAPI operations across observability, pluggable read-only historian connectors, eight parity-tested diagnostic kernels, and the append-only RBAC Site Case Vault."
+        dek="Browse every read-only API operation across health checks, plant-log readers, physics checkers, and the permanent Site Case Vault."
         tag={<StatusTag kind="reading">Zero Plant Write Paths · Contract Tested</StatusTag>}
         readFirstHref="#api-boundary"
       />

@@ -67,7 +67,7 @@ export function LimitAtlasClient({
             Every control problem bottoms out in one of <em>six physical limits</em>.
           </>
         }
-        dek="A plain-language map across all 16 lessons: core problems, practical fixes, and how classroom math, research labs, and real factory floors compare."
+        dek="A plain-language map of real machine failures: physical bottlenecks, practical fixes, and where classroom math meets real factory floors."
         readFirstHref="#atlas-boundary"
       />
 
@@ -93,7 +93,7 @@ export function LimitAtlasClient({
             className={`sd-btn sd-btn--sm ${trackFilter === "" ? "sd-btn--primary" : "sd-btn--secondary"}`}
             onClick={() => setTrackFilter("")}
           >
-            All 16 Topics
+            All Physical Limits
           </button>
           <button
             type="button"
@@ -181,7 +181,7 @@ export function LimitAtlasClient({
                   <small>SOLUTION APPROACH</small>
                   <p style={{ margin: 0 }}>{u.whyLadder.what_changed}</p>
                   <p style={{ margin: 0, fontSize: "0.9rem" }}>
-                    <strong>Disproof test:</strong> {u.whyLadder.disproof_test}
+                    <strong>What would prove this wrong:</strong> {u.whyLadder.disproof_test}
                   </p>
                 </div>
               </div>

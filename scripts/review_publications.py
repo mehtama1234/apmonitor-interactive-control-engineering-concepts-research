@@ -50,6 +50,7 @@ WEB_COMPONENTS = [
     ("web_atlas", REPO_ROOT / "platform/frontend/src/components/LimitAtlasClient.tsx"),
     ("web_workspaces", REPO_ROOT / "platform/frontend/src/components/WorkspacesDirectoryClient.tsx"),
     ("web_assessment", REPO_ROOT / "platform/frontend/src/components/AssessmentClient.tsx"),
+    ("web_api_ref", REPO_ROOT / "platform/frontend/src/components/ApiReferenceClient.tsx"),
     ("web_deck", REPO_ROOT / "platform/frontend/src/components/ConferenceDeckClient.tsx"),
     ("web_whitepaper", REPO_ROOT / "platform/frontend/src/components/WhitepaperClient.tsx"),
     ("web_iso_25d", REPO_ROOT / "platform/frontend/src/components/UnitIsometricIllustration.tsx"),
@@ -231,7 +232,11 @@ def review_web_component(kind: str, path: Path) -> dict[str, object]:
         return {"file": str(path), "kind": kind, "passed": False, "errors": ["File does not exist"]}
     text = path.read_text(encoding="utf-8")
     # Extract quoted prose strings (length >= 20 chars) from the TSX component
-    prose_strings = [m.group(1) for m in re.finditer(r'"([^"\n]{20,})"', text)]
+    prose_strings = [
+        m.group(1)
+        for m in re.finditer(r'"([^"\n]{20,})"', text)
+        if not m.group(1).startswith(("/api/", "curl ", "http://", "https://"))
+    ]
     joined = "\n".join(prose_strings)
     lowered = joined.lower()
     errors: list[str] = []

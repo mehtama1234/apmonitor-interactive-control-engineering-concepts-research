@@ -87,14 +87,14 @@ export function UnitReaderClient({
 
   const ladderSteps = [
     { num: "01", label: "What changed", text: unit.whyLadder.what_changed },
-    { num: "02", label: "Why it helps (causal mechanism, no circular buzzwords)", text: unit.whyLadder.why_it_helps },
+    { num: "02", label: "Why it helps physically (direct cause and effect)", text: unit.whyLadder.why_it_helps },
     {
       num: "03",
       label: `Why that matters — Fundamental limit: ${unit.whyLadder.fundamental_limit.replaceAll("_", " ")}`,
       text: unit.whyLadder.why_that_matters,
     },
     { num: "04", label: "Simple everyday physical picture", text: unit.whyLadder.simple_picture },
-    { num: "05", label: "Disproof test (what would prove this wrong)", text: unit.whyLadder.disproof_test },
+    { num: "05", label: "Check that would prove this wrong", text: unit.whyLadder.disproof_test },
   ];
 
   const labStats = unit.lab
@@ -109,7 +109,7 @@ export function UnitReaderClient({
   return (
     <article className="sd-unit-reader">
       <div className="sd-unit-breadcrumb">
-        <Link href="/learn">← All 16 Course Units</Link>
+        <Link href="/learn">← All First-Principles Essays</Link>
         <span>
           Unit {String(unit.order).padStart(2, "0")} · {unit.whyLadder.fundamental_limit.replaceAll("_", " ")}
         </span>
@@ -432,7 +432,7 @@ export function UnitReaderClient({
             ))}
           </dl>
 
-          <h3>Step-by-step causal mechanism</h3>
+          <h3>Step-by-step physical chain of cause and effect</h3>
           <ol>
             {unit.mechanism.map((step, i) => (
               <li key={i}>{step}</li>
@@ -452,7 +452,7 @@ export function UnitReaderClient({
 
           {unit.lab && (
             <div style={{ marginTop: "1.25rem" }}>
-              <small>DETERMINISTIC ZERO-GPU LAB PROOF · {unit.lab.lab_id}</small>
+              <small>REPEATABLE LAPTOP SIMULATION PROOF · {unit.lab.lab_id}</small>
               <h3>{unit.lab.topic}</h3>
               <p>{unit.lab.takeaway}</p>
               {labStats.length > 0 && <StatStrip items={labStats} label="Verified lab metrics" />}
@@ -550,7 +550,7 @@ export function UnitReaderClient({
           </Link>
         ) : (
           <Link className="sd-btn sd-btn--primary" href="/projects">
-            Explore all 16 Labs →
+            Explore Live Physics Simulations →
           </Link>
         )}
       </nav>

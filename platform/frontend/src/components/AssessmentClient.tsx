@@ -162,7 +162,7 @@ const SCENARIOS: DiagnosticScenario[] = [
       { id: "c", label: "Two moves pulling together — add delay cancellation to the stack damper", limit: "waiting_or_movement" },
     ],
     causalWhy:
-      "Crust inside the fouled pipe blocks heat from reaching the fluid. Forcing the same outlet heat therefore drives the metal wall much hotter. Shifting feed away from the crusted pipe lets all four pipes stay safely below 1050°C.",
+      "Crust inside the clogged pipe blocks heat from reaching the fluid. Forcing the same outlet heat therefore drives the metal wall much hotter. Shifting feed away from the crusted pipe lets all four pipes stay safely below 1050°C.",
     labProof: "Test 10: Balancing pipe wall heat cut wall spread 52.8°C → 14.5°C and recovered +35.04% safe feed.",
     disproofTest: "If shifting feed off the hottest pipe does not lower its wall temperature, check for direct flame contact or a bad wall sensor.",
     workspace: "safety",
@@ -243,7 +243,7 @@ export function AssessmentClient({ units }: { units: CourseUnit[] }) {
       <OpeningBand
         kicker="FIRST-PRINCIPLES CHECK · MASTERY & DIAGNOSTIC EXAM"
         title="Can you diagnose unseen plant failures down to the physical limit?"
-        dek="Track your progress across all sixteen units, then test yourself on eight real machine failures written in plain everyday words — with the direct physical cause and disproof test for every case."
+        dek="Track your progress across the course, then test your judgment on unseen real machine failures in plain everyday words — with the direct physical cause and test that would prove each answer wrong."
         tag={<StatusTag kind="reading">Plain Language · Direct Physical Cause</StatusTag>}
         readFirstHref="#assessment-boundary"
       />
