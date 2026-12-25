@@ -13,7 +13,7 @@
 - **Pinned Frontier Sources:**
   - `raw-material/frontier-sources/qin-badgwell-2003-industrial-mpc-survey.md` (Qin & Badgwell 2003 industrial MPC survey)
   - `raw-material/frontier-sources/ellis-durand-christofides-2014-2016-economic-mpc.md` (Ellis, Durand & Christofides 2014/2016 Economic MPC & input rate-of-change constraints)
-  - `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md` (Beal et al. 2018 GEKKO NMPC/RTO)
+  - `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md` (Beal et al. 2018 GEKKO NMPC / real-time optimization)
   - `raw-material/frontier-sources/coulson-lygeros-dorfler-2019-deepc.md` (Coulson et al. 2019 DeePC)
   - `raw-material/frontier-sources/degrave-2022-tokamak-plasma-rl.md` (Degrave et al. 2022 Tokamak Deep RL)
 
@@ -33,7 +33,7 @@ Only the first move $u_0$ is applied; at the next tick, fresh measurements arriv
 
 ## 2. The Frontier: NMPC (GEKKO), DeePC & Deep RL
 
-- **Nonlinear MPC & RTO (GEKKO):** Beal et al. (2018, `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md`) solve full nonlinear DAE models inside NMPC/RTO, removing linear-model breakdown across large load transitions.
+- **Nonlinear MPC & Real-Time Optimization (GEKKO):** Beal et al. (2018, `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md`) solve full nonlinear DAE models inside nonlinear MPC and real-time optimization, removing linear-model breakdown across large load transitions.
 - **Data-Enabled Predictive Control (DeePC):** Coulson et al. (2019, `raw-material/frontier-sources/coulson-lygeros-dorfler-2019-deepc.md`) bypass explicit parametric identification using regularized Hankel matrices of past input-output data.
 - **Deep RL in Physical Plants:** Degrave et al. (2022, `raw-material/frontier-sources/degrave-2022-tokamak-plasma-rl.md`) trained a neural policy in a physics simulator to control 19 magnetic coils on the real TCV tokamak—demonstrating that learned policies can handle fast, high-dimensional nonlinear objectives when backed by accurate simulators and hard safety interlocks.
 

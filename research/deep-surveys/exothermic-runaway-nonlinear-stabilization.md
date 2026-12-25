@@ -24,7 +24,7 @@ $$Q_{\text{gen}}(T) = (-\Delta H_r)\,V\,k_0 e^{-E_a/(RT)}\,C_A(T)$$
 while cooling-jacket heat removal grows only *linearly* with $T$:
 $$Q_{\text{rem}}(T) = UA\,(T - T_j) + \rho c_p q\,(T - T_{\text{in}})$$
 
-Where the two curves intersect three times, the cold lower state and hot upper state are open-loop stable, while the **middle steady state**—often the exact point of peak selectivity and safe yield—is **open-loop unstable** (positive eigenvalue $p > 0$). Any tiny positive temperature nudge raises heat generation faster than cooling can remove it, triggering thermal runaway; a tiny negative nudge quenches the reactor.
+Where the two curves intersect three times, the cold lower state and hot upper state are open-loop stable, while the **middle steady state**—often the exact point of peak selectivity and safe yield—is **open-loop unstable** (positive growth rate $p > 0$). Any tiny positive temperature nudge raises heat generation faster than cooling can remove it, triggering thermal runaway; a tiny negative nudge quenches the reactor.
 
 ## 2. The Reversal of Safe Tuning: Minimum Bandwidth & The $p\theta$ Wall
 

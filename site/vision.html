@@ -215,7 +215,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
       { cite: "Skogestad (2004)", title: "Control Structure Design for Complete Chemical Plants", lens: "Academia", limit: "waiting_or_movement", prod: "01 Loop Doctor", note: "Top-down active constraints & TPM + bottom-up inventory/recycle pairing." },
       { cite: "Qin & Badgwell (2003)", title: "A Survey of Industrial Model Predictive Control Technology", lens: "Industry", limit: "incentive_or_proxy_gap", prod: "03 Hybrid Economic Twin", note: "Receding-horizon QP dominance in refining/chemicals and model-mismatch decay." },
       { cite: "Ellis, Durand & Christofides (2014/2016)", title: "Economic MPC & Input Rate-of-Change Constraints", lens: "Academia", limit: "incentive_or_proxy_gap", prod: "03 Hybrid Economic Twin", note: "Direct economic stage cost beats steady tracking when paired with rate-of-change wear bounds." },
-      { cite: "Beal, Hill, Martin & Hedengren (2018)", title: "GEKKO Optimization Suite", lens: "Industrial Lab", limit: "sample_support", prod: "03 Hybrid Economic Twin", note: "Python DAE modeling, NMPC, MHE, RTO, and model reduction kernel." },
+      { cite: "Beal, Hill, Martin & Hedengren (2018)", title: "GEKKO Optimization Suite", lens: "Industrial Lab", limit: "sample_support", prod: "03 Hybrid Economic Twin", note: "Python DAE modeling, NMPC, MHE, real-time optimization, and model reduction engine." },
       { cite: "Coulson, Lygeros & Dörfler (2019)", title: "Data-Enabled Predictive Control (DeePC)", lens: "Academia", limit: "sample_support", prod: "03 Hybrid Economic Twin", note: "Non-parametric Hankel-matrix predictive control requiring persistence of excitation & regularization." },
       { cite: "Ames et al. (2019)", title: "Control Barrier Functions: Theory and Applications", lens: "Academia", limit: "boundary_constraint", prod: "02 Constraint-Edge Shield", note: "Forward set invariance via minimal-intervention CBF-QP runtime safety shields." },
       { cite: "Degrave et al. (2022)", title: "Magnetic Control of Tokamak Plasmas Through Deep RL", lens: "Industrial Lab", limit: "boundary_constraint", prod: "02 Constraint-Edge Shield", note: "Sim-to-real Deep RL on TCV tokamak coils deployed inside hard physical safety envelopes." },
@@ -248,7 +248,7 @@ code,pre,.mono,.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace}
           <span class="tag prod">${t.prod}</span>
           <span class="tag">${t.vols}</span>
           <h3 style="margin:8px 0 4px; font-size:1.02rem">#${t.id} · ${t.slug}</h3>
-          <div class="muted"><strong>SOTA Recipe:</strong> ${t.recipe}</div>
+          <div class="muted"><strong>Current Best Recipe:</strong> ${t.recipe}</div>
           <div class="metric"><strong>Zero-GPU Lab:</strong> ${t.lab}</div>
         </div>
       `).join("");
