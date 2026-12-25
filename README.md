@@ -1,18 +1,20 @@
-# Control Engineering From First Principles — Course, Labs & Read-Only Control OS
+# Why Automatic Machines Swing, Drift, or Trip — And How Physical Limits Explain Every Fix
 
-A plain-language, first-principles course and read-only engineering platform built from John D. Hedengren's 20-volume series [*Interactive Control Engineering: Principles and Applications*](https://apmonitor.com/apps/books/) (237 chapters, **7,422 extracted pages**) and verified with **16 repeatable Python physics simulations** (`labs/`).
+Why does turning a controller dial harder make a slow tank swing worse? Why do quiet plant logs show the exact backwards valve direction? Why does selling peak grid power trigger a blackout during an outage?
 
-> **No prior knowledge assumed:** Start with the **16 individually handcrafted deep-why essays** in [`docs/lessons/`](docs/lessons/). Every downstream handbook, whitepaper table, and web lesson page pulls directly from those 16 canonical `.md` files.
+This repository explains real-world control engineering from physical first principles in plain everyday words — built on John D. Hedengren's [*Interactive Control Engineering: Principles and Applications*](https://apmonitor.com/apps/books/) and backed by repeatable Python physics simulations (`labs/`).
+
+> **Zero background assumed:** Start with the standalone deep-why essays in [`docs/lessons/`](docs/lessons/). The handbook, whitepaper proof table, and interactive web lessons all pull directly from those essays.
 >
-> **Evidence & review boundary:** The 16 Python labs reproduce declared physical models on a laptop; they do not claim live-plant performance or field savings before a site-approved trial. All 16 draft `mml/*.json` packets remain `draft_awaiting_meaning_review` (`claims_allowed: false`).
+> **Evidence & review boundary:** The local Python simulations reproduce declared physical models on a laptop; they do not claim live-plant performance or field savings before a site-approved trial. Draft `mml/*.json` packets remain `draft_awaiting_meaning_review` (`claims_allowed: false`).
 
 ## Start Reading Here (Plain Everyday Language)
 
-- **16 Handcrafted Deep-Why Essays (Single Source of Truth):** [`docs/lessons/`](docs/lessons/) — 16 standalone `.md` essays (~600–744 words each), each starting from scratch with 5 unique machine-specific "Why?" questions, measured before-and-after proof, and a disproof test.
-- **Course Handbook (Synced from `docs/lessons/`):** [`docs/guide/PLAIN-LANGUAGE-COURSE-HANDBOOK.md`](docs/guide/PLAIN-LANGUAGE-COURSE-HANDBOOK.md)
-- **First-Principles Whitepaper:** [`docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md`](docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md)
-- **14-Slide Conference Keynote Deck:** [`docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md`](docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md)
-- **12-Slide Market, SOTA & Investor Deck:** [`docs/slides/CONTROL-OS-MARKET-SOTA-INVESTOR-DECK.md`](docs/slides/CONTROL-OS-MARKET-SOTA-INVESTOR-DECK.md) & [`docs/strategy/SOTA-STARTUP-PATENT-LANDSCAPE.md`](docs/strategy/SOTA-STARTUP-PATENT-LANDSCAPE.md)
+- **Deep First-Principles Essays (Single Source of Truth):** [`docs/lessons/`](docs/lessons/) — Every essay starts from scratch on a real machine, asks deep physical "Why?" questions down to bedrock, shows measured before-and-after proof, and gives an observable disproof test.
+- **Plain-Language Course Handbook:** [`docs/guide/PLAIN-LANGUAGE-COURSE-HANDBOOK.md`](docs/guide/PLAIN-LANGUAGE-COURSE-HANDBOOK.md)
+- **First-Principles Technical Whitepaper:** [`docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md`](docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md)
+- **Conference Keynote Presentation:** [`docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md`](docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md)
+- **Market, Startups & Patent Landscape:** [`docs/slides/CONTROL-OS-MARKET-SOTA-INVESTOR-DECK.md`](docs/slides/CONTROL-OS-MARKET-SOTA-INVESTOR-DECK.md) & [`docs/strategy/SOTA-STARTUP-PATENT-LANDSCAPE.md`](docs/strategy/SOTA-STARTUP-PATENT-LANDSCAPE.md)
 - **Read-Only Platform & Deployment Runbook:** [`platform/docs/PRODUCTION-DEPLOYMENT.md`](platform/docs/PRODUCTION-DEPLOYMENT.md)
 
 ---
@@ -25,37 +27,37 @@ Uploaded CSV files stay inside the browser. Loop review runs locally in the brow
 
 ---
 
-## All 16 Handcrafted First-Principles Lessons (`16/16 Labs Verified`)
+## Real Physical Failures Explained From First Principles
 
-| # | Handcrafted Essay (`docs/lessons/`) | Physical Limit | Measured Before-and-After Result |
-| :-: | :--- | :--- | :--- |
-| 01 | [Quiet Operating Records Show the Backwards Direction](docs/lessons/01-quiet-records-hide-how-machines-move.md) | Missing test movement | Quiet daily logs gave backwards `-0.4002` (true `+2.00`); planned steps recovered `+2.10` at low level and `+4.0969` (`1.95×`) at high level. |
-| 02 | [Stopping Hidden Controller Memory at a 100% Valve Wall](docs/lessons/02-stopping-hidden-memory-at-valve-walls.md) | Hard physical stops | Pinning memory at the 100% valve wall cut post-recovery surge `78.7%` (`22.24` → `4.746`) and total error `253.91` → `72.81`. |
-| 03 | [Measuring Incoming Shocks Early Beats Waiting](docs/lessons/03-blocking-shocks-before-they-arrive.md) | Waiting and travel time | Early demand sensing plus a fast inner flow valve cut peak error `0.349` → `0.0248` and total error `95.0%` (`10.761` → `0.5335`). |
-| 04 | [Keeping a Waiting Safety Controller Pinned to the Live Valve](docs/lessons/04-safe-emergency-takeovers-without-delay.md) | Hard physical stops | Pinning idle safety memory to the live valve cut takeover delay `12.5s` → `0.3s` and time over the `80.0` ceiling `17.3s` → `0.0s`. |
-| 05 | [Exact Delay Cancellation Breaks When Pipe Flow Slows](docs/lessons/05-why-delay-predictors-break-when-flow-slows.md) | Waiting and travel time | Exact predictor cut error `21.85` → `11.71`, but a `35%` slowdown spiked swings to `83.0%`; a calm delay-safe rule held `5.0%`. |
-| 06 | [Wrong Valve Pairing and Return-Pipe Surges](docs/lessons/06-matched-valve-pairing-and-recycle-waves.md) | Two moves pulling together | Wrong pairing drifted to `20.99` error vs `0.001` for matched pairing; a `+15%` feed bump grew into a `+40.37%` return-loop surge. |
-| 07 | [Chasing Every Noisy End-of-Batch Reading Doubles Swings](docs/lessons/07-calm-weighted-steps-beat-noise-chasing.md) | Missing or late readings | Blending `30%` per batch held lowest error (`0.5454`) vs frozen (`3.8548`) and `100%` jumps (`0.6441`, `3.9×` rougher moves). |
-| 08 | [Holding One Fixed Temperature Wastes Money](docs/lessons/08-pre-cooling-during-cheap-power-hours.md) | Wrong short-term goal | Pre-cooling in cheap hours cut daily power cost `10.13%` (`$7.752` → `$6.966`) while staying safely inside `-20.5°C` to `-16.1°C`. |
-| 09 | [Turning Down a Self-Heating Reactor Causes Runaway](docs/lessons/09-why-self-heating-reactors-cannot-run-slowly.md) | Waiting and travel time | Weak cooling (`0.35`) ran away (`+50.16°C`); strong fast cooling (`1.5`, `0.1s` lag) held `0.0°C`; `1.4s` lag ran away (`+50.80°C`). |
-| 10 | [Balancing True Pipe-Wall Heat Recovers 35% Safe Feed](docs/lessons/10-balancing-true-wall-heat-in-fired-heaters.md) | Hard physical stops | Balancing outside steel walls cut wall spread `52.82°C` → `14.48°C` and raised safe furnace feed `+35.04%` (`158.17` → `213.6`). |
-| 11 | [Letting Slow Base Fuel Carry Steady Load](docs/lessons/11-keeping-fast-fuels-centered-with-slow-base-load.md) | Hard stops & multi-hour wait | Slow coke handoff cut fast-coal wall time `36.5h` → `5.75h`, final error `8.0°C` → `0.336°C`, and second-upset error `137.0` → `12.07`. |
-| 12 | [Tracking Only Current Position Trails Chamber Wear](docs/lessons/12-tracking-both-offset-and-wear-slope-in-chip-fabs.md) | Missing or late readings | Tracking both offset and wear speed cut steady lag `+0.2623` → `-0.0011` and lowered average wafer error `0.3699` → `0.2764`. |
-| 13 | [Selling Every Last Megawatt Empties Outage Backup](docs/lessons/13-holding-emergency-battery-reserves-during-price-chasing.md) | Wrong short-term goal | Profit-only dispatch hit `58.98 Hz` (`2.0 MWh` short, blackout trip); locking a `25%` reserve held `59.88 Hz` (`0.0 MWh` short). |
-| 14 | [One Fixed Strength Makes 9x Cold Spray Fight Heaters](docs/lessons/14-matching-unequal-heating-and-cooling-power.md) | Hard stops & 9:1 mismatch | Scaling controller strength down `9×` on the cold-spray side cut violent heater-spray reversals from `9` down to `3`. |
-| 15 | [Stacking Fresh Insulin Crashes Blood Sugar](docs/lessons/15-counting-pending-insulin-before-adding-more.md) | Missing state & one-sided risk | Counting pending active insulin cut dangerous low-sugar time (`< 70 mg/dL`) from `40.0` minutes down to `0.0` minutes (`96.35` min). |
-| 16 | [Fixed Parking-Lot Steering Whipsaws at Highway Speed](docs/lessons/16-scaling-steering-strength-with-forward-speed.md) | Two moves pulling together | Fixed steering swung `10.054 m` off path at `25 m/s`; dividing steering by forward speed held `0.00 m` error at highway speed. |
+| Physical Insight (`docs/lessons/`) | Blocking Limit | Measured Before-and-After Proof |
+| :--- | :--- | :--- |
+| [Quiet Operating Records Show the Backwards Direction](docs/lessons/01-quiet-records-hide-how-machines-move.md) | Missing test movement | Quiet daily logs gave backwards `-0.4002` (true `+2.00`); planned steps recovered `+2.10` at low level and `+4.0969` (`1.95×`) at high level. |
+| [Stopping Hidden Controller Memory at a 100% Valve Wall](docs/lessons/02-stopping-hidden-memory-at-valve-walls.md) | Hard physical stops | Pinning memory at the 100% valve wall cut post-recovery surge `78.7%` (`22.24` → `4.746`) and total error `253.91` → `72.81`. |
+| [Measuring Incoming Shocks Early Beats Waiting](docs/lessons/03-blocking-shocks-before-they-arrive.md) | Waiting and travel time | Early demand sensing plus a fast inner flow valve cut peak error `0.349` → `0.0248` and total error `95.0%` (`10.761` → `0.5335`). |
+| [Keeping a Waiting Safety Controller Pinned to the Live Valve](docs/lessons/04-safe-emergency-takeovers-without-delay.md) | Hard physical stops | Pinning idle safety memory to the live valve cut takeover delay `12.5s` → `0.3s` and time over the `80.0` ceiling `17.3s` → `0.0s`. |
+| [Exact Delay Cancellation Breaks When Pipe Flow Slows](docs/lessons/05-why-delay-predictors-break-when-flow-slows.md) | Waiting and travel time | Exact predictor cut error `21.85` → `11.71`, but a `35%` slowdown spiked swings to `83.0%`; a calm delay-safe rule held `5.0%`. |
+| [Wrong Valve Pairing and Return-Pipe Surges](docs/lessons/06-matched-valve-pairing-and-recycle-waves.md) | Two moves pulling together | Wrong pairing drifted to `20.99` error vs `0.001` for matched pairing; a `+15%` feed bump grew into a `+40.37%` return-loop surge. |
+| [Chasing Every Noisy End-of-Batch Reading Doubles Swings](docs/lessons/07-calm-weighted-steps-beat-noise-chasing.md) | Missing or late readings | Blending `30%` per batch held lowest error (`0.5454`) vs frozen (`3.8548`) and `100%` jumps (`0.6441`, `3.9×` rougher moves). |
+| [Holding One Fixed Temperature Wastes Money](docs/lessons/08-pre-cooling-during-cheap-power-hours.md) | Wrong short-term goal | Pre-cooling in cheap hours cut daily power cost `10.13%` (`$7.752` → `$6.966`) while staying safely inside `-20.5°C` to `-16.1°C`. |
+| [Turning Down a Self-Heating Reactor Causes Runaway](docs/lessons/09-why-self-heating-reactors-cannot-run-slowly.md) | Waiting and travel time | Weak cooling (`0.35`) ran away (`+50.16°C`); strong fast cooling (`1.5`, `0.1s` lag) held `0.0°C`; `1.4s` lag ran away (`+50.80°C`). |
+| [Balancing True Pipe-Wall Heat Recovers 35% Safe Feed](docs/lessons/10-balancing-true-wall-heat-in-fired-heaters.md) | Hard physical stops | Balancing outside steel walls cut wall spread `52.82°C` → `14.48°C` and raised safe furnace feed `+35.04%` (`158.17` → `213.6`). |
+| [Letting Slow Base Fuel Carry Steady Load](docs/lessons/11-keeping-fast-fuels-centered-with-slow-base-load.md) | Hard stops & multi-hour wait | Slow coke handoff cut fast-coal wall time `36.5h` → `5.75h`, final error `8.0°C` → `0.336°C`, and second-upset error `137.0` → `12.07`. |
+| [Tracking Only Current Position Trails Chamber Wear](docs/lessons/12-tracking-both-offset-and-wear-slope-in-chip-fabs.md) | Missing or late readings | Tracking both offset and wear speed cut steady lag `+0.2623` → `-0.0011` and lowered average wafer error `0.3699` → `0.2764`. |
+| [Selling Every Last Megawatt Empties Outage Backup](docs/lessons/13-holding-emergency-battery-reserves-during-price-chasing.md) | Wrong short-term goal | Profit-only dispatch hit `58.98 Hz` (`2.0 MWh` short, blackout trip); locking a `25%` reserve held `59.88 Hz` (`0.0 MWh` short). |
+| [One Fixed Strength Makes 9x Cold Spray Fight Heaters](docs/lessons/14-matching-unequal-heating-and-cooling-power.md) | Hard stops & 9:1 mismatch | Scaling controller strength down `9×` on the cold-spray side cut violent heater-spray reversals from `9` down to `3`. |
+| [Stacking Fresh Insulin Crashes Blood Sugar](docs/lessons/15-counting-pending-insulin-before-adding-more.md) | Missing state & one-sided risk | Counting pending active insulin cut dangerous low-sugar time (`< 70 mg/dL`) from `40.0` minutes down to `0.0` minutes (`96.35` min). |
+| [Fixed Parking-Lot Steering Whipsaws at Highway Speed](docs/lessons/16-scaling-steering-strength-with-forward-speed.md) | Two moves pulling together | Fixed steering swung `10.054 m` off path at `25 m/s`; dividing steering by forward speed held `0.00 m` error at highway speed. |
 
 ---
 
 ## Repository Map
 
-- [`docs/lessons/`](docs/lessons/) — 16 individually handcrafted deep-why essays (`01`–`16`).
-- [`docs/whitepaper/`](docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md), [`docs/slides/`](docs/slides/), [`docs/strategy/`](docs/strategy/), [`docs/guide/`](docs/guide/) — Whitepaper, keynote deck, investor/SOTA deck, strategy brief, and compiled handbook.
-- [`labs/`](labs/) — 16 repeatable pure-Python simulations (`python3 labs/run_all_labs.py --no-write` → [`data/exports/lab-verification-results.json`](data/exports/lab-verification-results.json)).
-- [`platform/`](platform/) — Read-only Next.js frontend + FastAPI backend + offline verification CLI tools.
-- [`research/deep-surveys/`](research/deep-surveys/), [`mml/`](mml/), [`raw-material/`](raw-material/) — SHA-256 pinned primary course archives, frontier papers, and draft research packets.
-- [`data/exports/notebooklm/`](data/exports/notebooklm/INDEX.md) — 48 NotebookLM study kit files synced to Google Drive.
+- [`docs/lessons/`](docs/lessons/) — Standalone deep-why essays explaining real machine failures from zero background.
+- [`docs/whitepaper/`](docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md), [`docs/slides/`](docs/slides/), [`docs/strategy/`](docs/strategy/), [`docs/guide/`](docs/guide/) — Whitepaper, keynote presentation, market/patent landscape, and plain-language handbook.
+- [`labs/`](labs/) — Repeatable pure-Python simulations (`python3 labs/run_all_labs.py --no-write` → [`data/exports/lab-verification-results.json`](data/exports/lab-verification-results.json)).
+- [`platform/`](platform/) — Read-only Next.js frontend, FastAPI backend, and offline verification CLI tools.
+- [`research/deep-surveys/`](research/deep-surveys/), [`mml/`](mml/), [`raw-material/`](raw-material/) — Cryptographically pinned primary course archives, frontier papers, and draft research packets.
+- [`data/exports/notebooklm/`](data/exports/notebooklm/INDEX.md) — Study kit files synced to Google Drive.
 
 
 

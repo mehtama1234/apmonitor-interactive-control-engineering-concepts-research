@@ -404,9 +404,9 @@ export function ConferenceDeckClient({ units }: { units: CourseUnit[] }) {
               {slide.visual === "chart" && (
                 <div style={{ marginTop: "1rem" }}>
                   <LabBenchmarkChart
-                    title="Headline Measured Results Across All 16 Tests"
+                    title="Measured Before-and-After Proof: What Physically Changes When You Respect Each Limit"
                     metrics={headlineMetrics}
-                    takeaway={`All ${units.filter((u) => u.lab).length} tests reproduce cleanly via python3 labs/run_all_labs.py --no-write.`}
+                    takeaway="Every measured comparison reproduces cleanly on a laptop via python3 labs/run_all_labs.py --no-write."
                   />
                 </div>
               )}

@@ -58,12 +58,12 @@ export default function Home() {
 
       <div style={{ margin: "1.25rem 0" }}>
         <StatStrip
-          label="Platform overview"
+          label="Measured physical improvements"
           items={[
-            { label: "Illustrated Lessons", value: String(manifest.unitCount) },
-            { label: "Runnable Simulations", value: String(manifest.labCount) },
-            { label: "Physical Limits", value: String(manifest.limits.length) },
-            { label: "Studio Workspaces", value: "6" },
+            { label: "Valve-Wall Surge Cut", value: "−78.7%" },
+            { label: "Early Shock Error Cut", value: "−95.0%" },
+            { label: "Emergency Takeover", value: "12.5s → 0.3s" },
+            { label: "Safe Furnace Feed Gain", value: "+35.0%" },
           ]}
         />
       </div>
@@ -74,10 +74,10 @@ export default function Home() {
 
       <section className="section" style={{ paddingInline: 0 }}>
         <div className="section-heading">
-          <p className="eyebrow">HOW MACHINES BEHAVE</p>
-          <h2>Start with six core control puzzles.</h2>
+          <p className="eyebrow">HOW REAL MACHINES BEHAVE</p>
+          <h2>Why Do Automatic Machines Swing Wildly When You Push Harder?</h2>
           <p>
-            Start in everyday words, trace why a machine fails down to a hard physical limit, test yourself on a fresh puzzle, and inspect the measured simulation proof.
+            Start from scratch in plain everyday words, trace why a machine breaks down to physical bedrock, and inspect the exact measured before-and-after proof.
           </p>
         </div>
         <div style={{ margin: "0 0 1.25rem" }}>
@@ -88,23 +88,23 @@ export default function Home() {
             <article key={u.slug} className="sd-unit-card">
               <div className="sd-unit-card__head">
                 <small>
-                  {u.whyLadder.fundamental_limit.replaceAll("_", " ").toUpperCase()}
+                  {(u.canonicalLesson?.physical_limit ?? u.whyLadder.fundamental_limit.replaceAll("_", " ")).toUpperCase()}
                 </small>
-                <StatusTag kind="reading">Lesson</StatusTag>
+                <StatusTag kind="reading">First Principles</StatusTag>
               </div>
               <h3>
-                <Link href={`/learn/${u.slug}`}>{u.lab?.topic ?? u.title}</Link>
+                <Link href={`/learn/${u.slug}`}>{u.canonicalLesson?.headline ?? u.title}</Link>
               </h3>
-              <p className="sd-unit-card__q">{u.question}</p>
+              <p className="sd-unit-card__q">{u.canonicalLesson?.real_machine ?? u.question}</p>
               <div className="sd-unit-card__foot">
-                <Link href={`/learn/${u.slug}`}>Read &amp; test puzzle →</Link>
+                <Link href={`/learn/${u.slug}`}>Read deep why essay →</Link>
                 <Link href={`/studio?workspace=${u.studioWorkspace}`}>Studio ↗</Link>
               </div>
             </article>
           ))}
         </div>
         <p className="section-link">
-          <Link href="/learn">Browse all {manifest.unitCount} illustrated lessons →</Link>
+          <Link href="/learn">Explore every physical failure essay →</Link>
         </p>
       </section>
 
@@ -136,13 +136,13 @@ export default function Home() {
       <section className="section" style={{ paddingInline: 0 }}>
         <div className="section-heading">
           <p className="eyebrow">OPERATOR STUDIO</p>
-          <h2>One platform, six ways into the problem.</h2>
+          <h2>Every Plant Problem Shares One Evidence Trail — Never Blind Guessing.</h2>
           <p>Each workspace runs the exact same physics checks on the server and directly offline inside your browser.</p>
         </div>
         <div className="surface-grid">
-          {surfaces.map(([href, title, copy], i) => (
+          {surfaces.map(([href, title, copy]) => (
             <Link className="surface-card" href={href} key={title}>
-              <span>0{i + 1} / WORKSPACE</span>
+              <span>READ-ONLY WORKSPACE</span>
               <h3>{title}</h3>
               <p>{copy}</p>
               <b>Explore →</b>

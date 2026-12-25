@@ -60,7 +60,7 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
       <OpeningBand
         kicker="CONTROL ENGINEERING PAPER"
         title="Why Control Systems Fail — And How Physical Limits Explain Every Fix"
-        dek="Written in simple everyday words — no jargon, no buzzwords, and no analogies. Every automatic control failure across sixteen repeatable tests comes down to six real physical limits."
+        dek="Written in simple everyday words — no jargon, no buzzwords, and no analogies. Every automatic control failure comes down to a real physical limit you can test."
         tag={<StatusTag kind="reading">Plain Language · Print-Ready</StatusTag>}
         readFirstHref="#wp-boundaries"
       />
@@ -70,10 +70,10 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
           Print / Save Paper PDF
         </button>
         <Link className="sd-btn sd-btn--secondary" href="/deck">
-          Open 14-Slide Deck ↗
+          Open Keynote Presentation ↗
         </Link>
         <Link className="sd-btn sd-btn--quiet" href="/learn">
-          Read All 16 Lessons →
+          Explore Every Physical Failure Essay →
         </Link>
         <Link className="sd-btn sd-btn--quiet" href="/projects">
           Try Live Sliders →
@@ -81,18 +81,18 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
       </div>
 
       <StatStrip
-        label="Paper coverage"
+        label="Measured physical proof"
         items={[
-          { label: "Physical Limits", value: "6" },
-          { label: "Plain-Language Lessons", value: String(units.length) },
-          { label: "Repeatable Computer Tests", value: String(units.filter((u) => u.lab).length) },
-          { label: "Plant Write Paths", value: "0" },
+          { label: "Valve-Wall Surge Cut", value: "−78.7%" },
+          { label: "Early Shock Error Cut", value: "−95.0%" },
+          { label: "Emergency Takeover", value: "12.5s → 0.3s" },
+          { label: "Live Plant Write Paths", value: "0" },
         ]}
       />
 
       <section className="panel" id="wp-big-picture" style={{ marginTop: "1.25rem" }}>
         <small>THE BIG PICTURE</small>
-        <h2>Six physical limits explain why automatic controllers fail</h2>
+        <h2>Automatic Controllers Fail When People Tune Numbers Before Finding the Blocking Physical Limit</h2>
         <p className="sd-lead-copy">
           In almost every modern machine — a water tank, a heater, a cold room, a power grid, a chip chamber, a car, or an insulin pump — an automatic controller reads a measurement, compares it to a target, and moves a valve, heater, or pump. Yet real controllers still swing wildly, hit stops, drift off target, or get turned off. The problem is rarely missing math. It happens when people adjust controller numbers before finding which physical limit is blocking the machine.
         </p>
@@ -112,9 +112,7 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
                   <LimitIcon limit={lim.id} size={28} />
                   <small>{lim.title.toUpperCase()}</small>
                 </div>
-                <StatusTag kind="reading">
-                  {units.filter((u) => u.whyLadder.fundamental_limit === lim.id).length} lessons
-                </StatusTag>
+                <StatusTag kind="reading">Physical Limit</StatusTag>
               </div>
               <h3>{lim.title}</h3>
               <p className="sd-unit-card__q">{lim.plain}</p>
@@ -136,14 +134,14 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
             >
               {units.map((u) => (
                 <option key={u.slug} value={u.slug}>
-                  {u.title}
+                  {u.canonicalLesson?.headline ?? u.title}
                 </option>
               ))}
             </select>
           </label>
           {featured && (
             <Link className="sd-btn sd-btn--secondary sd-btn--sm" href={`/learn/${featured.slug}`}>
-              Read full lesson →
+              Read full essay →
             </Link>
           )}
         </div>
@@ -152,7 +150,7 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
           <>
             <UnitIsometricIllustration
               slug={featured.slug}
-              title={featured.lab?.topic ?? featured.title}
+              title={featured.canonicalLesson?.headline ?? featured.title}
               limit={featured.whyLadder.fundamental_limit}
             />
             <div className="sd-lens-grid" style={{ marginTop: "1rem" }}>
@@ -173,7 +171,7 @@ export function WhitepaperClient({ units }: { units: CourseUnit[] }) {
         <small>MEASURED RESULTS</small>
         <h2>Measured before-and-after results prove each physical limit directly</h2>
         <LabBenchmarkChart
-          title="Headline Measured Results Across All 16 Tests"
+          title="Measured Before-and-After Proof: What Physically Changes When You Respect Each Limit"
           metrics={keyReductions}
           takeaway="Every number is produced directly by running labs/run_all_labs.py with zero invented figures."
         />

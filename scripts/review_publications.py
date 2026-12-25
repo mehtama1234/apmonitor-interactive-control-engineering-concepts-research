@@ -69,12 +69,15 @@ BANNED_TERMS = [
     "telemetry", "deterministic", "shadow study", "append-only", "overshoot",
     # Analogies
     "like a battery", "as a battery", "like a car", "like driving",
-    # Internal-cliché numbered headers, weak labels & raw internal test counts
+    # Internal-cliché numbered headers, weak labels & raw internal inventory counts
     "section 01", "section 02", "section 03", "section 04",
     "visual 01", "visual 02", "visual 03", "visual 04",
     "area 01", "area 02", "area 03", "area 04",
     "slide 02 ·", "slide 03 ·", "slide 04 ·", "slide 05 ·",
-    "514 server tests", "165 frontend tests",
+    "slide 1 —", "slide 2 —", "unit 01:", "unit 02:",
+    "14-slide", "12-slide", "6-slide", "5-tab", "01 / workspace",
+    "01 · read-only", "evidence (16)", "review queue (16)",
+    "237 chapters", "7,422", "514 server tests", "165 frontend tests",
 ]
 
 VAGUE_FILLERS = [
@@ -136,9 +139,9 @@ def review_document(kind: str, path: Path) -> dict[str, object]:
         errors.append(f"Sentence exceeds 32 words ({len(ls.split())}w): {ls[:90]}…")
 
     slide_count = 0
-    if kind in {"deck", "strategy_deck"}:
-        min_slides = 14 if kind == "deck" else 12
-        slides = re.split(r"^##\s+Slide\s+", text, flags=re.MULTILINE)[1:]
+    if kind in {"deck", "strategy_deck", "summary_deck"}:
+        min_slides = 14 if kind == "deck" else (12 if kind == "strategy_deck" else 5)
+        slides = re.split(r"^##\s+", text, flags=re.MULTILINE)[1:]
         slide_count = len(slides)
         rubric_checks.append(f"slides={slide_count}")
         if slide_count < min_slides:
@@ -153,22 +156,23 @@ def review_document(kind: str, path: Path) -> dict[str, object]:
                 errors.append(f"Slide {idx} is missing a '**Presenter Note:**'")
 
     elif kind == "whitepaper":
-        missing_rows = [f"{i:02d}" for i in range(1, 17) if f"| {i:02d} |" not in text]
+        lesson_refs = [f"docs/lessons/{i:02d}-" for i in range(1, 17)]
+        missing_rows = [f"{i:02d}" for i, ref in enumerate(lesson_refs, start=1) if ref not in text]
         rubric_checks.append(f"verified_test_rows={16 - len(missing_rows)}/16")
         if missing_rows:
-            errors.append(f"Whitepaper missing evidence table rows: {', '.join(missing_rows)}")
+            errors.append(f"Whitepaper missing canonical lesson references: {', '.join(missing_rows)}")
         if "What This Paper Does Not Claim" not in text:
             errors.append("Whitepaper missing explicit scope-limits section ('What This Paper Does Not Claim')")
         if re.search(r"`[^`]*\\\$[^`]*`", text):
             errors.append("Whitepaper contains escaped '\\$' inside inline code backticks")
 
     elif kind == "handbook":
-        missing_units = [f"Unit {i:02d}" for i in range(1, 17) if f"### Unit {i:02d}:" not in text]
-        rubric_checks.append(f"course_units={16 - len(missing_units)}/16")
-        if missing_units:
-            errors.append(f"Handbook missing units: {', '.join(missing_units)}")
+        h3_count = len(re.findall(r"^###\s+.+$", text, flags=re.MULTILINE))
+        rubric_checks.append(f"handbook_essays={h3_count}/16")
+        if h3_count < 16:
+            errors.append(f"Handbook expected 16 standalone insight headings, found {h3_count}")
         if text.count("**Core Limit:**") < 16 or text.count("**Plain Principle:**") < 16:
-            errors.append("Handbook units must each state '**Core Limit:**' and '**Plain Principle:**'")
+            errors.append("Handbook entries must each state '**Core Limit:**' and '**Plain Principle:**'")
 
     elif kind == "lesson":
         word_count = len(prose_only.split())

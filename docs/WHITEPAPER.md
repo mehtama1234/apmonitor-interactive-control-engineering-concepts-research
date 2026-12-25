@@ -1,16 +1,16 @@
 # Automatic Controllers Fail When People Tune Numbers Before Finding the Blocking Physical Limit
 
-- **Canonical Source:** Built directly from the 16 individually handcrafted essays in `docs/lessons/01-*.md` … `16-*.md`
+- **Canonical Essays:** Every physical mechanism below traces directly to the standalone essays in `docs/lessons/`
 - **Full Whitepaper Edition:** See `docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md`
 - **Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
-- **Verified Computer Tests:** `data/exports/lab-verification-results.json` (16 repeatable Python physics simulations)
+- **Verified Computer Tests:** `data/exports/lab-verification-results.json`
 
-**Why do automatic controllers swing wildly, hit safety walls, or get switched off on real plants — and how do six physical limits explain every single fix across sixteen machines?**
+**Why do automatic controllers swing wildly, hit safety walls, or get switched off on real plants — and which physical limits govern every fix?**
 
-## Six Physical Limits Explain Every Failure Across Sixteen Machines
+## Real Machines Break When Control Rules Ignore Physical Bedrock
 
 Real machines — from water tanks and refinery furnaces to blast furnaces, grid batteries, steam pressurizers, insulin pumps, and highway cars — never obey idealized classroom assumptions.
-Every failure across all sixteen handcrafted essays in `docs/lessons/` bottoms out in one of six plain physical limits:
+Every recurring failure across these machines bottoms out in a real physical limit:
 - **Missing test movement:** Quiet daily logs hide how a machine moves on its own because the active controller cancels outside upsets.
 - **Missing or late readings:** Slow lab checks, noisy gauges, and lingering doses leave blind gaps while the real machine keeps moving.
 - **Hard physical stops:** Valves stop at `0%` and `100%`, steel walls have heat ceilings, and emergency takeovers cannot wait for drifted memory.
@@ -18,7 +18,7 @@ Every failure across all sixteen handcrafted essays in `docs/lessons/` bottoms o
 - **Two moves pulling together:** Shared pipes, return loops, and rising vehicle speed couple independent actions into one growing wave.
 - **Wrong short-term goal:** Holding one rigid target wastes energy, while chasing peak prices empties the emergency backup needed during an outage.
 
-## Sixteen Verified Physical Findings Pulled From Canonical Lessons
+## Measured Physical Proof Across Real Industrial, Energy, Medical, and Motion Systems
 
 1. **Quiet Operating Records (`docs/lessons/01-quiet-records-hide-how-machines-move.md`):** Quiet automatic tank logs gave a backwards slope (`-0.4002` vs true `+2.00`). Planned valve steps recovered `+2.10` at low height and `+4.0969` (`1.95×`) at high height.
 2. **Valve-Wall Memory (`docs/lessons/02-stopping-hidden-memory-at-valve-walls.md`):** Pinning controller memory at the `100%` valve wall cut post-recovery surge `78.7%` (`22.24` down to `4.746`) and total error from `253.91` to `72.81`.

@@ -1,11 +1,11 @@
 # Automatic Controllers Fail When People Tune Numbers Before Finding the Blocking Physical Limit
 
-**Five-Slide Executive Summary Deck**
-*Pulled directly from the 16 individually handcrafted essays in `docs/lessons/01-*.md` … `16-*.md`. For the full 14-slide conference keynote, see `docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md`.*
+**Executive Summary Presentation**
+*Pulled directly from the standalone deep-why essays in `docs/lessons/`. For the full conference keynote presentation, see `docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md`.*
 
 ---
 
-## Slide 1 — Every Control Failure Across Sixteen Domains Bottoms Out in Six Physical Limits
+## Every Control Failure Across Sixteen Domains Bottoms Out in Six Physical Limits
 
 - **Why do automatic controllers swing wildly or get turned off?** People adjust controller settings before finding which physical limit is blocking the machine.
 - **Six physical limits govern every case:** missing test movement, missing or late readings, hard physical stops, waiting and travel time, two moves pulling together, and wrong short-term goals.
@@ -14,7 +14,7 @@
 
 ---
 
-## Slide 2 — Planned Valve Steps, Wall Clamps, Early Sensors, and Live Pinning Fix Single-Unit Loops
+## Planned Valve Steps, Wall Clamps, Early Sensors, and Live Pinning Fix Single-Unit Loops
 
 - **Quiet daily tank logs (`01`):** Passive logs gave a backwards slope (`-0.4002` vs `+2.00`); planned steps recovered `+2.10` at low height and `+4.0969` (`1.95×`) at high height.
 - **Valve at `100%` stop (`02`):** Pinning controller memory at the valve wall cut post-recovery surge `78.7%` (`22.24` to `4.746`) and total error `253.91` to `72.81`.
@@ -24,7 +24,7 @@
 
 ---
 
-## Slide 3 — Flow Slowdowns, Coupled Pipes, Noisy Batches, and Hourly Prices Govern Multi-Step Plants
+## Flow Slowdowns, Coupled Pipes, Noisy Batches, and Hourly Prices Govern Multi-Step Plants
 
 - **Pipe flow slowdown (`05`):** Exact delay cancellation cut error `21.85` to `11.71`, yet a `35%` flow slowdown spiked swings to `83.0%`; a calm delay-safe rule held `5.0%`.
 - **Shared pipes & return loops (`06`):** Wrong pairing drifted to `20.99` error vs `0.001` matched; a `+15%` feed bump grew into a `+40.37%` circulating surge.
@@ -34,7 +34,7 @@
 
 ---
 
-## Slide 4 — Fast Sensors, Pipe-Wall Balancing, Slow Base Fuel, and Wear-Slope Tracking Protect Heavy Plants
+## Fast Sensors, Pipe-Wall Balancing, Slow Base Fuel, and Wear-Slope Tracking Protect Heavy Plants
 
 - **Self-heating reactors (`09`):** Slowing cooling (`0.35`) ran away (`+50.16°C`). Fast strong cooling (`1.5`, `0.1s` lag) held `0.0°C`, while `1.4s` lag ran away (`+50.80°C`).
 - **Fired-heater steel walls (`10`):** Balancing outside pipe walls (`1050°C` limit) cut spread `52.82°C` to `14.48°C` and raised safe furnace feed `+35.04%` (`158.17` to `213.6`).
@@ -44,7 +44,7 @@
 
 ---
 
-## Slide 5 — Emergency Reserves, Matched Spray Strength, Pending-Dose Counts, and Speed Scaling Save Lives and Grids
+## Emergency Reserves, Matched Spray Strength, Pending-Dose Counts, and Speed Scaling Save Lives and Grids
 
 - **Grid battery reserves (`13`):** Profit-only trading dropped grid speed to `58.98 Hz` (`2.0 MWh` short, blackout trip). Locking a `25%` reserve held `59.88 Hz` (`0.0` short).
 - **Heaters vs `9×` cold spray (`14`):** Scaling controller strength down `9×` on the cold-spray side cut violent heater-spray reversals from `9` down to `3`.

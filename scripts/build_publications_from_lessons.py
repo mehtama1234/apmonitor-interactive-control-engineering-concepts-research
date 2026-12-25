@@ -130,12 +130,11 @@ def render_handbook(lessons: list[dict[str, object]]) -> str:
         "",
         "---",
         "",
-        "## Sixteen First-Principles Deep-Why Units Pulled Directly From Canonical Essays",
+        "## Why Automatic Machines Swing, Drift, or Trip — Explained From Physical First Principles",
         "",
     ]
 
     for item in lessons:
-        num = int(item["order"])
         why_chain = item["why_chain"]
         first_why = why_chain[0] if isinstance(why_chain, list) and why_chain else {"question": "", "answer": ""}
         proof_bullets = [
@@ -144,17 +143,17 @@ def render_handbook(lessons: list[dict[str, object]]) -> str:
             if line.strip().startswith("- ")
         ]
         lines.extend([
-            f"### Unit {num:02d}: {item['headline']}",
+            f"### {item['headline']}",
             f"- **Core Limit:** {item['physical_limit']}.",
             f"- **Real Machine:** {item['real_machine']}.",
             f"- **Plain Principle:** {first_sentence(str(first_why['answer']))}",
-            f"- **Deep Why Questions Answered ({len(why_chain)}):** " + " · ".join(f"*{q['question']}*" for q in why_chain),
+            f"- **Deep Why Questions Answered:** " + " · ".join(f"*{q['question']}*" for q in why_chain),
         ])
         for pb in proof_bullets:
             lines.append(f"- **Measured Result:** {pb}")
         lines.extend([
             f"- **Disproof Test:** {first_sentence(str(item['disproof_test']))}",
-            f"- **Full Handcrafted Essay:** `{item['source_path']}`",
+            f"- **Full Essay:** `{item['source_path']}`",
             "",
         ])
 
@@ -163,9 +162,9 @@ def render_handbook(lessons: list[dict[str, object]]) -> str:
         "",
         "## Verify Every Physical Claim Live With Sliders, Diagnostic Exams, and Read-Only Tools",
         "",
-        "1. **Read any full handcrafted essay** in `docs/lessons/` or on `/learn` and walk through all five deep why questions.",
+        "1. **Read any full essay** in `docs/lessons/` or on `/learn` and walk through every deep why question.",
         "2. **Test the physics live** using the interactive sliders on `/projects` or run `python3 labs/run_all_labs.py --no-write` locally.",
-        "3. **Check your judgment** on eight unseen plant cases on `/assessment`.",
+        "3. **Check your judgment** on unseen plant cases on `/assessment`.",
         "4. **Inspect the read-only software** on `/platform` and `/studio` — every check reads plant records with zero valve-write commands.",
         "",
     ])
@@ -175,15 +174,14 @@ def render_handbook(lessons: list[dict[str, object]]) -> str:
 def render_whitepaper_table(lessons: list[dict[str, object]]) -> str:
     rows = [
         WP_START,
-        "| # | Handcrafted Lesson & Real Machine | Physical Limit | Measured Before-and-After Result |",
-        "| --- | --- | --- | --- |",
+        "| Physical Insight & Real Machine | Blocking Limit | Measured Before-and-After Proof |",
+        "| --- | --- | --- |",
     ]
     for item in lessons:
-        num = int(item["order"])
         headline = str(item["headline"]).replace("|", "/")
         limit = str(item["physical_limit"]).replace("|", "/")
         proof = str(item["proof_summary"]).replace("|", "/")
-        rows.append(f"| {num:02d} | {headline} (`{item['source_path']}`) | {limit} | {proof} |")
+        rows.append(f"| {headline} (`{item['source_path']}`) | {limit} | {proof} |")
     rows.append(WP_END)
     return "\n".join(rows)
 
