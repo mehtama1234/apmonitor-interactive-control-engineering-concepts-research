@@ -22,6 +22,7 @@ KIT_FILES = [
     ("slides/CONTROL-OS-MARKET-SOTA-INVESTOR-DECK.md", "docs/slides/CONTROL-OS-MARKET-SOTA-INVESTOR-DECK.md"),
     ("strategy/SOTA-STARTUP-PATENT-LANDSCAPE.md", "docs/strategy/SOTA-STARTUP-PATENT-LANDSCAPE.md"),
     ("guide/PLAIN-LANGUAGE-COURSE-HANDBOOK.md", "docs/guide/PLAIN-LANGUAGE-COURSE-HANDBOOK.md"),
+    ("guide/plain-language-lessons.json", "data/exports/plain-language-lessons.json"),
     ("evidence/lab-verification-results.json", "data/exports/lab-verification-results.json"),
     ("deployment/PRODUCTION-DEPLOYMENT.md", "platform/docs/PRODUCTION-DEPLOYMENT.md"),
 ]

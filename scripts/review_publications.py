@@ -164,6 +164,20 @@ def review_document(kind: str, path: Path) -> dict[str, object]:
         if text.count("**Core Limit:**") < 16 or text.count("**Plain Principle:**") < 16:
             errors.append("Handbook units must each state '**Core Limit:**' and '**Plain Principle:**'")
 
+    elif kind == "lesson":
+        required_headings = (
+            "## Why Does This Machine Fail?",
+            "## Why Does Pushing Harder or Retuning Not Fix It?",
+            "## Which Physical Limit Is Blocking the Machine?",
+            "## What Is Physically Moving or Waiting Inside the Machine?",
+            "## Measured Before-and-After Proof",
+            "## What Exact Test Would Prove This Explanation Wrong?",
+        )
+        missing_headings = [h for h in required_headings if h not in text]
+        rubric_checks.append(f"lesson_why_sections={len(required_headings) - len(missing_headings)}/{len(required_headings)}")
+        if missing_headings:
+            errors.append(f"Lesson missing required deep-why headings: {', '.join(missing_headings)}")
+
     elif kind == "product_brief":
         if path.name.startswith("01-"):
             for req in ("## Export File Rules", "## Follow-Up Scoring Rules", "## Limits of Observational Evidence", "## Storage and Safety Boundary"):
@@ -264,11 +278,21 @@ def review_static_guide() -> dict[str, object]:
 
 
 def main() -> int:
+    lesson_files = sorted((REPO_ROOT / "docs/lessons").glob("[0-9][0-9]-*.md"))
     reports = [review_document(kind, path) for kind, path in PUBLICATIONS]
+    if len(lesson_files) != 16:
+        reports.append({
+            "file": "docs/lessons/",
+            "kind": "lessons_index",
+            "passed": False,
+            "errors": [f"Expected 16 canonical lessons in docs/lessons/, found {len(lesson_files)}"],
+        })
+    else:
+        reports.extend(review_document("lesson", path) for path in lesson_files)
     reports.extend(review_web_component(kind, path) for kind, path in WEB_COMPONENTS)
     reports.append(review_static_guide())
     all_passed = all(bool(r["passed"]) for r in reports)
-    print(json.dumps({"passed": all_passed, "reports": reports}, indent=2))
+    print(json.dumps({"passed": all_passed, "total_targets": len(reports), "reports": reports}, indent=2))
     return 0 if all_passed else 1
 
 
