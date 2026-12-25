@@ -23,10 +23,13 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 PUBLICATIONS = [
     ("whitepaper", REPO_ROOT / "docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md"),
+    ("summary_whitepaper", REPO_ROOT / "docs/WHITEPAPER.md"),
     ("deck", REPO_ROOT / "docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md"),
+    ("summary_deck", REPO_ROOT / "docs/DECK.md"),
     ("strategy_deck", REPO_ROOT / "docs/slides/CONTROL-OS-MARKET-SOTA-INVESTOR-DECK.md"),
     ("strategy_brief", REPO_ROOT / "docs/strategy/SOTA-STARTUP-PATENT-LANDSCAPE.md"),
     ("handbook", REPO_ROOT / "docs/guide/PLAIN-LANGUAGE-COURSE-HANDBOOK.md"),
+    ("canonical_guide", REPO_ROOT / "content/canonical/course-first-principles-guide.md"),
     ("product_brief", REPO_ROOT / "vision/north-star-products/01-loop-doctor-copilot.md"),
     ("product_brief", REPO_ROOT / "vision/north-star-products/02-constraint-edge-autopilot.md"),
     ("product_brief", REPO_ROOT / "vision/north-star-products/03-economic-dispatch-twin.md"),

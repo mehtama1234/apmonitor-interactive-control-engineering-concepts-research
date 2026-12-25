@@ -1,75 +1,53 @@
----
+# Automatic Controllers Fail When People Tune Numbers Before Finding the Blocking Physical Limit
 
-<!-- Slide 1 -->
-
-Core Thesis · Slide 01
-
-# Control Loops Fail When They Ignore Physical Limits, Delays, Coupling, and Asymmetric Risk
-
-- **Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
-- **Grounded In:** `research/deep-surveys/*.md` (16 surveys) and `data/exports/lab-verification-results.json` (16 labs)
-
-**Why do textbook controllers wind up, diverge, or trip real plants, and how do sixteen physical mechanisms turn delays, limits, coupling, and asymmetric risk into reliable control?**
-
-- **16 Verified Mechanisms:** Spanning system identification, PID anti-windup, feedforward/cascade, overrides, dead time, RGA/recycles, R2R, Economic MPC, runaway reactors, refining, mining, semiconductors, grid storage, nuclear/fusion, artificial pancreas, and vehicle steering.
-- **Five Fundamental Limits:** `sample_support`, `boundary_constraint`, `feedback_or_delay`, `waiting_or_movement`, and `information` / `incentive_or_proxy_gap`.
+**Five-Slide Executive Summary Deck**
+*Pulled directly from the 16 individually handcrafted essays in `docs/lessons/01-*.md` … `16-*.md`. For the full 14-slide conference keynote, see `docs/slides/CONTROL-OS-CONFERENCE-KEYNOTE-DECK.md`.*
 
 ---
 
-<!-- Slide 2 -->
+## Slide 1 — Every Control Failure Across Sixteen Domains Bottoms Out in Six Physical Limits
 
-Labs 01–04 · Foundation Loops · Slide 02
-
-## Excitation, Anti-Windup, Cascade Structure, and Override Reset Fix Single-Unit Loops
-
-**Why do passive logs, unclamped integrators, single-loop feedback, and idle overrides fail on real valves and tanks?**
-
-- **System Identification (`lab01`):** Passive closed-loop logs give wrong-sign gain (`-0.4002` vs. `+2.0`), while multi-level steps recover `+2.1` at $h=1$ and `+4.0969` at $h=4$ (`1.9509x` shift).
-- **PID Anti-Windup (`lab02`):** Back-calculation cuts overshoot `78.66%` (`22.24` $\to$ `4.746`) and post-load IAE `253.907` $\to$ `72.811`.
-- **Feedforward + Cascade (`lab03`):** Cuts peak error `0.349` $\to$ `0.0248` and IAE by `95.04%` (`10.7614` $\to$ `0.5335`).
-- **Override Reset (`lab04`):** External reset tracking cuts handoff delay `12.5 s` $\to$ `0.3 s` and safety violations `17.3 s` $\to$ `0.0 s` (`75.989` vs. `95.19` peak).
+- **Why do automatic controllers swing wildly or get turned off?** People adjust controller settings before finding which physical limit is blocking the machine.
+- **Six physical limits govern every case:** missing test movement, missing or late readings, hard physical stops, waiting and travel time, two moves pulling together, and wrong short-term goals.
+- **Grounded in sixteen handcrafted essays:** Every claim traces to `docs/lessons/01-*.md` … `16-*.md` and `data/exports/lab-verification-results.json`.
+- **Presenter Note:** Start by emphasizing that every failure across tanks, furnaces, grids, chip chambers, insulin pumps, and vehicles bottoms out in one of six plain physical limits.
 
 ---
 
-<!-- Slide 3 -->
+## Slide 2 — Planned Valve Steps, Wall Clamps, Early Sensors, and Live Pinning Fix Single-Unit Loops
 
-Labs 05–08 · Delays, Coupling, R2R & EMPC · Slide 03
-
-## Delay Sensitivity, RGA Pairing, Blended EWMA, and Economic Objectives Govern Multi-Step Plants
-
-**Why do delay predictors break under mismatch, negative RGA pairs diverge, and setpoint proxies waste energy?**
-
-- **Dead Time (`lab05`):** Exact Smith Predictor cuts IAE `21.849` $\to$ `11.714`, but `+35%` delay mismatch spikes overshoot to `0.8302` (`IAE = 32.151`).
-- **Multivariable RGA & Recycles (`lab06`):** Negative RGA (`-0.3333`) diverges (`20.9948` error) vs. positive RGA (`1.3333`, `0.001` error); `+15%` feed causes `+40.37%` recycle surge.
-- **Run-to-Run EWMA (`lab07`):** Blended `λ=0.3` hits `RMSE = 0.5454` (`0.129` avg move) vs. `λ=1.0` (`0.6441`, `0.5094`) and open-loop (`3.8548`).
-- **Economic MPC (`lab08`):** Pre-cooling (`2.733` vs. `1.738 kW` peak) stays in `[-20.5, -16.1] °C` and cuts daily cost `10.13%` (`$7.752` $\to$ `$6.966`).
+- **Quiet daily tank logs (`01`):** Passive logs gave a backwards slope (`-0.4002` vs `+2.00`); planned steps recovered `+2.10` at low height and `+4.0969` (`1.95×`) at high height.
+- **Valve at `100%` stop (`02`):** Pinning controller memory at the valve wall cut post-recovery surge `78.7%` (`22.24` to `4.746`) and total error `253.91` to `72.81`.
+- **Early shock sensing (`03`):** Measuring incoming demand early with a fast inner flow valve cut peak error `0.349` to `0.0248` and total error `95.0%` (`10.761` to `0.5335`).
+- **Emergency safety takeover (`04`):** Pinning a waiting safety controller to the live valve cut takeover delay `12.5s` to `0.3s` and time over the `80.0` ceiling `17.3s` to `0.0s`.
+- **Presenter Note:** Highlight that none of these four fixes came from guessing controller numbers; each fix directly removed one physical bottleneck.
 
 ---
 
-<!-- Slide 4 -->
+## Slide 3 — Flow Slowdowns, Coupled Pipes, Noisy Batches, and Hourly Prices Govern Multi-Step Plants
 
-Labs 09–12 · Heavy Process & Semiconductor · Slide 04
-
-## Minimum Bandwidth, Active Constraints, Mid-Ranging, and Double-EWMA Protect High-Risk Plants
-
-**Why does detuning trigger thermal runaway, equal-outlet balancing cap furnaces, and single-EWMA lag behind drift?**
-
-- **Exothermic Runaway (`lab09`):** Detuning `Kc=0.35 < 0.5` runs away (`50.1632 °C`); `Kc=1.5, delay=0.1 s` stabilizes (`0.0 °C`), but `1.4 s` delay runs away (`50.8006 °C`).
-- **Furnace TMT Balancing (`lab10`):** Balancing `1050 °C` TMT headroom cuts spread `52.82 °C` $\to$ `14.48 °C` and lifts feed `+35.04%` (`158.17` $\to$ `213.6`).
-- **Blast Furnace Mid-Ranging (`lab11`):** Slow coke mid-ranging cuts coal saturation `36.5 h` $\to$ `5.75 h`, hearth error `8.0` $\to$ `0.336 °C`, and upset IAE `137.0` $\to$ `12.07`.
-- **Semiconductor Double-EWMA (`lab12`):** Cuts ramp-drift mean bias from `+0.2623` (`0.3699` RMSE) down to `-0.0011` (`0.2764` RMSE).
+- **Pipe flow slowdown (`05`):** Exact delay cancellation cut error `21.85` to `11.71`, yet a `35%` flow slowdown spiked swings to `83.0%`; a calm delay-safe rule held `5.0%`.
+- **Shared pipes & return loops (`06`):** Wrong pairing drifted to `20.99` error vs `0.001` matched; a `+15%` feed bump grew into a `+40.37%` circulating surge.
+- **Noisy batch readings (`07`):** Blending `30%` per batch held lowest error (`0.5454`) with `3.9×` calmer moves than full `100%` single-batch jumps.
+- **Cold-room power pricing (`08`):** Pre-cooling during cheap hours cut daily power cost `10.13%` (`$7.752` to `$6.966`) while staying safely inside `-20.5°C` to `-16.1°C`.
+- **Presenter Note:** Point out how replacing one fixed temperature target with safe walls and live prices saved `10.1%` without adding a single piece of hardware.
 
 ---
 
-<!-- Slide 5 -->
+## Slide 4 — Fast Sensors, Pipe-Wall Balancing, Slow Base Fuel, and Wear-Slope Tracking Protect Heavy Plants
 
-Labs 13–16 · Grid, Nuclear, Bio & Motion · Slide 05
+- **Self-heating reactors (`09`):** Slowing cooling (`0.35`) ran away (`+50.16°C`). Fast strong cooling (`1.5`, `0.1s` lag) held `0.0°C`, while `1.4s` lag ran away (`+50.80°C`).
+- **Fired-heater steel walls (`10`):** Balancing outside pipe walls (`1050°C` limit) cut spread `52.82°C` to `14.48°C` and raised safe furnace feed `+35.04%` (`158.17` to `213.6`).
+- **Fast & slow furnace fuels (`11`):** Slow coke handoff cut fast-coal wall time `36.5h` to `5.75h`, final error `8.0°C` to `0.336°C`, and second-upset error `137.0` to `12.07`.
+- **Chip-chamber wear slope (`12`):** Tracking both current offset and wear speed cut steady lag `+0.2623` to `-0.0011` and average wafer error `0.3699` to `0.2764`.
+- **Presenter Note:** Emphasize that heavy industrial plants trip on real metal limits and multi-hour lags — never on neat textbook averages.
 
-## Reserve Bands, Split-Range Gains, Asymmetric Risk, and Speed Normalization Close Safety Gaps
+---
 
-**Why do arbitrage-only batteries trip grids, symmetric PID cycle 9x sprays, and fixed gains crash at high speed?**
+## Slide 5 — Emergency Reserves, Matched Spray Strength, Pending-Dose Counts, and Speed Scaling Save Lives and Grids
 
-- **Grid Storage (`lab13`):** Arbitrage-only (`$1027.5`) trips at `58.98 Hz` (`2.0 MWh` shortfall); a `25%` reserve band (`$727.5`) holds `59.88 Hz` with `0.0 MWh` shortfall.
-- **PWR Pressurizer (`lab14`):** `9x` stronger spray causes `9` reversals under symmetric PID; gain-scheduled split-range cuts reversals to `3`.
-- **Artificial Pancreas (`lab15`):** Naive loop on `3.2x`-sensitive patient crashes glucose to `68.76 mg/dL` (`40.0 min` hypoglycemia); IOB-aware control holds `96.35 mg/dL` (`0.0 min`).
-- **Lane Keeping (`lab16`):** Fixed gain diverges at `25 m/s` (`10.054 m` max offset); speed-normalized Stanley converges at `5 m/s` (`0.0002 m`) and `25 m/s` (`0.0 m`).
+- **Grid battery reserves (`13`):** Profit-only trading dropped grid speed to `58.98 Hz` (`2.0 MWh` short, blackout trip). Locking a `25%` reserve held `59.88 Hz` (`0.0` short).
+- **Heaters vs `9×` cold spray (`14`):** Scaling controller strength down `9×` on the cold-spray side cut violent heater-spray reversals from `9` down to `3`.
+- **Pending insulin doses (`15`):** Counting insulin already active in the body cut dangerous low-sugar time (`< 70 mg/dL`) from `40.0` minutes down to `0.0` minutes (`96.35` min).
+- **Highway steering speed (`16`):** Fixed steering swung `10.054 m` off path at `25 m/s`; dividing steering strength by forward speed held `0.00 m` error at highway speed.
+- **Presenter Note:** Close by inviting the audience to read any of the sixteen full deep-why essays in `docs/lessons/` and run the disproof tests themselves.

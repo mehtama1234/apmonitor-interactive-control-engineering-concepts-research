@@ -5,40 +5,43 @@ review_status: draft_awaiting_meaning_review
 claims_allowed: false
 ---
 
-# Interactive Control Engineering From First Principles
+# Keeping Real Machines Steady Starts With Finding Which Physical Limit Is Blocking Them
 
-> Keeping real heaters, valves, and reactors steady requires measuring lag honestly, respecting actuator limits, and tuning feedback so corrections do not overshoot into wild swings.
+> Keeping heaters, valves, reactors, batteries, and vehicles steady starts with measuring wait time honestly, respecting 100% hardware stops, and matching every move to real physics.
 
-## Physical Lag and Actuator Ceilings Govern Every Control Loop
+## Physical Wait Time and Hard Stops Govern Every Automatic Machine
 <!-- section:core -->
-*Pushing a heater or valve harder when a reading lags behind causes overshoot and oscillation unless the controller accounts for dead time and hard limits.*
+*Pushing a heater or valve harder while a reading arrives late makes the machine swing wildly unless the controller accounts for travel time and hard physical stops.*
 
-**The Question:** Why does turning a control dial harder to fix a slow temperature or pressure drift often make the machine swing wildly back and forth?
+**The Question:** Why does turning a controller dial harder to fix a slow temperature or pressure drift often make the machine swing wildly back and forth?
 
-Every physical plant has real inertia and dead time: heat takes seconds to travel through metal, and fluid takes time to move through pipes. If a controller reacts impatiently to an old reading, it slams the heater or valve to full power, overshoots the target, and then slams the brakes too late. Reliable industrial control measures plant lag directly, caps actuator windup when valves hit full open or closed, and uses short lookahead models to steer smoothly within hard safety ceilings.
+Every real machine has physical weight and travel time.
+Heat takes seconds to pass through steel walls, and liquid takes seconds or minutes to travel down a pipe.
+If a controller reacts impatiently to an old reading, it slams the heater or valve to full power, blasts past the target, and then slams the brakes too late.
+Reliable control measures physical travel time directly, stops hidden controller memory the instant a valve hits `0%` or `100%`, and plans ahead inside hard safety ceilings.
 
-## Five Whys: From Oscillating Machines Down to Feedback Delay Physics
+## Five Deep "Why?" Questions: From Swinging Machines Down to Physical Bedrock
 <!-- section:whys -->
-*Five steps from everyday temperature overshoot down to dead-time and saturation limits.*
+*Five steps from everyday swings down to travel time, hard stops, and coupled pipes.*
 
-1. **Why does a controller that reacts strongly to small errors often cause a machine to oscillate?**
-   By the time a strong push shows up on a delayed sensor, the machine has already built up momentum and flies past the target.
-2. **Why does holding a valve at 100% open during a disturbance cause a huge delayed overshoot?**
-   Accumulated error keeps winding up inside the controller while the physical valve is already maxed out, so the valve stays stuck open long after the target is reached.
-3. **Why does identifying a simple, accurate lag model beat guessing controller gains blindly?**
-   Measuring real gain, time constant, and dead time tells you exactly how fast the plant can safely respond without going unstable.
-4. **Why does short-horizon model-based control handle multi-variable plants far better than separate single dials?**
-   In coupled plants — like temperature and pressure in one tank — moving one valve shifts both readings, so a joint lookahead solver respects every limit at once.
-5. **What hard limit sits at the bottom?**
-   Physical transport delay and actuator ceilings bound how fast any machine can be steered; pushing faster than the dead time allows turns control into instability.
+1. **Why does turning up controller strength on a slow machine cause wild swings?**
+   By the time a strong push reaches a distant sensor, the machine has already built up momentum and flies far past the target.
+2. **Why does holding a valve pinned at 100% open during a shortage cause a huge surge later?**
+   Hidden controller memory keeps piling up while the physical valve sits stuck at its metal stop, keeping the valve wide open long after recovery starts.
+3. **Why does measuring a simple lag model beat guessing controller numbers blindly?**
+   Measuring real sensitivity, settling speed, and pipe travel time tells you how fast the machine can move safely without swinging out of control.
+4. **Why do two separate controllers often fight each other on one shared tank or heater?**
+   When two valves share the same liquid or pipe, moving one valve shifts both readings at once, turning mismatched loops into a tug-of-war.
+5. **What hard physical limit sits at the bottom?**
+   Real travel delay, hard `0%`–`100%` hardware stops, missing test movement, late readings, coupled pipes, and wrong short-term goals bound every automatic machine.
 
-## Where Classical & Predictive Control Work — and Where They Stop
+## Where These Rules Work — And Where They Stop
 <!-- section:boundary -->
-*The exact limits of feedback tuning in physical plants.*
+*The exact physical boundaries of automatic control across all sixteen handcrafted lessons (`docs/lessons/`).*
 
-- **What Works Today:** Measured step-response tuning, anti-windup clamps on saturated valves, feedforward disturbance cancellation, and constrained multi-variable lookahead control.
-- **Physical Reality:** A heater with a ten-second thermal lag cannot cool down instantaneously once overheated; preventing overshoot requires easing off power before the sensor reaches the setpoint.
-- **Where This Rule Stops:** When a physical plant's dynamics change drastically — such as a fouled pipe or failing pump — a fixed model drifts until live estimation updates it.
-- **What Would Prove This Wrong:** If raising feedback gain arbitrarily high on a plant with ten seconds of dead time kept temperature rock-steady with zero oscillation, delay limits would not bind.
+- **What Works Today:** Planned valve steps at two operating heights, pinning memory at `100%` stops, early shock sensors, matched valve pairing, and hard safety reserves.
+- **Physical Reality:** A heater with ten seconds of travel lag cannot cool down instantly once overheated; staying calm requires easing off power before the far sensor reaches target.
+- **Where This Rule Stops:** Real machines change when pipes crust over, flow slows down, or chambers get cleaned. Any fixed rule drifts until fresh measurements update it.
+- **What Would Prove This Wrong:** If cranking controller strength arbitrarily high on a pipe with ten seconds of pure travel delay kept temperature rock-steady with zero swings, travel delay would not bind.
 
-*Draft under human review.*
+*Canonical deep essays live in `docs/lessons/01-*.md` through `16-*.md`. Draft status remains under human review.*

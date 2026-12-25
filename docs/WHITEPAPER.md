@@ -1,80 +1,43 @@
-# Control Loops Fail When They Ignore Physical Limits, Delays, Coupling, and Asymmetric Risk
+# Automatic Controllers Fail When People Tune Numbers Before Finding the Blocking Physical Limit
 
-- **Domain:** `apmonitor-interactive-control-engineering-concepts-research`
+- **Canonical Source:** Built directly from the 16 individually handcrafted essays in `docs/lessons/01-*.md` … `16-*.md`
+- **Full Whitepaper Edition:** See `docs/whitepaper/CONTROL-ENGINEERING-FIRST-PRINCIPLES-WHITEPAPER.md`
 - **Status:** `review_status: draft_awaiting_meaning_review` · `claims_allowed: false`
-- **Primary Evidence:** `research/deep-surveys/*.md` (16 surveys) and `data/exports/lab-verification-results.json` (16 deterministic labs)
+- **Verified Computer Tests:** `data/exports/lab-verification-results.json` (16 repeatable Python physics simulations)
 
-**Why do textbook control loops oscillate, wind up, or diverge on real industrial plants, and how do sixteen physical mechanisms turn conservation laws, delays, coupling, and safety bounds into reliable control?**
+**Why do automatic controllers swing wildly, hit safety walls, or get switched off on real plants — and how do six physical limits explain every single fix across sixteen machines?**
 
-## Five Physical Realities Behind Every Control Failure
+## Six Physical Limits Explain Every Failure Across Sixteen Machines
 
-Real plants—from gravity tanks and cracking furnaces to blast furnaces, battery grids, pressurized water reactors, artificial pancreases, and autonomous vehicles—never behave like clean linear textbook diagrams. Every design choice across the sixteen surveys and sixteen verification labs in `apmonitor-interactive-control-engineering-concepts-research` answers one of five fundamental limits:
-- **Sample-support limit (`sample_support`):** Passive historian logs, sparse lab assays, and 3.2x patient-to-patient variation starve empirical fits unless physics balances and multi-level tests anchor them.
-- **Boundary-constraint limit (`boundary_constraint`):** Valves hit 0% and 100% stops, safety pressure ceilings cannot be crossed, and furnace coils trip on the single hottest tube metal wall.
-- **Feedback-or-delay limit (`feedback_or_delay`):** Transport dead time hides the effect of today's move, while unstable exothermic reactors run away if feedback slows below the unstable pole.
-- **Waiting-or-movement limit (`waiting_or_movement`):** Mass recycles snowball, moving vehicles lose stability as speed rises, and actuators cannot teleport.
-- **Information and proxy limits (`information`, `incentive_or_proxy_gap`):** Unmeasured internal states drift between wafer checks, and chasing fixed setpoints or pure arbitrage drains the exact headroom needed for safety.
+Real machines — from water tanks and refinery furnaces to blast furnaces, grid batteries, steam pressurizers, insulin pumps, and highway cars — never obey idealized classroom assumptions.
+Every failure across all sixteen handcrafted essays in `docs/lessons/` bottoms out in one of six plain physical limits:
+- **Missing test movement:** Quiet daily logs hide how a machine moves on its own because the active controller cancels outside upsets.
+- **Missing or late readings:** Slow lab checks, noisy gauges, and lingering doses leave blind gaps while the real machine keeps moving.
+- **Hard physical stops:** Valves stop at `0%` and `100%`, steel walls have heat ceilings, and emergency takeovers cannot wait for drifted memory.
+- **Waiting and travel time:** Liquid, heat, and sensor signals take real seconds or minutes to travel down a pipe before reaction starts.
+- **Two moves pulling together:** Shared pipes, return loops, and rising vehicle speed couple independent actions into one growing wave.
+- **Wrong short-term goal:** Holding one rigid target wastes energy, while chasing peak prices empties the emergency backup needed during an outage.
 
-## 1. Multi-Level Excitation Across Operating Regimes Beats Passive Historian Data (`sample_support`)
+## Sixteen Verified Physical Findings Pulled From Canonical Lessons
 
-A gravity-drained tank obeys $A\,dh/dt = q_{\text{in}} - c\sqrt{h}$, so both its local gain $K_p$ and time constant $\tau_p$ scale with $\sqrt{h_0}$. In `lab01_process_dynamics_system_identification`, passive closed-loop logs produce a confounded negative gain (`-0.4002`) when the true gain is `+2.0` at $h=1$, whereas planned multi-level step tests recover `+2.1` at $h=1$ and `+4.0969` at $h=4$—capturing the true `1.9509x` gain shift across heights (`true_kp_at_h4 = 4.0`, `true_tau_at_h4 = 8.0`).
+1. **Quiet Operating Records (`docs/lessons/01-quiet-records-hide-how-machines-move.md`):** Quiet automatic tank logs gave a backwards slope (`-0.4002` vs true `+2.00`). Planned valve steps recovered `+2.10` at low height and `+4.0969` (`1.95×`) at high height.
+2. **Valve-Wall Memory (`docs/lessons/02-stopping-hidden-memory-at-valve-walls.md`):** Pinning controller memory at the `100%` valve wall cut post-recovery surge `78.7%` (`22.24` down to `4.746`) and total error from `253.91` to `72.81`.
+3. **Early Shock Blocking (`docs/lessons/03-blocking-shocks-before-they-arrive.md`):** Measuring incoming demand early with a fast inner flow valve cut peak error `0.349` to `0.0248` and total error `95.0%` (`10.761` to `0.5335`).
+4. **Emergency Takeover Delay (`docs/lessons/04-safe-emergency-takeovers-without-delay.md`):** Pinning a waiting safety controller to the live valve cut takeover time from `12.5s` to `0.3s` and time over the `80.0` ceiling from `17.3s` to `0.0s`.
+5. **Pipe Flow Slowdown (`docs/lessons/05-why-delay-predictors-break-when-flow-slows.md`):** Exact delay cancellation cut error `21.85` to `11.71`, yet a `35%` flow slowdown spiked swings to `83.0%`; a calm delay-safe rule held `5.0%`.
+6. **Valve Pairing & Return Loops (`docs/lessons/06-matched-valve-pairing-and-recycle-waves.md`):** Wrong valve pairing drifted to `20.99` error vs `0.001` for matched pairing. A `+15%` feed bump grew into a `+40.37%` return-loop surge.
+7. **Noisy Batch Readings (`docs/lessons/07-calm-weighted-steps-beat-noise-chasing.md`):** Blending `30%` of each new reading held lowest error (`0.5454`) vs frozen (`3.8548`) and `100%` jumps (`0.6441`, `3.9×` rougher moves).
+8. **Cold-Room Power Pricing (`docs/lessons/08-pre-cooling-during-cheap-power-hours.md`):** Pre-cooling during cheap hours cut daily electricity cost `10.13%` (`$7.752` down to `$6.966`) while staying safely inside `-20.5°C` to `-16.1°C`.
+9. **Self-Heating Chemical Reactors (`docs/lessons/09-why-self-heating-reactors-cannot-run-slowly.md`):** Weak cooling (`0.35`) ran away (`+50.16°C`). Fast strong cooling (`1.5`, `0.1s` lag) held `0.0°C`, while `1.4s` lag ran away (`+50.80°C`).
+10. **Fired-Heater Pipe Walls (`docs/lessons/10-balancing-true-wall-heat-in-fired-heaters.md`):** Balancing outside steel walls (`1050°C` limit) cut wall spread `52.82°C` to `14.48°C` and raised safe furnace feed `+35.04%` (`158.17` to `213.6`).
+11. **Fast & Slow Furnace Fuels (`docs/lessons/11-keeping-fast-fuels-centered-with-slow-base-load.md`):** Slow coke handoff cut fast-coal pinned hours `36.5h` to `5.75h`, final error `8.0°C` to `0.336°C`, and second-upset error `137.0` to `12.07`.
+12. **Chip-Chamber Wear Slope (`docs/lessons/12-tracking-both-offset-and-wear-slope-in-chip-fabs.md`):** Tracking both current offset and wear speed cut steady lag `+0.2623` to `-0.0011` and average wafer error `0.3699` to `0.2764`.
+13. **Grid Battery Reserves (`docs/lessons/13-holding-emergency-battery-reserves-during-price-chasing.md`):** Profit-only trading dropped grid speed to `58.98 Hz` (`2.0 MWh` short, blackout trip). Locking a `25%` reserve held `59.88 Hz` (`0.0` short).
+14. **Heaters vs Cold Spray (`docs/lessons/14-matching-unequal-heating-and-cooling-power.md`):** Scaling controller strength down `9×` on the powerful cold-spray side cut violent heater-spray reversals from `9` down to `3`.
+15. **Pending Insulin Doses (`docs/lessons/15-counting-pending-insulin-before-adding-more.md`):** Counting insulin already active in the body cut dangerous low blood-sugar time (`< 70 mg/dL`) from `40.0` minutes down to `0.0` minutes (`96.35` min).
+16. **Highway Steering Speed (`docs/lessons/16-scaling-steering-strength-with-forward-speed.md`):** Fixed parking-lot steering swung `10.054 m` off path at `25 m/s`. Dividing steering strength by forward speed held `0.00 m` error at highway speed.
 
-## 2. Anti-Windup Clamping and Derivative Filtering Keep Real PID Loops Against Stops (`boundary_constraint`)
+## What This Paper Does Not Claim
 
-Roughly 98% of regulatory chemical-plant loops run PID, yet naive position-form PID winds up its integrator whenever an actuator pins at 100%. In `lab02_practical_pid_anti_windup`, back-calculation anti-windup caps peak integrator memory (`84.327` vs. `194.974`), cutting post-saturation overshoot by `78.66%` (`22.24` down to `4.746`) and post-load integrated absolute error (IAE) from `253.907` to `72.811`.
-
-## 3. Matching Feedforward and Fast Inner Cascade Loops Beats Single-Loop Tuning (`feedback_or_delay`)
-
-Single-loop feedback must wait until an upset corrupts the controlled variable. In `lab03_feedforward_cascade_disturbance_structure`, pairing a fast inner flow cascade with measured-demand feedforward cuts peak level error from `0.349` to `0.0248` and shrinks IAE by `95.04%` (`10.7614` down to `0.5335`), subject to feedforward causality ($\theta_d \ge \theta_p$) and inner-outer timescale separation.
-
-## 4. Override Selectors With External Reset Tracking Enforce Safety Without Delay (`boundary_constraint`)
-
-When multiple objectives share one valve, an idle override controller winds up unless it tracks the active valve via external reset feedback. In `lab04_override_constraint_safety_control`, skipping reset feedback delays emergency takeover by `12.5 s` and breaches the `80.0` safety ceiling (`95.19` peak, `17.3 s` violation). Enabling external reset tracking cuts handoff delay to `0.3 s`, holds peak pressure at `75.989`, and achieves `0.0 s` violation.
-
-## 5. Dead Time Forces Reactive Loops to Slow While Predictors Trade Lag for Sensitivity (`feedback_or_delay`)
-
-Pure transport delay $\theta$ adds phase lag without gain attenuation, forcing reactive SIMC PID to slow down ($\tau_c \ge \theta$). In `lab05_dead_time_slow_sensors_state_estimation`, an exact-model Smith Predictor cuts IAE from `21.849` (SIMC PI) to `11.714` at similar overshoot (`0.0525` vs. `0.0504`). However, a `+35%` unmodeled delay shift spikes Smith Predictor overshoot to `0.8302` and IAE to `32.151`—worse than conservative SIMC PI.
-
-## 6. Positive RGA Pairing and Recycle Anchoring Prevent Fighting and Snowballs (`waiting_or_movement`)
-
-In coupled `2x2` units, Bristol's Relative Gain Array ($\Lambda = G \circ (G^{-1})^\top$) governs loop pairing. In `lab06_multivariable_coupling_plantwide_control`, pairing on a negative RGA element (`-0.3333`) leaves the plant divergent (`20.9948` final error), whereas positive RGA pairing (`1.3333`) converges to `0.001`. At the plantwide level, leaving a recycle flow unanchored turns a `+15%` fresh-feed step into a `+40.37%` recycle snowball surge.
-
-## 7. Accumulation-Aware Dosing and Blended EWMA Prevent Over-Adjustment (`information`)
-
-In batch and run-to-run (R2R) processes, measurements arrive only after each run finishes. In `lab07_nonlinear_stability_batch_run_to_run`, open-loop operation drifts (`RMSE = 3.8548`), while `100%` single-run correction ($\lambda = 1.0$) chases metrology noise (`RMSE = 0.6441`, average move `0.5094`). Blended EWMA ($\lambda = 0.3$) reaches the lowest `RMSE = 0.5454` with `3.9x` calmer moves (`0.129`).
-
-## 8. Economic MPC Cuts Energy Cost by Replacing Fixed Setpoint Proxies (`incentive_or_proxy_gap`)
-
-Holding a fixed temperature setpoint wastes money when electricity tariffs vary. In `lab08_mpc_economic_optimization_frontier`, Economic MPC pre-cools during cheaper hours (`2.733 kW` pre-peak vs. `1.738 kW` during peak) while keeping temperature strictly inside `[-20.5, -16.1] °C` (`2.937` total move wear), cutting daily cost by `10.13%` (`$7.752` down to `$6.966`).
-
-## 9. Open-Loop Unstable Reactors Require Minimum Bandwidth Above the Runaway Pole (`feedback_or_delay`)
-
-On an exothermic reactor with an unstable middle steady state (pole $p = 0.5$ in `lab09_exothermic_runaway_nonlinear_stabilization`), slowing gain down to `Kc = 0.35 < 0.5` triggers thermal runaway (`50.1632 °C` peak deviation). Fast feedback (`Kc = 1.5`, `delay = 0.1 s`) stabilizes cleanly (`0.0 °C` final deviation), but increasing delay to `1.4 s` hits the $p\theta$ wall and throws the reactor back into runaway (`50.8006 °C` peak).
-
-## 10. Balancing Active Physical Constraints Directly Beats Equal-Outlet Proxies (`boundary_constraint`)
-
-Cracking furnaces trip when the single hottest tube metal temperature (TMT) hits `1050 °C`. In `lab10_oil_gas_refining_petrochemical_control`, equalizing coil outlet temperatures (COT) leaves a `52.82 °C` TMT spread and caps feed at `158.17`. Balancing TMT headroom directly shifts `27.65%` feed share to the fouled pass, collapses TMT spread to `14.48 °C`, and raises safe throughput by `+35.04%` (`213.6`).
-
-## 11. Mid-Ranging Fast and Slow Actuators Preserves Headroom Under Multi-Hour Lags (`sample_support`)
-
-In `lab11_mining_metals_sparse_assay_control`, using fast coal injection alone pins coal at its `+10` stop for `36.5 hours`, leaving an `8.0 °C` hearth error and `137.0` second-upset IAE. Slow coke mid-ranging restores coal near center (`-0.328` with coke at `18.232`), cutting saturated hours to `5.75`, final error to `0.336 °C`, and second-upset IAE to `12.07`.
-
-## 12. Double-EWMA Slope Tracking Eliminates Ramp Bias in Semiconductor Chambers (`information`)
-
-Under linear chamber ramp drift (`+0.08/wafer`), single-EWMA retains a permanent lag. In `lab12_semiconductor_virtual_metrology_r2r`, single-EWMA exhibits `+0.2623` mean bias (matching `0.2667` theory) and `0.3699` RMSE, whereas Double-EWMA cuts mean bias to `-0.0011` and lowers RMSE to `0.2764`.
-
-## 13. Co-Optimizing Frequency Reserves With Battery Arbitrage Prevents Grid Trips (`incentive_or_proxy_gap`)
-
-In `lab13_grid_energy_storage_dispatch_control`, unconstrained energy arbitrage maximizes revenue (`$1027.5`) by draining battery state-of-charge before an hour-19 contingency, causing a `2.0 MWh` shortfall and an under-frequency trip (`58.98 Hz`). Holding a `25%` reserve band (`$727.5` revenue) eliminates the shortfall (`0.0 MWh`) and arrests frequency at `59.88 Hz` with zero trip.
-
-## 14. Gain-Scheduled Split-Range Loops Stabilize Asymmetric Nuclear Actuators (`boundary_constraint`)
-
-In a PWR pressurizer (`lab14_nuclear_fusion_protection_plasma_control`), cold spray is `9x` stronger than electric heaters. Symmetric PID triggers `9` heater-spray reversals (`0.597 bar` undershoot, `IAE = 4.017`), whereas gain-scheduled split-range control cuts reversals to `3` (`1.577 bar` undershoot, `IAE = 14.854`), avoiding rapid thermal-shock cycling.
-
-## 15. Asymmetric Risk and Pending-Dose Accounting Prevent Biological Overdosing (`sample_support`)
-
-An insulin pump can only push glucose down (`u >= 0`). In `lab15_biological_human_sparse_safety_control`, on a `3.2x` insulin-sensitive patient, a naive symmetric controller stacks `40.47` units of insulin and crashes glucose to `68.76 mg/dL` (`40.0 min` hypoglycemia). Insulin-on-board (IOB) aware asymmetric control uses `22.07` units, holding minimum glucose at `96.35 mg/dL` with `0.0 min` hypoglycemia.
-
-## 16. Speed-Normalized Steering Keeps Motion Loops Stable Across Speeds (`waiting_or_movement`)
-
-In `lab16_motion_robotics_contact_allocation`, a fixed steering gain tracks at `5 m/s` (`0.0025 m` final offset) but diverges violently at `25 m/s` (`10.054 m` max offset, `fixed_25ms_diverged = true`). Speed-normalized Stanley steering converges calmly at both `5 m/s` (`0.0002 m`) and `25 m/s` (`0.0 m`, `IAE = 0.729 m·s`).
+- These sixteen Python tests prove direct physical causes inside repeatable computer models. They do **not** claim live-plant savings on any specific factory before running a read-only site trial.
+- Read any full essay in `docs/lessons/` to inspect its five deep "Why?" questions and observable disproof test.
