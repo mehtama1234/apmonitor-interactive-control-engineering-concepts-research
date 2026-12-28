@@ -1,10 +1,12 @@
 # apmonitor-interactive-control-engineering-concepts-research — Why does tightening one valve flood the next unit and set off a plantwide snowball?
 
-# Deep Survey: Multivariable Coupling and Plantwide Control
+# Positive RGA Pairing and Recycle Inventory Anchoring Prevent Loop Fighting and Snowball Surges
 
 - **Slug:** `multivariable-coupling-plantwide-control`
 - **Wave:** Wave 2 (Theme 6 of 8)
 - **Fundamental Limit:** `waiting_or_movement`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v06-multivariable-plantwide.md` (Volume 6: Multivariable and Plantwide Control — Seawater Reverse Osmosis loop pairing & decoupling, recycle loops)
   - `raw-material/auto-ingested/v11-refining.md` (Volume 11: Petroleum Refining)
@@ -15,6 +17,8 @@
   - `raw-material/frontier-sources/desborough-miller-starr-bauer-industrial-loop-health.md` (ABB plantwide oscillation & disturbance cluster analysis)
 
 ---
+
+**Why does pairing two loops on a negative Relative Gain Array element flip stability when both run together, and why can a small fresh-feed step trigger a huge recycle surge?**
 
 ## 1. Loop Interaction, RGA Pairing & Decoupling
 

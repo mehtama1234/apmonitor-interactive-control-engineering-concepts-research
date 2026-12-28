@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-21T08:05:11+00:00",
+  "generated_at": "2026-12-28T08:05:11+00:00",
   "domain_id": "apmonitor-interactive-control-engineering-concepts-research",
   "source_type": "course",
   "drive_subfolder": "apmonitor-interactive-control-engineering-concepts-research",
   "files_scanned": 82,
   "new_files": 0,
-  "changed_files": 1,
-  "unchanged_files": 81,
+  "changed_files": 17,
+  "unchanged_files": 65,
   "existing_mml_packets": 16,
   "cluster_count": 3,
   "wave_size": 4,
@@ -14,18 +14,51 @@
     {
       "wave": 1,
       "clusters": [
-        "raw-material",
         "research-deep-surveys",
+        "raw-material",
         "analysis"
       ]
     }
   ],
   "clusters": [
     {
+      "cluster": "research-deep-surveys",
+      "file_count": 16,
+      "new_or_changed": 16,
+      "total_kb": 76.8,
+      "has_mml_packet": false,
+      "needs_action": true,
+      "sample_files": [
+        "research/deep-surveys/biological-human-sparse-safety-control.md",
+        "research/deep-surveys/dead-time-slow-sensors-state-estimation.md",
+        "research/deep-surveys/exothermic-runaway-nonlinear-stabilization.md",
+        "research/deep-surveys/feedforward-cascade-disturbance-structure.md",
+        "research/deep-surveys/grid-energy-storage-dispatch-control.md"
+      ],
+      "all_files": [
+        "research/deep-surveys/biological-human-sparse-safety-control.md",
+        "research/deep-surveys/dead-time-slow-sensors-state-estimation.md",
+        "research/deep-surveys/exothermic-runaway-nonlinear-stabilization.md",
+        "research/deep-surveys/feedforward-cascade-disturbance-structure.md",
+        "research/deep-surveys/grid-energy-storage-dispatch-control.md",
+        "research/deep-surveys/mining-metals-sparse-assay-control.md",
+        "research/deep-surveys/motion-robotics-contact-allocation.md",
+        "research/deep-surveys/mpc-economic-optimization-frontier.md",
+        "research/deep-surveys/multivariable-coupling-plantwide-control.md",
+        "research/deep-surveys/nonlinear-stability-batch-run-to-run.md",
+        "research/deep-surveys/nuclear-fusion-protection-plasma-control.md",
+        "research/deep-surveys/oil-gas-refining-petrochemical-control.md",
+        "research/deep-surveys/override-constraint-safety-control.md",
+        "research/deep-surveys/practical-pid-anti-windup.md",
+        "research/deep-surveys/process-dynamics-system-identification.md",
+        "research/deep-surveys/semiconductor-virtual-metrology-r2r.md"
+      ]
+    },
+    {
       "cluster": "raw-material",
       "file_count": 52,
       "new_or_changed": 1,
-      "total_kb": 24383.7,
+      "total_kb": 24393.1,
       "has_mml_packet": false,
       "needs_action": true,
       "sample_files": [
@@ -88,39 +121,6 @@
         "raw-material/frontier-sources/qin-badgwell-2003-industrial-mpc-survey.md",
         "raw-material/frontier-sources/skogestad-2003-simc-pid-tuning.md",
         "raw-material/frontier-sources/skogestad-2004-plantwide-control-structure.md"
-      ]
-    },
-    {
-      "cluster": "research-deep-surveys",
-      "file_count": 16,
-      "new_or_changed": 0,
-      "total_kb": 72.3,
-      "has_mml_packet": false,
-      "needs_action": true,
-      "sample_files": [
-        "research/deep-surveys/biological-human-sparse-safety-control.md",
-        "research/deep-surveys/dead-time-slow-sensors-state-estimation.md",
-        "research/deep-surveys/exothermic-runaway-nonlinear-stabilization.md",
-        "research/deep-surveys/feedforward-cascade-disturbance-structure.md",
-        "research/deep-surveys/grid-energy-storage-dispatch-control.md"
-      ],
-      "all_files": [
-        "research/deep-surveys/biological-human-sparse-safety-control.md",
-        "research/deep-surveys/dead-time-slow-sensors-state-estimation.md",
-        "research/deep-surveys/exothermic-runaway-nonlinear-stabilization.md",
-        "research/deep-surveys/feedforward-cascade-disturbance-structure.md",
-        "research/deep-surveys/grid-energy-storage-dispatch-control.md",
-        "research/deep-surveys/mining-metals-sparse-assay-control.md",
-        "research/deep-surveys/motion-robotics-contact-allocation.md",
-        "research/deep-surveys/mpc-economic-optimization-frontier.md",
-        "research/deep-surveys/multivariable-coupling-plantwide-control.md",
-        "research/deep-surveys/nonlinear-stability-batch-run-to-run.md",
-        "research/deep-surveys/nuclear-fusion-protection-plasma-control.md",
-        "research/deep-surveys/oil-gas-refining-petrochemical-control.md",
-        "research/deep-surveys/override-constraint-safety-control.md",
-        "research/deep-surveys/practical-pid-anti-windup.md",
-        "research/deep-surveys/process-dynamics-system-identification.md",
-        "research/deep-surveys/semiconductor-virtual-metrology-r2r.md"
       ]
     },
     {

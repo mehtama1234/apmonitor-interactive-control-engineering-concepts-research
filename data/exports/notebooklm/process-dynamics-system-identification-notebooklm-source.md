@@ -1,10 +1,12 @@
 # apmonitor-interactive-control-engineering-concepts-research — Why does a quiet plant hide the model you need to control it?
 
-# Deep Survey: Process Dynamics, Modeling, and System Identification
+# Multi-Level Excitation Across Operating Regimes Beats Passive Historian Data in System Identification
 
 - **Slug:** `process-dynamics-system-identification`
 - **Wave:** Wave 1 (Theme 1 of 8)
 - **Fundamental Limit:** `sample_support`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v01-dynamics-modeling.md` (Volume 1: Process Dynamics, Modeling, and Identification — Gravity-Drained Tank, TCLab, Grid Frequency, Hydro Governor, Flash Steam, Spent Fuel Pool)
   - `raw-material/auto-ingested/series-topics-index.md` (237-chapter cross-industry index)
@@ -15,6 +17,8 @@
   - `raw-material/frontier-sources/desborough-miller-starr-bauer-industrial-loop-health.md` (Starr, Petersen & Bauer 2016 ABB LPM across >600,000 loops)
 
 ---
+
+**Why do passive closed-loop logs yield the wrong sign for process gain, and why does a model fit at one tank height fail at 4x that height?**
 
 ## 1. First-Principles Mechanics: Balances, Linearization & Moving Time Constants
 

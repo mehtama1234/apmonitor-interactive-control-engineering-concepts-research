@@ -1,10 +1,12 @@
 # apmonitor-interactive-control-engineering-concepts-research — Why can an insulin pump that chases high blood sugar aggressively crash a patient into dangerous low sugar?
 
-# Deep Survey: Biological Systems & Human Performance — Variable Subjects, Asymmetric Risk & One-Sided Actuation
+# Asymmetric Risk and Pending-Dose Accounting Prevent Overdosing in Variable Biological Systems
 
 - **Slug:** `biological-human-sparse-safety-control`
 - **Wave:** Wave 4 (Theme 15 of 16)
 - **Fundamental Limit:** `sample_support`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v19-biological-human.md` (Volume 19: Control of Biological Systems and Human Performance — Artificial Pancreas one-sided insulin actuation & asymmetric risk; Closed-Loop Anesthesia population-model inversion with feedback; bioreactors)
 - **Pinned Frontier Sources:**
@@ -13,6 +15,8 @@
   - `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md` (Beal et al. 2018 nonlinear estimation & MPC)
 
 ---
+
+**Why does a symmetric tracking controller dangerously overdose a patient with high insulin sensitivity, and how do pending-dose accounting and asymmetric safety bounds prevent low-glucose crashes?**
 
 ## 1. One-Sided Actuation & Asymmetric Clinical Risk
 
@@ -31,7 +35,7 @@ Safe biological control rests on three first-principles guards:
 
 ## 3. Three-Lens Synthesis & Gap Diagnosis
 
-- **Academia:** Formalizes asymmetric MPC cost functions, insulin-on-board predictive safety filters (CBFs), and robust/adaptive control under large parametric uncertainty (Åström 2000).
+- **Academia:** Formalizes asymmetric MPC cost functions, insulin-on-board predictive safety filters (CBFs), and fault-tolerant/adaptive control under large parametric uncertainty (Åström 2000).
 - **Industrial Lab:** Commercial hybrid closed-loop artificial pancreas systems and GEKKO-style nonlinear physiological models combine meal feedforward boluses with predictive low-glucose suspend and asymmetric MPC.
 - **Industry Production Reality:** Because every patient differs and unannounced meals or exercise cause large unmeasured disturbances, symmetric aggressive PID loops cause dangerous post-meal hypoglycemic crashes; clinical deployment prioritizes zero hypoglycemia over tight symmetric tracking.
 - **Gap Diagnosis:** Optimizing symmetric tracking error on a one-sided, delayed, variable-subject biological plant systematically overdoses—only asymmetric risk weighting, pending-dose accounting, and patient-adaptive feedback keep living systems safe.

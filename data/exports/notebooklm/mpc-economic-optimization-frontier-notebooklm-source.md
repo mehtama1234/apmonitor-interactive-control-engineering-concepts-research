@@ -1,10 +1,12 @@
 # apmonitor-interactive-control-engineering-concepts-research — When does planning moves ahead for real profit beat chasing a fixed setpoint?
 
-# Deep Survey: Model Predictive Control, Economic Optimization & Learning Frontier
+# Economic Model Predictive Control Cuts Energy Cost by Replacing Fixed Setpoint Proxies With Direct Cost Objectives
 
 - **Slug:** `mpc-economic-optimization-frontier`
 - **Wave:** Wave 2 (Theme 8 of 8)
 - **Fundamental Limit:** `incentive_or_proxy_gap`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v09-mpc-optimization.md` (Volume 9: Model Predictive Control and Economic Optimization — Hot-Air Balloon behind dead time, planning moves ahead, choosing where to operate)
   - `raw-material/auto-ingested/v11-refining.md` (Volume 11: Petroleum Refining — throughput, quality, limits)
@@ -13,11 +15,13 @@
 - **Pinned Frontier Sources:**
   - `raw-material/frontier-sources/qin-badgwell-2003-industrial-mpc-survey.md` (Qin & Badgwell 2003 industrial MPC survey)
   - `raw-material/frontier-sources/ellis-durand-christofides-2014-2016-economic-mpc.md` (Ellis, Durand & Christofides 2014/2016 Economic MPC & input rate-of-change constraints)
-  - `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md` (Beal et al. 2018 GEKKO NMPC/RTO)
+  - `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md` (Beal et al. 2018 GEKKO NMPC / real-time optimization)
   - `raw-material/frontier-sources/coulson-lygeros-dorfler-2019-deepc.md` (Coulson et al. 2019 DeePC)
   - `raw-material/frontier-sources/degrave-2022-tokamak-plasma-rl.md` (Degrave et al. 2022 Tokamak Deep RL)
 
 ---
+
+**Why does holding a fixed setpoint waste money when prices and tariffs vary, and how does Economic MPC pre-cool or pre-load safely inside hard physical bounds?**
 
 ## 1. Receding-Horizon Planning & Closing the Proxy Gap
 
@@ -31,7 +35,7 @@ Only the first move $u_0$ is applied; at the next tick, fresh measurements arriv
 
 ## 2. The Frontier: NMPC (GEKKO), DeePC & Deep RL
 
-- **Nonlinear MPC & RTO (GEKKO):** Beal et al. (2018, `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md`) solve full nonlinear DAE models inside NMPC/RTO, removing linear-model breakdown across large load transitions.
+- **Nonlinear MPC & Real-Time Optimization (GEKKO):** Beal et al. (2018, `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md`) solve full nonlinear DAE models inside nonlinear MPC and real-time optimization, removing linear-model breakdown across large load transitions.
 - **Data-Enabled Predictive Control (DeePC):** Coulson et al. (2019, `raw-material/frontier-sources/coulson-lygeros-dorfler-2019-deepc.md`) bypass explicit parametric identification using regularized Hankel matrices of past input-output data.
 - **Deep RL in Physical Plants:** Degrave et al. (2022, `raw-material/frontier-sources/degrave-2022-tokamak-plasma-rl.md`) trained a neural policy in a physics simulator to control 19 magnetic coils on the real TCV tokamak—demonstrating that learned policies can handle fast, high-dimensional nonlinear objectives when backed by accurate simulators and hard safety interlocks.
 
@@ -40,7 +44,7 @@ Only the first move $u_0$ is applied; at the next tick, fresh measurements arriv
 - **Academia:** Proves EMPC can strictly outperform steady-state tracking under time-varying prices/dynamics, provided Lyapunov stability and input rate-of-change constraints protect feasibility and actuator life (Ellis et al. 2016).
 - **Industrial Lab:** Unifies physics-based NMPC/MHE (GEKKO) with data-driven predictive (DeePC) and sim-to-real RL controllers for complex multivariable plants.
 - **Industry Production Reality:** Industrial MPC delivers substantial refinery/chemical margin (Qin & Badgwell 2003), yet in practice suffers two recurring failures: (1) **model-plant mismatch decay** as equipment fouls, causing the optimizer to push against false limits; and (2) **excessive valve wear** when economic objectives chase short-term price ripples without adequate move-suppression (`R`) or rate limits.
-- **Gap Diagnosis:** Replacing a proxy setpoint with an economic objective unlocks real savings—such as pre-cooling or pre-heating ahead of peak energy prices—only when the prediction model is maintained and move-rate constraints keep the optimizer from thrashing physical valves.
+- **Gap Diagnosis:** Replacing a proxy setpoint with an economic objective enables real savings—such as pre-cooling or pre-heating ahead of peak energy prices—only when the prediction model is maintained and move-rate constraints keep the optimizer from thrashing physical valves.
 
 ---
 

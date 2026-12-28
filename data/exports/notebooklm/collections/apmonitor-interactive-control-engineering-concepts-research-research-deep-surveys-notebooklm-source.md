@@ -1,14 +1,16 @@
 # apmonitor-interactive-control-engineering-concepts-research — Collection: research-deep-surveys
 
-> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-21`) | Files: 16
+> Auto-compiled by Signal-Desk Backfill Engine (`2026-12-28`) | Files: 16
 
 ## Source: `research/deep-surveys/biological-human-sparse-safety-control.md`
 
-# Deep Survey: Biological Systems & Human Performance — Variable Subjects, Asymmetric Risk & One-Sided Actuation
+# Asymmetric Risk and Pending-Dose Accounting Prevent Overdosing in Variable Biological Systems
 
 - **Slug:** `biological-human-sparse-safety-control`
 - **Wave:** Wave 4 (Theme 15 of 16)
 - **Fundamental Limit:** `sample_support`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v19-biological-human.md` (Volume 19: Control of Biological Systems and Human Performance — Artificial Pancreas one-sided insulin actuation & asymmetric risk; Closed-Loop Anesthesia population-model inversion with feedback; bioreactors)
 - **Pinned Frontier Sources:**
@@ -17,6 +19,8 @@
   - `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md` (Beal et al. 2018 nonlinear estimation & MPC)
 
 ---
+
+**Why does a symmetric tracking controller dangerously overdose a patient with high insulin sensitivity, and how do pending-dose accounting and asymmetric safety bounds prevent low-glucose crashes?**
 
 ## 1. One-Sided Actuation & Asymmetric Clinical Risk
 
@@ -35,18 +39,20 @@ Safe biological control rests on three first-principles guards:
 
 ## 3. Three-Lens Synthesis & Gap Diagnosis
 
-- **Academia:** Formalizes asymmetric MPC cost functions, insulin-on-board predictive safety filters (CBFs), and robust/adaptive control under large parametric uncertainty (Åström 2000).
+- **Academia:** Formalizes asymmetric MPC cost functions, insulin-on-board predictive safety filters (CBFs), and fault-tolerant/adaptive control under large parametric uncertainty (Åström 2000).
 - **Industrial Lab:** Commercial hybrid closed-loop artificial pancreas systems and GEKKO-style nonlinear physiological models combine meal feedforward boluses with predictive low-glucose suspend and asymmetric MPC.
 - **Industry Production Reality:** Because every patient differs and unannounced meals or exercise cause large unmeasured disturbances, symmetric aggressive PID loops cause dangerous post-meal hypoglycemic crashes; clinical deployment prioritizes zero hypoglycemia over tight symmetric tracking.
-- **Gap Diagnosis:** Optimizing symmetric tracking error on a one-sided, delayed, variable-subject biological plant systematically overdoses—only asymmetric risk weighting, pending-dose accounting, and patient-adaptive feedback keep living systems safe.
+- **Gap Diagnosis:** Optimizing symmetric tracking error on a one-sided, delayed, variable-subject biological plant systematically overdoses—only asym
 
 ## Source: `research/deep-surveys/dead-time-slow-sensors-state-estimation.md`
 
-# Deep Survey: Dead Time, Slow Measurements, and State Estimation
+# Transport Dead Time Forces Reactive Loops to Slow Down While Delay Predictors Trade Lag for Model Sensitivity
 
 - **Slug:** `dead-time-slow-sensors-state-estimation`
 - **Wave:** Wave 2 (Theme 5 of 8)
 - **Fundamental Limit:** `feedback_or_delay`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v05-delays-estimation.md` (Volume 5: Delays, Slow Measurements, and State Estimation — Wood Pellet Grill fuel transport delay, Conveyor/Assay delays)
   - `raw-material/auto-ingested/v15-mining-minerals.md` (Volume 15: Mining & Mineral Processing — late assays)
@@ -58,6 +64,8 @@ Safe biological control rests on three first-principles guards:
   - `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md` (Beal et al. 2018 Moving Horizon Estimation in GEKKO)
 
 ---
+
+**Why does pure transport delay cause a fast reactive PID loop to pile up excess fuel and oscillate, and why does a Smith Predictor become fragile when the true delay shifts?**
 
 ## 1. Why Dead Time Breaks Reactive Feedback
 
@@ -75,16 +83,17 @@ Two complementary tools mitigate the **`feedback_or_delay`** bottleneck when mod
 
 - **Academia:** Proves dead time sets an inescapable floor on disturbance-rejection settling time (no controller can react to an *unmeasured* disturbance before $\theta$ elapses), while showing Smith Predictors and observers improve setpoint tracking and state reconstruction.
 - **Industrial Lab:** GEKKO and industrial APC platforms pair MHE / EKF soft sensors directly with NMPC so controllers act on estimated states rather than waiting hours for lab assays.
-- **Industry Production Reality:** In mining mills (Vol 15), steel casters (Vol 16), and bioreactors (Vol 19), Smith Predictors are notoriously fragile when transport delay $\theta$ varies with throughput or belt speed—a 25–40% delay mismatch can make an aggressive Smith Predictor oscillate *worse* than a conservative SIMC PI loop. Likewise, unmaintained soft sensors drift silently when raw material grades shift.
-- **Gap Diagnosis:** Predictive delay compensation and state estimation trade r
+- **Industry Production Reality:** In mining mills (Vol 15), steel casters (Vol 16), and bioreactors (Vol 19), Smith Predictors are notoriously fragile when transport delay $\theta$ varies 
 
 ## Source: `research/deep-surveys/exothermic-runaway-nonlinear-stabilization.md`
 
-# Deep Survey: Exothermic Runaway, Limit Cycles, and Nonlinear Stabilization
+# Open-Loop Unstable Reactors Require Minimum Feedback Bandwidth Above the Runaway Pole
 
 - **Slug:** `exothermic-runaway-nonlinear-stabilization`
 - **Wave:** Wave 3 (Theme 9 of 16)
 - **Fundamental Limit:** `feedback_or_delay`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v07-nonlinear-stabilization.md` (Volume 7: Nonlinear Dynamics, Oscillations, and Stabilization — Exothermic Reactor ignition boundary, Inverted Pendulum, limit cycles)
   - `raw-material/extracted-volumes/v07-nonlinear-stabilization.txt` (Full 405-page Volume 7 PDF extraction)
@@ -95,6 +104,8 @@ Two complementary tools mitigate the **`feedback_or_delay`** bottleneck when mod
 
 ---
 
+**Why does slowing down controller gain stabilize a normal tank yet trigger thermal runaway on an exothermic reactor, and why does dead time create an uncontrollable cliff?**
+
 ## 1. Exponential Heat Generation vs. Linear Cooling (Ignition & Extinction)
 
 In Volume 7 (`raw-material/auto-ingested/v07-nonlinear-stabilization.md`, `v07-nonlinear-stabilization.txt`), the flagship **Exothermic CSTR** demonstrates why plants with nonlinear positive feedback refuse to stay put without active control. Reaction heat release follows an Arrhenius S-curve that grows *exponentially* with temperature $T$:
@@ -102,7 +113,7 @@ $$Q_{\text{gen}}(T) = (-\Delta H_r)\,V\,k_0 e^{-E_a/(RT)}\,C_A(T)$$
 while cooling-jacket heat removal grows only *linearly* with $T$:
 $$Q_{\text{rem}}(T) = UA\,(T - T_j) + \rho c_p q\,(T - T_{\text{in}})$$
 
-Where the two curves intersect three times, the cold lower state and hot upper state are open-loop stable, while the **middle steady state**—often the exact point of peak selectivity and safe yield—is **open-loop unstable** (positive eigenvalue $p > 0$). Any tiny positive temperature nudge raises heat generation faster than cooling can remove it, triggering thermal runaway; a tiny negative nudge quenches the reactor.
+Where the two curves intersect three times, the cold lower state and hot upper state are open-loop stable, while the **middle steady state**—often the exact point of peak selectivity and safe yield—is **open-loop unstable** (positive growth rate $p > 0$). Any tiny positive temperature nudge raises heat generation faster than cooling can remove it, triggering thermal runaway; a tiny negative nudge quenches the reactor.
 
 ## 2. The Reversal of Safe Tuning: Minimum Bandwidth & The $p\theta$ Wall
 
@@ -120,11 +131,13 @@ For a stable plant, slowing a controller down is always safe. For an open-loop u
 
 ## Source: `research/deep-surveys/feedforward-cascade-disturbance-structure.md`
 
-# Deep Survey: Feedforward, Cascade, and Ratio Disturbance Structures
+# Matching Feedforward and Fast Inner Cascade Loops to Disturbance Entry Beats Single-Loop Tuning
 
 - **Slug:** `feedforward-cascade-disturbance-structure`
 - **Wave:** Wave 1 (Theme 3 of 8)
 - **Fundamental Limit:** `feedback_or_delay`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v03-feedforward-cascade.md` (Volume 3: Feedforward, Cascade, and Ratio Control — Matching Loop Structure to Disturbance Entry in a Tank Level Simulator)
   - `raw-material/auto-ingested/series-topics-index.md`
@@ -134,6 +147,8 @@ For a stable plant, slowing a controller down is always safe. For an open-loop u
   - `raw-material/frontier-sources/desborough-miller-starr-bauer-industrial-loop-health.md` (Industrial loop diagnostic categories)
 
 ---
+
+**Why must a single feedback loop wait until an upset already corrupts the output, and how do feedforward and fast inner cascades intercept disturbances before they propagate?**
 
 ## 1. Why Structure Beats Tuning When Disturbances Enter Upstream
 
@@ -155,16 +170,17 @@ Both feedforward and cascade directly attack the **`feedback_or_delay`** limit�
 
 - **Academia:** Åström (2000, `raw-material/frontier-sources/astrom-2000-control-performance-limitations.md`) shows why feedback alone cannot beat process dead time and waterbed limits; Skogestad (2004, `raw-material/frontier-sources/skogestad-2004-plantwide-control-structure.md`) codifies fast inner regulatory loops as the mandatory foundation beneath supervisory control.
 - **Industrial Lab:** Modern DCS and APC architectures treat cascade flow/pressure loops as the standard base layer underneath MPC so MPC commands clean flow setpoints rather than nonlinear sticky valves.
-- **Industry Production Reality:** In refineries, chemical plants, and steel mills, engineers frequently neglect dynamic lead-lag matching in feedforward—causing a fast feedforward kick to arrive *before* a slow disturbance and temporarily double the error—or leave outer cascades running when operators switch inner loops to manual.
-- **Gap Diagnosis:** Adding a sensor and choosi
+- **Industry Production Reality:** In refineries, chemical plants, and steel mills, enginee
 
 ## Source: `research/deep-surveys/grid-energy-storage-dispatch-control.md`
 
-# Deep Survey: Energy Conversion, Grid Regulation & Storage Dispatch Control
+# Co-Optimizing Sub-Second Frequency Reserves With Daily Battery Arbitrage Prevents Grid Trips
 
 - **Slug:** `grid-energy-storage-dispatch-control`
 - **Wave:** Wave 4 (Theme 13 of 16)
 - **Fundamental Limit:** `incentive_or_proxy_gap`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v17-energy.md` (Volume 17: Control of Energy Conversion and Storage — Gas Engine CHP seconds-vs-minutes coupling, Solid Oxide Fuel Cell current-vs-fuel starvation, wind/solar/storage dispatch)
   - `raw-material/auto-ingested/v01-dynamics-modeling.md` (Grid Frequency & Hydro Governor dynamics)
@@ -174,6 +190,8 @@ Both feedforward and cascade directly attack the **`feedback_or_delay`** limit�
   - `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md` (Beal et al. 2018 GEKKO dynamic optimization for energy dispatch)
 
 ---
+
+**Why does chasing peak electricity arbitrage drain the exact battery headroom needed to survive a sudden grid frequency drop, and how do reserve bands align profit with reliability?**
 
 ## 1. Two Clocks on One Grid: Sub-Second Balance vs. Daily Economics
 
@@ -197,11 +215,13 @@ Optimizing battery energy arbitrage alone (draining SOC to 0% during evening pea
 
 ## Source: `research/deep-surveys/mining-metals-sparse-assay-control.md`
 
-# Deep Survey: Mining, Mineral Processing & Metals Under Variable Ore and Sparse Assays
+# Mid-Ranging Fast and Slow Actuators Preserves Headroom Under Multi-Hour Lags and Sparse Assays
 
 - **Slug:** `mining-metals-sparse-assay-control`
 - **Wave:** Wave 3 (Theme 11 of 16)
 - **Fundamental Limit:** `sample_support`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v15-mining-minerals.md` (Volume 15: Mining & Mineral Processing — Three Feeders & One Belt Scale with speed-dependent delays; SAG Mill Impact-Zone Control)
   - `raw-material/auto-ingested/v16-iron-steel-metals.md` (Volume 16: Iron, Steel, and Metals Production — Iron Blast Furnace mid-ranging coal vs. 5-hour coke on a sampled hearth; Hydrogen Direct Reduction Shaft Furnace 6-hour lag)
@@ -211,6 +231,8 @@ Optimizing battery energy arbitrage alone (draining SOC to 0% during evening pea
   - `raw-material/frontier-sources/desborough-miller-starr-bauer-industrial-loop-health.md` (ABB LPM on industrial mineral/metals loops)
 
 ---
+
+**Why does using a fast coal actuator alone leave a blast furnace defenseless once it hits its stop, and how does mid-ranging with slow coke restore control range under sparse assays?**
 
 ## 1. Variable Feed, Multi-Hour Lags & Single-Point Measurements
 
@@ -233,15 +255,17 @@ Meanwhile, sparse casts and variable ore hardness hit the **`sample_support`** l
 - **Academia:** Establishes mid-ranging (habituating) control structure, moving horizon estimation (MHE), and variable-delay transport modeling.
 - **Industrial Lab:** GEKKO/APMonitor dynamic MHE and mineral-processing APC platforms fuse fast indirect measurements (mill acoustics, furnace off-gas analysis) with sparse delayed assays under conservation bounds.
 - **Industry Production Reality:** In mines and steelworks, raw ore composition changes continuously while harsh environments foul or destroy in-situ probes; controllers tuned for one ore hardness overload SAG mills or chill blast furnace hearths when operators leave slow/fast actuators uncoordinated.
-- **Gap Diagnosis:** Without mid-ranging coordination, the fast coal actuator saturates and leaves the furnace defenseless for 5 hours while waiting on coke; without speed-adapted delay models and balance-anchored soft sensors, sparse assays lack the sample support to track shifting o
+- **Ga
 
 ## Source: `research/deep-surveys/motion-robotics-contact-allocation.md`
 
-# Deep Survey: Motion Control, Robotics & Autonomous Systems — Tracking, Disturbance Rejection & Control Allocation
+# Speed-Normalized Steering and Prioritized Actuator Allocation Keep Motion Loops Stable Across Speeds
 
 - **Slug:** `motion-robotics-contact-allocation`
 - **Wave:** Wave 4 (Theme 16 of 16)
 - **Fundamental Limit:** `waiting_or_movement`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v20-motion-robotics.md` (Volume 20: Motion Control, Robotics, and Autonomous Systems — Autonomous Vehicle Stanley speed-dependent lane keeping, Drone Taxi payload feedforward & urban wind estimation, robot arm contact & control allocation)
 - **Pinned Frontier Sources:**
@@ -251,11 +275,13 @@ Meanwhile, sparse casts and variable ore hardness hit the **`sample_support`** l
 
 ---
 
+**Why does a fixed steering gain that tracks smoothly at low speed diverge violently at high speed, and how do speed-normalized geometry and control allocation keep moving vehicles stable?**
+
 ## 1. Speed-Dependent Kinematics, Wind Observers & Over-Actuated Allocation
 
 Volume 20 (`raw-material/auto-ingested/v20-motion-robotics.md`) moves from fluid tanks to rigid bodies moving through physical space—where **`waiting_or_movement`** limits (inertia, momentum, steering rate, rotor thrust saturation, and contact forces) govern every millisecond:
 
-1. **Autonomous Vehicle Lane Keeping (Stanley Path-Following Law):** On a kinematic bicycle, steering angle $\delta$ creates yaw rate $\dot{\psi} = (v/L)\tan\delta$ proportional to road speed $v$. A fixed cross-track gain that tracks smoothly at parking-lot speeds violently oscillates on the highway. The **Stanley law** divides cross-track error $e$ by forward speed $v$ inside an $\arctan$ term:
+1. **Autonomous Vehicle Lane Keeping (Stanley Path-Following Law):** On a kinematic bicycle, steering angle $\delta$ creates yaw rate $\dot{\psi} = (v/L)\tan\delta$ proportional to road speed $v$. A fixed cross-track gain that tracks smoothly at parking-lot speeds violently oscillates on the open road. The **Stanley law** divides cross-track error $e$ by forward speed $v$ inside an $\arctan$ term:
    $$\delta(t) = \psi_e(t) + \arctan\!\left(\frac{k\, e(t)}{v(t) + v_0}\right)$$
    canceling speed dependence by construction while saturating smoothly for large lateral offsets.
 2. **Drone Taxi Urban Wind & Payload Control:** A passenger multirotor picks up a new payload mass at every rooftop and hits sudden crosswind gusts emerging from between skyscrapers. Measuring or estimating payload mass for **thrust feedforward** immediately re-centers hover trim, while a **disturbance observer (wind estimator)** cancels sustained gusts far faster than pure integral windup.
@@ -269,16 +295,18 @@ Decoupling motion control into (a) an outer trajectory/wrench controller (Stanle
 
 - **Academia:** Establishes nonlinear path-following stability (Stanley), disturbance observers, CBF obstacle/contact invariance (Ames et al. 2019), and data-driven quadcopter predictive control (DeePC; Coulson et al. 2019).
 - **Industrial Lab:** Autonomous vehicles, eVTOL/multirotor flight stacks, and spacecraft GNC separate trajectory planning, disturbance estimation, and constrained control allocation into modular real-time loops.
-- **Industry Production Reality:** Fixed-gain steering or hover controllers tuned at nominal speed/weight destabilize at highway speed or under heavy urban payload/wind shifts; unallocated actuator saturation causes yaw/roll cross-coupling and loss of control.
+- **Industry Production Reality:** Fixed-gain steering or hover controllers tuned at nominal speed/weight destabilize at fast-road speed or under heavy urban payload/wind shifts; unallocated actuator saturation causes yaw/roll cross-coupling and loss of control.
 - **Gap Diagnosis:** Physical motion cannot teleport—speed-normalized geometry (Stanley), payload/wind feedforward-observers, and prioritized control allocation are required so inertia and actuator limits never turn a tracking error into an unstable crash.
 
 ## Source: `research/deep-surveys/mpc-economic-optimization-frontier.md`
 
-# Deep Survey: Model Predictive Control, Economic Optimization & Learning Frontier
+# Economic Model Predictive Control Cuts Energy Cost by Replacing Fixed Setpoint Proxies With Direct Cost Objectives
 
 - **Slug:** `mpc-economic-optimization-frontier`
 - **Wave:** Wave 2 (Theme 8 of 8)
 - **Fundamental Limit:** `incentive_or_proxy_gap`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v09-mpc-optimization.md` (Volume 9: Model Predictive Control and Economic Optimization — Hot-Air Balloon behind dead time, planning moves ahead, choosing where to operate)
   - `raw-material/auto-ingested/v11-refining.md` (Volume 11: Petroleum Refining — throughput, quality, limits)
@@ -287,11 +315,13 @@ Decoupling motion control into (a) an outer trajectory/wrench controller (Stanle
 - **Pinned Frontier Sources:**
   - `raw-material/frontier-sources/qin-badgwell-2003-industrial-mpc-survey.md` (Qin & Badgwell 2003 industrial MPC survey)
   - `raw-material/frontier-sources/ellis-durand-christofides-2014-2016-economic-mpc.md` (Ellis, Durand & Christofides 2014/2016 Economic MPC & input rate-of-change constraints)
-  - `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md` (Beal et al. 2018 GEKKO NMPC/RTO)
+  - `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md` (Beal et al. 2018 GEKKO NMPC / real-time optimization)
   - `raw-material/frontier-sources/coulson-lygeros-dorfler-2019-deepc.md` (Coulson et al. 2019 DeePC)
   - `raw-material/frontier-sources/degrave-2022-tokamak-plasma-rl.md` (Degrave et al. 2022 Tokamak Deep RL)
 
 ---
+
+**Why does holding a fixed setpoint waste money when prices and tariffs vary, and how does Economic MPC pre-cool or pre-load safely inside hard physical bounds?**
 
 ## 1. Receding-Horizon Planning & Closing the Proxy Gap
 
@@ -305,12 +335,10 @@ Only the first move $u_0$ is applied; at the next tick, fresh measurements arriv
 
 ## 2. The Frontier: NMPC (GEKKO), DeePC & Deep RL
 
-- **Nonlinear MPC & RTO (GEKKO):** Beal et al. (2018, `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md`) solve full nonlinear DAE models inside NMPC/RTO, removing linear-model breakdown across large load transitions.
+- **Nonlinear MPC & Real-Time Optimization (GEKKO):** Beal et al. (2018, `raw-material/frontier-sources/beal-hedengren-2018-gekko-optimization-suite.md`) solve full nonlinear DAE models inside nonlinear MPC and real-time optimization, removing linear-model breakdown across large load transitions.
 - **Data-Enabled Predictive Control (DeePC):** Coulson et al. (2019, `raw-material/frontier-sources/coulson-lygeros-dorfler-2019-deepc.md`) bypass explicit parametric identification using regularized Hankel matrices of past input-output data.
 - **Deep RL in Physical Plants:** Degrave et al. (2022, `raw-material/frontier-sources/degrave-2022-tokamak-plasma-rl.md`) trained a neural policy in a physics simulator to control 19 magnetic coils on the real TCV tokamak—demonstrating that learned policies can handle fast, high-dimensional nonlinear objectives when backed by accurate simulators and hard safety interlocks.
 
 ## 3. Three-Lens Synthesis & Gap Diagnosis
 
-- **Academia:** Proves EMPC can strictly outperform steady-state tracking under time-varying prices/dynamics, provided Lyapunov stability and input rate-of-change constraints protect feasibility and actuator life (Ellis et al. 2016).
-- **Industrial Lab:** Unifies physics-based NMPC/MHE (GEKKO) with data-driven predictive (DeePC) and sim-to-real RL controllers for complex multivariable plants.
-- **Industry Production Reality:** Industrial MPC delivers substantial refinery/chemical margin (Qin & Badgwell 2003), yet in practice suffers two recurring failures: (1) **mode
+- **Academia:** Proves EMPC can strictly outperform steady-state tracking under time-varying prices/dynamics, provided Lyapunov stability and input rate-of-change constraints protect feasibility and actuator life (Ellis 

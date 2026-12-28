@@ -1,10 +1,12 @@
 # apmonitor-interactive-control-engineering-concepts-research — How do you run near a money-making edge without crossing the safety cliff?
 
-# Deep Survey: Override, Split-Range, and Safety Constraint Control
+# Override Selectors With External Reset Tracking Enforce Hard Safety Limits Without Handoff Delay
 
 - **Slug:** `override-constraint-safety-control`
 - **Wave:** Wave 1 (Theme 4 of 8)
 - **Fundamental Limit:** `boundary_constraint`
+- **review_status:** `draft_awaiting_meaning_review`
+- **claims_allowed:** `false`
 - **Primary Course Sources:**
   - `raw-material/auto-ingested/v04-override-constraint.md` (Volume 4: Override, Split-Range, and Constraint Control — Compressor Surge & Anti-Surge Override, Jet Engine Selector, Shared Actuators)
   - `raw-material/auto-ingested/v18-nuclear-fusion.md` (Volume 18: Nuclear and Fusion Systems — protection limits)
@@ -15,6 +17,8 @@
   - `raw-material/frontier-sources/astrom-2000-control-performance-limitations.md` (Åström 2000 actuator saturation & hard boundaries)
 
 ---
+
+**Why does an idle safety override controller delay its emergency takeover and breach the limit unless it tracks the active valve via external reset feedback?**
 
 ## 1. Making Money at the Edge Without Crossing the Cliff
 
